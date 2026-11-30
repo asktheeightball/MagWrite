@@ -1,123 +1,144 @@
 # MagWrite Product Specification
 
+> **Direction change, 2026-11-30.** This spec replaces the Fruit Jam + MagTag
+> e-paper appliance. That prototype was physically verified through V1.7 and has
+> since been taken apart. `ARCHITECTURE.md`, `PROTOCOL.md`, `HARDWARE.md`,
+> `ROADMAP.md`, `PRIORITY.md`, `docs/` and the `fruitjam/`, `magtag/` and
+> `host-tests/` trees describe that retired prototype and are kept as a record.
+> Nothing in this document has been built or tested yet.
+
 ## Vision
 
-MagWrite is a portable, distraction-free writing appliance that lets a user connect a preferred external keyboard and write into a persistent e-paper interface without opening a phone, tablet, or laptop.
+MagWrite is a cassette-futurism writerdeck: a desk terminal that boots straight
+into a writing environment and does nothing else. It is for drafting books and
+journals on a real keyboard, in front of a small phosphor-style screen, without
+a phone, browser or desktop in reach.
 
-It is inspired by BYOK-style drafting devices while deliberately using e-paper and accepting predictable display latency in exchange for a calm, persistent screen.
-
-## Current prototype target
-
-The current prototype uses:
-
-- Adafruit Fruit Jam as the authoritative editor, viewport, storage, and workflow controller;
-- original Adafruit MagTag with the UC8151D/IL0373-compatible 2.9-inch e-paper panel as a display terminal and four-button control surface;
-- bidirectional 3.3 V UART between Fruit Jam and MagTag;
-- direct USB HID keyboard input through the Fruit Jam USB host port;
-- CircuitPython on both boards during the prototype phase;
-- microSD-backed plain-text persistence on the Fruit Jam;
-- a future unified single-battery power system.
-
-The 2025 SSD1680 MagTag is not assumed compatible with the selected partial-refresh driver.
-
-The LOLIN32 Lite Bluetooth bridge is deferred. It should be introduced only if the intended keyboard is Bluetooth-only and cannot operate through wired USB or a standard USB receiver.
+It is a desk object first and a travel device second. How it looks and feels
+matters more than how well it fits in a bag.
 
 ## Primary user
 
 A writer or journaler who wants to:
 
-- sit down and begin writing quickly;
-- use a preferred external keyboard;
-- avoid notifications and general-purpose apps;
-- trust that every keypress is captured and saved;
-- keep work in portable plain-text files;
-- use simple physical controls without moving document authority onto the display terminal.
+- sit down and be writing within about half a minute of switching on;
+- type on a mechanical keyboard;
+- structure long work as chapters and dated journal entries;
+- see progress against a word goal;
+- trust that text is saved, versioned and easy to get off the device.
 
-## Core experience
+## Requirements
 
-1. Power on MagWrite.
-2. The Fruit Jam initializes the keyboard, document, storage, and display link.
-3. The latest draft or today’s journal entry opens.
-4. Keyboard input updates the authoritative Fruit Jam text buffer immediately.
-5. The Fruit Jam sends complete semantic viewports to the MagTag.
-6. The MagTag reports frame acceptance, refresh start, refresh completion, displayed revision, and errors.
-7. The e-paper display catches up through non-blocking partial refreshes.
-8. Autosave and recovery run independently from display refresh.
-9. MagTag button events are sent to the Fruit Jam, which decides their meaning. Leaving a document saves it silently and returns to the menu; only a save that actually failed shows a screen.
-10. The writer can create, open, save, rename, and archive plain-text documents.
+### Must have
 
-## Version 1 scope
+- **Distraction-free.** Boots directly into the writing shell. No desktop, no
+  browser, no notifications.
+- **Never loses text.** Continuous autosave. A draft survives a power cut.
+- **Formatting for books and journals.** Chapters, headings and emphasis in
+  Markdown, with export to a printable manuscript and EPUB.
+- **Multiple documents and a journal.** A document list, dated journal entries,
+  and switching between drafts.
+- **Word count and goals.** Live count, plus a session or daily target.
+- **Export.** Wi-Fi sync to a PC or repository, and plain files on a removable
+  SD card. Copy-to-USB-stick on a key press stands in for a USB cable to a PC
+  (see Constraints).
+- **Screen under 7 inches.**
+- **Retro-future terminal look.** A typed terminal in the vein of The Matrix or
+  Severance, but not green: amber or pale blue-white phosphor on black, a chunky
+  bitmap font, a typed-out boot sequence and a status line.
 
-### Required
+### Accepted trade-offs
 
-- direct USB HID keyboard support on Fruit Jam;
-- wired keyboard and wireless-receiver compatibility where standard USB HID is available;
-- automatic keyboard reconnect where supported;
-- normalized, bounded input-event handling;
-- insert, Backspace, Delete, Enter, arrows, Home, and End;
-- Shift and Caps Lock;
-- authoritative multiline editor on Fruit Jam;
-- deterministic wrapping and scrolling;
-- monospaced 1-bit writing view;
-- visible cursor without continuous blinking;
-- deferred/non-blocking e-paper updates;
-- periodic full ghost-clearing refresh based on measured behavior;
-- bidirectional display acknowledgements;
-- MagTag button events reported to Fruit Jam, as the primary shell control
-  surface: the writer navigates with their thumbs and types with their hands, and
-  no part of the intended flow requires the keyboard to answer a menu;
-- local plain-text storage on microSD;
-- append-only recovery journal;
-- autosave and manual save;
-- dated journal entry creation;
-- recent-document list;
-- word count and save state;
-- one unified rechargeable battery system;
-- battery, keyboard, display, and save indicators where practical.
+- A Linux boot of about 30 seconds and a proper shutdown are acceptable.
+  Instant-on and pull-the-plug power-off are no longer requirements, though
+  autosave must still protect the draft if power is lost.
+- Mains power over USB first. The case leaves room to add a power bank later.
+- The touch layer of the screen is ignored.
+- Sound (key clicks, a bell) is welcome but optional.
+- As little hardware as possible, drawn from the PartPicker inventory, in a
+  3D-printed case.
 
-### Deferred
+### Not wanted
 
-- Bluetooth-only keyboard support through LOLIN32;
-- rich text;
-- spell-checking;
-- cloud account system;
-- collaborative editing;
-- full-text search across an archive;
-- unlimited undo;
-- touch interface;
-- integrated keyboard;
-- custom PCB.
+- A general-purpose computer, desktop or app platform.
+- E-paper. It is no longer required.
+- A custom PCB or a hand-wired keyboard.
 
-## Product-control principles
+## Hardware
 
-- Fruit Jam owns all document, cursor, viewport, storage, and workflow state.
-- MagTag renders supplied viewports and reports physical state.
-- MagTag buttons generate normalized events; they do not independently edit, save, scroll, or switch documents.
-- The display is never treated as authoritative state.
-- Keyboard, editor, storage, transport, buttons, and display drivers remain modular.
-- The device remains fully usable without internet access.
+HW numbers are PartPicker IDs.
 
-## Non-goals
+| Role | Part | Notes |
+|---|---|---|
+| Computer | Raspberry Pi 2 Model B V1.1 (HW-265) | Quad-core, 1 GB, four USB ports, DSI connector. No Wi-Fi. |
+| Screen | Waveshare 5inch DSI LCD, 800x480, Rev2.2 (HW-266) | One ribbon carries video, touch and power. The Pi bolts to its back. |
+| Keyboard | 40% mechanical, black/cream/red caps (HW-004) | USB, plugs into the Pi. HW-221 (full-size, beige/grey/red) is the alternative for a larger desk terminal. |
+| Wi-Fi | USB Wi-Fi dongle | **To buy.** Not in inventory. |
+| Power switch | Covered missile toggle, red (HW-032) | Check its LED wiring before use. |
+| Sound, optional | PAM8302 amp (HW-020) and 40 mm speaker (HW-022) | Driven from the Pi's 3.5 mm jack. |
+| Case | Beige PLA+ (HW-140) body, black PETG (HW-142) trim | Printed on the X1-Carbon (256 mm bed). Heat-set inserts and M3 screws from stock. |
 
-MagWrite is not intended to be:
+**Why this pairing.** The 5 inch panel is the only small screen in inventory
+that needs no driver work, and DSI exists only on full-size Raspberry Pi boards.
+The Pi Zero and Zero W have no display connector; the Fruit Jam cannot drive DSI
+and its header is not Raspberry Pi compatible. Waveshare list the Pi 2B as
+supported.
 
-- a general-purpose computer;
-- a desktop-class word processor;
-- an instant-refresh LCD replacement;
-- dependent on internet access;
-- a browser or app platform.
+**Upgrade path.** A Raspberry Pi 4 takes the same panel and ribbon and has
+Wi-Fi on board. One is owned but in use. The case's port openings should suit
+both boards.
+
+**Parked.** The RasPad 3 (HW-187) is a 10.1 inch tablet built for a Pi 4, so it
+is too large for this build. The Fruit Jam (HW-012) and MagTag (HW-013) are
+released back to inventory.
+
+## Software
+
+- **Base:** Raspberry Pi OS Lite, no desktop, starting the writing shell on boot.
+- **Display setup:** `dtoverlay=vc4-kms-v3d` and `dtoverlay=vc4-kms-dsi-7inch`
+  in `config.txt`, per Waveshare. The Pi 2 cannot use Waveshare's pre-built
+  image.
+- **Shell:** a full-screen terminal front end for the document list, journal
+  entries, word goals and export, with an editor behind it.
+- **Text:** Markdown files, one per chapter or entry. 800x480 gives about 66
+  columns by 20 rows at a 12x24 font.
+- **Book export:** Pandoc to a printable manuscript and EPUB.
+- **Sync and history:** git or Syncthing over Wi-Fi. Git also provides version
+  history.
+- **Look:** amber or pale blue-white on black, a bitmap terminal font, typed
+  boot text, a status line with document, word count, goal and save state.
+
+## Case
+
+Cassette-futurism: a chunky beige body with black trim, chamfered edges and
+vent slats. The screen sits in a hooded housing behind the keyboard, which also
+hides the Pi and panel stack (roughly 30 to 35 mm deep, to be measured). Real
+toggles and a status light on the front. How the keyboard mounts (built in or
+docked) is decided once the keyboard is chosen.
+
+## Constraints and open questions
+
+- **Nothing here is verified.** The first step is to boot the Pi 2 with the
+  panel on current Raspberry Pi OS and confirm the display works.
+- **No USB cable to a PC.** A Pi 2 cannot act as a USB device. A Pi 4 could.
+- **Dimensions are unmeasured.** Waveshare do not publish the panel's board
+  size as text, and the 40% keyboard's width decides whether the case prints in
+  one piece on a 256 mm bed.
+- **Power draw is unmeasured.** Neither vendor publishes a usable figure;
+  measure it before sizing any battery.
+- **The Pi 2 V1.1 is end-of-life.** Fine for a one-off, but there will be no
+  spares.
+- **Keyboard choice** between HW-004 and HW-221 is open.
+- **Phosphor colour** (amber or blue-white) is open.
 
 ## Success criteria
 
-Version 1 succeeds when:
-
-1. A supported USB HID keyboard connects or reconnects reliably.
-2. No input events are lost or reordered during display activity.
-3. Visible text catches up after the typist pauses.
-4. A full refresh does not interrupt input capture.
-5. MagTag button events reach the Fruit Jam exactly once and produce Fruit Jam-owned actions.
-6. A draft survives forced reboot or power loss.
-7. The system operates from one rechargeable battery and one charging port.
-8. Ghosting and display wear are measured and documented.
-9. The device is usable for a continuous 30-minute journaling session.
-10. All hardware limitations are explicit rather than hidden.
+1. Switch on and reach a writing cursor without touching anything else.
+2. A draft survives the power being cut mid-sentence.
+3. A chaptered manuscript exports to a printable file and an EPUB.
+4. Documents, journal entries and a word goal are all reachable from the
+   keyboard alone.
+5. Writing reaches a PC over Wi-Fi with no manual step, and is also readable
+   straight off the SD card.
+6. A 30-minute writing session is comfortable to read and type.
+7. It looks like it belongs on the desk of a 1980s vision of the future.
