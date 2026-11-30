@@ -1,0 +1,186 @@
+[
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "audio_door"
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": -30,
+   "origin": [
+    287.0,
+    0,
+    40.5
+   ],
+   "name": "dr_30"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "bodies": [
+    "audio_door",
+    "lid_audio",
+    "lid_display",
+    "strip_plate",
+    "door_bezel",
+    "door_latch",
+    "insert_r4",
+    "PROXY_hiby_r4",
+    "lcd_bezel",
+    "button1",
+    "button2",
+    "button3",
+    "button4",
+    "knob"
+   ]
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "audio_door"
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": -30,
+   "origin": [
+    287.0,
+    0,
+    40.5
+   ],
+   "name": "dr_60"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "bodies": [
+    "audio_door",
+    "lid_audio",
+    "lid_display",
+    "strip_plate",
+    "door_bezel",
+    "door_latch",
+    "insert_r4",
+    "PROXY_hiby_r4",
+    "lcd_bezel",
+    "button1",
+    "button2",
+    "button3",
+    "button4",
+    "knob"
+   ]
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "audio_door"
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": -25,
+   "origin": [
+    287.0,
+    0,
+    40.5
+   ],
+   "name": "dr_85"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "bodies": [
+    "audio_door",
+    "lid_audio",
+    "lid_display",
+    "strip_plate",
+    "door_bezel",
+    "door_latch",
+    "insert_r4",
+    "PROXY_hiby_r4",
+    "lcd_bezel",
+    "button1",
+    "button2",
+    "button3",
+    "button4",
+    "knob"
+   ]
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "audio_door"
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": -10,
+   "origin": [
+    287.0,
+    0,
+    40.5
+   ],
+   "name": "dr_95"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "bodies": [
+    "audio_door",
+    "lid_audio",
+    "lid_display",
+    "strip_plate",
+    "door_bezel",
+    "door_latch",
+    "insert_r4",
+    "PROXY_hiby_r4",
+    "lcd_bezel",
+    "button1",
+    "button2",
+    "button3",
+    "button4",
+    "knob"
+   ]
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "audio_door"
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 95,
+   "origin": [
+    287.0,
+    0,
+    40.5
+   ],
+   "name": "dr_back"
+  }
+ }
+]

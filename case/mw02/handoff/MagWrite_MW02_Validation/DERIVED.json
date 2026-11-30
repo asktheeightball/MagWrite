@@ -1,0 +1,19 @@
+{
+ "W": 296.0,
+ "D": 183.0,
+ "ZC": 40.0,
+ "closed_h_lcd": 69.0,
+ "closed_h_audio": 69.0,
+ "lid_len": 175.0,
+ "hinge_y": 175.0,
+ "hinge_z": 48.0,
+ "kb_pocket_w": 260.0,
+ "kb_pocket_d": 99.0,
+ "pi_x0": 14.5,
+ "pi_x1": 99.5,
+ "pi_y0": 106.5,
+ "pi_y1": 162.5,
+ "bank_bay_l": 171.0,
+ "bank_bay_w": 71.4,
+ "bank_bay_h": 24.5
+}

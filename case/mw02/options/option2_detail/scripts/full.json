@@ -1,0 +1,4150 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 296.0,
+   "width": 183.0,
+   "height": 40.0,
+   "corner": [
+    0,
+    0,
+    0
+   ],
+   "name": "base_blank",
+   "body_name": "base"
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "base",
+   "distance": 5.0,
+   "tangent_chain": false,
+   "name": "base_corners",
+   "edges": [
+    [
+     0,
+     0,
+     20.0
+    ],
+    [
+     296.0,
+     0,
+     20.0
+    ],
+    [
+     0,
+     183.0,
+     20.0
+    ],
+    [
+     296.0,
+     183.0,
+     20.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "base",
+   "distance": 4.0,
+   "tangent_chain": false,
+   "name": "base_front_toe",
+   "edges": [
+    [
+     148.0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": -1.0,
+   "name": "sk_base_ramp"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     -1.0,
+     16.0
+    ],
+    [
+     3.0,
+     16.0
+    ],
+    [
+     43.0,
+     40.0
+    ],
+    [
+     43.0,
+     41.0
+    ],
+    [
+     -1.0,
+     41.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_base_ramp",
+   "distance": 298.0,
+   "operation": "cut",
+   "targets": [
+    "base"
+   ],
+   "name": "base_ramp"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 260.0,
+   "width": 99.0,
+   "height": 38.0,
+   "corner": [
+    18.0,
+    3.0,
+    3.0
+   ],
+   "name": "kb_pocket",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 279.0,
+   "width": 58.5,
+   "height": 38.0,
+   "corner": [
+    14.0,
+    105.0,
+    3.0
+   ],
+   "name": "rear_cavity",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 279.0,
+   "width": 3.5,
+   "height": 13.5,
+   "corner": [
+    14.0,
+    162.5,
+    27.5
+   ],
+   "name": "deck_ledge",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 193.0,
+   "width": 13.9,
+   "height": 25.5,
+   "corner": [
+    100.0,
+    162.5,
+    3.0
+   ],
+   "name": "bank_bay_rear",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2.0,
+   "width": 72.4,
+   "height": 25.0,
+   "corner": [
+    120.0,
+    104.5,
+    2.5
+   ],
+   "name": "bank_partition",
+   "operation": "join",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 4.0,
+   "width": 21.9,
+   "height": 10,
+   "corner": [
+    119.0,
+    150.5,
+    8
+   ],
+   "name": "partition_cable_notch",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 252.0,
+   "width": 18.0,
+   "height": 13.0,
+   "corner": [
+    22,
+    166.0,
+    28.0
+   ],
+   "name": "rail_seat",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 19.0,
+   "width": 16.0,
+   "height": 9.0,
+   "corner": [
+    3.0,
+    167.0,
+    39.0
+   ],
+   "name": "tower_l",
+   "operation": "join",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 16.0,
+   "height": 19,
+   "base": [
+    3.0,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "name": "knuckle_l",
+   "operation": "join",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 5.3,
+   "height": 21,
+   "base": [
+    2.0,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "name": "knuckle_l_bore",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 6.0,
+   "width": 18.0,
+   "height": 18.0,
+   "corner": [
+    9.0,
+    166.0,
+    39.0
+   ],
+   "name": "ear_slot_l",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 19.0,
+   "width": 16.0,
+   "height": 9.0,
+   "corner": [
+    274.0,
+    167.0,
+    39.0
+   ],
+   "name": "tower_r",
+   "operation": "join",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 16.0,
+   "height": 19,
+   "base": [
+    274.0,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "name": "knuckle_r",
+   "operation": "join",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 5.3,
+   "height": 21,
+   "base": [
+    273.0,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "name": "knuckle_r_bore",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 6.0,
+   "width": 18.0,
+   "height": 18.0,
+   "corner": [
+    281.0,
+    166.0,
+    39.0
+   ],
+   "name": "ear_slot_r",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 5.0,
+   "width": 70.5,
+   "height": 24.5,
+   "corner": [
+    292.0,
+    105.5,
+    3.0
+   ],
+   "name": "bank_door",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 68.0,
+   "width": 2.0,
+   "height": 24.5,
+   "corner": [
+    33.0,
+    163.5,
+    3.0
+   ],
+   "name": "rear_panel_slot",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 60.0,
+   "width": 15.9,
+   "height": 22,
+   "corner": [
+    37.0,
+    164.5,
+    5
+   ],
+   "name": "rear_garage",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 126.0,
+   "width": 2.4,
+   "height": 24,
+   "corner": [
+    35.0,
+    179.4,
+    4
+   ],
+   "name": "rear_groove",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 60.0,
+   "width": 3.2,
+   "height": 21.0,
+   "corner": [
+    37.0,
+    180.8,
+    5.5
+   ],
+   "name": "rear_window",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 120.0,
+   "width": 3.2,
+   "height": 6,
+   "corner": [
+    37.0,
+    180.8,
+    13
+   ],
+   "name": "rear_thumb_slot",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 5.5,
+   "width": 9.4,
+   "height": 10,
+   "corner": [
+    95.5,
+    167.0,
+    8
+   ],
+   "name": "pigtail_notch",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.0,
+   "width": 57.5,
+   "height": 24.5,
+   "corner": [
+    12.0,
+    105.5,
+    3.0
+   ],
+   "name": "side_panel_slot",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 10.4,
+   "width": 55.0,
+   "height": 22,
+   "corner": [
+    2.6,
+    107.0,
+    5
+   ],
+   "name": "side_garage",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2.4,
+   "width": 116.5,
+   "height": 24,
+   "corner": [
+    1.2,
+    47.5,
+    4
+   ],
+   "name": "side_groove",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.2,
+   "width": 55.0,
+   "height": 21.0,
+   "corner": [
+    -1.0,
+    107.0,
+    5.5
+   ],
+   "name": "side_window",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.2,
+   "width": 112.5,
+   "height": 6,
+   "corner": [
+    -1.0,
+    49.5,
+    13
+   ],
+   "name": "side_thumb_slot",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 11.0,
+   "width": 35,
+   "height": 19.0,
+   "corner": [
+    8.0,
+    35,
+    22
+   ],
+   "name": "finger_l",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 11.0,
+   "width": 35,
+   "height": 19.0,
+   "corner": [
+    277.0,
+    35,
+    22
+   ],
+   "name": "finger_r",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 40.0,
+   "width": 5.0,
+   "height": 11.0,
+   "corner": [
+    30.0,
+    101.0,
+    30.0
+   ],
+   "name": "kb_port_notch_PLACEHOLDER",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 6.0,
+   "height": 5.5,
+   "base": [
+    96.0,
+    159.0,
+    2.5
+   ],
+   "axis": "Z",
+   "name": "pi_standoff1",
+   "operation": "join",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 6.0,
+   "height": 5.5,
+   "base": [
+    38.0,
+    159.0,
+    2.5
+   ],
+   "axis": "Z",
+   "name": "pi_standoff2",
+   "operation": "join",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 6.0,
+   "height": 5.5,
+   "base": [
+    96.0,
+    110.0,
+    2.5
+   ],
+   "axis": "Z",
+   "name": "pi_standoff3",
+   "operation": "join",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 6.0,
+   "height": 5.5,
+   "base": [
+    38.0,
+    110.0,
+    2.5
+   ],
+   "axis": "Z",
+   "name": "pi_standoff4",
+   "operation": "join",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 22.0,
+   "width": 21.0,
+   "height": 5.0,
+   "corner": [
+    94.0,
+    124.0,
+    -1.0
+   ],
+   "name": "sd_opening",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.0,
+   "width": 44.0,
+   "height": 5.0,
+   "corner": [
+    31,
+    112.5,
+    -1.0
+   ],
+   "name": "floor_vent",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.pattern.rectangular",
+  "params": {
+   "features": [
+    "floor_vent"
+   ],
+   "dir1": [
+    1,
+    0,
+    0
+   ],
+   "count1": "9",
+   "spacing1": 7.0
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 236.0,
+   "width": 2.0,
+   "height": 2,
+   "corner": [
+    30,
+    -1.0,
+    6
+   ],
+   "name": "accent_groove",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 284.6,
+   "width": 9.3,
+   "height": 3.0,
+   "corner": [
+    5.7,
+    174.7,
+    -1.0
+   ],
+   "name": "rear_bar_seat",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.6,
+   "width": 36,
+   "height": 2,
+   "corner": [
+    -1.0,
+    8,
+    6
+   ],
+   "name": "stripe_groove_l",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.6,
+   "width": 36,
+   "height": 2,
+   "corner": [
+    295.4,
+    8,
+    6
+   ],
+   "name": "stripe_groove_r",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 6.0,
+   "width": 1.6,
+   "height": 1.4,
+   "corner": [
+    39.0,
+    182.4,
+    2.4
+   ],
+   "name": "index_pocket_rear",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.6,
+   "width": 6.0,
+   "height": 1.4,
+   "corner": [
+    -1.0,
+    154.0,
+    2.4
+   ],
+   "name": "index_pocket_side",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 251.4,
+   "width": 16.8,
+   "height": 11.0,
+   "corner": [
+    22.3,
+    166.2,
+    28.0
+   ],
+   "name": "rail_blank",
+   "body_name": "base_rail"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 19.0,
+   "width": 11.0,
+   "height": 12.5,
+   "corner": [
+    100.0,
+    166.0,
+    27.5
+   ],
+   "name": "rail_ribbon_slot_UNRESOLVED",
+   "operation": "cut",
+   "targets": [
+    "base_rail"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 107.4,
+   "width": 60.4,
+   "height": 2.5,
+   "corner": [
+    14.3,
+    105.3,
+    27.5
+   ],
+   "name": "deck_pi_blank",
+   "body_name": "deck_pi"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.0,
+   "width": 44.0,
+   "height": 4.5,
+   "corner": [
+    24,
+    112.5,
+    26.5
+   ],
+   "name": "deck_vent",
+   "operation": "cut",
+   "targets": [
+    "deck_pi"
+   ]
+  }
+ },
+ {
+  "command": "solid.pattern.rectangular",
+  "params": {
+   "features": [
+    "deck_vent"
+   ],
+   "dir1": [
+    1,
+    0,
+    0
+   ],
+   "count1": "10",
+   "spacing1": 7.0
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 19.0,
+   "width": 16.5,
+   "height": 4.5,
+   "corner": [
+    100.0,
+    150.5,
+    26.5
+   ],
+   "name": "deck_ribbon_slot",
+   "operation": "cut",
+   "targets": [
+    "deck_pi"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 170.4,
+   "width": 60.4,
+   "height": 2.5,
+   "corner": [
+    122.3,
+    105.3,
+    27.5
+   ],
+   "name": "deck_bank_blank",
+   "body_name": "deck_bank"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 66.4,
+   "width": 2.0,
+   "height": 24.1,
+   "corner": [
+    33.3,
+    163.5,
+    3.2
+   ],
+   "name": "io_rear_blank",
+   "body_name": "io_rear"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 9.2,
+   "width": 4.0,
+   "height": 3.9,
+   "corner": [
+    84.3,
+    162.5,
+    9.1
+   ],
+   "name": "io_rear_musb",
+   "operation": "cut",
+   "targets": [
+    "io_rear"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 16.4,
+   "width": 4.0,
+   "height": 7.3,
+   "corner": [
+    59.3,
+    162.5,
+    9.1
+   ],
+   "name": "io_rear_hdmi",
+   "operation": "cut",
+   "targets": [
+    "io_rear"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 7.6,
+   "width": 4.0,
+   "height": 6.9,
+   "corner": [
+    42.2,
+    162.5,
+    9.1
+   ],
+   "name": "io_rear_av",
+   "operation": "cut",
+   "targets": [
+    "io_rear"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2.0,
+   "width": 56.9,
+   "height": 24.1,
+   "corner": [
+    12.0,
+    105.8,
+    3.2
+   ],
+   "name": "io_side_blank",
+   "body_name": "io_side"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 4.0,
+   "width": 16.6,
+   "height": 14.2,
+   "corner": [
+    11.0,
+    143.95,
+    9.1
+   ],
+   "name": "io_side_eth",
+   "operation": "cut",
+   "targets": [
+    "io_side"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 4.0,
+   "width": 15.0,
+   "height": 16.7,
+   "corner": [
+    11.0,
+    126.0,
+    9.1
+   ],
+   "name": "io_side_usb1",
+   "operation": "cut",
+   "targets": [
+    "io_side"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 4.0,
+   "width": 15.0,
+   "height": 16.7,
+   "corner": [
+    11.0,
+    108.0,
+    9.1
+   ],
+   "name": "io_side_usb2",
+   "operation": "cut",
+   "targets": [
+    "io_side"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 62.0,
+   "width": 2.0,
+   "height": 23.4,
+   "corner": [
+    36.0,
+    179.6,
+    4.3
+   ],
+   "name": "shutter_rear_blank",
+   "body_name": "shutter_rear"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.4,
+   "width": 2.3,
+   "height": 5.0,
+   "corner": [
+    39.0,
+    181.1,
+    13.5
+   ],
+   "name": "shutter_rear_rib1",
+   "operation": "join",
+   "targets": [
+    "shutter_rear"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.4,
+   "width": 2.3,
+   "height": 5.0,
+   "corner": [
+    41.3,
+    181.1,
+    13.5
+   ],
+   "name": "shutter_rear_rib2",
+   "operation": "join",
+   "targets": [
+    "shutter_rear"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.4,
+   "width": 2.3,
+   "height": 5.0,
+   "corner": [
+    43.6,
+    181.1,
+    13.5
+   ],
+   "name": "shutter_rear_rib3",
+   "operation": "join",
+   "targets": [
+    "shutter_rear"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2.0,
+   "width": 57.0,
+   "height": 23.4,
+   "corner": [
+    1.4,
+    106.0,
+    4.3
+   ],
+   "name": "shutter_side_blank",
+   "body_name": "shutter_side"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2.3,
+   "width": 1.4,
+   "height": 5.0,
+   "corner": [
+    -0.4,
+    154.0,
+    13.5
+   ],
+   "name": "shutter_side_rib1",
+   "operation": "join",
+   "targets": [
+    "shutter_side"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2.3,
+   "width": 1.4,
+   "height": 5.0,
+   "corner": [
+    -0.4,
+    156.3,
+    13.5
+   ],
+   "name": "shutter_side_rib2",
+   "operation": "join",
+   "targets": [
+    "shutter_side"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2.3,
+   "width": 1.4,
+   "height": 5.0,
+   "corner": [
+    -0.4,
+    158.6,
+    13.5
+   ],
+   "name": "shutter_side_rib3",
+   "operation": "join",
+   "targets": [
+    "shutter_side"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 173.5,
+   "width": 69.5,
+   "height": 24.0,
+   "corner": [
+    122.5,
+    106.0,
+    3.2
+   ],
+   "name": "carrier_blank",
+   "body_name": "bank_carrier"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 168.9,
+   "width": 66.3,
+   "height": 22.7,
+   "corner": [
+    124.1,
+    107.6,
+    4.8
+   ],
+   "name": "carrier_cavity",
+   "operation": "cut",
+   "targets": [
+    "bank_carrier"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.0,
+   "width": 21.9,
+   "height": 10,
+   "corner": [
+    122.0,
+    150.5,
+    8
+   ],
+   "name": "carrier_cable_notch",
+   "operation": "cut",
+   "targets": [
+    "bank_carrier"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2.0,
+   "width": 32,
+   "height": 10,
+   "corner": [
+    295.0,
+    125,
+    10
+   ],
+   "name": "carrier_pull_seat",
+   "operation": "cut",
+   "targets": [
+    "bank_carrier"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.0,
+   "width": 32,
+   "height": 10,
+   "corner": [
+    295.0,
+    125,
+    10
+   ],
+   "name": "bank_pull_blank",
+   "body_name": "bank_pull"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 21.4,
+   "width": 20.4,
+   "height": 3.0,
+   "corner": [
+    94.3,
+    124.3,
+    0
+   ],
+   "name": "sd_hatch_blank",
+   "body_name": "sd_hatch"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.0,
+   "width": 10.0,
+   "height": 5.7,
+   "corner": [
+    101.8,
+    129.5,
+    2.5
+   ],
+   "name": "sd_keeper",
+   "operation": "join",
+   "targets": [
+    "sd_hatch"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 236.0,
+   "width": 1.0,
+   "height": 2,
+   "corner": [
+    30,
+    0,
+    6
+   ],
+   "name": "accent_front_blank",
+   "body_name": "accent_front"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 148.0,
+   "width": 165.0,
+   "height": 29.0,
+   "corner": [
+    0,
+    0,
+    40.0
+   ],
+   "name": "lidd_blank",
+   "body_name": "lid_display"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": 0,
+   "name": "sk_lid_display_skirt"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     0,
+     16.5
+    ],
+    [
+     3.0,
+     16.5
+    ],
+    [
+     42.16666666666667,
+     40.0
+    ],
+    [
+     0,
+     40.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_lid_display_skirt",
+   "distance": 148.0,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "lid_display_skirt"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 146.0,
+   "width": 41.0,
+   "height": 25.0,
+   "corner": [
+    3.0,
+    3.0,
+    15.0
+   ],
+   "name": "lid_display_skirt_inside",
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "lid_display",
+   "distance": 5.0,
+   "tangent_chain": false,
+   "name": "lidd_corner",
+   "edges": [
+    [
+     0,
+     0,
+     50
+    ]
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "lid_display",
+   "distance": 6.0,
+   "tangent_chain": false,
+   "name": "lidd_brow",
+   "edges": [
+    [
+     74.0,
+     0,
+     69.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "lid_display",
+   "distance": 5.0,
+   "tangent_chain": false,
+   "name": "lidd_heel",
+   "edges": [
+    [
+     74.0,
+     165.0,
+     69.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "lid_display",
+   "distance": 5.0,
+   "tangent_chain": false,
+   "name": "lidd_side",
+   "edges": [
+    [
+     0,
+     82.5,
+     69.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 140.0,
+   "width": 86,
+   "height": 2.0,
+   "corner": [
+    9,
+    15,
+    68.0
+   ],
+   "name": "lidd_grille_field",
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 143.3,
+   "width": 143.0,
+   "height": 4.0,
+   "corner": [
+    5.7,
+    5.0,
+    39.0
+   ],
+   "name": "lidd_fascia_recess",
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 137,
+   "width": 124,
+   "height": 23.5,
+   "corner": [
+    9,
+    14,
+    42.0
+   ],
+   "name": "lcd_cavity",
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 18.0,
+   "width": 29.0,
+   "height": 6.0,
+   "corner": [
+    100.0,
+    137,
+    51.0
+   ],
+   "name": "ribbon_channel",
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 68.0,
+   "width": 9.0,
+   "height": 2.2,
+   "corner": [
+    16.0,
+    151.0,
+    39.0
+   ],
+   "name": "badge_recess",
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 6.0,
+   "width": 16.0,
+   "height": 12.0,
+   "corner": [
+    9.0,
+    150.0,
+    44.0
+   ],
+   "name": "ear_pocket_l",
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 51.0,
+   "width": 44.0,
+   "height": 3.0,
+   "corner": [
+    98.0,
+    108.0,
+    67.0
+   ],
+   "name": "lidd_tie_recess",
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.0,
+   "width": 73.0,
+   "height": 5.5,
+   "corner": [
+    14.5,
+    21.5,
+    64.5
+   ],
+   "name": "lid_display_slot",
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 5.5,
+   "base": [
+    16.0,
+    21.5,
+    64.5
+   ],
+   "axis": "Z",
+   "name": "lid_display_slot_a",
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 5.5,
+   "base": [
+    16.0,
+    94.5,
+    64.5
+   ],
+   "axis": "Z",
+   "name": "lid_display_slot_b",
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ]
+  }
+ },
+ {
+  "command": "solid.pattern.rectangular",
+  "params": {
+   "features": [
+    "lid_display_slot",
+    "lid_display_slot_a",
+    "lid_display_slot_b"
+   ],
+   "dir1": [
+    1,
+    0,
+    0
+   ],
+   "count1": "17",
+   "spacing1": 8.0
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 148.0,
+   "width": 165.0,
+   "height": 29.0,
+   "corner": [
+    148.0,
+    0,
+    40.0
+   ],
+   "name": "lida_blank",
+   "body_name": "lid_audio"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": 148.0,
+   "name": "sk_lid_audio_skirt"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     0,
+     16.5
+    ],
+    [
+     3.0,
+     16.5
+    ],
+    [
+     42.16666666666667,
+     40.0
+    ],
+    [
+     0,
+     40.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_lid_audio_skirt",
+   "distance": 148.0,
+   "operation": "join",
+   "targets": [
+    "lid_audio"
+   ],
+   "name": "lid_audio_skirt"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 146.0,
+   "width": 41.0,
+   "height": 25.0,
+   "corner": [
+    147.0,
+    3.0,
+    15.0
+   ],
+   "name": "lid_audio_skirt_inside",
+   "operation": "cut",
+   "targets": [
+    "lid_audio"
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "lid_audio",
+   "distance": 5.0,
+   "tangent_chain": false,
+   "name": "lida_corner",
+   "edges": [
+    [
+     296.0,
+     0,
+     50
+    ]
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "lid_audio",
+   "distance": 6.0,
+   "tangent_chain": false,
+   "name": "lida_brow",
+   "edges": [
+    [
+     222.0,
+     0,
+     69.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "lid_audio",
+   "distance": 5.0,
+   "tangent_chain": false,
+   "name": "lida_heel",
+   "edges": [
+    [
+     222.0,
+     165.0,
+     69.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "lid_audio",
+   "distance": 5.0,
+   "tangent_chain": false,
+   "name": "lida_side",
+   "edges": [
+    [
+     296.0,
+     82.5,
+     69.0
+    ]
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 140.0,
+   "width": 86,
+   "height": 2.0,
+   "corner": [
+    147.0,
+    15,
+    68.0
+   ],
+   "name": "lida_grille_field",
+   "operation": "cut",
+   "targets": [
+    "lid_audio"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 37.3,
+   "width": 143.0,
+   "height": 4.0,
+   "corner": [
+    147.0,
+    5.0,
+    39.0
+   ],
+   "name": "lida_fascia_recess",
+   "operation": "cut",
+   "targets": [
+    "lid_audio"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 28.0,
+   "width": 129,
+   "height": 23.5,
+   "corner": [
+    151.65,
+    12,
+    42.0
+   ],
+   "name": "strip_pocket",
+   "operation": "cut",
+   "targets": [
+    "lid_audio"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 107.0,
+   "width": 143.0,
+   "height": 4.5,
+   "corner": [
+    183.3,
+    5.0,
+    39.0
+   ],
+   "name": "door_recess",
+   "operation": "cut",
+   "targets": [
+    "lid_audio"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 5.7,
+   "width": 143.0,
+   "height": 3.2,
+   "corner": [
+    180.8,
+    5.0,
+    42.0
+   ],
+   "name": "door_hinge_channel",
+   "operation": "cut",
+   "targets": [
+    "lid_audio"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 86.0,
+   "width": 135.0,
+   "height": 23.0,
+   "corner": [
+    190.0,
+    9.0,
+    42.5
+   ],
+   "name": "audio_bay",
+   "operation": "cut",
+   "targets": [
+    "lid_audio"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 76.0,
+   "width": 19.0,
+   "height": 18.5,
+   "corner": [
+    200.0,
+    143.0,
+    43.5
+   ],
+   "name": "plug_well",
+   "operation": "cut",
+   "targets": [
+    "lid_audio"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 68.0,
+   "width": 11.0,
+   "height": 5.5,
+   "corner": [
+    204.0,
+    149.0,
+    39.0
+   ],
+   "name": "plug_slot",
+   "operation": "cut",
+   "targets": [
+    "lid_audio"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 10.0,
+   "width": 30,
+   "height": 5.0,
+   "corner": [
+    279.0,
+    60,
+    39.0
+   ],
+   "name": "latch_pocket",
+   "operation": "cut",
+   "targets": [
+    "lid_audio"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 6.0,
+   "width": 16.0,
+   "height": 12.0,
+   "corner": [
+    281.0,
+    150.0,
+    44.0
+   ],
+   "name": "ear_pocket_r",
+   "operation": "cut",
+   "targets": [
+    "lid_audio"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 51.0,
+   "width": 44.0,
+   "height": 3.0,
+   "corner": [
+    147.0,
+    108.0,
+    67.0
+   ],
+   "name": "lida_tie_recess",
+   "operation": "cut",
+   "targets": [
+    "lid_audio"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.0,
+   "width": 73.0,
+   "height": 5.5,
+   "corner": [
+    150.5,
+    21.5,
+    64.5
+   ],
+   "name": "lid_audio_slot",
+   "operation": "cut",
+   "targets": [
+    "lid_audio"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 5.5,
+   "base": [
+    152.0,
+    21.5,
+    64.5
+   ],
+   "axis": "Z",
+   "name": "lid_audio_slot_a",
+   "operation": "cut",
+   "targets": [
+    "lid_audio"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 5.5,
+   "base": [
+    152.0,
+    94.5,
+    64.5
+   ],
+   "axis": "Z",
+   "name": "lid_audio_slot_b",
+   "operation": "cut",
+   "targets": [
+    "lid_audio"
+   ]
+  }
+ },
+ {
+  "command": "solid.pattern.rectangular",
+  "params": {
+   "features": [
+    "lid_audio_slot",
+    "lid_audio_slot_a",
+    "lid_audio_slot_b"
+   ],
+   "dir1": [
+    1,
+    0,
+    0
+   ],
+   "count1": "17",
+   "spacing1": 8.0
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 244.8,
+   "width": 10.0,
+   "height": 16.0,
+   "corner": [
+    25.6,
+    165.0,
+    40.0
+   ],
+   "name": "spine_blank",
+   "body_name": "lid_spine"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 16.0,
+   "height": 244.8,
+   "base": [
+    25.6,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "name": "spine_barrel",
+   "operation": "join",
+   "targets": [
+    "lid_spine"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 18.0,
+   "width": 20.0,
+   "height": 6.0,
+   "corner": [
+    100.0,
+    164.0,
+    51.0
+   ],
+   "name": "spine_ribbon_slot_UNRESOLVED",
+   "operation": "cut",
+   "targets": [
+    "lid_spine"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 5.3,
+   "height": 19.5,
+   "base": [
+    21.5,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "name": "spine_bore_l",
+   "operation": "cut",
+   "targets": [
+    "lid_spine"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 5.3,
+   "height": 19.5,
+   "base": [
+    255.0,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "name": "spine_bore_r",
+   "operation": "cut",
+   "targets": [
+    "lid_spine"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 141.85,
+   "width": 142.4,
+   "height": 2.5,
+   "corner": [
+    6.0,
+    5.3,
+    40.5
+   ],
+   "name": "bezel_blank",
+   "body_name": "lcd_bezel"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 110.0,
+   "width": 66.8,
+   "height": 4.0,
+   "corner": [
+    22.0,
+    39.0,
+    40.0
+   ],
+   "name": "bezel_window",
+   "operation": "cut",
+   "targets": [
+    "lcd_bezel"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 35.05,
+   "width": 142.4,
+   "height": 2.5,
+   "corner": [
+    148.15,
+    5.3,
+    40.5
+   ],
+   "name": "strip_blank",
+   "body_name": "strip_plate"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 12.0,
+   "width": 2,
+   "height": 4.0,
+   "corner": [
+    159.65,
+    24,
+    40.0
+   ],
+   "name": "strip_led_window",
+   "operation": "cut",
+   "targets": [
+    "strip_plate"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2.2,
+   "width": 142.4,
+   "height": 2.0,
+   "corner": [
+    181.0,
+    5.3,
+    43.0
+   ],
+   "name": "strip_step",
+   "operation": "join",
+   "targets": [
+    "strip_plate"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.1,
+   "width": 142.4,
+   "height": 1.4,
+   "corner": [
+    183.2,
+    5.3,
+    43.6
+   ],
+   "name": "strip_hinge_floor",
+   "operation": "join",
+   "targets": [
+    "strip_plate"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 20.0,
+   "height": 8.0,
+   "base": [
+    165.65,
+    137,
+    32.5
+   ],
+   "axis": "Z",
+   "name": "knob_blank",
+   "operation": "new",
+   "body_name": "knob"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 16.0,
+   "width": 9.0,
+   "height": 1.1,
+   "corner": [
+    157.65,
+    50.5,
+    39.4
+   ],
+   "name": "button1_blank",
+   "body_name": "button1"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 16.0,
+   "width": 9.0,
+   "height": 1.1,
+   "corner": [
+    157.65,
+    70.5,
+    39.4
+   ],
+   "name": "button2_blank",
+   "body_name": "button2"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 16.0,
+   "width": 9.0,
+   "height": 1.1,
+   "corner": [
+    157.65,
+    90.5,
+    39.4
+   ],
+   "name": "button3_blank",
+   "body_name": "button3"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 93.0,
+   "width": 142.0,
+   "height": 3.0,
+   "corner": [
+    186.5,
+    5.5,
+    40.5
+   ],
+   "name": "door_blank",
+   "body_name": "audio_door"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 20,
+   "base": [
+    186.5,
+    20,
+    40.5
+   ],
+   "axis": "Y",
+   "name": "door_knuckle1",
+   "operation": "join",
+   "targets": [
+    "audio_door"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 20,
+   "base": [
+    186.5,
+    112,
+    40.5
+   ],
+   "axis": "Y",
+   "name": "door_knuckle2",
+   "operation": "join",
+   "targets": [
+    "audio_door"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 8.0,
+   "width": 28,
+   "height": 3.3,
+   "corner": [
+    280.5,
+    61,
+    40.2
+   ],
+   "name": "latch_blank",
+   "body_name": "door_latch"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 85.4,
+   "width": 134.4,
+   "height": 20.8,
+   "corner": [
+    190.3,
+    9.3,
+    44.5
+   ],
+   "name": "insert_r4_blank",
+   "body_name": "insert_r4"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 70.3,
+   "width": 131.6,
+   "height": 20.5,
+   "corner": [
+    197.85,
+    10.7,
+    43.5
+   ],
+   "name": "r4_pocket",
+   "operation": "cut",
+   "targets": [
+    "insert_r4"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 60.0,
+   "width": 2.7,
+   "height": 20.5,
+   "corner": [
+    203.0,
+    141.3,
+    43.5
+   ],
+   "name": "r4_port_notch",
+   "operation": "cut",
+   "targets": [
+    "insert_r4"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 8.85,
+   "width": 70,
+   "height": 14.5,
+   "corner": [
+    267.15,
+    20,
+    43.5
+   ],
+   "name": "r4_right_buttons",
+   "operation": "cut",
+   "targets": [
+    "insert_r4"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 8.85,
+   "width": 55,
+   "height": 14.5,
+   "corner": [
+    190.0,
+    20,
+    43.5
+   ],
+   "name": "r4_left_volume_sd",
+   "operation": "cut",
+   "targets": [
+    "insert_r4"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.0,
+   "width": 64,
+   "height": 3.3,
+   "corner": [
+    206.5,
+    30,
+    63.0
+   ],
+   "name": "r4_insert_vent",
+   "operation": "cut",
+   "targets": [
+    "insert_r4"
+   ]
+  }
+ },
+ {
+  "command": "solid.pattern.rectangular",
+  "params": {
+   "features": [
+    "r4_insert_vent"
+   ],
+   "dir1": [
+    1,
+    0,
+    0
+   ],
+   "count1": "8",
+   "spacing1": 8.0
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 85.4,
+   "width": 134.4,
+   "height": 20.8,
+   "corner": [
+    190.3,
+    9.3,
+    44.5
+   ],
+   "name": "insert_echo_blank",
+   "body_name": "insert_echo"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 82.0,
+   "width": 56.5,
+   "height": 16.5,
+   "corner": [
+    192.0,
+    48.25,
+    43.5
+   ],
+   "name": "echo_pocket",
+   "operation": "cut",
+   "targets": [
+    "insert_echo"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.0,
+   "width": 44.0,
+   "height": 16.5,
+   "corner": [
+    273.0,
+    54.5,
+    43.5
+   ],
+   "name": "echo_jack_notch_PLACEHOLDER",
+   "operation": "cut",
+   "targets": [
+    "insert_echo"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 60.0,
+   "width": 40.25,
+   "height": 9.0,
+   "corner": [
+    203.0,
+    9.0,
+    43.5
+   ],
+   "name": "echo_button_notch_PLACEHOLDER",
+   "operation": "cut",
+   "targets": [
+    "insert_echo"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.0,
+   "width": 44.0,
+   "height": 16.5,
+   "corner": [
+    190.0,
+    54.5,
+    43.5
+   ],
+   "name": "echo_usb_sd_notch",
+   "operation": "cut",
+   "targets": [
+    "insert_echo"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 12.0,
+   "height": 4.0,
+   "base": [
+    20.0,
+    12,
+    -4.0
+   ],
+   "axis": "Z",
+   "name": "foot_l_blank",
+   "operation": "new",
+   "body_name": "foot_l"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 12.0,
+   "height": 4.0,
+   "base": [
+    276.0,
+    12,
+    -4.0
+   ],
+   "axis": "Z",
+   "name": "foot_r_blank",
+   "operation": "new",
+   "body_name": "foot_r"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 284.0,
+   "width": 8.0,
+   "height": 5.8,
+   "corner": [
+    6,
+    175.0,
+    -4.0
+   ],
+   "name": "rear_bar_blank",
+   "body_name": "rear_bar"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 30.0,
+   "width": 2.0,
+   "height": 2.5,
+   "corner": [
+    133.0,
+    182.0,
+    -2.5
+   ],
+   "name": "bar_accent_groove",
+   "operation": "cut",
+   "targets": [
+    "rear_bar"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 30.0,
+   "width": 1.0,
+   "height": 2.5,
+   "corner": [
+    133.0,
+    182.0,
+    -2.5
+   ],
+   "name": "accent_bar_blank",
+   "body_name": "accent_bar"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 10.0,
+   "width": 105.0,
+   "height": 3.6,
+   "corner": [
+    9.0,
+    70,
+    -3.8
+   ],
+   "name": "rail_l_core",
+   "body_name": "rail_l"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 18.0,
+   "width": 105.0,
+   "height": 1.6,
+   "corner": [
+    5.0,
+    70,
+    -1.8
+   ],
+   "name": "rail_l_flange",
+   "operation": "join",
+   "targets": [
+    "rail_l"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 10.0,
+   "width": 105.0,
+   "height": 3.6,
+   "corner": [
+    277.0,
+    70,
+    -3.8
+   ],
+   "name": "rail_r_core",
+   "body_name": "rail_r"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 18.0,
+   "width": 105.0,
+   "height": 1.6,
+   "corner": [
+    273.0,
+    70,
+    -1.8
+   ],
+   "name": "rail_r_flange",
+   "operation": "join",
+   "targets": [
+    "rail_r"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.7,
+   "width": 46.5,
+   "height": 3.6,
+   "corner": [
+    1.0,
+    128,
+    -3.6
+   ],
+   "name": "guide_la_side",
+   "body_name": "guide_la"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 4.0,
+   "width": 46.5,
+   "height": 1.5,
+   "corner": [
+    4.7,
+    128,
+    -3.6
+   ],
+   "name": "guide_la_lip",
+   "operation": "join",
+   "targets": [
+    "guide_la"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.7,
+   "width": 46.5,
+   "height": 3.6,
+   "corner": [
+    23.3,
+    128,
+    -3.6
+   ],
+   "name": "guide_lb_side",
+   "body_name": "guide_lb"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 4.0,
+   "width": 46.5,
+   "height": 1.5,
+   "corner": [
+    19.3,
+    128,
+    -3.6
+   ],
+   "name": "guide_lb_lip",
+   "operation": "join",
+   "targets": [
+    "guide_lb"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.7,
+   "width": 46.5,
+   "height": 3.6,
+   "corner": [
+    269.0,
+    128,
+    -3.6
+   ],
+   "name": "guide_ra_side",
+   "body_name": "guide_ra"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 4.0,
+   "width": 46.5,
+   "height": 1.5,
+   "corner": [
+    272.7,
+    128,
+    -3.6
+   ],
+   "name": "guide_ra_lip",
+   "operation": "join",
+   "targets": [
+    "guide_ra"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.7,
+   "width": 46.5,
+   "height": 3.6,
+   "corner": [
+    291.3,
+    128,
+    -3.6
+   ],
+   "name": "guide_rb_side",
+   "body_name": "guide_rb"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 4.0,
+   "width": 46.5,
+   "height": 1.5,
+   "corner": [
+    287.3,
+    128,
+    -3.6
+   ],
+   "name": "guide_rb_lip",
+   "operation": "join",
+   "targets": [
+    "guide_rb"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 10.1,
+   "width": 142.4,
+   "height": 3.0,
+   "corner": [
+    279.9,
+    5.3,
+    40.5
+   ],
+   "name": "latch_rail_blank",
+   "body_name": "latch_rail"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 9.0,
+   "width": 29.0,
+   "height": 4.0,
+   "corner": [
+    279.8,
+    60.5,
+    40.0
+   ],
+   "name": "latch_rail_window",
+   "operation": "cut",
+   "targets": [
+    "latch_rail"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 99.4,
+   "width": 43.4,
+   "height": 1.6,
+   "corner": [
+    98.3,
+    108.3,
+    67.0
+   ],
+   "name": "tie_blank",
+   "body_name": "lid_tie"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 11.5,
+   "width": 7,
+   "height": 1.2,
+   "corner": [
+    104,
+    111,
+    67.8
+   ],
+   "name": "tie_slash_pocket",
+   "operation": "cut",
+   "targets": [
+    "lid_tie"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 67.6,
+   "width": 8.6,
+   "height": 1.2,
+   "corner": [
+    16.2,
+    151.2,
+    40.0
+   ],
+   "name": "badge_blank",
+   "body_name": "brand_badge"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 11.5,
+   "width": 7,
+   "height": 1.6,
+   "corner": [
+    70,
+    152,
+    39.0
+   ],
+   "name": "badge_slash_pocket",
+   "operation": "cut",
+   "targets": [
+    "brand_badge"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 16.0,
+   "height": 2.9,
+   "base": [
+    22.5,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "name": "accent_hinge_l_blank",
+   "operation": "new",
+   "body_name": "accent_hinge_l"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 5.3,
+   "height": 4.9,
+   "base": [
+    21.5,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "name": "accent_hinge_l_bore",
+   "operation": "cut",
+   "targets": [
+    "accent_hinge_l"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 16.0,
+   "height": 2.9,
+   "base": [
+    270.6,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "name": "accent_hinge_r_blank",
+   "operation": "new",
+   "body_name": "accent_hinge_r"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 5.3,
+   "height": 4.9,
+   "base": [
+    269.6,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "name": "accent_hinge_r_bore",
+   "operation": "cut",
+   "targets": [
+    "accent_hinge_r"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 0.6,
+   "width": 36,
+   "height": 2,
+   "corner": [
+    0,
+    8,
+    6
+   ],
+   "name": "accent_side_l_blank",
+   "body_name": "accent_side_l"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 0.6,
+   "width": 36,
+   "height": 2,
+   "corner": [
+    295.4,
+    8,
+    6
+   ],
+   "name": "accent_side_r_blank",
+   "body_name": "accent_side_r"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 6.0,
+   "width": 0.6,
+   "height": 1.4,
+   "corner": [
+    39.0,
+    182.4,
+    2.4
+   ],
+   "name": "accent_io_rear_blank",
+   "body_name": "accent_io_rear"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 0.6,
+   "width": 6.0,
+   "height": 1.4,
+   "corner": [
+    0,
+    154.0,
+    2.4
+   ],
+   "name": "accent_io_side_blank",
+   "body_name": "accent_io_side"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 5.6,
+   "width": 15.2,
+   "height": 11.4,
+   "corner": [
+    9.2,
+    150.3,
+    44.3
+   ],
+   "name": "hinge_ear_l_tang",
+   "body_name": "hinge_ear_l"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 5.6,
+   "width": 10.0,
+   "height": 15.8,
+   "corner": [
+    9.2,
+    165.0,
+    40.2
+   ],
+   "name": "hinge_ear_l_web",
+   "operation": "join",
+   "targets": [
+    "hinge_ear_l"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 15.6,
+   "height": 5.6,
+   "base": [
+    9.2,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "name": "hinge_ear_l_barrel",
+   "operation": "join",
+   "targets": [
+    "hinge_ear_l"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 5.6,
+   "width": 7.0002,
+   "height": 8.0,
+   "corner": [
+    9.2,
+    174.0,
+    48.0
+   ],
+   "name": "hinge_ear_l_stop_heel",
+   "operation": "join",
+   "targets": [
+    "hinge_ear_l"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 5.3,
+   "height": 7.6,
+   "base": [
+    8.2,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "name": "hinge_ear_l_bore",
+   "operation": "cut",
+   "targets": [
+    "hinge_ear_l"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 5.6,
+   "width": 15.2,
+   "height": 11.4,
+   "corner": [
+    281.2,
+    150.3,
+    44.3
+   ],
+   "name": "hinge_ear_r_tang",
+   "body_name": "hinge_ear_r"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 5.6,
+   "width": 10.0,
+   "height": 15.8,
+   "corner": [
+    281.2,
+    165.0,
+    40.2
+   ],
+   "name": "hinge_ear_r_web",
+   "operation": "join",
+   "targets": [
+    "hinge_ear_r"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 15.6,
+   "height": 5.6,
+   "base": [
+    281.2,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "name": "hinge_ear_r_barrel",
+   "operation": "join",
+   "targets": [
+    "hinge_ear_r"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 5.6,
+   "width": 7.0002,
+   "height": 8.0,
+   "corner": [
+    281.2,
+    174.0,
+    48.0
+   ],
+   "name": "hinge_ear_r_stop_heel",
+   "operation": "join",
+   "targets": [
+    "hinge_ear_r"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 5.3,
+   "height": 7.6,
+   "base": [
+    280.2,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "name": "hinge_ear_r_bore",
+   "operation": "cut",
+   "targets": [
+    "hinge_ear_r"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.6,
+   "width": 6.0,
+   "height": 0.6,
+   "corner": [
+    71.8,
+    152.5,
+    40.0
+   ],
+   "name": "accent_brand1_blank",
+   "body_name": "accent_brand1"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "accent_brand1"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 20,
+   "origin": [
+    72.6,
+    155.5,
+    0
+   ],
+   "name": "accent_brand1_lean"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.6,
+   "width": 6.0,
+   "height": 0.6,
+   "corner": [
+    75.0,
+    152.5,
+    40.0
+   ],
+   "name": "accent_brand2_blank",
+   "body_name": "accent_brand2"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "accent_brand2"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 20,
+   "origin": [
+    75.8,
+    155.5,
+    0
+   ],
+   "name": "accent_brand2_lean"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.6,
+   "width": 6.0,
+   "height": 0.6,
+   "corner": [
+    78.2,
+    152.5,
+    40.0
+   ],
+   "name": "accent_brand3_blank",
+   "body_name": "accent_brand3"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "accent_brand3"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 20,
+   "origin": [
+    79.0,
+    155.5,
+    0
+   ],
+   "name": "accent_brand3_lean"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.6,
+   "width": 6.0,
+   "height": 0.8,
+   "corner": [
+    105.8,
+    111.5,
+    67.8
+   ],
+   "name": "accent_tie1_blank",
+   "body_name": "accent_tie1"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "accent_tie1"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -20,
+   "origin": [
+    106.6,
+    114.5,
+    0
+   ],
+   "name": "accent_tie1_lean"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.6,
+   "width": 6.0,
+   "height": 0.8,
+   "corner": [
+    109.0,
+    111.5,
+    67.8
+   ],
+   "name": "accent_tie2_blank",
+   "body_name": "accent_tie2"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "accent_tie2"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -20,
+   "origin": [
+    109.8,
+    114.5,
+    0
+   ],
+   "name": "accent_tie2_lean"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.6,
+   "width": 6.0,
+   "height": 0.8,
+   "corner": [
+    112.2,
+    111.5,
+    67.8
+   ],
+   "name": "accent_tie3_blank",
+   "body_name": "accent_tie3"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "accent_tie3"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -20,
+   "origin": [
+    113.0,
+    114.5,
+    0
+   ],
+   "name": "accent_tie3_lean"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 258.0,
+   "width": 97.0,
+   "height": 20.0,
+   "corner": [
+    19.0,
+    4.0,
+    3.0
+   ],
+   "name": "th40_case",
+   "body_name": "PROXY_th40"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 250.0,
+   "width": 89.0,
+   "height": 15.5,
+   "corner": [
+    23.0,
+    8.0,
+    22.5
+   ],
+   "name": "th40_keys",
+   "operation": "join",
+   "targets": [
+    "PROXY_th40"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 85.0,
+   "width": 56.0,
+   "height": 1.4,
+   "corner": [
+    14.5,
+    106.5,
+    8.0
+   ],
+   "name": "pi_pcb",
+   "body_name": "PROXY_pi2b"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 17.5,
+   "width": 13.2,
+   "height": 16.2,
+   "corner": [
+    12.5,
+    126.9,
+    9.2
+   ],
+   "name": "pi_usb1",
+   "operation": "join",
+   "targets": [
+    "PROXY_pi2b"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 17.5,
+   "width": 13.2,
+   "height": 16.2,
+   "corner": [
+    12.5,
+    108.9,
+    9.2
+   ],
+   "name": "pi_usb2",
+   "operation": "join",
+   "targets": [
+    "PROXY_pi2b"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 21.0,
+   "width": 16.0,
+   "height": 13.7,
+   "corner": [
+    12.5,
+    144.25,
+    9.2
+   ],
+   "name": "pi_eth",
+   "operation": "join",
+   "targets": [
+    "PROXY_pi2b"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 15.0,
+   "width": 12.2,
+   "height": 6.7,
+   "corner": [
+    60.0,
+    151.5,
+    9.2
+   ],
+   "name": "pi_hdmi",
+   "operation": "join",
+   "targets": [
+    "PROXY_pi2b"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 8.0,
+   "width": 6.5,
+   "height": 3.0,
+   "corner": [
+    84.9,
+    157.0,
+    9.2
+   ],
+   "name": "pi_musb",
+   "operation": "join",
+   "targets": [
+    "PROXY_pi2b"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 7.0,
+   "width": 14.5,
+   "height": 6.2,
+   "corner": [
+    42.5,
+    150.5,
+    9.2
+   ],
+   "name": "pi_av",
+   "operation": "join",
+   "targets": [
+    "PROXY_pi2b"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 51.0,
+   "width": 5.0,
+   "height": 8.7,
+   "corner": [
+    41.5,
+    107.5,
+    9.2
+   ],
+   "name": "pi_gpio",
+   "operation": "join",
+   "targets": [
+    "PROXY_pi2b"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.9,
+   "width": 22.0,
+   "height": 5.7,
+   "corner": [
+    94.5,
+    123.5,
+    9.2
+   ],
+   "name": "pi_dsi",
+   "operation": "join",
+   "targets": [
+    "PROXY_pi2b"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 15.0,
+   "width": 11.0,
+   "height": 1.0,
+   "corner": [
+    86.8,
+    129.0,
+    6.8
+   ],
+   "name": "sd_blank",
+   "body_name": "PROXY_microsd"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 120.7,
+   "width": 77.2,
+   "height": 5.4,
+   "corner": [
+    16.65,
+    36.4,
+    43.0
+   ],
+   "name": "lcd_glass",
+   "body_name": "PROXY_lcd"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 110.0,
+   "width": 68.0,
+   "height": 2.4,
+   "corner": [
+    22.0,
+    41.0,
+    48.2
+   ],
+   "name": "lcd_frame",
+   "operation": "join",
+   "targets": [
+    "PROXY_lcd"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 121.0,
+   "width": 76.0,
+   "height": 1.6,
+   "corner": [
+    16.5,
+    37.0,
+    50.4
+   ],
+   "name": "lcd_pcb",
+   "operation": "join",
+   "targets": [
+    "PROXY_lcd"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 16.0,
+   "width": 74.0,
+   "height": 0.3,
+   "corner": [
+    101.0,
+    100,
+    53.0
+   ],
+   "name": "ribbon_blank",
+   "body_name": "PROXY_dsi_ribbon"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 68.3,
+   "width": 129.6,
+   "height": 18.5,
+   "corner": [
+    198.85,
+    11.7,
+    44.8
+   ],
+   "name": "r4_blank",
+   "body_name": "PROXY_hiby_r4"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 80.0,
+   "width": 54.5,
+   "height": 14.5,
+   "corner": [
+    193.0,
+    49.25,
+    44.8
+   ],
+   "name": "echo_blank",
+   "body_name": "PROXY_echo_mini"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 140.0,
+   "width": 65.0,
+   "height": 16.0,
+   "corner": [
+    126.0,
+    108.2,
+    5.2
+   ],
+   "name": "bank_blank",
+   "body_name": "PROXY_power_bank"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 5.0,
+   "height": 40,
+   "base": [
+    0.0,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "name": "hinge_l_blank",
+   "operation": "new",
+   "body_name": "PROXY_hinge_l"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 5.0,
+   "height": 40,
+   "base": [
+    256.0,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "name": "hinge_r_blank",
+   "operation": "new",
+   "body_name": "PROXY_hinge_r"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 6.5,
+   "width": 14.0,
+   "height": 5.0,
+   "corner": [
+    6.0,
+    126.5,
+    18.9
+   ],
+   "name": "nano_blank",
+   "body_name": "PROXY_nano_receiver"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 13.0,
+   "width": 9.5,
+   "height": 7.4,
+   "corner": [
+    83.4,
+    165.5,
+    7.0
+   ],
+   "name": "ramusb_blank",
+   "body_name": "PROXY_ra_microusb"
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "base",
+    "lid_display",
+    "lid_audio",
+    "bank_carrier"
+   ],
+   "color": "#e4d9bd",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "base_rail",
+    "deck_pi",
+    "io_rear",
+    "io_side",
+    "shutter_rear",
+    "shutter_side",
+    "sd_hatch",
+    "lid_spine",
+    "lcd_bezel",
+    "strip_plate",
+    "knob",
+    "button1",
+    "button2",
+    "insert_r4",
+    "insert_echo",
+    "foot_l",
+    "foot_r",
+    "hinge_ear_l",
+    "hinge_ear_r",
+    "rear_bar",
+    "rail_l",
+    "rail_r",
+    "guide_la",
+    "guide_lb",
+    "guide_ra",
+    "guide_rb",
+    "latch_rail",
+    "lid_tie",
+    "deck_bank",
+    "brand_badge"
+   ],
+   "color": "#2f2f33",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "accent_bar",
+    "button3",
+    "door_latch",
+    "accent_front",
+    "bank_pull",
+    "accent_brand1",
+    "accent_brand2",
+    "accent_brand3",
+    "accent_tie1",
+    "accent_tie2",
+    "accent_tie3",
+    "accent_hinge_l",
+    "accent_hinge_r",
+    "accent_side_l",
+    "accent_side_r",
+    "accent_io_rear",
+    "accent_io_side"
+   ],
+   "color": "#d2601a",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "audio_door"
+   ],
+   "color": "#c8741c",
+   "opacity": 0.45
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "PROXY_th40"
+   ],
+   "color": "#8f8a7c",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "PROXY_pi2b"
+   ],
+   "color": "#2f8f55",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "PROXY_microsd"
+   ],
+   "color": "#c02020",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "PROXY_lcd"
+   ],
+   "color": "#0c0c10",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "PROXY_dsi_ribbon"
+   ],
+   "color": "#e8e8e8",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "PROXY_hiby_r4",
+    "PROXY_echo_mini"
+   ],
+   "color": "#15151a",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "PROXY_power_bank"
+   ],
+   "color": "#5b6470",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "PROXY_hinge_l",
+    "PROXY_hinge_r"
+   ],
+   "color": "#aab0b8",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "PROXY_nano_receiver",
+    "PROXY_ra_microusb"
+   ],
+   "color": "#4060c0",
+   "opacity": 1.0
+  }
+ }
+]
