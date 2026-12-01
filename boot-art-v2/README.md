@@ -1,0 +1,2 @@
+MagWrite MW-02 — original artwork / active loop
+800×480, 12 fps, H.264 MP4, silent. Intro 5s, loop 8s, outro 3s. Play intro once, repeat loop until ready, then play outro. For matching transition frames, switch at a loop boundary. The loop includes animated schematic screen, cycling system indicators, moving segmented activity bar and repeating initialization labels. These are illustrative, not live telemetry. The original STARTING WRITE ENVIRONMENT frame appears in the outro, followed by READY and black. Original GIF included unchanged. Playback on Pi 2B untested.
