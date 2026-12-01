@@ -34,6 +34,12 @@ if [ -n "$OURS" ] && [ "$OURS" != "$THEIRS" ] && [ -f pi-card/magwrite/bootart.p
   SKIP=""
 fi
 
+# The Pi has no clock battery, so its clock stops whenever it is off. This
+# PC knows the time: set the Pi's clock from it, and leave the mark that
+# tells the writing shell the clock can be believed.
+echo "== setting the clock"
+$SSH "$HOST" "sudo date -u -s @$(date -u +%s) > /dev/null && sudo mkdir -p /run/magwrite && sudo touch /run/magwrite/clock-set && date"
+
 echo "== sending"
 # The boot partition is FAT: no owners, no modes, so tar must not try to set any.
 UNPACK="sudo tar -x --no-same-owner --no-same-permissions -m -C"

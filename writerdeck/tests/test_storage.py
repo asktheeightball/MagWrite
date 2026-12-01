@@ -288,6 +288,24 @@ class DeckClockTests(unittest.TestCase):
         self.assertFalse(deck.confirmed)
         self.assertEqual(deck.iso(), "2026-12-01")
 
+    def test_a_clock_that_was_set_properly_is_believed(self):
+        clock = FakeClock()
+        # Days of guessing left a correction of a day in the state.
+        state = {"offset": 86400.0, "last_deck": clock.now() + 86400.0}
+        guessing = DeckClock(dict(state), clock.now)
+        self.assertFalse(guessing.confirmed)
+        self.assertEqual(guessing.iso(), "2026-12-02")
+        # Now the system clock itself has been set right.
+        sure = DeckClock(state, clock.now, trusted=True)
+        self.assertTrue(sure.confirmed)
+        self.assertEqual(sure.offset, 0.0)
+        self.assertEqual(sure.iso(), "2026-12-01")               # the system clock, uncorrected
+        self.assertEqual(state["offset"], 0.0)                   # and the old correction is gone
+        # A clock claimed to be right but plainly unset is not believed.
+        import datetime
+        unset = DeckClock({}, lambda: datetime.datetime(2020, 1, 1).timestamp(), trusted=True)
+        self.assertFalse(unset.confirmed)
+
     def test_the_date_is_asked_once_a_power_on(self):
         clock = FakeClock()
         state = {}

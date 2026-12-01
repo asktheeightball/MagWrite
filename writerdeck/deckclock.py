@@ -31,10 +31,11 @@ FLOOR = datetime.date(2026, 11, 1)
 
 
 class DeckClock:
-    def __init__(self, state, now=time.time, boot=None):
+    def __init__(self, state, now=time.time, boot=None, trusted=False):
         self.state = state
         self._now = now
         self.boot = boot
+        self.trusted = trusted
         self.confirmed = False
         self.suspect = None
         try:
@@ -57,6 +58,15 @@ class DeckClock:
         # power-on, with no clock battery to carry the time across, has to ask.
         if boot and self.suspect is None and state.get("confirmed_boot") == boot:
             self.confirmed = True
+        # Something that knows the time has set the system clock: a clock
+        # chip, a network, or the PC on the other end of the cable. Then the
+        # system clock is simply right, any correction kept from the days of
+        # guessing would now be wrong, and there is nothing to ask.
+        if trusted and datetime.datetime.fromtimestamp(self._now()).date() >= FLOOR:
+            self.offset = 0.0
+            self.confirmed = True
+            self.suspect = None
+            self.touch()
 
     def epoch(self):
         return self._now() + self.offset

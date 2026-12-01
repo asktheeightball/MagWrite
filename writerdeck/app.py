@@ -254,7 +254,8 @@ class App(bookui.BookMode):
         if not isinstance(state.get("ordinal"), int):
             state["ordinal"] = 0
         self.state = state
-        self.clock = DeckClock(state["clock"], self._now, boot=self._boot_id())
+        self.clock = DeckClock(state["clock"], self._now, boot=self._boot_id(),
+                               trusted=self._clock_trusted())
         self.goals = goals_module.Goals(
             state["days"], self.config["goal_mode"], self.config["goal_words"]
         )
@@ -293,6 +294,16 @@ class App(bookui.BookMode):
                 return handle.read().strip() or None
         except OSError:
             return None
+
+    # Signs that the system clock was set by something that knows the time.
+    CLOCK_SOURCES = (
+        "/run/magwrite/clock-set",              # the PC, over the cable (tools/deploy.sh)
+        "/run/systemd/timesync/synchronized",   # a network time server
+        "/sys/class/rtc/rtc0",                  # a clock chip with a battery
+    )
+
+    def _clock_trusted(self):
+        return (not self.strict) and any(os.path.exists(path) for path in self.CLOCK_SOURCES)
 
     def _openable(self, doc_id):
         try:

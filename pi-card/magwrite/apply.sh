@@ -8,7 +8,7 @@ L="$D/apply.log"
 : > "$L"
 log() { echo "$(cut -d' ' -f1 /proc/uptime)s $*" >> "$L"; sync; }
 run() { log "+ $*"; timeout 20 "$@" >> "$L" 2>&1; log "  exit $?"; }
-log "apply.sh load 11 started"
+log "apply.sh load 12 started"
 RELOAD=0
 
 # put SOURCE DEST MODE [OWNER]: install a file only if it differs.
@@ -110,6 +110,15 @@ LAMP=/sys/class/leds/magwrite-save
 if [ -e "$LAMP/brightness" ]; then
   echo none > "$LAMP/trigger" 2>/dev/null
   chgrp gpio "$LAMP/brightness" && chmod 664 "$LAMP/brightness" && log "lamp ready"
+fi
+
+# 5e. The time zone, from the one-line file 'timezone' beside this script
+#     (for example America/Toronto). The image arrives set to London.
+if [ -s "$D/timezone" ]; then
+  ZONE=$(head -1 "$D/timezone" | tr -d '[:space:]')
+  if [ -n "$ZONE" ] && [ "$(timedatectl show -p Timezone --value 2>/dev/null)" != "$ZONE" ]; then
+    run timedatectl set-timezone "$ZONE"
+  fi
 fi
 
 # 6. Report back, readable from the PC next time the card is out. It runs
