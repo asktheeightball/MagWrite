@@ -112,10 +112,11 @@ def detents():
 
         def make(pawl=pawl, root0=root0, root1=root1, fin0=fin0, fin1=fin1, xt=xt):
             c = ec.box(pawl, root0, root1, AY - PAWL_HW, AY + PAWL_HW, AZ + zb, AZ + ZT, pawl + "_root", None)
-            c.append(g.add(pawl, fin0 - E, fin1 + E, AY - PAWL_HW, AY + PAWL_HW, AZ + zb, AZ + ZT, pawl + "_finger"))
+            a, b = (fin0, fin1 + 0.5) if root0 >= fin1 - 1e-6 else (fin0 - 0.5, fin1)      # 0.5 into the root, exact at the tip end
+            c.append(g.add(pawl, a, b, AY - PAWL_HW, AY + PAWL_HW, AZ + zb, AZ + ZT, pawl + "_finger"))
             hwp = TIP_HW + (LIFT + 0.05) * FLANK                      # tip half width where it meets its pedestal
-            c.append(g.add(pawl, xt - 1.7, xt + 1.7, AY - hwp, AY + hwp, AZ + ZT - E, AZ - R - 0.05, pawl + "_pedestal"))
-            tip = [(AY - hwp, AZ - R - 0.05 - E), (AY + hwp, AZ - R - 0.05 - E), (AY + TIP_HW, AZ - R + LIFT), (AY - TIP_HW, AZ - R + LIFT)]
+            c.append(g.add(pawl, xt - 1.7, xt + 1.7, AY - hwp, AY + hwp, AZ + ZT - 0.5, AZ - R - 0.03, pawl + "_pedestal"))
+            tip = [(AY - hwp, AZ - R - 0.05), (AY + hwp, AZ - R - 0.05), (AY + TIP_HW, AZ - R + LIFT), (AY - TIP_HW, AZ - R + LIFT)]   # flanks at det_flank exactly
             c += g.yz_prism(pawl, [(round(p, 4), round(q, 4)) for p, q in tip], xt - 1.7, 3.4, pawl + "_tip", "join")
             return c
         ec.NEW[pawl] = make

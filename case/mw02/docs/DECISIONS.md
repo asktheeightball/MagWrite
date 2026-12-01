@@ -1,144 +1,163 @@
 # MW-02 engineering completion: decision record
 
 Work package WP-MW02-001. Baseline: commit `45b134a` (branch `mw02-option3-case`, "Option 3").
-Engineering branch: `mw02-engineering-completion`. Frame: mm; X right, Y rear, Z up; lid modelled
-closed and rotated about the hinge axis (parallel to X through Y `AY`, Z `AZ`).
+Engineering branch: `mw02-engineering-completion`. Frame: mm; X right, Y rear, Z up; the lid is modelled shut
+and turned about the hinge axis (parallel to X through Y `AY` = 175, Z `AZ` = 48).
 
-Each decision says what was chosen, why, and what it costs. Numbers here are design intent; the
-registry (`registry.py`) is the authority once a value is in it.
+Each decision says what was chosen, why, and what it costs. The registry (`registry.py`, `reg_eng.py`) is the
+authority for every number; `docs/tables/NUMBERS.md` is generated from the code.
 
-Input not available: the full text of the independent review was not in the repository or the
-working tree. The findings were taken from the closure table in the work package (B01 to B06, M01
-to M13, N01, N02). If the full review says more than its table, that is not yet traced.
+## Inputs that were not available
+- The full text of the independent review was not in the repository. The findings were taken from the closure
+  table in the work package (B01 to B06, M01 to M13, N01, N02). The review's requirement-by-requirement
+  assessment could not be traced; `REQUIREMENTS_TRACEABILITY.md` traces the brief and the work package instead.
+- No hardware was measured and nothing was printed or powered. Every physical result is still to come.
+
+## E00 Owner rule: printed, with M3 to M6 screws and nuts only (2026-11-30)
+The owner ruled, during this work package, that the case is to be almost entirely 3D printed and that the only
+mechanical hardware to be bought is M3 to M6 screws and nuts. That overrides three things the brief and the
+work package had allowed or preferred, and one thing an earlier draft of this work had chosen:
+
+| Brief / work package said | Now | Cost |
+|---|---|---|
+| "heat-set threaded inserts" | none; screws cut their own thread in printed pilot holes, or run into hex nuts in printed pockets (E01) | printed threads wear: joints opened routinely use nuts |
+| "metal torque hinges or validated alternative"; "consider a commercially available hinge" | none; printed hinge with M5 pivot screws and printed detent pawls (E04) | click-stop angles instead of stepless friction; unproven until coupon A passes |
+| "smoked amber transparent door"; "do not assume a solid tinted FDM part will provide the clarity of acrylic" | the window is printed in translucent amber filament (E08) | it will be translucent, not clear. The pocket takes a cut 2.0 mm sheet if clarity is wanted later |
+| "soft contact pads", rubber feet | printed pads, ribs and straps; printed feet (TPU if the owner has it) | harder contact; less grip on the desk with PETG feet |
+| earlier draft: aluminium flat-bar stabilizer rails, disc springs, steel door pins, M2 and M2.5 screws | printed T rails (E06), no springs, a filament door pin, M3 everywhere | see each decision |
+
+One exception is recorded, not hidden: the LCD is fixed by four M2.5 screws into its own pillars. They come in
+the LCD's box. Electrical items (cables, the optional control electronics, the bank) are purchases too and are
+listed as such in `BOM.csv`.
 
 ## E01 Fastener system
-- One screw family: M3 (ISO 10642 countersunk and ISO 7380 button), M2.5 for the Pi and the LCD
-  standoffs, M5 for the main hinge, M2 thread-forming only for the door stile.
-- Two joint types. **Type A:** brass heat-set insert in solid plastic, screw through the other part.
-  **Type B:** countersunk screw through a thin floor, DIN 562 square nut trapped in a slot of the
-  mating part. Type B is used wherever the wall is too thin for an insert (3 mm floors).
-- Inserts are modelled at their real outer diameter in holes of the as-printed diameter, so the
-  kernel reports each one as an overlap. Those overlaps are intended press fits and are allow-listed
-  by name. Screws overlap their insert or nut the same way (thread engagement).
+- One screw size, M3: ISO 10642 countersunk and ISO 7380 button, lengths 6, 8, 10, 16, 20 and 35. Two M5 x 25
+  button screws with nyloc nuts are the hinge pivots.
+- **Type P:** the screw cuts its own thread in a printed pilot hole drawn 2.7 mm. Engagement is 5 to 9 mm
+  wherever the part behind allows, 4 mm where it does not (listed at the foot of `docs/tables/FASTENERS.md`).
+- **Type N:** the screw runs into a DIN 934 hex nut in a printed pocket open to the joint face, or, for the
+  SD hatch, in a slot from the side. Used through 3 mm floors and for every joint that is opened in service.
+- In the CAD each P screw is drawn at 3.0 mm in its 2.7 mm hole, so the kernel reports a small overlap per
+  screw. That overlap is the thread. It is allow-listed by screw id and capped by the engagement length.
+- Evidence still needed: thread strength and the best pilot diameter in the owner's filament (coupon G).
 
-## E02 Base halves (seam at X = XS)
-- A printed keel strap under the seam in the foot gap, 10 Type B screws from above (flush heads in
-  the keyboard pocket floor and the bank bay floor). One 3 mm steel dowel in the rear wall for
-  alignment. `base_rail` across the top rear, held by long screws from below whose heads hide in the
-  rear bar's seat.
-- The decks are trapped, not screwed: front edge under a lip on the divider wall, rear edge under a
-  lip on `base_rail`. The name plate screws to both decks from below.
+## E02 Base halves (seam at X = 148)
+- A printed keel strap under the seam in the foot gap, ten type N screws from above (heads flush in the
+  keyboard pocket floor and the bank bay floor), four pegs for alignment. `base_rail` across the top rear ties
+  the halves again, held by three long screws from below and one from above.
+- The decks are trapped, not screwed: front tongues in slots of the divider wall, rear tongues under notches
+  of `base_rail`.
 
-## E03 Lid halves (seam at X = LS)
-- Box joint: two finger tabs of `lid_display` run into pockets of `lid_audio` and reach the outer
-  back, so they print flat on the bed. Each takes a vertical M3 screw from the door-bezel recess
-  floor (hidden under the latch stile) into an insert in the tab.
-- Spine and barrels: M3 screws along Y from inside the lid cavities (LCD cavity rear wall, strip
-  pocket, plug well) into inserts in the spine/barrel web.
-- Hinge ears: two M3 screws along X from the lid's side face through the ear tang into inserts.
-- Fascia plates (LCD bezel, strip plate) and the door bezel's latch stile: countersunk screws from
-  the front into inserts. They are visible, in graphite, as on period equipment.
+## E03 Lid halves (seam at X = 180.6)
+- Box joint: two tabs of `lid_display` run into pockets of `lid_audio` and reach the outer back, so both lid
+  parts still print flat on their backs. One hidden screw each, under the door bezel's latch stile.
+- Spine and barrels: screws along Y from inside the lid cavities. Hinge ears: two screws along X through each
+  ear's tang. Fascia plates and the door bezel: visible graphite countersunk screws.
 
 ## E04 Main hinge (B05)
-- Kept printed, as the owner asked, but with steel doing the clamping: per side one M5 x 25 button
-  screw, a stack of DIN 2093 disc springs under the head, and a nyloc nut with a washer captive in a
-  hex pocket of the inner tower leaf. All plastic in the stack is in compression.
-- Friction faces actually clamped: the two faces of each lid ear against the two tower leaves. That
-  is 2 per side, 4 in total. The earlier count of 3 per side was wrong: the barrel end is not in the
-  clamp path.
-- The ear is the replaceable wear part. The screw is adjusted from outside through the side wall.
-- Stop: a rib along the lid's spine and right barrel that lands flat on `base_rail` at exactly
-  `open_angle`. Its section is computed from `open_angle`, with no fixed trigonometric constants.
-  It lands only where `base_rail` sits on the solid rear wall (right of the POWER/AUX groove); a
-  short rib on the left barrel lands over the solid left corner as the anti-twist backup. The old
-  ear heels are deleted.
-- A commercial torque hinge stays the fallback if the coupon test fails (see OWNER_TEST_PLAN).
+- The M5 screws are pivots. Tightening them squeezes the two faces of each ear and gives a light drag, but
+  drag is no longer what holds the lid: a printed part cannot hold a clamp load for months without relaxing,
+  and with no bought spring there is nothing to take the relaxation up.
+- Holding is by two printed pawls, one in `base_rail` under each ribbed barrel. Each is a flat PETG finger whose
+  tip drops into notches cut in one ring of the barrel: at shut, 70, 85, 100 and 115 degrees. A pawl is
+  unloaded whenever it sits in a notch, so nothing creeps while the lid is parked. It bends only while the
+  lid is moving between notches.
+- At 115 degrees the lid also rests on its stop rib under its own weight.
+- Stop: a rib along the lid's spine and right barrel that lands flat on `base_rail` at exactly `open_angle`.
+  Its section is computed from `open_angle`; there are no fixed trigonometric constants left. It lands only
+  where `base_rail` sits on the solid rear wall. A short rib on the left barrel lands 0.2 mm later as the
+  anti-twist backup.
+- The pawls and the ears are the wear parts. Detent force is tuned by pawl thickness (`det_t`).
+- Cost: the lid has five positions, not any position. Changing a pawl means taking the lid off (SERVICE.md).
 
 ## E05 Display and control cables through the hinge (B03)
-- The base-side cable guide ends ON the hinge axis. A slotted post, printed in one piece with
-  `base_rail`, carries the cables up to the axis leaning forward by half the opening angle. On the
-  axis the exit point does not move when the lid turns; only its direction does. The free span to
-  the lid-side clamp therefore keeps a constant length, with no sliding and no service loop.
-- Free span about 36 mm inside a closed chamber in the lid heel; end rotation is +/- half the
-  opening angle; estimated minimum bend radius about 8 mm (to be confirmed by the flex model and the
-  coupon).
-- The spine has a window for the post; inside the window the barrel keeps only the sector the post
-  never sweeps.
-- Two 15-way 1.0 mm FFCs share the slot, stacked: the DSI cable, and an auxiliary cable for the
-  control strip (and LCD 5 V if the panel needs it; under lookup).
-- Base side: the cable leaves the Pi upward, turns flat, takes one 45 degree fold over a radiused
-  former (static), and runs rearward to the post under the name plate.
+- The base-side guide ends ON the hinge axis. On the axis the cable's exit point does not move when the lid
+  turns; only its direction does, and the lid-side clamp sits at a fixed radius. The free span therefore keeps
+  a constant length, with no sliding and no service loop. It bends half the opening angle each way.
+- The guide is a slotted post on `base_rail`. Below the axis it takes one static bend and leaves `base_rail`
+  through its FRONT face. Its front half is a removable cover, because an FFC's stiffened end (15 mm) cannot
+  be threaded round a bend: the cables are laid in, then covered.
+- From there the cables come down a short ramp onto the deck and lie flat under the name plate, which is now a
+  hollow hood. A rib under the hood presses them onto the deck: the base-side strain relief. The display cable
+  takes one 45 degree fold and drops through the deck into the Pi's top-entry socket. The auxiliary cable folds
+  the other way to a breakout board on the deck.
+- Lid side: the spine has a window for the post; inside it the barrel keeps only the sector the post never
+  sweeps. The cables flex inside a closed chamber in the lid heel and are held by a 5 degree printed wedge
+  pushed in from the display cavity.
+- Computed smallest radius over the whole travel 7.16 mm against a design limit of 5 mm (elastica model, both
+  branches). No maker publishes a dynamic bend radius for this cable class; the limit is an engineering
+  assumption and coupon B is the evidence.
+- Cost: the name plate is 6 mm deeper front to back than in Option 3 and carries four visible screws.
 
 ## E06 Rear stabilizer (B06)
-- The printed 3.6 mm rails are replaced. A check showed about 30 MPa and 8.6 mm of tip deflection
-  per rail at full weight transfer: the base's rear edge would reach the desk before the bar carried
-  the load, so the outrigger would not have worked.
-- Rails are now 1/8 in x 1/2 in (3.18 x 12.7 mm) aluminium flat bar, a hardware-store stock size.
-  Estimated 0.4 mm deflection and 35 MPa at the same load.
-- Each rail runs in a printed tray (floor under the whole rail, two walls) screwed under the base:
-  Type A into the solid cheek and rear corner, Type B through the thin floors.
-- `foot_h` rises from 4 to 5 mm to make room for rail, tray floor and clearances. Cost: 1 mm of
-  closed height.
-- Full-extension stop: a grub screw in the rail running in a blind groove in the base underside.
-  Detents at stowed and deployed: a sprung finger in the tray floor and two dimples drilled in the
-  rail. The printed bar screws to both rails with two M3 each.
+- The Option 3 rail (printed, 3.6 mm thick, 1.5 mm keeper lips) could not carry the load: about 30 MPa and
+  8.6 mm of tip deflection at full weight transfer, more than the 4 mm foot gap. The base's rear edge would
+  have reached the desk before the bar took the weight.
+- The rail stays printed and gets its stiffness from depth instead: a T section 6.2 mm deep. Its web hangs in
+  the foot gap; its flange runs in a slot cut 2 mm into the 3 mm floor. Two printed gib strips screwed under
+  the base hold the flange up. `foot_h` rises from 4 to 5 mm.
+- Stops and detents are printed: a lug on the rail meets the front of the inner gib at full travel; a sprung
+  finger in that gib clicks into a notch in the rail at stowed and at deployed.
+- The bar screws down onto the rail ends with two M3 each.
+- Cost: 1 mm of closed height; a 1 mm skin over the rail slot in the floor.
 
 ## E07 Keyboard dock and stability interlock (M05, B02)
-- Two quarter-turn latches in the finger recesses hold the keyboard down by its case border, never
-  by its keycaps.
-- Each latch shaft carries a blocker in the foot gap beside its rail. With the rear bar stowed the
-  rail is in the blocker's path, so the latch cannot be opened and the keyboard cannot be lifted
-  out. With a latch open, the bar cannot be stowed. Removing the keyboard therefore always has the
-  bar deployed: the unstable state (keyboard out, bar stowed) is designed out, not labelled.
-- Felt pads on the pocket walls take up the 1 mm clearance against rattle.
+- Two quarter-turn latches in the finger recesses hold the keyboard down by its case border, never by its
+  keycaps. Each is clamped to a blocker arm in the foot gap by one M3 x 35 screw and nut.
+- With the rear bar stowed, each rail's front end is in its blocker's path: the latch stops before it lets the
+  keyboard go. With a latch open, the blocker stands where the rail would be and the bar cannot be pushed home.
+  So the keyboard can only be out with the bar deployed: the unstable state is designed out, not labelled.
+- Printed ribs on the pocket walls take up most of the 1 mm clearance.
 
 ## E08 Audio door, latch and inserts (B01, M04, M07)
-- Door = printed graphite frame (4 mm) with a 2 mm transparent amber acrylic window sliding in
-  grooves; the latch-side stile screws on and traps the window. No glue.
-- Door zone grows from 3.5 to 4.5 mm and the bay shrinks from 22 to 21 mm, so lid thickness is
-  unchanged. The inserts lose their back web and become open cradles.
-- Hinge: axis in the gap beside the door at mid-thickness, two 2 mm steel pins. Stationary knuckles
-  are part of the lid, so hinge loads go straight into the shell. The pins go in from the middle and
-  are trapped by a rib on the door bezel.
-- Latch: sliding bolt with printed flexure arms and an orange thumb pad in the stile window; the
-  bevelled nose snaps over a step on the door's free edge.
-- Inserts: two fixed lugs and one sprung tab, tool-free.
-- R4 jacks face the hinge: headphone and USB-C plugs must be right-angle and leave through the chin
-  slot. That is a use constraint, recorded as such.
+- Door: one printed frame, 4 mm. A front lip the window rests against; four corner straps behind it. The window
+  is bowed in under the straps from inside, so it is replaceable without tools or glue.
+- Hinge: axis in the gap beside the door at mid-thickness; three stationary knuckles on the lid, two on the
+  door; the pin is a length of 1.75 mm filament pushed in from the lid's front edge.
+- Latch: sliding bolt on two printed flexure arms, orange thumb pad in the stile window.
+- Door zone grows from 3.5 to 4.5 mm and the bay shrinks from 22 to 21 mm, so lid thickness is unchanged. The
+  inserts are open cradles hooked by two lugs and one sprung tab.
+- R4 jacks face the hinge: headphone and USB-C plugs must be right-angle and leave through the chin slot. A use
+  constraint, recorded as such.
 
 ## E09 Shutters (M03)
-- Track plates thicken from 1.2 to 2.0 mm and gain mounting ears beyond the shutter travel, screwed
-  into solid base. The thumb slot's ends are the open and closed stops. A sprung tab cut into each
-  shutter gives the detents.
+- Track plates 2.0 mm with mounting ears beyond the shutter's travel, screwed into the wall. The thumb slot's
+  ends are the open and shut stops. A sprung strip cut into each shutter carries the detent bump.
 
 ## E10 Power (M06, M09)
-- Bank cartridge blind-mates: a USB-A plug fixed in the bay partition meets a USB-A socket clamped
-  in the cartridge's inner end, so pulling the cartridge disconnects the bank and nothing has to be
-  unplugged by hand inside the bay.
-- One power input only: the Pi's own micro-USB. Bank mode: the internal lead is plugged into it,
-  inside the POWER/AUX garage. External mode: unplug that lead, park it in its clip, and plug the
-  supply in. The two sources can never be connected together. No added port, no added circuit.
-- Shutdown: the orange strip button on GPIO3 with the stock `gpio-shutdown` overlay.
+- The cartridge blind-mates: a USB-A plug held in a printed dock meets a USB-A socket clipped in the
+  cartridge's inner end. Pulling the cartridge disconnects the bank.
+- The cartridge's detent is a bump on the bay floor and a sprung tab with a hole in the cartridge floor, so the
+  cartridge has a flat underside and prints without support.
+- One power input only, the Pi's own micro-USB: bank mode or external mode, never both (ELECTRICAL.md).
+- Shutdown: the orange strip key on GPIO3 with the stock `gpio-shutdown` overlay.
 
 ## E11 Control strip (M12)
-- Real parts: EC11 encoder behind the dial, four 6 x 6 mm tact switches under printed caps, one
-  LED, on a perfboard in the strip cavity, wired by the auxiliary FFC to the Pi's GPIO header.
-- Software interface is stock device-tree overlays only (`rotary-encoder`, `gpio-key`,
-  `gpio-shutdown`). The LED is wired to the 3V3 rail: it shows that the Pi is powered, nothing more.
-- No media or battery claims are made.
+- Real parts if the owner fits them: EC11 encoder, four tact switches, one LED on a perfboard, wired by the
+  auxiliary cable to the Pi's header; stock device-tree overlays only. No media, battery or status claims.
+- If the owner does not fit them, a printed blank goes on the board posts and the strip is an honest dummy:
+  the keys and dial are there and move, and nothing claims they do anything.
 
-## E12 Analysis and evidence
-- Body volumes, centroids and boxes are computed from the exported geometry of each build by script;
-  nothing is transcribed by hand. Every export, measurement and check carries the hash of the
-  command script that built it (`geometry_rev`), and the analysis refuses mixed revisions.
-- Raw kernel replies are kept under `evidence/raw/`.
+## E12 Raspberry Pi mounting
+- The Pi's holes are for M2.5, which the owner rule excludes, and the board must not be drilled. The Pi stands
+  on four printed standoffs and is held by four posts under `deck_pi`, each with a peg through a board hole and
+  a shoulder 0.2 mm above the hole pad. With the deck in, the board cannot lift or slide.
 
-## Deviations from the Option 3 exterior (to be confirmed against final renders)
+## E13 Analysis and evidence
+- Volumes, centroids and boxes come from the kernel's `measure` of each build (`PARTS.csv`); nothing is
+  transcribed by hand. Every export, measurement and check carries the hash of the command script that built
+  it (`geometry_rev`), and the analysis refuses mixed revisions.
+- Raw kernel replies are kept under `evidence/raw/`; `evidence/checks.json` is the judged summary.
+
+## Deviations from the Option 3 exterior
 | Change | Why |
 |---|---|
-| Closed height +1 mm (feet 4 to 5 mm) | stabilizer rails that actually carry the load |
-| Stop rib along the spine and right barrel, about 3.6 mm proud at the top rear when closed | a designed stop at a workable radius |
-| Graphite cable post visible in a 24 mm window of the spine | a real, protected cable path |
-| Door gains a 5 mm graphite frame; visible window about 83 x 127 mm | a replaceable real window |
-| Visible graphite screws on the fascia plates and track plates | mechanical attachment without glue |
+| Closed height +1 mm (feet 4 to 5 mm) | printed stabilizer rails that carry the load |
+| Stop rib along the spine and right barrel, about 3.6 mm proud at the top rear when shut | a designed stop at a workable radius |
+| Graphite cable post visible in a 22 mm window of the spine | a real, protected cable path |
+| Door has a 6 mm graphite frame; the window is translucent, not clear | a replaceable window with no bought sheet |
+| Visible graphite screws: four on the LCD bezel, four on the strip, two on the door stile, four on the name plate, eight on the track plates | mechanical attachment without glue or inserts |
+| Name plate reaches 6 mm further back, to the hinge rail | it hoods the cables |
 | Two finger tabs visible at the lid seam on the back | a lid joint that prints flat and bolts |
+| Five small notches on one rib of each hinge barrel | the detents |
+| Orange keyboard latches are taller (flush with their hubs) | they print without support |

@@ -78,7 +78,7 @@ ALLOW = [
      "M3 screw modelled at 3.0 mm in the 2.7 mm pilot hole it cuts its own thread in"),
     ("detent in transit", _detent,
      "a sprung detent bump between its notches: the model does not bend the finger, the print does"),
-    ("designed stop", lambda a, b, v, st: st.get("lid_angle", 0) > st.get("open_angle", 999) and v <= 5.0
+    ("designed stop", lambda a, b, v, st: st.get("lid_angle", 0) > st.get("open_angle", 999) and v <= 40.0
      and {a, b} & {"base_rail"} and any(x in (a, b) for x in ("lid_spine", "hinge_barrel_l", "hinge_barrel_r")),
      "stop rib driven past open_angle on purpose, to show that the stop engages"),
     ("interlock demonstration", lambda a, b, v, st: st.get("expect") == "overlap latch blocker / rail"

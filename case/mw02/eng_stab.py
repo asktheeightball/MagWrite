@@ -27,6 +27,10 @@ RAIL_Y0 = RAIL_Y1 - V["rail_len"]
 LUG = 6.0                                         # stop lug on the rail's inner side, at its front end
 GIB_IN_Y0 = RAIL_Y0 + LUG + V["rail_travel"] + 0.3   # the inner gib's front end is the deployed stop
 DETENT_Y = 140.0
+FINGER_T = 2.0                                    # detent finger in the inner gib
+BUMP = 0.7                                        # its bump stands this far proud (0.4 into the rail's notch)
+STEEP_DEG = 60.0                                  # the bump's rear flank, from the direction of travel (70 would self-lock at a friction of 0.36)
+STEEP = 0.577                                     # its run per rise: tan(90 - STEEP_DEG)
 BAR_TOP, BOSS_TOP = g.BAR_Z1, 4.8
 RAIL_SET = ["rear_bar", "accent_bar", "rail_l", "rail_r"]
 
@@ -49,12 +53,16 @@ def gibs(nm):
     def make_in():
         c = ec.box(inn, xi0, xi1, GIB_IN_Y0, TY1, GIB_Z0, 0.0, inn + "_blank", None)
         # detent: a finger left standing on the rail-facing side, free at its front end, with a bump toward the rail
-        a, b = sorted((xf + s * 2.0, xf + s * 2.9))
+        a, b = sorted((xf + s * FINGER_T, xf + s * (FINGER_T + 0.9)))
         c.append(g.cut(inn, a, b, DETENT_Y - 3.0, DETENT_Y + 14.0, GIB_Z0 - E, E, inn + "_finger_slot"))
-        a, b = sorted((xf - s * E, xf + s * 2.9))
+        a, b = sorted((xf - s * E, xf + s * (FINGER_T + 0.9)))
         c.append(g.cut(inn, a, b, DETENT_Y - 3.6, DETENT_Y - 3.0 + E, GIB_Z0 - E, E, inn + "_finger_end"))
-        a, b = sorted((xf - s * 0.7, xf + s * E))
-        c.append(g.add(inn, a, b, DETENT_Y - 1.2, DETENT_Y + 1.2, -4.0, -0.6, inn + "_detent_bump"))
+        # bump profile, seen from above. Front flank 45 deg: the rail's notch rides up it when the bar is pulled OUT.
+        # Rear flank 60 deg: the deployed notch has to climb that one for the bar to be pushed back IN (about twice the force).
+        tip = xf - s * BUMP
+        ya, yb = DETENT_Y - 1.2 - BUMP, DETENT_Y + 1.2 + BUMP * STEEP
+        prof = [(xf + s * 0.3, ya), (xf, ya), (tip, DETENT_Y - 1.2), (tip, DETENT_Y + 1.2), (xf, yb), (xf + s * 0.3, yb)]      # 0.3 of root inside the finger
+        c += g.xy_prism(inn, prof, -4.0, 3.4, inn + "_detent_bump", "join")
         return c
     ec.NEW[out], ec.NEW[inn] = make_out, make_in
     ec.COL[out] = ec.COL[inn] = g.CHAR
@@ -66,7 +74,7 @@ def gibs(nm):
         fid = f"gib_{nm}{k+1}"
         if typ == "P":
             ec.joint_p(fid, [x, y, GIB_Z0], "+Z", [gib], "base", -GIB_Z0, 10.0, step="stabilizer",
-                       note="gib strip to the base, from below into solid plastic")
+                       note="gib strip to the base, from below into solid plastic", extra=0.5)      # the pilot stays inside the 6 mm graphite layer
         else:
             ec.joint_n(fid, [x, y, g.FLOOR], "-Z", ["base"], gib, g.FLOOR, 6.0, along="+Y", step="stabilizer",
                        note="gib strip to the base through the 3 mm floor; hex nut in a pocket in the gib's top face")
@@ -138,6 +146,22 @@ def build():
         gibs(nm)
         rail(nm)
         foot(nm)
+
+
+def detent_numbers(mu=None, e=None):
+    """Force to pull the bar out of its stowed detent and to push it back in from deployed (both rails together, N)."""
+    import math
+    mu = V["hinge_mu"] if mu is None else mu
+    e = V["print_E"] if e is None else e
+    h = -GIB_Z0                                               # finger height
+    i = h * FINGER_T ** 3 / 12
+    arm = 14.0                                                # bump to the finger's root
+    lift = BUMP - V["rail_side_clr"]
+    f = 3 * e * i * lift / arm ** 3
+    out = 2 * f * math.tan(math.radians(45.0) + math.atan(mu))
+    back = 2 * f * math.tan(math.radians(STEEP_DEG) + math.atan(mu))
+    return dict(finger_force=round(f, 2), pull_out=round(out, 1), push_in=round(back, 1),
+                stress=round(3 * e * FINGER_T * lift / (2 * arm ** 2), 1))
 
 
 def rail_section(part="full"):

@@ -42,7 +42,7 @@ REG_ENG = [
     ("det_flank", 60.0, "ASM", "design decision: notch and tip flank angle from the tangent, deg"),
     ("det_l", 18.0, "ASM", "design decision: pawl finger length, root to tip centre"),
     ("det_w", 8.0, "ASM", "design decision: pawl finger width"),
-    ("det_t", 3.0, "ASM", "design decision: pawl finger thickness (the bending depth)"),
+    ("det_t", 3.2, "ASM", "design decision: pawl finger thickness (the bending depth); the tuning knob for detent force"),
     ("print_E", 2000.0, "EST", "tensile modulus of the printed PETG along the layers, MPa (maker data sheets give 1900 to 2150; a printed part is lower)"),
     ("print_sy", 45.0, "EST", "yield stress of the printed PETG along the layers, MPa (maker data sheets give 46 to 53)"),
     ("print_s_long", 12.0, "ASM", "design limit: stress a printed part may carry continuously without creeping out of shape, MPa (about a quarter of yield)"),
@@ -62,6 +62,7 @@ REG_ENG = [
     ("tray_wall", 7.0, "ASM", "design decision: least gib width; it holds the hex nuts"),
     ("tray_y0", 96.0, "ASM", "design decision: front end of the outer gibs"),
     ("bar_depth", 8.0, "ASM", "design decision: rear bar, front to back"),
+    ("desk_mu", 0.25, "ASM", "engineering assumption: printed PETG feet on a desk top; TPU feet would be about 0.6. Only used to say whether the machine slides before it tips"),
     ("keel_w", 20.0, "ASM", "design decision: keel strap under the base seam"),
     # ---------------------------------------------------------------- hinge cable path (E05)
     ("ffc_w", 16.0, "ASM", "stock size: 15-way 1.0 mm pitch FFC width"),

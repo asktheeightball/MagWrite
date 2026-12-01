@@ -53,7 +53,7 @@ KB = expand(["PROXY_th40"])
 
 class Script:
     def __init__(self, name):
-        self.name, self.do, self.undo, self.states, self.hidden = name, [], [], [], set()
+        self.name, self.do, self.undo, self.states, self.hidden, self.measures = name, [], [], [], set(), []
 
     def show(self, player="r4", lid_angle=0.0, plugs=False, hide=()):
         hidden = set(expand(hide))
@@ -90,8 +90,15 @@ class Script:
         self.do.append(C("inspect.interference", bodies=shown))
         self.states.append(dict(name=label, **info))
 
+    def measure(self, label):
+        """Kernel measurement of every body in the state as it stands: its boxes are the envelope evidence."""
+        self.do.append(C("inspect.measure"))
+        self.measures.append(dict(measure=label, hidden=sorted(self.hidden)))
+
     def finish(self):
-        cmds = self.do + [C("inspect.measure")] + self.undo
+        cmds = self.do + self.undo
+        if self.measures:
+            json.dump(self.measures, open(os.path.join(HERE, "scripts", f"chk_{self.name}.measures.json"), "w"), indent=1)
         cmds += [C("browser.visibility", visible=True, items=ALL), C("browser.visibility", visible=False, items=sorted(set(ECHO) | set(PLUGS)
                  | {b for a, b in FLEX.items() if a != 0}))]
         g.write("chk_" + self.name, cmds)
@@ -138,8 +145,7 @@ def static_states():
                 s.door(st["door"])
             if st.get("lid"):
                 s.lid(st["lid"])
-            s.check(label, lid_angle=st.get("lid", 0.0))
-            s.do.append(C("inspect.measure", summary=True)) if "open" in label and "bar out" in label and len(st) == 2 else None
+            s.check(label, lid_angle=st.get("lid", 0.0), transit=st.get("lid", 0.0) not in hinge.DET_ANGLES)
             back = s.undo[:len(s.undo) - n0]            # undo this state's moves now, so the next starts from closed
             s.do += back
             del s.undo[:len(s.undo) - n0]
@@ -160,7 +166,8 @@ def sweeps():
         s.lid(d)
         s.check(f"lid {a:g}", lid_angle=a, transit=a not in hinge.DET_ANGLES)
     s.lid(1.0)
-    s.check(f"lid {A + 1:g} (1 deg past the stop: the stop rib must be the only overlap)", lid_angle=A + 1)
+    s.check(f"lid {A + 1:g} (1 deg past the stop: the stop rib, and the pawls 1 deg out of their notch, must be the only overlaps)",
+            lid_angle=A + 1, transit=True)
     files.append((s.name, s.finish()))
     # cable flex stand-ins, each at its own lid angle
     s = Script("cable_flex")
@@ -169,7 +176,7 @@ def sweeps():
         s.show(lid_angle=a)
         if a:
             s.lid(float(a))
-        s.check(f"cable at lid {a}", lid_angle=float(a))
+        s.check(f"cable at lid {a}", lid_angle=float(a), transit=float(a) not in hinge.DET_ANGLES)
         back = s.undo[:len(s.undo) - n0]
         s.do += back
         del s.undo[:len(s.undo) - n0]
@@ -199,14 +206,15 @@ def sweeps():
     files.append((s.name, s.finish()))
     # keyboard: latches in steps, then the keyboard straight up and out
     s = Script("sweep_keyboard")
-    s.show()
+    s.show(lid_angle=A)
     s.move(BAR, translate=[0, V["rail_travel"], 0], tag="bar")
+    s.lid(A)
     for k in range(4):
         s.latches(dock.OPEN_DEG / 4)
-        s.check(f"latches {dock.OPEN_DEG / 4 * (k + 1):g} deg, bar out")
+        s.check(f"lid open, bar out, latches {dock.OPEN_DEG / 4 * (k + 1):g} deg", lid_angle=A)
     for k in range(5):
         s.move(KB, translate=[0, 0, 8.0], tag="kb")
-        s.check(f"keyboard lifted {8 * (k + 1)} mm")
+        s.check(f"lid open, keyboard lifted {8 * (k + 1)} mm", lid_angle=A)
     files.append((s.name, s.finish()))
     # interlock: with the bar stowed the latch must be stopped before it lets the keyboard go
     s = Script("interlock")
@@ -218,6 +226,26 @@ def sweeps():
     s.check("bar stowed, latches 2 deg past the block: must hit the rail", expect="overlap latch blocker / rail")
     files.append((s.name, s.finish()))
     return files
+
+
+def envelope():
+    """Closed and open envelopes from the kernel's own bounding boxes (finding N01)."""
+    s = Script("envelope")
+    for label, st in (("closed", dict()), ("open, bar stowed", dict(lid=A)), ("open, bar out", dict(lid=A, bar=True)),
+                      ("open, bar out, door open", dict(lid=A, bar=True, door=door.OPEN))):
+        n0 = len(s.undo)
+        s.show(lid_angle=st.get("lid", 0.0))
+        if st.get("bar"):
+            s.move(BAR, translate=[0, V["rail_travel"], 0], tag="bar")
+        if st.get("door"):
+            s.door(st["door"])
+        if st.get("lid"):
+            s.lid(st["lid"])
+        s.measure(label)
+        back = s.undo[:len(s.undo) - n0]
+        s.do += back
+        del s.undo[:len(s.undo) - n0]
+    return [(s.name, s.finish())]
 
 
 def _lid_axis():
@@ -249,5 +277,5 @@ def paint():
 
 if __name__ == "__main__":
     paint()
-    for name, n in static_states() + sweeps():
+    for name, n in static_states() + sweeps() + envelope():
         print(f"chk_{name}: {n} checks")

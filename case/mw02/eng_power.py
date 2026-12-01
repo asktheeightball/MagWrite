@@ -19,6 +19,7 @@ UH, UW = V["plug_usb_h"], V["plug_usb_w"]
 YC = IN_Y1 - UW / 2 - 0.2                              # blind-mate axis: against the cartridge's rear wall
 ZCN = 13.2
 SOCKET_L = 26.0
+DETENT_H = 0.5                                           # bump on the bay floor that the cartridge's sprung tab drops over
 DOCK_X0, DOCK_X1 = g.SDZ1 - 16.0, g.SDZ1
 BANK_X0 = IN_X0 + SOCKET_L + 2.0 + V["bank_lead_room"]
 MAX_BANK = dict(l=round(g.BKX1 - 1.0 - BANK_X0, 1), w=round(IN_Y1 - IN_Y0 - 1.0, 1), t=round(g.DECK_Z0 - 0.3 - IN_Z0 - 1.0, 1))
@@ -56,16 +57,23 @@ def cartridge():
     ec.join(b, g.add(b, IN_X0 - E, IN_X0 + SOCKET_L + 2.0, YC - UW / 2 - 2.2, YC - UW / 2 - 0.2, IN_Z0 - E, ZCN + UH / 2 + 1.5, "carrier_socket_rib"))
     ec.join(b, g.add(b, IN_X0 + SOCKET_L, IN_X0 + SOCKET_L + 2.0, YC - UW / 2 - 0.2 - E, IN_Y1 + E, IN_Z0 - E, ZCN - 1.5, "carrier_socket_stop"))
     ec.join(b, g.add(b, IN_X0 + 4.0, IN_X0 + SOCKET_L - 4.0, YC - UW / 2 - 0.2 - E, YC - UW / 2 + 0.6, ZCN + UH / 2 + 0.3, ZCN + UH / 2 + 1.1, "carrier_socket_nib"))
-    # detent: a sprung tab in the cartridge floor with a bump that drops into a dimple in the bay floor
-    tx0, tx1, ty0, ty1 = g.W - 33.0, g.W - 19.0, 138.0, 144.0      # its dimple stays clear of the right rail's slot in the floor
+    # detent: a bump on the bay floor, and a sprung tab in the cartridge floor with a hole that drops over it.
+    # A groove under the cartridge lets its floor pass the bump; only the tab's own land has to ride over it.
+    # (This way round the cartridge's underside is flat and it prints without support.)
+    tx0, tx1, ty0, ty1 = g.W - 33.0, g.W - 19.0, 138.0, 144.0
+    ym, xb, zu = (ty0 + ty1) / 2, tx0 + 6.0, g.FLOOR + 0.2
     for k, (x0, x1, y0, y1) in enumerate(((tx0 - 0.6, tx1, ty0 - 0.6, ty0), (tx0 - 0.6, tx1, ty1, ty1 + 0.6), (tx0 - 0.6, tx0, ty0 - 0.6, ty1 + 0.6))):
-        ec.cut(b, g.cut(b, x0, x1, y0, y1, g.FLOOR + 0.2 - E, IN_Z0 + E, f"carrier_tab_slit{k+1}"))
-    ec.join(b, g.add(b, tx0 + 0.6, tx0 + 2.6, ty0 + 2.0, ty1 - 2.0, g.FLOOR - 0.5, g.FLOOR + 0.2 + E, "carrier_tab_bump"))
-    ec.cut("base", ec.cyl("base", [tx0 + 1.6, (ty0 + ty1) / 2, g.FLOOR + E], "-Z", 3.6, 0.8 + E, "carrier_detent_dimple"))
+        ec.cut(b, g.cut(b, x0, x1, y0, y1, zu - E, IN_Z0 + E, f"carrier_tab_slit{k+1}"))
+    ec.cut(b, g.cyl(b, [xb, ym, zu - E], 3.6, IN_Z0 - zu + 2 * E, "Z", "carrier_tab_hole", "cut"))
+    ec.cut(b, g.cut(b, CAR_X0 - E, tx0 - 0.6 + E, ym - 2.0, ym + 2.0, zu - E, zu + DETENT_H, "carrier_bump_groove"))
+    ec.join("base", ec.cyl("base", [xb, ym, g.FLOOR - E], "+Z", 3.0, DETENT_H + E, "carrier_detent_bump", "join"))
+    ec.join("base", g.chamfer("base_plinth", [ec.rim([xb, ym, g.FLOOR + DETENT_H], "+Z", 1.5)], 0.4, "carrier_detent_bump_ramp"))
 
     def socket():
         s = "PROXY_usb_a_socket"
-        return ec.box(s, IN_X0, IN_X0 + SOCKET_L, YC - UW / 2, YC + UW / 2, ZCN - UH / 2, ZCN + UH / 2, s + "_overmould", None)
+        c = ec.box(s, IN_X0, IN_X0 + SOCKET_L, YC - UW / 2, YC + UW / 2, ZCN - UH / 2, ZCN + UH / 2, s + "_overmould", None)
+        c.append(g.cut(s, IN_X0 - E, IN_X0 + 11.0, YC - 6.2, YC + 6.2, ZCN - 2.4, ZCN + 2.4, s + "_mouth"))      # where the dock's plug goes in
+        return c
     ec.PROX["PROXY_usb_a_socket"] = socket
     ec.COL["PROXY_usb_a_socket"] = "#4060c0"
 
@@ -80,7 +88,7 @@ def cartridge():
 def lead_park():
     """Two prongs on the POWER/AUX panel hold the internal lead's plug while an external supply is in the socket."""
     x = g.PX1 - V["pi_musb_x"]
-    for i, dx in enumerate((-8.0, 6.5)):
+    for i, dx in enumerate((-8.0, 6.0)):
         ec.join("io_rear", g.add("io_rear", x + dx, x + dx + 1.8, g.R_PANEL1 - E, g.R_PANEL1 + 8.0, 19.5, 26.5, f"lead_park_prong{i+1}"))
 
 

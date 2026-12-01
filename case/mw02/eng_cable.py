@@ -31,11 +31,13 @@ YF = -(V["hinge_r"] + 0.8)             # base_rail's front face, relative to the
 EAR, EAR_Y1 = 8.0, 0.2                 # cover ears: length each side, and how far back they reach
 T2 = V["ffc_t"] * V["ffc_n"]           # the two cables together
 ZCAB = AZ + V["ffc_exit_z"]            # cable pair's mid-height where it leaves base_rail and crosses the deck
-CLAMP_Y = (160.0, 165.5)               # where the name plate presses the pair onto a pedestal on the deck
+ZLAY = g.DECK_Z1 + 0.02                # underside of the cables where they lie on the deck
+CLAMP_Y = (150.0, 156.0)               # where the name plate's rib presses the pair onto the deck: the base-side strain relief
+RAMP_Y = (156.5, 164.5)                # between base_rail and the clamp the pair comes down from the guide's height to the deck
 DSI_X = g.PX1 - 3.05                   # the Pi's DSI connector (top entry), and the cable's width along Y there
 DSI_Y = (g.PY1 - V["pi_dsi_y"] - V["ffc_w"] / 2, g.PY1 - V["pi_dsi_y"] + V["ffc_w"] / 2)
-AUX_Y = (143.5, 159.5)                 # the auxiliary cable folds here and runs right, to its breakout
-AUX_BOARD = (126.5, 158.5, 141.0, 162.0, g.DECK_Z1 + 1.4)     # breakout board: x0, x1, y0, y1, underside
+AUX_Y = (133.0, 149.0)                 # the auxiliary cable folds here and runs right, to its breakout
+AUX_BOARD = (126.5, 158.5, 130.5, 151.5, g.DECK_Z1 + 0.05)    # breakout board: x0, x1, y0, y1, underside (it lies on deck_bank)
 WEDGE_SLOPE = math.tan(math.radians(5.0))
 
 
@@ -124,16 +126,23 @@ def proxies(zc):
     z0, z1 = ZCAB - T2 / 2, ZCAB + T2 / 2
     zm = ZCAB
 
+    t1 = V["ffc_t"]
+    f0, f1, f2 = ZLAY, ZLAY + t1, ZLAY + T2                              # on the deck: display cable below, auxiliary above
+
     def base_run():
         b = "PROXY_ffc_base"
         c = _sheet(b, cg.offset_polygon(line[2:], T2 / 2), b + "_guide")
-        c.append(g.add(b, CX0, CX1, AUX_Y[0] - 0.5, AY + YF + 0.5, z0, z1, b + "_run"))                 # both cables, through the clamp
-        c.append(g.add(b, CX0, CX1, AUX_Y[0], AUX_Y[1], z1 - 0.05, z1 + 0.3, b + "_aux_fold"))          # auxiliary: 45 deg fold, turns right
-        c.append(g.add(b, CX1 - 0.5, AUX_BOARD[0] - 0.2, AUX_Y[0], AUX_Y[1], zm, z1, b + "_aux_cross"))
-        c.append(g.add(b, CX0, CX1, DSI_Y[0], AUX_Y[0], z0, zm, b + "_dsi_run"))                        # DSI: on forward
-        c.append(g.add(b, CX0, CX1, DSI_Y[0], DSI_Y[1], zm - 0.05, z1, b + "_dsi_fold"))                # 45 deg fold, turns left
-        c.append(g.add(b, DSI_X - 0.15, CX0 + 0.5, DSI_Y[0], DSI_Y[1], z0, zm, b + "_dsi_cross"))
-        c.append(g.add(b, DSI_X - 0.15, DSI_X + 0.15, DSI_Y[0], DSI_Y[1], g.PZ1 + 5.6, z0 + 0.05, b + "_dsi_drop"))   # down into the Pi's connector
+        c.append(g.add(b, CX0, CX1, RAMP_Y[1] - 0.3, AY + YF + 0.5, z0, z1, b + "_exit"))               # out of base_rail's front face
+        ramp = [(RAMP_Y[1], z1), (RAMP_Y[0], f2), (RAMP_Y[0], f0), (RAMP_Y[1], z0)]                     # down to the deck (two gentle bends in reality)
+        c += g.yz_prism(b, [(round(p, 4), round(q, 4)) for p, q in ramp], CX0, CX1 - CX0, b + "_ramp", "join")
+        c.append(g.add(b, CX0, CX1, CLAMP_Y[0] - 0.5, RAMP_Y[0] + 0.5, f0, f2, b + "_clamped"))         # both cables flat, under the rib
+        c.append(g.add(b, CX0, CX1, DSI_Y[0], CLAMP_Y[0], f0, f1, b + "_dsi_run"))                      # display cable: on forward
+        c.append(g.add(b, CX0, CX1, DSI_Y[0], DSI_Y[1], f1 - 0.02, f2, b + "_dsi_fold"))                # 45 deg fold, turns left
+        c.append(g.add(b, DSI_X - 0.15, CX0 + 0.5, DSI_Y[0], DSI_Y[1], f0, f1, b + "_dsi_cross"))
+        c.append(g.add(b, DSI_X - 0.15, DSI_X + 0.15, DSI_Y[0], DSI_Y[1], g.PZ1 + 5.6, f0 + 0.05, b + "_dsi_drop"))   # down into the Pi's connector
+        c.append(g.add(b, CX0, CX1, AUX_Y[0], CLAMP_Y[0], f2 - 0.02, f2 + t1, b + "_aux_run"))          # auxiliary: over the display cable's fold
+        c.append(g.add(b, CX0, CX1, AUX_Y[0], AUX_Y[1], f2 + t1 - 0.02, f2 + 2 * t1, b + "_aux_fold"))  # 45 deg fold, turns right
+        c.append(g.add(b, CX1 - 0.5, AUX_BOARD[0] - 2.0, AUX_Y[0], AUX_Y[1], f2, f2 + t1, b + "_aux_cross"))   # its last 8 mm rise into the breakout's socket
         return c
     ec.PROX["PROXY_ffc_base"] = base_run
     ec.COL["PROXY_ffc_base"] = "#e8e8e8"
@@ -162,6 +171,37 @@ def proxies(zc):
     ec.PROX["PROXY_ffc_lid"] = lid_run
     ec.COL["PROXY_ffc_lid"] = "#e8e8e8"
     ec.LIDSET.append("PROXY_ffc_lid")
+
+
+def lengths():
+    """Cable lengths along the designed route, mm. `mark_*` is where the hinge-side end of the lid's wedge clamp falls,
+    measured along the cable from the edge of the stiffener at its base end; it sets the free length across the hinge."""
+    import eng_ctrl as ctrl
+    import eng_lcd as lcd
+    r = 5.0                                                     # static bend radius allowed for at each right-angle turn
+    h0 = math.radians(cg.PHI_B + 180.0)
+    l0 = (-V["ffc_exit_z"] - V["ffc_guide_r"] * (math.cos(h0) + 1.0)) / -math.sin(h0)
+    arc = (h0 - math.pi) * V["ffc_guide_r"]
+    cyc = math.cos(h0) * l0 + V["ffc_guide_r"] * math.sin(h0)   # where the guide's level run meets its bend, relative to the axis
+    guide = (cyc - YF) + arc + l0
+    ramp = math.hypot(RAMP_Y[1] - RAMP_Y[0], ZCAB - (ZLAY + T2 / 2))
+    hinge = guide + cg.CABLE                                    # base_rail's front face to the lid clamp
+    xm, zc = (CX0 + CX1) / 2, AZ + cg.RHO * cg.u(cg.PHI_L)[1]
+    clamp_y = AY + cg.RHO * cg.u(cg.PHI_L)[0]
+    # display cable, base end: up out of the Pi's socket, over, along the deck, up the ramp, to base_rail
+    dsi_base = (ZLAY - (g.PZ1 + 5.5) - r) + math.pi / 2 * r + (xm - DSI_X - r) + (RAMP_Y[0] - sum(DSI_Y) / 2) + ramp + (AY + YF - RAMP_Y[1])
+    zr = lcd.ZT + lcd.BAR_T + 0.6
+    dsi_lid = (clamp_y - 138.2) + (zr - zc) + (138.2 - lcd.DSI_Y) + (xm - lcd.DSI_X) + (zr - (lcd.ZP + 5.5))
+    aux_base = (AUX_BOARD[0] - xm) + (RAMP_Y[0] - sum(AUX_Y) / 2) + ramp + (AY + YF - RAMP_Y[1])
+    zra = zr + 1.2
+    aux_lid = (clamp_y - 138.2) + (zra - zc) + (138.2 - 108.0) + (ctrl.SX - 9.5 - xm)
+    ins = 5.0                                                   # contacts inside each socket
+    mouth = clamp_y - 139.0                                     # from the clamp point on to the seat's mouth in the display cavity: the visible reference
+    return dict(free_span=round(cg.CABLE, 2), guide=round(guide, 1),
+                display=dict(mark_at_seat_mouth=round(dsi_base + hinge + mouth, 0), base_side=round(dsi_base, 1), lid_side=round(dsi_lid, 1),
+                             route_total=round(dsi_base + hinge + dsi_lid + 2 * ins, 0), cable_to_buy=300),
+                auxiliary=dict(mark_at_seat_mouth=round(aux_base + hinge + mouth, 0), base_side=round(aux_base, 1), lid_side=round(aux_lid, 1),
+                               route_total=round(aux_base + hinge + aux_lid + 2 * ins, 0), cable_to_buy=250))
 
 
 def build():

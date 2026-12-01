@@ -158,6 +158,16 @@ def yz_prism(body, pts, x0, length, name, op):
               **(dict(operation="new", body_name=body) if op == "new" else dict(operation=op, targets=[body])))]
 
 
+def xy_prism(body, pts, z0, height, name, op):
+    """Extrude a closed polygon drawn on the XY plane (sketch x = X, sketch y = Y) along +Z from z0."""
+    sk = "sk_" + name
+    return [C("sketch.create", plane="XY", offset=z0, name=sk),
+            C("sketch.line", closed=True, points=[[round(a, 4), round(b, 4)] for a, b in pts]),
+            C("sketch.solve"), C("sketch.finish"),
+            C("solid.extrude", sketch=sk, distance=height, name=name,
+              **(dict(operation="new", body_name=body) if op == "new" else dict(operation=op, targets=[body])))]
+
+
 TEXT_N = {"name_text": 8, "name_slash": 3, "lid_text": 13, "lid_slash": 3}
 
 
@@ -288,7 +298,7 @@ def base():
     c += slats(P, 34, PY0 + 6, PY1 - 6, -E, FLOOR + E, 8, "floor_vent")      # starts clear of the left rail tray
     c += bcut(5.7, W - 5.7, BAR_Y0 - 0.3, D + E, -E, BAR_Z1 + 0.2, "rear_bar_seat")
     # front latch seat (the latch itself rides on the lid)
-    c += bcut(131.7, 164.3, -E, 1.7, 12.7, V["lip_h"] + E, "front_latch_seat")
+    c += bcut(131.7, 164.3, -E, 1.7, 8.5, V["lip_h"] + E, "front_latch_seat")      # 2.5 mm under the strap for a fingernail
     c += bcut(SX - 9, SX + 9, KY1 - E, RY0 + E, ZC - 1.2, ZC + E, "button_relief")   # third button closes over the divider
     return c
 
@@ -313,9 +323,11 @@ def deck_bank():
 def io_rear():
     b = "io_rear"
     c = [box(b, RW0 - 3.7, PX1 + 0.2, R_PANEL0, R_PANEL1, FLOOR + 0.2, DECK_Z0 - 0.2, "io_rear_blank")]
-    for nm, xc, hw, z1 in (("musb", PX1 - V["pi_musb_x"], 4.6, PZ1 + 3.6), ("hdmi", PX1 - V["pi_hdmi_x"], 8.2, PZ1 + 7.0),
-                           ("av", PX1 - V["pi_jack_x"], 3.8, PZ1 + 6.6)):
-        c.append(cut(b, xc - hw, xc + hw, R_PANEL0 - E, R_PANEL1 + E, PZ1 - 0.3, z1, "io_rear_" + nm))
+    # each opening passes the PLUG's overmould with 1 mm to spare, so a plug seats fully (finding M02); the socket sits inside it
+    for nm, xc, hw, zc, hh in (("musb", PX1 - V["pi_musb_x"], V["plug_musb_w"] / 2 + 1.0, PZ1 + 1.4, V["plug_musb_h"] / 2 + 1.0),
+                               ("hdmi", PX1 - V["pi_hdmi_x"], V["plug_hdmi_w"] / 2 + 1.0, PZ1 + 3.25, V["plug_hdmi_h"] / 2 + 1.0),
+                               ("av", PX1 - V["pi_jack_x"], V["plug_jack_d"] / 2 + 1.0, PZ1 + 3.0, V["plug_jack_d"] / 2 + 1.0)):
+        c.append(cut(b, xc - hw, xc + hw, R_PANEL0 - E, R_PANEL1 + E, zc - hh, zc + hh, "io_rear_" + nm))
     return c
 
 

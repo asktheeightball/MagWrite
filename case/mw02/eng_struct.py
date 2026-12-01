@@ -16,7 +16,8 @@ KEEL_Z0 = -FH + 0.4
 KEEL = (XS - V["keel_w"] / 2, XS + V["keel_w"] / 2, 8.0, 172.0)
 ZN1 = g.ZC - 2.0                       # name plate top
 ROOF = ZN1 - 2.0                       # underside of the name plate's roof
-BOSS_TOP = g.DECK_Z1 + 3.0             # deck bosses the name plate screws into
+BOSS_TOP = g.DECK_Z1 + 3.0             # deck_bank's bosses the name plate screws into
+UNDER = 6.0                            # deck_pi's bosses hang under it instead, so that deck prints flat on its top face
 PLATE = ((109.0, 122.0, "deck_pi"), (96.5, 156.0, "deck_pi"), (187.0, 122.0, "deck_bank"), (199.0, 156.0, "deck_bank"))
 HOOD = (94.0, 202.0, 120.0, 164.4)     # cavity under the name plate: x0, x1, y0, y1
 DECK_OPENING = (92.6, 100.8, 124.5, 147.0)   # over the Pi's DSI connector: the cable and the control wires come up here
@@ -90,23 +91,30 @@ def hood():
     ox0, ox1, oy0, oy1 = DECK_OPENING
     ec.cut("deck_pi", g.cut("deck_pi", ox0, ox1, oy0, oy1, g.DECK_Z0 - E, z0 + E, "deck_cable_opening"))
     for i, (x, y, deck) in enumerate(PLATE):
-        ec.join(deck, g.add(deck, x - 4.0, x + 4.0, y - 4.0, y + 4.0, z0 - E, BOSS_TOP, f"plate_boss{i+1}"))
-        ec.join("name_plate", g.add("name_plate", x - 4.0, x + 4.0, y - 4.0, y + 4.0, BOSS_TOP + 0.2, ROOF + E, f"plate_roof_boss{i+1}"))
-        ec.joint_p(f"plate{i+1}", [x, y, ZN1], "-Z", ["name_plate"], deck, ZN1 - BOSS_TOP, 10.0, step="cables",
-                   note="name plate to a deck boss, from above; the last part on before the lid is closed")
-    # strain relief: pedestal on the deck, rib under the name plate's roof, the cable pair between them
+        if deck == "deck_pi":          # boss under the deck; the name plate's own boss comes all the way down to the deck
+            ec.join(deck, g.add(deck, x - 4.0, x + 4.0, y - 4.0, y + 4.0, g.DECK_Z0 - UNDER, g.DECK_Z0 + E, f"plate_boss{i+1}"))
+            ec.join("name_plate", g.add("name_plate", x - 4.0, x + 4.0, y - 4.0, y + 4.0, z0 + 0.1, ROOF + E, f"plate_roof_boss{i+1}"))
+            ec.joint_p(f"plate{i+1}", [x, y, ZN1], "-Z", ["name_plate"], deck, ZN1 - z0, 16.0, step="cables",
+                       note="name plate to deck_pi, from above; the last part on before the lid is closed")
+        else:
+            ec.pre("name_plate", g.cut("name_plate", x - 4.2, x + 4.2, y - 4.2, y + 4.2, z0 - E, BOSS_TOP + 0.2, f"plate_boss_pocket{i+1}"))
+            ec.join(deck, g.add(deck, x - 4.0, x + 4.0, y - 4.0, y + 4.0, z0 - E, BOSS_TOP, f"plate_boss{i+1}"))
+            ec.join("name_plate", g.add("name_plate", x - 4.0, x + 4.0, y - 4.0, y + 4.0, BOSS_TOP + 0.2, ROOF + E, f"plate_roof_boss{i+1}"))
+            ec.joint_p(f"plate{i+1}", [x, y, ZN1], "-Z", ["name_plate"], deck, ZN1 - BOSS_TOP, 10.0, step="cables",
+                       note="name plate to a boss on deck_bank, from above; the last part on before the lid is closed")
+    # strain relief: a rib under the name plate's roof presses the cable pair onto the deck's flat top
     ca, cb = cab.CLAMP_Y
-    ec.join("deck_pi", g.add("deck_pi", cab.SLX0, cab.SLX1, ca, cb, z0 - E, cab.ZCAB - cab.T2 / 2 - 0.02, "ffc_pedestal"))
-    ec.join("name_plate", g.add("name_plate", cab.SLX0, cab.SLX1, ca, cb, cab.ZCAB + cab.T2 / 2 + 0.02, ROOF + E, "ffc_clamp_rib"))
-    # seat for the auxiliary cable's breakout board on deck_bank: two ledges, a fence round it, the roof above keeps it down
+    ec.join("name_plate", g.add("name_plate", cab.SLX0, cab.SLX1, ca, cb, cab.ZLAY + cab.T2 + 0.02, ROOF + E, "ffc_clamp_rib"))
+    # seat for the auxiliary cable's breakout board, flat on deck_bank: a fence round it, and a rib from the roof keeps it down
     bx0, bx1, by0, by1, zb = cab.AUX_BOARD
     zf = zb + 1.6
-    feats = [(bx0, bx1, by0, by0 + 2.0, zb, "ledge1"), (bx0, bx1, by1 - 2.0, by1, zb, "ledge2"),
-             (bx0, bx1, by0 - 1.6, by0 - 0.2, zf, "fence1"), (bx0, bx1, by1 + 0.2, by1 + 1.6, zf, "fence2"),
-             (bx1 + 0.2, bx1 + 1.7, by0 - 1.6, by1 + 1.6, zf, "stop1"),
-             (bx0 - 1.7, bx0 - 0.2, by0 - 1.6, by0 + 1.6, zf, "stop2"), (bx0 - 1.7, bx0 - 0.2, by1 - 1.6, by1 + 1.6, zf, "stop3")]
-    for a, b, c, d, top, nm in feats:
-        ec.join("deck_bank", g.add("deck_bank", a, b, c, d, z0 - E, top, "aux_seat_" + nm))
+    feats = [(bx0, bx1, by0 - 1.6, by0 - 0.2, "fence1"), (bx0, bx1, by1 + 0.2, by1 + 1.6, "fence2"),
+             (bx1 + 0.2, bx1 + 1.7, by0 - 1.6, by1 + 1.6, "stop1"),
+             (bx0 - 1.7, bx0 - 0.2, by0 - 1.6, by0 + 1.6, "stop2"), (bx0 - 1.7, bx0 - 0.2, by1 - 1.6, by1 + 1.6, "stop3")]
+    for a, b, c, d, nm in feats:
+        ec.join("deck_bank", g.add("deck_bank", a, b, c, d, z0 - E, zf, "aux_seat_" + nm))
+    ym = (by0 + by1) / 2
+    ec.join("name_plate", g.add("name_plate", bx0 + 0.5, bx0 + 5.5, ym - 5.0, ym + 5.0, zb + 4.1 + 0.2, ROOF + E, "aux_board_holddown"))
 
 
 def lid_seam():
@@ -132,13 +140,14 @@ def clasp():
     lh = V["lip_h"] + 0.5
 
     def make():
-        c = ec.box("front_latch", x0, x1, 0.0, 1.5, 13.0, 30.0, "front_latch_blank", None)
+        c = ec.box("front_latch", x0, x1, 0.0, 1.5, 11.0, 30.0, "front_latch_blank", None)
         c.append(g.cut("front_latch", x0 + 7.6, x1 - 7.6, -E, 1.5 + E, 13.3, 15.1, "front_latch_window"))
         return c
     ec.NEW["front_latch"] = make
     ec.COL["front_latch"] = g.CHAR
     ec.LIDSET.append("front_latch")
     ec.join("base", ec.box("base", x0 + 8.0, x1 - 8.0, 1.0, 1.7 + E, 13.6, 14.8, "clasp_rib", "join"))
+    ec.join("base", g.chamfer("base", [[(x0 + x1) / 2, 1.0, 14.8]], 0.5, "clasp_rib_ramp"))
     for i, x in enumerate((x0 + 6.0, x1 - 6.0)):      # through-bolts: button head outside, nut inside the skirt
         p = [x, 0.0, 27.5]
         for t in ("front_latch", "lid_display"):

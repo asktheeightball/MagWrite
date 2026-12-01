@@ -52,8 +52,10 @@ def door():
             c.append(g.cyl(b, [XP, a, ZP], 2 * KR, e - a, "Y", f"door_knuckle{i+1}", "join"))
         for i, (a, e) in enumerate(LID_K):                      # the leaf steps back where the lid's knuckles stand
             c.append(g.cut(b, X1 - 2.4, X1 + E, a - 0.3, e + 0.3, ZF - E, ZK + E, f"door_knuckle_gap{i+1}"))
+        c.append(g.cut(b, X1 - E, XP + KR + E, Y0 - E, Y1 + E, ZF - 1.0, ZF, "door_knuckle_flat"))      # nothing below the outer face: it is the print bed
         c.append(g.cyl(b, [XP, Y0 - E, ZP], BORE, Y1 - Y0 + 2 * E, "Y", "door_pin_bore", "cut"))
-        c.append(g.cut(b, X0 - E, X0 + 1.8, 66.0, 84.0, ZF - E, ZR + E, "door_latch_step"))             # the latch nose sits here
+        c.append(g.cut(b, X0 - E, X0 + 1.8, 66.0, 84.0, ZF - E, ZR, "door_latch_step"))                 # the latch nose sits here, on the band's front face
+        c.append(g.chamfer(b, [[X0, 75.0, ZK]], 1.6, "door_latch_leadin"))                                # shutting the door pushes the nose back
         return c
 
     def window():

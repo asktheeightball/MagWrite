@@ -25,6 +25,7 @@ def _retention(b, c):
     for i, x in enumerate((TAB_X[0] - 0.6, TAB_X[1])):                    # free the tab on both sides
         c.append(g.cut(b, x, x + 0.6, OY0 - E, OY0 + 1.4 + E, Z0 - E, Z0 + 16.0, f"{b}_tab_slot{i+1}"))
     c.append(g.add(b, TAB_X[0] + 2.0, TAB_X[1] - 2.0, BY0 - 0.5, OY0 + E, Z0 + 1.5, Z0 + 4.0, f"{b}_tab_bump"))
+    c.append(g.chamfer(b, [[(TAB_X[0] + TAB_X[1]) / 2, BY0 - 0.5, Z0 + 4.0]], 0.6, f"{b}_tab_bump_ramp"))
     return c
 
 
@@ -75,6 +76,11 @@ def echo():
         return _retention(b, c)
     ec.NEW[b] = make
     ec.COL[b] = g.CHAR
+    ec.DROP.add("PROXY_echo_mini")
+    ec.PROX["PROXY_echo_mini"] = lambda: ec.box("PROXY_echo_mini", px0 + cl, px0 + cl + V["echo_l"], CY - V["echo_w"] / 2, CY + V["echo_w"] / 2,
+                                                Z0 + 0.3, Z0 + 0.3 + V["echo_t"], "echo_blank", None)
+    ec.COL["PROXY_echo_mini"] = "#15151a"
+    ec.LIDSET.append("PROXY_echo_mini")
     return (px0 + cl, CY)
 
 

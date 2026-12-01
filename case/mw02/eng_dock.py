@@ -35,7 +35,7 @@ def latch(nm):
     def make_top():
         c = ec.cyl(top, [sx, SY, ZK + 0.3], "+Z", 12.0, HUB_TOP - ZK - 0.3, top + "_hub", None)
         x0, x1 = sorted((sx, sx + s * ARM_L))
-        c.append(g.add(top, x0, x1, SY - 1.7, SY + 1.7, Z_ARM, Z_ARM + 3.0, top + "_arm"))
+        c.append(g.add(top, x0, x1, SY - 1.7, SY + 1.7, Z_ARM, HUB_TOP, top + "_arm"))        # up to the hub's top: prints flat, top down
         c.append(g.cyl(top, [sx, SY, SHAFT_Z0], 7.0, ZK + 0.3 - SHAFT_Z0 + E, "Z", top + "_shaft", "join"))
         c.append(g.cyl(top, [sx, SY, SHAFT_Z0 - E], V["m3_clear"], HUB_TOP - SHAFT_Z0 + 2 * E, "Z", top + "_bolt_hole", "cut"))
         return c
@@ -54,7 +54,7 @@ def latch(nm):
     ec.cut("base", ec.cyl("base", [sx, SY, -E], "+Z", 7.4, ZK + 0.3 + E, f"kb_latch_bore_{nm}"))
     ec.cut("base", ec.cyl("base", [sx, SY, ZK], "+Z", 12.8, g.ZC - ZK + E, f"kb_latch_well_{nm}"))
     x0, x1 = sorted((sx - s * 1.7, sx + s * 2.2))
-    ec.cut("base", ec.box("base", x0, x1, SY, SY + 7.5, ZK, ZK + 4.4, f"kb_latch_swing_{nm}"))
+    ec.cut("base", ec.box("base", x0, x1, SY, SY + 7.5, ZK, HUB_TOP + 0.4, f"kb_latch_swing_{nm}"))
     # axial bolt: M3 x 35 from the top through the shaft, hex nut in a pocket under the blocker hub (in the foot gap)
     scr = ec.screw(f"kblatch_{nm}", [sx, SY, HUB_TOP], "-Z", "M3", 35.0, "btn")
     nut = f"HW_nut_kblatch_{nm}"

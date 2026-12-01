@@ -13,6 +13,7 @@ TR_REAR, TR_SIDE = 61.0, 57.0                    # shutter travel: +X for POWER/
 Z0, Z1 = g.TRK_Z0 + 0.2, 27.8
 SIDE_Z1 = 30.8
 EAR = 8.0
+EAR_Z0 = g.STRIPE_Z + 0.4                        # the ears and their seats stay in the base's ivory layer
 PLUG_SET = []                                    # bodies shown only in the "cables connected" states
 
 
@@ -20,17 +21,17 @@ def tracks():
     # ---- POWER / AUX (rear face). Ears run past the shutter's travel and screw into solid wall.
     xl, xr = g.RW0 - 1.8, g.RW1 + 63.8
     for nm, a, e in (("l", xl - EAR, xl), ("r", xr, xr + EAR)):
-        ec.join("track_rear", g.add("track_rear", a - (0 if nm == "l" else E), e + (E if nm == "l" else 0), g.R_GROOVE1, D, Z0, Z1, f"track_rear_ear_{nm}"))
-        ec.cut("base", ec.box("base", a - 0.2, e + 0.2, g.R_GROOVE1, D + E, g.TRK_Z0, 28.0, f"track_rear_ear_seat_{nm}"))
-        for k, z in enumerate((9.5, 17.0)):
+        ec.join("track_rear", g.add("track_rear", a - (0 if nm == "l" else E), e + (E if nm == "l" else 0), g.R_GROOVE1, D, EAR_Z0, Z1, f"track_rear_ear_{nm}"))
+        ec.cut("base", ec.box("base", a - 0.2, e + 0.2, g.R_GROOVE1, D + E, EAR_Z0 - 0.2, 28.0, f"track_rear_ear_seat_{nm}"))
+        for k, z in enumerate((12.0, 19.0)):          # countersinks clear of the ear's lower edge
             ec.joint_p(f"trk_r{nm}{k+1}", [(a + e) / 2, D, z], "-Y", ["track_rear"], "base", V["track_lip"], 6.0,
                        step="io", note="POWER/AUX track plate to the rear wall")
     # ---- DATA / NETWORK (left face)
     yf, yr = g.SW0 - 59.3, g.SW1 + 1.8
     for nm, a, e in (("f", yf - EAR, yf), ("r", yr, yr + EAR)):
-        ec.join("track_side", g.add("track_side", 0, g.S_LIP, a - (0 if nm == "f" else E), e + (E if nm == "f" else 0), Z0, SIDE_Z1, f"track_side_ear_{nm}"))
-        ec.cut("base", ec.box("base", -E, g.S_LIP, a - 0.2, e + 0.2, g.TRK_Z0, 31.0, f"track_side_ear_seat_{nm}"))
-        for k, z in enumerate((9.5, 17.0)):
+        ec.join("track_side", g.add("track_side", 0, g.S_LIP, a - (0 if nm == "f" else E), e + (E if nm == "f" else 0), EAR_Z0, SIDE_Z1, f"track_side_ear_{nm}"))
+        ec.cut("base", ec.box("base", -E, g.S_LIP, a - 0.2, e + 0.2, EAR_Z0 - 0.2, 31.0, f"track_side_ear_seat_{nm}"))
+        for k, z in enumerate((12.0, 19.0)):          # countersinks clear of the ear's lower edge
             ec.joint_p(f"trk_s{nm}{k+1}", [0.0, (a + e) / 2, z], "+X", ["track_side"], "base", V["track_lip"], 6.0,
                        step="io", note="DATA/NETWORK track plate to the left wall")
 
@@ -44,6 +45,8 @@ def detents():
     ec.cut("shutter_rear", g.cut("shutter_rear", xs0 - 0.6, xs0, y0 - E, y1 + E, zt - 0.6, 27.7 + E, "shutter_rear_strip_end"))
     ec.cut("shutter_rear", g.cut("shutter_rear", xs0, xs1 - 1.0, y0 - E, y0 + 0.8, zt, 27.7 + E, "shutter_rear_strip_thin"))
     ec.join("shutter_rear", g.add("shutter_rear", xs0 + 0.5, xs0 + 2.5, y1 - E, y1 + 0.7, zt + 0.7, zt + 2.7, "shutter_rear_bump"))
+    for k, x in enumerate((xs0 + 0.5, xs0 + 2.5)):
+        ec.join("shutter_rear", g.chamfer("shutter_rear", [[x, y1 + 0.7, zt + 1.7]], 0.5, f"shutter_rear_bump_ramp{k+1}"))
     for k, dx in enumerate((0.0, TR_REAR)):
         ec.cut("track_rear", ec.cyl("track_rear", [xs0 + 1.5 + dx, g.R_GROOVE1 - E, zt + 1.7], "+Y", 3.4, 0.8 + E, f"track_rear_dimple{k+1}"))
     # side shutter: strip along its bottom edge, behind the track's bottom frame (the window starts at Z 8.5)
@@ -53,6 +56,8 @@ def detents():
     ec.cut("shutter_side", g.cut("shutter_side", x0 - E, x1 + E, ys0, ys0 + 0.6, 4.3 - E, zb + 0.6, "shutter_side_strip_end"))
     ec.cut("shutter_side", g.cut("shutter_side", x1 - 0.8, x1 + E, ys1 + 1.0, ys0, 4.3 - E, zb, "shutter_side_strip_thin"))
     ec.join("shutter_side", g.add("shutter_side", x0 - 0.7, x0 + E, ys0 - 2.5, ys0 - 0.5, zb - 2.7, zb - 0.7, "shutter_side_bump"))
+    for k, y in enumerate((ys0 - 2.5, ys0 - 0.5)):
+        ec.join("shutter_side", g.chamfer("shutter_side", [[x0 - 0.7, y, zb - 1.7]], 0.5, f"shutter_side_bump_ramp{k+1}"))
     for k, dy in enumerate((0.0, -TR_SIDE)):
         ec.cut("track_side", ec.cyl("track_side", [g.S_LIP + E, ys0 - 1.5 + dy, zb - 1.7], "-X", 3.4, 0.8 + E, f"track_side_dimple{k+1}"))
 
@@ -68,7 +73,7 @@ def sd_hatch_screw():
     sdy = g.PY1 - V["pi_sd_y"]
     x, y = g.PX1 + 2.5, sdy + 14.5
     ec.join("sd_hatch", g.add("sd_hatch", x - 4.0, x + 4.0, sdy + 10.2 - E, y + 4.0, -2.0, 0.0, "sd_hatch_ear"))
-    ec.join("base", ec.box("base", x - 5.0, x + 5.0, y - 5.0, y + 5.0, g.FLOOR - E, g.FLOOR + 4.5, "sd_hatch_boss", "join"))
+    ec.join("base", ec.box("base", x - 5.0, x + 5.0, y - 4.0, y + 5.0, g.FLOOR - 0.5, g.FLOOR + 4.5, "sd_hatch_boss", "join"))      # clear of the hatch opening
     # undone at every card change, so it runs in a steel nut, not in plastic: the nut slides into the boss from behind
     ec.joint_n("sdhatch", [x, y, -2.0], "+Z", ["sd_hatch"], "base", 6.0, 10.0, slot_dir="+Y", slot_len=3.0, step="service",
                note="microSD hatch; the one screw to undo to change the card")
@@ -95,6 +100,8 @@ def plugs():
     uw, uh, ul = V["plug_usb_w"], V["plug_usb_h"], V["plug_usb_l"]
     for k, yr in enumerate((V["pi_usb1_y"], V["pi_usb2_y"])):
         for j, zc in enumerate((pz1 + 4.6, pz1 + 12.4)):            # lower and upper socket of each stack
+            if (k, j) == (0, 1):
+                continue                                            # that socket holds the keyboard's receiver (PROXY_nano_receiver)
             _plug(f"usb{k+1}{'ab'[j]}", (face - ul, py1 - yr - uw / 2, zc - uh / 2), (face - 1.0, py1 - yr + uw / 2, zc + uh / 2))
     ew, eh, el = V["plug_rj45_w"], V["plug_rj45_h"], V["plug_rj45_l"]
     y = py1 - V["pi_eth_y"]
