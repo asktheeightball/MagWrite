@@ -1,5 +1,5 @@
 {
- "geometry_rev": "5b56da4464",
+ "geometry_rev": "103129711e",
  "pieces": {
   "cpT1_base": {
    "size": [
@@ -29,7 +29,7 @@
    "fits": true,
    "needs_excluded_corner": false,
    "up": "+Z",
-   "triangles": 16212
+   "triangles": 15942
   },
   "cpT1_lid": {
    "size": [
@@ -44,7 +44,7 @@
    "fits": true,
    "needs_excluded_corner": false,
    "up": "-Z",
-   "triangles": 23698
+   "triangles": 24068
   },
   "cpT1_spine": {
    "size": [
@@ -121,35 +121,20 @@
    "up": "+Z",
    "triangles": 13264
   },
-  "cpT1_wedge_real": {
-   "size": [
-    21.0,
-    8.0,
-    6.12
-   ],
-   "footprint_with_brim": [
-    31.0,
-    18.0
-   ],
-   "fits": true,
-   "needs_excluded_corner": false,
-   "up": "-Z",
-   "triangles": 94
-  },
   "cpT2_thread_block": {
    "size": [
-    70.0,
+    100.0,
     24.0,
     12.0
    ],
    "footprint_with_brim": [
-    80.0,
+    110.0,
     34.0
    ],
    "fits": true,
    "needs_excluded_corner": false,
    "up": "+Z",
-   "triangles": 29548
+   "triangles": 25570
   },
   "cpT2_nut_block": {
    "size": [

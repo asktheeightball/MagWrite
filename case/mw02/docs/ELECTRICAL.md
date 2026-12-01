@@ -17,7 +17,7 @@ Sources for the figures quoted here are in `research/HARDWARE_LOOKUP.md` (sectio
   |        |                                     |                  |
   |        |                         15-way FFC "AUX"               |
   +--------|-------------------------------------|------------------+
-           |   both cables: wedge clamp in the lid heel             |
+           |   both cables: taped down inside the lid heel         |
            |   free span 27.75 mm across the hinge axis             |
            |   covered guide in base_rail                           |
   +--------|-------------------------------------|------------------+

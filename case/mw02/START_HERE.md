@@ -10,11 +10,11 @@ needs the measurements and the three test pieces below. PHYSICAL PROTOTYPE VALID
 |---|---|
 | Work package | WP-MW02-002, simplification and practical prototype readiness |
 | Branch | `mw02-wp002-simplification` |
-| Geometry revision | `5b56da4464` (the hash of `scripts/full.json`) |
+| Geometry revision | `103129711e` (the hash of `scripts/full.json`) |
 | Earlier revision, recoverable | git tag `mw02-wp001-baseline` (geometry `05d2636b0e`, PR 2) |
 | Design | Option 3, unchanged outside: 296 x 185 x 74 mm shut |
 | Printer and material | Bambu Lab X1C, PETG |
-| Bought mechanical hardware | 66 M3 screws, 13 M3 hex nuts, 2 M5 x 25 screws with nyloc nuts. Nothing else |
+| Bought mechanical hardware | 66 M3 screws, 13 M3 hex nuts, 18 M3 heat-set inserts (11 standard, 7 short), 2 M5 x 25 screws with nyloc nuts. Nothing else |
 
 ## What to do next, in order
 
@@ -23,8 +23,8 @@ needs the measurements and the three test pieces below. PHYSICAL PROTOTYPE VALID
    for it yet. Tell Claude the numbers, or put them in `registry.py` / `reg_eng.py`.
 2. **Bench-try the power bank** as soon as you have one: Pi and display on the desk, an hour at the writing screen.
    A bank that switches itself off at low current is no use, and no maker publishes that figure.
-3. **Print the three test pieces** (`manufacturing/coupons/`, 176 g, about 9 h) and run `docs/TESTS.md`
-   T1 to T3: the hinge and display cable, screws in plastic, the stabilizer slide. Seven of the fifteen pieces are
+3. **Print the three test pieces** (`manufacturing/coupons/`, 180 g, about 9 h) and run `docs/TESTS.md`
+   T1 to T3: the hinge and display cable, screws in plastic, the stabilizer slide. Six of the fourteen pieces are
    production parts you keep.
 4. **Print the small fit parts** listed in `docs/TESTS.md` (I/O panels, inserts, tray, a keyboard button, the door)
    and try them against the real hardware.
@@ -67,7 +67,7 @@ not in git: rebuild from `scripts/full.json`), `manufacturing/step/` (the assemb
 
 | | |
 |---|---|
-| Print files | 51; 1.12 kg of filament with supports; 42 h if each is printed alone |
+| Print files | 47; 1.12 kg of filament with supports; 41 h if each is printed alone |
 | Largest parts | `lid_display` 194 x 165 x 53 mm, `base_l` and `base_r` 148 x 183 x 56 mm; all fit the 256 mm plate; `rear_bar` lies diagonally |
 | As carried: R4, keyboard, 150 g bank | 2.22 kg |
 | Lid with the R4 | 941 g; it pulls shut with 0.83 N.m when shut and rests on its stop with 0.39 N.m at 115 degrees |
@@ -82,7 +82,7 @@ not in git: rebuild from `scripts/full.json`), `manufacturing/step/` (the assemb
 - Whether the printed pawls hold the lid as computed (T1).
 - Whether the display cable is happy over many openings (T1, then the machine).
 - The keyboard's border height, strap loop and socket positions; the R4's control positions; the bank (measurements).
-- How well screws hold in your filament at the drawn pilot size (T2).
+- How well screws hold in your filament at the drawn pilot size, and which insert hole size suits it (T2).
 - Anything about heat or power: nothing has been powered.
 
 ## Rebuild after a change

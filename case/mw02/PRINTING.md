@@ -65,6 +65,7 @@ Orientation, colour, size on the plate, sliced weight and time for every part: `
 | Rail guide detent finger | `rail_guide_l`, `rail_guide_r` | 2.0 mm thick, free at one end | free to flex; the 0.9 mm slot beside it is open |
 | Door window | `audio_door` | 2.0 mm at 100 % infill | even, no gaps between lines |
 | Lying M3 pilot holes | lid parts, barrels, spine, base walls | 2.7 mm drawn, print smaller | ease with a 2.5 mm drill if a screw binds (`docs/TESTS.md`, T2) |
+| Heat-set insert holes (18) | lid parts, `base_rail`, both decks, base walls | 4.0 mm drawn; the four in the base walls print lying and may come out oval | an insert starts square by hand before the iron goes on; ream with a 4 mm drill if not |
 
 ## Files
 

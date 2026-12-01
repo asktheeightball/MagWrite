@@ -95,8 +95,8 @@ def base_side():
     ec.NEW["ffc_cover"] = make
     ec.COL["ffc_cover"] = g.CHAR
     for i, x in enumerate((SLX0 - EAR / 2, SLX1 + EAR / 2)):
-        ec.joint_p(f"ffccover{i+1}", [x, AY + (YF + EAR_Y1) / 2, AZ + ZT], "-Z", ["ffc_cover"], "base_rail", ZT - z0, 10.0, step="cables",
-                   note="cable guide cover to base_rail; fitted before the lid goes on its hinge", extra=1.2)
+        ec.joint_i(f"ffccover{i+1}", [x, AY + (YF + EAR_Y1) / 2, AZ + ZT], "-Z", ["ffc_cover"], "base_rail", ZT - z0, 10.0, step="cables",
+                   note="cable guide cover to base_rail; fitted before the lid goes on its hinge", kind="short")
 
 
 def lid_side():
@@ -121,9 +121,10 @@ def lid_side():
     def clamp():
         pts = [(wy0, zf + (wy0 - ya) * WEDGE_SLOPE + 0.02), (wy1, zf + (wy1 - ya) * WEDGE_SLOPE + 0.02), (wy1, wt), (wy0, wt)]
         return g.yz_prism("ffc_clamp", [(round(a, 4), round(b, 4)) for a, b in pts], x0 + 0.2, x1 - x0 - 0.4, "ffc_clamp_blank", "new")
-    ec.NEW["ffc_clamp"] = clamp
-    ec.COL["ffc_clamp"] = g.CHAR
-    ec.LIDSET.append("ffc_clamp")
+    # The printed wedge is not built any more (owner, 2026-12-01: fewer parts). The seat stays as the cable's way from the
+    # chamber into the display cavity; the cable is held just inside the cavity by a strip of tape on the lid's inner back
+    # wall. To bring the wedge back, register clamp in ec.NEW, ec.COL and ec.LIDSET again.
+    del clamp
     return zc
 
 

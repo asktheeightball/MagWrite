@@ -125,8 +125,8 @@ def detents():
         ec.cut("base_rail", ec.box("base_rail", x0, x1, AY - PAWL_HW - 0.2, AY + PAWL_HW + 0.2, AZ + zb, AZ + ZT + E, f"pawl_pocket_{nm}"))
         ec.cut("base_rail", ec.box("base_rail", min(fin0, fin1) - 0.15, max(fin0, fin1), AY - PAWL_HW - 0.2, AY + PAWL_HW + 0.2,
                                    AZ + zb - 1.0, AZ + zb + E, f"pawl_relief_{nm}"))
-        ec.joint_p(f"pawl_{nm}", [(root0 + root1) / 2, AY, AZ + ZT], "-Z", [pawl], "base_rail", PAWL_T, 10.0, step="base",
-                   note="detent pawl root to base_rail; the pawl is a wear part", extra=1.2)
+        ec.joint_i(f"pawl_{nm}", [(root0 + root1) / 2, AY, AZ + ZT], "-Z", [pawl], "base_rail", PAWL_T, 10.0, step="base",
+                   note="detent pawl root to base_rail; the pawl is a wear part")
 
 
 def pawl_numbers(mu=None, e=None):

@@ -173,6 +173,36 @@ def joint_p(fid, p, axis, through, into, grip, length, head="csk", lid=False, st
                      axis=axis, through=list(through), into=into, engage=round(eng, 2), step=step, note=note))
 
 
+INSERTS = {"std": dict(length=5.7, name="M3 heat-set insert, 5.7 long, 4.6 outside (CNC Kitchen / Ruthex standard)"),
+           "short": dict(length=3.0, name="M3 heat-set insert, 3.0 long, 4.6 outside (CNC Kitchen short)")}
+INS_HOLE = 4.0          # printed hole for both (the makers' figure); 1.6 mm of wall round it at least
+
+
+def joint_i(fid, p, axis, through, into, grip, length, head="csk", lid=False, step="", note="", kind="std", extra=None):
+    """Type I joint: M3 machine screw into a brass heat-set insert melted into `into`, flush with the face at `grip`.
+    For joints that are opened in service (owner, 2026-12-01: inserts are allowed where they earn their place)."""
+    for t in through:
+        cut(t, cyl(t, at(p, axis, -E), axis, V["m3_clear"], grip + E + 0.3, f"f{fid}_clr_{t}"))
+    if head == "csk" and through:
+        cut(through[0], countersink(through[0], p, axis, "M3", f"f{fid}_csk"))
+    il = INSERTS[kind]["length"]
+    assert length - grip >= 2.4, (fid, "screw reaches too little of its insert", length - grip)
+    q = at(p, axis, grip)
+    cut(into, cyl(into, q, axis, INS_HOLE, il + 0.8, f"f{fid}_insert_hole"))
+    tail = length - grip + 0.8
+    if tail > il + 0.8:
+        cut(into, cyl(into, q, axis, 3.3, tail, f"f{fid}_tail"))
+    b = "HW_ins_" + fid
+    PROX[b] = lambda: (cyl(b, at(q, axis, 0.05), axis, INS_HOLE, il, b + "_blank", None)
+                       + [g.cyl(b, *_cylargs(at(q, axis, -2 * E), axis, 3.0, il + 4 * E), b + "_bore", "cut")])
+    COL[b] = "#b08d3c"
+    if lid:
+        LIDSET.append(b)
+    screw(fid, p, axis, "M3", length, head, lid)
+    FAST.append(dict(id=fid, type="I", size="M3", length=length, head=head, insert=INSERTS[kind]["name"], pos=[round(x, 2) for x in p],
+                     axis=axis, through=list(through), into=into, engage=round(min(il, length - grip), 2), step=step, note=note))
+
+
 def joint_n(fid, p, axis, through, nut_in, grip, length, slot_dir=None, slot_len=0.0, along=None, lid=False, step="", note=""):
     """Type N joint: countersunk M3 from p, DIN 934 hex nut held in `nut_in` at `grip`.
 

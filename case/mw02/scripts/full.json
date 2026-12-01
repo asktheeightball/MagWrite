@@ -2933,15 +2933,33 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
-   "height": 5.0,
+   "diameter": 4.0,
+   "height": 3.8,
    "base": [
     31.2,
-    176.0,
+    177.2,
     15.5
    ],
    "axis": "Y",
-   "name": "ftrk_rl1_pilot_u",
+   "name": "ftrk_rl1_insert_hole_u",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.3,
+   "height": 4.8,
+   "base": [
+    31.2,
+    176.2,
+    15.5
+   ],
+   "axis": "Y",
+   "name": "ftrk_rl1_tail_u",
    "operation": "cut",
    "targets": [
     "base"
@@ -2969,15 +2987,33 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
-   "height": 5.0,
+   "diameter": 4.0,
+   "height": 3.8,
    "base": [
     164.8,
-    176.0,
+    177.2,
     15.5
    ],
    "axis": "Y",
-   "name": "ftrk_rr1_pilot_u",
+   "name": "ftrk_rr1_insert_hole_u",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.3,
+   "height": 4.8,
+   "base": [
+    164.8,
+    176.2,
+    15.5
+   ],
+   "axis": "Y",
+   "name": "ftrk_rr1_tail_u",
    "operation": "cut",
    "targets": [
     "base"
@@ -3005,15 +3041,33 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
-   "height": 5.0,
+   "diameter": 4.0,
+   "height": 3.8,
    "base": [
     2.0,
     43.7,
     15.5
    ],
    "axis": "X",
-   "name": "ftrk_sf1_pilot_u",
+   "name": "ftrk_sf1_insert_hole_u",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.3,
+   "height": 4.8,
+   "base": [
+    2.0,
+    43.7,
+    15.5
+   ],
+   "axis": "X",
+   "name": "ftrk_sf1_tail_u",
    "operation": "cut",
    "targets": [
     "base"
@@ -3041,15 +3095,33 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
-   "height": 5.0,
+   "diameter": 4.0,
+   "height": 3.8,
    "base": [
     2.0,
     167.8,
     15.5
    ],
    "axis": "X",
-   "name": "ftrk_sr1_pilot_u",
+   "name": "ftrk_sr1_insert_hole_u",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.3,
+   "height": 4.8,
+   "base": [
+    2.0,
+    167.8,
+    15.5
+   ],
+   "axis": "X",
+   "name": "ftrk_sr1_tail_u",
    "operation": "cut",
    "targets": [
     "base"
@@ -3654,15 +3726,33 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
-   "height": 8.0,
+   "diameter": 4.0,
+   "height": 6.5,
    "base": [
     76.0,
     175.0,
-    27.8
+    29.3
    ],
    "axis": "Z",
-   "name": "fpawl_l_pilot",
+   "name": "fpawl_l_insert_hole",
+   "operation": "cut",
+   "targets": [
+    "base_rail"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.3,
+   "height": 7.6,
+   "base": [
+    76.0,
+    175.0,
+    28.2
+   ],
+   "axis": "Z",
+   "name": "fpawl_l_tail",
    "operation": "cut",
    "targets": [
     "base_rail"
@@ -3708,15 +3798,33 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
-   "height": 8.0,
+   "diameter": 4.0,
+   "height": 6.5,
    "base": [
     220.0,
     175.0,
-    27.8
+    29.3
    ],
    "axis": "Z",
-   "name": "fpawl_r_pilot",
+   "name": "fpawl_r_insert_hole",
+   "operation": "cut",
+   "targets": [
+    "base_rail"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.3,
+   "height": 7.6,
+   "base": [
+    220.0,
+    175.0,
+    28.2
+   ],
+   "axis": "Z",
+   "name": "fpawl_r_tail",
    "operation": "cut",
    "targets": [
     "base_rail"
@@ -4086,15 +4194,15 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
-   "height": 7.0,
+   "diameter": 4.0,
+   "height": 3.8,
    "base": [
     96.1,
     170.7,
-    27.8
+    31.0
    ],
    "axis": "Z",
-   "name": "fffccover1_pilot",
+   "name": "fffccover1_insert_hole",
    "operation": "cut",
    "targets": [
     "base_rail"
@@ -4104,15 +4212,51 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
-   "height": 7.0,
+   "diameter": 3.3,
+   "height": 6.6,
+   "base": [
+    96.1,
+    170.7,
+    28.2
+   ],
+   "axis": "Z",
+   "name": "fffccover1_tail",
+   "operation": "cut",
+   "targets": [
+    "base_rail"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 4.0,
+   "height": 3.8,
    "base": [
     122.1,
     170.7,
-    27.8
+    31.0
    ],
    "axis": "Z",
-   "name": "fffccover2_pilot",
+   "name": "fffccover2_insert_hole",
+   "operation": "cut",
+   "targets": [
+    "base_rail"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.3,
+   "height": 6.6,
+   "base": [
+    122.1,
+    170.7,
+    28.2
+   ],
+   "axis": "Z",
+   "name": "fffccover2_tail",
    "operation": "cut",
    "targets": [
     "base_rail"
@@ -4582,15 +4726,33 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
-   "height": 9.0,
+   "diameter": 4.0,
+   "height": 6.5,
    "base": [
     96.5,
     156.0,
-    21.0
+    23.5
    ],
    "axis": "Z",
-   "name": "fplate1_pilot",
+   "name": "fplate1_insert_hole",
+   "operation": "cut",
+   "targets": [
+    "deck_pi"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.3,
+   "height": 8.8,
+   "base": [
+    96.5,
+    156.0,
+    21.2
+   ],
+   "axis": "Z",
+   "name": "fplate1_tail",
    "operation": "cut",
    "targets": [
     "deck_pi"
@@ -4795,15 +4957,33 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
-   "height": 6.0,
+   "diameter": 4.0,
+   "height": 3.8,
    "base": [
     187.0,
     122.0,
-    27.0
+    29.2
    ],
    "axis": "Z",
-   "name": "fplate2_pilot",
+   "name": "fplate2_insert_hole",
+   "operation": "cut",
+   "targets": [
+    "deck_bank"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.3,
+   "height": 5.8,
+   "base": [
+    187.0,
+    122.0,
+    27.2
+   ],
+   "axis": "Z",
+   "name": "fplate2_tail",
    "operation": "cut",
    "targets": [
     "deck_bank"
@@ -6616,7 +6796,7 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
+   "diameter": 4.0,
    "height": 6.5,
    "base": [
     20.0,
@@ -6624,7 +6804,7 @@
     43.0
    ],
    "axis": "Z",
-   "name": "fbezel1_pilot",
+   "name": "fbezel1_insert_hole",
    "operation": "cut",
    "targets": [
     "lid_display"
@@ -6634,7 +6814,7 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
+   "diameter": 4.0,
    "height": 6.5,
    "base": [
     132.0,
@@ -6642,7 +6822,7 @@
     43.0
    ],
    "axis": "Z",
-   "name": "fbezel2_pilot",
+   "name": "fbezel2_insert_hole",
    "operation": "cut",
    "targets": [
     "lid_display"
@@ -6652,7 +6832,7 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
+   "diameter": 4.0,
    "height": 6.5,
    "base": [
     20.0,
@@ -6660,7 +6840,7 @@
     43.0
    ],
    "axis": "Z",
-   "name": "fbezel3_pilot",
+   "name": "fbezel3_insert_hole",
    "operation": "cut",
    "targets": [
     "lid_display"
@@ -6670,7 +6850,7 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
+   "diameter": 4.0,
    "height": 6.5,
    "base": [
     132.0,
@@ -6678,7 +6858,7 @@
     43.0
    ],
    "axis": "Z",
-   "name": "fbezel4_pilot",
+   "name": "fbezel4_insert_hole",
    "operation": "cut",
    "targets": [
     "lid_display"
@@ -6814,15 +6994,15 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
-   "height": 7.3,
+   "diameter": 4.0,
+   "height": 6.5,
    "base": [
     158.65,
     73.0,
     50.8
    ],
    "axis": "Z",
-   "name": "fboard1_pilot",
+   "name": "fboard1_insert_hole",
    "operation": "cut",
    "targets": [
     "lid_display"
@@ -6832,15 +7012,51 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
-   "height": 7.3,
+   "diameter": 3.3,
+   "height": 7.1,
+   "base": [
+    158.65,
+    73.0,
+    50.8
+   ],
+   "axis": "Z",
+   "name": "fboard1_tail",
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 4.0,
+   "height": 6.5,
    "base": [
     172.65,
     136.0,
     50.8
    ],
    "axis": "Z",
-   "name": "fboard2_pilot",
+   "name": "fboard2_insert_hole",
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.3,
+   "height": 7.1,
+   "base": [
+    172.65,
+    136.0,
+    50.8
+   ],
+   "axis": "Z",
+   "name": "fboard2_tail",
    "operation": "cut",
    "targets": [
     "lid_display"
@@ -7854,15 +8070,15 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
-   "height": 7.0,
+   "diameter": 4.0,
+   "height": 6.5,
    "base": [
     188.5,
     11.5,
     44.5
    ],
    "axis": "Z",
-   "name": "fdbezel1_pilot",
+   "name": "fdbezel1_insert_hole",
    "operation": "cut",
    "targets": [
     "lid_audio"
@@ -7872,15 +8088,51 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 2.7,
-   "height": 7.0,
+   "diameter": 3.3,
+   "height": 6.8,
+   "base": [
+    188.5,
+    11.5,
+    44.5
+   ],
+   "axis": "Z",
+   "name": "fdbezel1_tail",
+   "operation": "cut",
+   "targets": [
+    "lid_audio"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 4.0,
+   "height": 6.5,
    "base": [
     188.5,
     141.5,
     44.5
    ],
    "axis": "Z",
-   "name": "fdbezel2_pilot",
+   "name": "fdbezel2_insert_hole",
+   "operation": "cut",
+   "targets": [
+    "lid_audio"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.3,
+   "height": 6.8,
+   "base": [
+    188.5,
+    141.5,
+    44.5
+   ],
+   "axis": "Z",
+   "name": "fdbezel2_tail",
    "operation": "cut",
    "targets": [
     "lid_audio"
@@ -9358,6 +9610,24 @@
   }
  },
  {
+  "command": "solid.box",
+  "params": {
+   "length": 35.85,
+   "width": 142.4,
+   "height": 2.5,
+   "corner": [
+    147.35,
+    5.3,
+    40.5
+   ],
+   "name": "fascia_strip_end",
+   "operation": "join",
+   "targets": [
+    "lcd_bezel"
+   ]
+  }
+ },
+ {
   "command": "solid.cylinder",
   "params": {
    "diameter": 3.4,
@@ -9488,6 +9758,254 @@
     [
      133.7,
      143.5,
+     40.5
+    ]
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 18.0,
+   "width": 2,
+   "height": 4.5,
+   "corner": [
+    156.65,
+    14,
+    39.5
+   ],
+   "name": "strip_intake1",
+   "operation": "cut",
+   "targets": [
+    "lcd_bezel"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 18.0,
+   "width": 2,
+   "height": 4.5,
+   "corner": [
+    156.65,
+    19,
+    39.5
+   ],
+   "name": "strip_intake2",
+   "operation": "cut",
+   "targets": [
+    "lcd_bezel"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 18.0,
+   "width": 2,
+   "height": 4.5,
+   "corner": [
+    156.65,
+    24,
+    39.5
+   ],
+   "name": "strip_intake3",
+   "operation": "cut",
+   "targets": [
+    "lcd_bezel"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 18.0,
+   "width": 2,
+   "height": 4.5,
+   "corner": [
+    156.65,
+    29,
+    39.5
+   ],
+   "name": "strip_intake4",
+   "operation": "cut",
+   "targets": [
+    "lcd_bezel"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 24.2,
+   "height": 4.5,
+   "base": [
+    165.65,
+    52.0,
+    39.5
+   ],
+   "axis": "Z",
+   "name": "strip_dial_hole",
+   "operation": "cut",
+   "targets": [
+    "lcd_bezel"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 16.4,
+   "width": 9.4,
+   "height": 4.5,
+   "corner": [
+    157.45,
+    75.3,
+    39.5
+   ],
+   "name": "strip_key_hole1",
+   "operation": "cut",
+   "targets": [
+    "lcd_bezel"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 16.4,
+   "width": 9.4,
+   "height": 4.5,
+   "corner": [
+    157.45,
+    89.3,
+    39.5
+   ],
+   "name": "strip_key_hole2",
+   "operation": "cut",
+   "targets": [
+    "lcd_bezel"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 16.4,
+   "width": 9.4,
+   "height": 4.5,
+   "corner": [
+    157.45,
+    103.3,
+    39.5
+   ],
+   "name": "strip_key_hole3",
+   "operation": "cut",
+   "targets": [
+    "lcd_bezel"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 16.4,
+   "width": 9.4,
+   "height": 4.5,
+   "corner": [
+    157.45,
+    119.3,
+    39.5
+   ],
+   "name": "strip_key_hole4",
+   "operation": "cut",
+   "targets": [
+    "lcd_bezel"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 6.0,
+   "width": 1.6,
+   "height": 4.5,
+   "corner": [
+    162.65,
+    135.2,
+    39.5
+   ],
+   "name": "strip_led_window",
+   "operation": "cut",
+   "targets": [
+    "lcd_bezel"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.4,
+   "height": 3.8,
+   "base": [
+    155.65,
+    8.8,
+    39.5
+   ],
+   "axis": "Z",
+   "name": "fstrip1_clr_lcd_bezel",
+   "operation": "cut",
+   "targets": [
+    "lcd_bezel"
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "lcd_bezel",
+   "distance": 1.5000000000000002,
+   "tangent_chain": false,
+   "name": "fstrip1_csk",
+   "edges": [
+    [
+     157.35,
+     8.8,
+     40.5
+    ]
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.4,
+   "height": 3.8,
+   "base": [
+    175.65,
+    144.2,
+    39.5
+   ],
+   "axis": "Z",
+   "name": "fstrip2_clr_lcd_bezel",
+   "operation": "cut",
+   "targets": [
+    "lcd_bezel"
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "lcd_bezel",
+   "distance": 1.5000000000000002,
+   "tangent_chain": false,
+   "name": "fstrip2_csk",
+   "edges": [
+    [
+     177.35,
+     144.2,
      40.5
     ]
    ]
@@ -10926,56 +11444,6 @@
      39.0
     ]
    ]
-  }
- },
- {
-  "command": "sketch.create",
-  "params": {
-   "plane": "YZ",
-   "offset": 98.6,
-   "name": "sk_ffc_clamp_blank"
-  }
- },
- {
-  "command": "sketch.line",
-  "params": {
-   "closed": true,
-   "points": [
-    [
-     141.0,
-     44.2825
-    ],
-    [
-     149.0,
-     44.9824
-    ],
-    [
-     149.0,
-     50.3977
-    ],
-    [
-     141.0,
-     50.3977
-    ]
-   ]
-  }
- },
- {
-  "command": "sketch.solve",
-  "params": {}
- },
- {
-  "command": "sketch.finish",
-  "params": {}
- },
- {
-  "command": "solid.extrude",
-  "params": {
-   "sketch": "sk_ffc_clamp_blank",
-   "distance": 21.000000000000007,
-   "name": "ffc_clamp_blank",
-   "operation": "new",
-   "body_name": "ffc_clamp"
   }
  },
  {
@@ -13761,269 +14229,6 @@
   }
  },
  {
-  "command": "solid.box",
-  "params": {
-   "length": 35.05,
-   "width": 142.4,
-   "height": 2.5,
-   "corner": [
-    148.15,
-    5.3,
-    40.5
-   ],
-   "name": "strip_blank",
-   "body_name": "strip_plate"
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 18.0,
-   "width": 2,
-   "height": 4.5,
-   "corner": [
-    156.65,
-    14,
-    39.5
-   ],
-   "name": "strip_intake1",
-   "operation": "cut",
-   "targets": [
-    "strip_plate"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 18.0,
-   "width": 2,
-   "height": 4.5,
-   "corner": [
-    156.65,
-    19,
-    39.5
-   ],
-   "name": "strip_intake2",
-   "operation": "cut",
-   "targets": [
-    "strip_plate"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 18.0,
-   "width": 2,
-   "height": 4.5,
-   "corner": [
-    156.65,
-    24,
-    39.5
-   ],
-   "name": "strip_intake3",
-   "operation": "cut",
-   "targets": [
-    "strip_plate"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 18.0,
-   "width": 2,
-   "height": 4.5,
-   "corner": [
-    156.65,
-    29,
-    39.5
-   ],
-   "name": "strip_intake4",
-   "operation": "cut",
-   "targets": [
-    "strip_plate"
-   ]
-  }
- },
- {
-  "command": "solid.cylinder",
-  "params": {
-   "diameter": 24.2,
-   "height": 4.5,
-   "base": [
-    165.65,
-    52.0,
-    39.5
-   ],
-   "axis": "Z",
-   "name": "strip_dial_hole",
-   "operation": "cut",
-   "targets": [
-    "strip_plate"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 16.4,
-   "width": 9.4,
-   "height": 4.5,
-   "corner": [
-    157.45,
-    75.3,
-    39.5
-   ],
-   "name": "strip_key_hole1",
-   "operation": "cut",
-   "targets": [
-    "strip_plate"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 16.4,
-   "width": 9.4,
-   "height": 4.5,
-   "corner": [
-    157.45,
-    89.3,
-    39.5
-   ],
-   "name": "strip_key_hole2",
-   "operation": "cut",
-   "targets": [
-    "strip_plate"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 16.4,
-   "width": 9.4,
-   "height": 4.5,
-   "corner": [
-    157.45,
-    103.3,
-    39.5
-   ],
-   "name": "strip_key_hole3",
-   "operation": "cut",
-   "targets": [
-    "strip_plate"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 16.4,
-   "width": 9.4,
-   "height": 4.5,
-   "corner": [
-    157.45,
-    119.3,
-    39.5
-   ],
-   "name": "strip_key_hole4",
-   "operation": "cut",
-   "targets": [
-    "strip_plate"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 6.0,
-   "width": 1.6,
-   "height": 4.5,
-   "corner": [
-    162.65,
-    135.2,
-    39.5
-   ],
-   "name": "strip_led_window",
-   "operation": "cut",
-   "targets": [
-    "strip_plate"
-   ]
-  }
- },
- {
-  "command": "solid.cylinder",
-  "params": {
-   "diameter": 3.4,
-   "height": 3.8,
-   "base": [
-    155.65,
-    8.8,
-    39.5
-   ],
-   "axis": "Z",
-   "name": "fstrip1_clr_strip_plate",
-   "operation": "cut",
-   "targets": [
-    "strip_plate"
-   ]
-  }
- },
- {
-  "command": "solid.chamfer",
-  "params": {
-   "body": "strip_plate",
-   "distance": 1.5000000000000002,
-   "tangent_chain": false,
-   "name": "fstrip1_csk",
-   "edges": [
-    [
-     157.35,
-     8.8,
-     40.5
-    ]
-   ]
-  }
- },
- {
-  "command": "solid.cylinder",
-  "params": {
-   "diameter": 3.4,
-   "height": 3.8,
-   "base": [
-    175.65,
-    144.2,
-    39.5
-   ],
-   "axis": "Z",
-   "name": "fstrip2_clr_strip_plate",
-   "operation": "cut",
-   "targets": [
-    "strip_plate"
-   ]
-  }
- },
- {
-  "command": "solid.chamfer",
-  "params": {
-   "body": "strip_plate",
-   "distance": 1.5000000000000002,
-   "tangent_chain": false,
-   "name": "fstrip2_csk",
-   "edges": [
-    [
-     177.35,
-     144.2,
-     40.5
-    ]
-   ]
-  }
- },
- {
   "command": "solid.cylinder",
   "params": {
    "diameter": 23.0,
@@ -14205,25 +14410,43 @@
     75.5,
     39.4
    ],
-   "name": "button1_cap",
-   "body_name": "button1"
+   "name": "key1_cap",
+   "body_name": "key_strip"
   }
  },
  {
   "command": "solid.box",
   "params": {
    "length": 18.4,
-   "width": 11.4,
+   "width": 9.0,
    "height": 0.95,
    "corner": [
     156.45,
-    74.3,
+    75.5,
     43.05
    ],
-   "name": "button1_flange",
+   "name": "key1_flange",
    "operation": "join",
    "targets": [
-    "button1"
+    "key_strip"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.0,
+   "width": 5.6,
+   "height": 0.4,
+   "corner": [
+    164.15,
+    84.2,
+    43.6
+   ],
+   "name": "key_web1",
+   "operation": "join",
+   "targets": [
+    "key_strip"
    ]
   }
  },
@@ -14238,25 +14461,46 @@
     89.5,
     39.4
    ],
-   "name": "button2_cap",
-   "body_name": "button2"
+   "name": "key2_cap",
+   "operation": "join",
+   "targets": [
+    "key_strip"
+   ]
   }
  },
  {
   "command": "solid.box",
   "params": {
    "length": 18.4,
-   "width": 11.4,
+   "width": 9.0,
    "height": 0.95,
    "corner": [
     156.45,
-    88.3,
+    89.5,
     43.05
    ],
-   "name": "button2_flange",
+   "name": "key2_flange",
    "operation": "join",
    "targets": [
-    "button2"
+    "key_strip"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.0,
+   "width": 5.6,
+   "height": 0.4,
+   "corner": [
+    164.15,
+    98.2,
+    43.6
+   ],
+   "name": "key_web2",
+   "operation": "join",
+   "targets": [
+    "key_strip"
    ]
   }
  },
@@ -14271,25 +14515,28 @@
     103.5,
     39.4
    ],
-   "name": "button3_cap",
-   "body_name": "button3"
+   "name": "key3_cap",
+   "operation": "join",
+   "targets": [
+    "key_strip"
+   ]
   }
  },
  {
   "command": "solid.box",
   "params": {
    "length": 18.4,
-   "width": 11.4,
+   "width": 9.0,
    "height": 0.95,
    "corner": [
     156.45,
-    102.3,
+    103.5,
     43.05
    ],
-   "name": "button3_flange",
+   "name": "key3_flange",
    "operation": "join",
    "targets": [
-    "button3"
+    "key_strip"
    ]
   }
  },
@@ -14312,11 +14559,11 @@
   "command": "solid.box",
   "params": {
    "length": 18.4,
-   "width": 11.4,
+   "width": 9.0,
    "height": 0.95,
    "corner": [
     156.45,
-    118.3,
+    119.5,
     43.05
    ],
    "name": "button4_flange",
@@ -15473,6 +15720,40 @@
  {
   "command": "solid.cylinder",
   "params": {
+   "diameter": 4.0,
+   "height": 5.7,
+   "base": [
+    76.0,
+    175.0,
+    30.05
+   ],
+   "axis": "Z",
+   "name": "HW_ins_pawl_l_blank",
+   "operation": "new",
+   "body_name": "HW_ins_pawl_l"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 9.7,
+   "base": [
+    76.0,
+    175.0,
+    28.1
+   ],
+   "axis": "Z",
+   "name": "HW_ins_pawl_l_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_pawl_l"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
    "diameter": 6.0,
    "height": 1.3,
    "base": [
@@ -15517,6 +15798,40 @@
    "operation": "join",
    "targets": [
     "HW_scr_pawl_l"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 4.0,
+   "height": 5.7,
+   "base": [
+    220.0,
+    175.0,
+    30.05
+   ],
+   "axis": "Z",
+   "name": "HW_ins_pawl_r_blank",
+   "operation": "new",
+   "body_name": "HW_ins_pawl_r"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 9.7,
+   "base": [
+    220.0,
+    175.0,
+    28.1
+   ],
+   "axis": "Z",
+   "name": "HW_ins_pawl_r_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_pawl_r"
    ]
   }
  },
@@ -15573,6 +15888,40 @@
  {
   "command": "solid.cylinder",
   "params": {
+   "diameter": 4.0,
+   "height": 3.0,
+   "base": [
+    96.1,
+    170.7,
+    31.75
+   ],
+   "axis": "Z",
+   "name": "HW_ins_ffccover1_blank",
+   "operation": "new",
+   "body_name": "HW_ins_ffccover1"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 7.0,
+   "base": [
+    96.1,
+    170.7,
+    29.8
+   ],
+   "axis": "Z",
+   "name": "HW_ins_ffccover1_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_ffccover1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
    "diameter": 6.0,
    "height": 1.3,
    "base": [
@@ -15617,6 +15966,40 @@
    "operation": "join",
    "targets": [
     "HW_scr_ffccover1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 4.0,
+   "height": 3.0,
+   "base": [
+    122.1,
+    170.7,
+    31.75
+   ],
+   "axis": "Z",
+   "name": "HW_ins_ffccover2_blank",
+   "operation": "new",
+   "body_name": "HW_ins_ffccover2"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 7.0,
+   "base": [
+    122.1,
+    170.7,
+    29.8
+   ],
+   "axis": "Z",
+   "name": "HW_ins_ffccover2_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_ffccover2"
    ]
   }
  },
@@ -20027,6 +20410,40 @@
  {
   "command": "solid.cylinder",
   "params": {
+   "diameter": 4.0,
+   "height": 5.7,
+   "base": [
+    96.5,
+    156.0,
+    24.25
+   ],
+   "axis": "Z",
+   "name": "HW_ins_plate1_blank",
+   "operation": "new",
+   "body_name": "HW_ins_plate1"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 9.7,
+   "base": [
+    96.5,
+    156.0,
+    22.3
+   ],
+   "axis": "Z",
+   "name": "HW_ins_plate1_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_plate1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
    "diameter": 6.0,
    "height": 1.3,
    "base": [
@@ -20071,6 +20488,40 @@
    "operation": "join",
    "targets": [
     "HW_scr_plate1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 4.0,
+   "height": 3.0,
+   "base": [
+    187.0,
+    122.0,
+    29.95
+   ],
+   "axis": "Z",
+   "name": "HW_ins_plate2_blank",
+   "operation": "new",
+   "body_name": "HW_ins_plate2"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 7.0,
+   "base": [
+    187.0,
+    122.0,
+    28.0
+   ],
+   "axis": "Z",
+   "name": "HW_ins_plate2_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_plate2"
    ]
   }
  },
@@ -20227,6 +20678,40 @@
  {
   "command": "solid.cylinder",
   "params": {
+   "diameter": 4.0,
+   "height": 5.7,
+   "base": [
+    20.0,
+    9.5,
+    43.05
+   ],
+   "axis": "Z",
+   "name": "HW_ins_bezel1_blank",
+   "operation": "new",
+   "body_name": "HW_ins_bezel1"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 9.7,
+   "base": [
+    20.0,
+    9.5,
+    41.0
+   ],
+   "axis": "Z",
+   "name": "HW_ins_bezel1_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_bezel1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
    "diameter": 6.0,
    "height": 1.3,
    "base": [
@@ -20271,6 +20756,40 @@
    "operation": "join",
    "targets": [
     "HW_scr_bezel1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 4.0,
+   "height": 5.7,
+   "base": [
+    132.0,
+    9.5,
+    43.05
+   ],
+   "axis": "Z",
+   "name": "HW_ins_bezel2_blank",
+   "operation": "new",
+   "body_name": "HW_ins_bezel2"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 9.7,
+   "base": [
+    132.0,
+    9.5,
+    41.0
+   ],
+   "axis": "Z",
+   "name": "HW_ins_bezel2_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_bezel2"
    ]
   }
  },
@@ -20327,6 +20846,40 @@
  {
   "command": "solid.cylinder",
   "params": {
+   "diameter": 4.0,
+   "height": 5.7,
+   "base": [
+    20.0,
+    143.5,
+    43.05
+   ],
+   "axis": "Z",
+   "name": "HW_ins_bezel3_blank",
+   "operation": "new",
+   "body_name": "HW_ins_bezel3"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 9.7,
+   "base": [
+    20.0,
+    143.5,
+    41.0
+   ],
+   "axis": "Z",
+   "name": "HW_ins_bezel3_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_bezel3"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
    "diameter": 6.0,
    "height": 1.3,
    "base": [
@@ -20371,6 +20924,40 @@
    "operation": "join",
    "targets": [
     "HW_scr_bezel3"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 4.0,
+   "height": 5.7,
+   "base": [
+    132.0,
+    143.5,
+    43.05
+   ],
+   "axis": "Z",
+   "name": "HW_ins_bezel4_blank",
+   "operation": "new",
+   "body_name": "HW_ins_bezel4"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 9.7,
+   "base": [
+    132.0,
+    143.5,
+    41.0
+   ],
+   "axis": "Z",
+   "name": "HW_ins_bezel4_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_bezel4"
    ]
   }
  },
@@ -20579,6 +21166,40 @@
  {
   "command": "solid.cylinder",
   "params": {
+   "diameter": 4.0,
+   "height": 5.7,
+   "base": [
+    188.5,
+    11.5,
+    44.55
+   ],
+   "axis": "Z",
+   "name": "HW_ins_dbezel1_blank",
+   "operation": "new",
+   "body_name": "HW_ins_dbezel1"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 9.7,
+   "base": [
+    188.5,
+    11.5,
+    42.5
+   ],
+   "axis": "Z",
+   "name": "HW_ins_dbezel1_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_dbezel1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
    "diameter": 6.0,
    "height": 1.3,
    "base": [
@@ -20623,6 +21244,40 @@
    "operation": "join",
    "targets": [
     "HW_scr_dbezel1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 4.0,
+   "height": 5.7,
+   "base": [
+    188.5,
+    141.5,
+    44.55
+   ],
+   "axis": "Z",
+   "name": "HW_ins_dbezel2_blank",
+   "operation": "new",
+   "body_name": "HW_ins_dbezel2"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 9.7,
+   "base": [
+    188.5,
+    141.5,
+    42.5
+   ],
+   "axis": "Z",
+   "name": "HW_ins_dbezel2_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_dbezel2"
    ]
   }
  },
@@ -21393,6 +22048,40 @@
  {
   "command": "solid.cylinder",
   "params": {
+   "diameter": 4.0,
+   "height": 5.7,
+   "base": [
+    158.65,
+    73.0,
+    50.85
+   ],
+   "axis": "Z",
+   "name": "HW_ins_board1_blank",
+   "operation": "new",
+   "body_name": "HW_ins_board1"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 9.7,
+   "base": [
+    158.65,
+    73.0,
+    48.8
+   ],
+   "axis": "Z",
+   "name": "HW_ins_board1_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_board1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
    "diameter": 5.7,
    "height": 1.65,
    "base": [
@@ -21421,6 +22110,40 @@
    "operation": "join",
    "targets": [
     "HW_scr_board1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 4.0,
+   "height": 5.7,
+   "base": [
+    172.65,
+    136.0,
+    50.85
+   ],
+   "axis": "Z",
+   "name": "HW_ins_board2_blank",
+   "operation": "new",
+   "body_name": "HW_ins_board2"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 9.7,
+   "base": [
+    172.65,
+    136.0,
+    48.8
+   ],
+   "axis": "Z",
+   "name": "HW_ins_board2_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_board2"
    ]
   }
  },
@@ -21577,6 +22300,40 @@
  {
   "command": "solid.cylinder",
   "params": {
+   "diameter": 4.0,
+   "height": 3.0,
+   "base": [
+    31.2,
+    177.95,
+    15.5
+   ],
+   "axis": "Y",
+   "name": "HW_ins_trk_rl1_blank",
+   "operation": "new",
+   "body_name": "HW_ins_trk_rl1"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 7.0,
+   "base": [
+    31.2,
+    176.0,
+    15.5
+   ],
+   "axis": "Y",
+   "name": "HW_ins_trk_rl1_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_trk_rl1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
    "diameter": 6.0,
    "height": 1.3,
    "base": [
@@ -21621,6 +22378,40 @@
    "operation": "join",
    "targets": [
     "HW_scr_trk_rl1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 4.0,
+   "height": 3.0,
+   "base": [
+    164.8,
+    177.95,
+    15.5
+   ],
+   "axis": "Y",
+   "name": "HW_ins_trk_rr1_blank",
+   "operation": "new",
+   "body_name": "HW_ins_trk_rr1"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 7.0,
+   "base": [
+    164.8,
+    176.0,
+    15.5
+   ],
+   "axis": "Y",
+   "name": "HW_ins_trk_rr1_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_trk_rr1"
    ]
   }
  },
@@ -21677,6 +22468,40 @@
  {
   "command": "solid.cylinder",
   "params": {
+   "diameter": 4.0,
+   "height": 3.0,
+   "base": [
+    2.05,
+    43.7,
+    15.5
+   ],
+   "axis": "X",
+   "name": "HW_ins_trk_sf1_blank",
+   "operation": "new",
+   "body_name": "HW_ins_trk_sf1"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 7.0,
+   "base": [
+    0.0,
+    43.7,
+    15.5
+   ],
+   "axis": "X",
+   "name": "HW_ins_trk_sf1_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_trk_sf1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
    "diameter": 6.0,
    "height": 1.3,
    "base": [
@@ -21721,6 +22546,40 @@
    "operation": "join",
    "targets": [
     "HW_scr_trk_sf1"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 4.0,
+   "height": 3.0,
+   "base": [
+    2.05,
+    167.8,
+    15.5
+   ],
+   "axis": "X",
+   "name": "HW_ins_trk_sr1_blank",
+   "operation": "new",
+   "body_name": "HW_ins_trk_sr1"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 7.0,
+   "base": [
+    0.0,
+    167.8,
+    15.5
+   ],
+   "axis": "X",
+   "name": "HW_ins_trk_sr1_bore",
+   "operation": "cut",
+   "targets": [
+    "HW_ins_trk_sr1"
    ]
   }
  },
@@ -22057,12 +22916,8 @@
     "shutter_side",
     "sd_hatch",
     "lcd_bezel",
-    "strip_plate",
     "dial_carrier",
     "knob",
-    "button1",
-    "button2",
-    "button3",
     "insert_r4",
     "insert_echo",
     "hinge_ear_l",
@@ -22077,11 +22932,11 @@
     "hinge_pawl_l",
     "hinge_pawl_r",
     "ffc_cover",
-    "ffc_clamp",
     "rail_guide_l",
     "rail_guide_r",
     "base_keel",
-    "HW_door_pin"
+    "HW_door_pin",
+    "key_strip"
    ],
    "color": "#2f2f33",
    "opacity": 1.0
@@ -22313,6 +23168,33 @@
     "HW_scr_sdhatch"
    ],
    "color": "#3a3a3e",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "HW_ins_pawl_l",
+    "HW_ins_pawl_r",
+    "HW_ins_ffccover1",
+    "HW_ins_ffccover2",
+    "HW_ins_plate1",
+    "HW_ins_plate2",
+    "HW_ins_bezel1",
+    "HW_ins_bezel2",
+    "HW_ins_bezel3",
+    "HW_ins_bezel4",
+    "HW_ins_dbezel1",
+    "HW_ins_dbezel2",
+    "HW_ins_board1",
+    "HW_ins_board2",
+    "HW_ins_trk_rl1",
+    "HW_ins_trk_rr1",
+    "HW_ins_trk_sf1",
+    "HW_ins_trk_sr1"
+   ],
+   "color": "#b08d3c",
    "opacity": 1.0
   }
  },

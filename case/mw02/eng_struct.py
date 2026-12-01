@@ -94,13 +94,13 @@ def hood():
         if deck == "deck_pi":          # boss under the deck; the name plate's own boss comes all the way down to the deck
             ec.join(deck, g.add(deck, x - 4.0, x + 4.0, y - 4.0, y + 4.0, g.DECK_Z0 - UNDER, g.DECK_Z0 + E, f"plate_boss{i+1}"))
             ec.join("name_plate", g.add("name_plate", x - 4.0, x + 4.0, y - 4.0, y + 4.0, z0 + 0.1, ROOF + E, f"plate_roof_boss{i+1}"))
-            ec.joint_p(f"plate{i+1}", [x, y, ZN1], "-Z", ["name_plate"], deck, ZN1 - z0, 16.0, step="cables",
+            ec.joint_i(f"plate{i+1}", [x, y, ZN1], "-Z", ["name_plate"], deck, ZN1 - z0, 16.0, step="cables",
                        note="name plate to deck_pi, from above; the last part on before the lid is closed")
         else:
             ec.pre("name_plate", g.cut("name_plate", x - 4.2, x + 4.2, y - 4.2, y + 4.2, z0 - E, BOSS_TOP + 0.2, f"plate_boss_pocket{i+1}"))
             ec.join(deck, g.add(deck, x - 4.0, x + 4.0, y - 4.0, y + 4.0, z0 - E, BOSS_TOP, f"plate_boss{i+1}"))
             ec.join("name_plate", g.add("name_plate", x - 4.0, x + 4.0, y - 4.0, y + 4.0, BOSS_TOP + 0.2, ROOF + E, f"plate_roof_boss{i+1}"))
-            ec.joint_p(f"plate{i+1}", [x, y, ZN1], "-Z", ["name_plate"], deck, ZN1 - BOSS_TOP, 10.0, step="cables",
+            ec.joint_i(f"plate{i+1}", [x, y, ZN1], "-Z", ["name_plate"], deck, ZN1 - BOSS_TOP, 10.0, step="cables", kind="short",
                        note="name plate to a boss on deck_bank, from above; the last part on before the lid is closed")
     # strain relief: a rib under the name plate's roof presses the cable pair onto the deck's flat top
     ca, cb = cab.CLAMP_Y
@@ -130,7 +130,7 @@ def lid_seam():
 def lcd_bezel_screws():
     z = g.ZC + 0.5
     for i, (x, y) in enumerate(((20.0, 9.5), (132.0, 9.5), (20.0, 143.5), (132.0, 143.5))):
-        ec.joint_p(f"bezel{i+1}", [x, y, z], "+Z", ["lcd_bezel"], "lid_display", 2.5, 8.0, lid=True, step="lid",
+        ec.joint_i(f"bezel{i+1}", [x, y, z], "+Z", ["lcd_bezel"], "lid_display", 2.5, 8.0, lid=True, step="lid",
                    note="LCD bezel to the lid, visible graphite screw")
 
 

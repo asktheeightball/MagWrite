@@ -507,7 +507,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_base.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_base.stl",
    "bodies": [
     "base"
    ]
@@ -516,7 +516,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_base.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_base.step",
    "bodies": [
     "base"
    ]
@@ -525,7 +525,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_rail.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_rail.stl",
    "bodies": [
     "base_rail"
    ]
@@ -534,7 +534,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_rail.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_rail.step",
    "bodies": [
     "base_rail"
    ]
@@ -543,7 +543,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_lid.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_lid.stl",
    "bodies": [
     "lid_display"
    ]
@@ -552,7 +552,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_lid.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_lid.step",
    "bodies": [
     "lid_display"
    ]
@@ -561,7 +561,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_spine.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_spine.stl",
    "bodies": [
     "lid_spine"
    ]
@@ -570,7 +570,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_spine.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_spine.step",
    "bodies": [
     "lid_spine"
    ]
@@ -579,7 +579,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_barrel_real.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_barrel_real.stl",
    "bodies": [
     "hinge_barrel_l"
    ]
@@ -588,7 +588,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_barrel_real.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_barrel_real.step",
    "bodies": [
     "hinge_barrel_l"
    ]
@@ -597,7 +597,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_ear_real.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_ear_real.stl",
    "bodies": [
     "hinge_ear_l"
    ]
@@ -606,7 +606,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_ear_real.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_ear_real.step",
    "bodies": [
     "hinge_ear_l"
    ]
@@ -615,7 +615,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_pawl_real.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_pawl_real.stl",
    "bodies": [
     "hinge_pawl_l"
    ]
@@ -624,7 +624,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_pawl_real.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_pawl_real.step",
    "bodies": [
     "hinge_pawl_l"
    ]
@@ -633,7 +633,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_cover_real.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_cover_real.stl",
    "bodies": [
     "ffc_cover"
    ]
@@ -642,7 +642,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_cover_real.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_cover_real.step",
    "bodies": [
     "ffc_cover"
    ]
@@ -651,25 +651,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_wedge_real.stl",
-   "bodies": [
-    "ffc_clamp"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_wedge_real.step",
-   "bodies": [
-    "ffc_clamp"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\coupon_T1.3mf",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\coupon_T1.3mf",
    "bodies": [
     "base",
     "base_rail",
@@ -678,8 +660,7 @@
     "hinge_barrel_l",
     "hinge_ear_l",
     "hinge_pawl_l",
-    "ffc_cover",
-    "ffc_clamp"
+    "ffc_cover"
    ]
   }
  },

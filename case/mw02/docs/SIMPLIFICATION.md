@@ -10,17 +10,18 @@ height and lid thickness are the same to the tenth of a millimetre.
 
 | | Before (WP-001) | After (this revision) | Note |
 |---|---|---|---|
-| Print files in the assembly | 59 | 51 | the 2 optional control-strip dummy parts of WP-001 are also gone: the electronics are fitted as standard |
-| Printed bodies | 61 | 53 | the base is one part in three colour layers and prints as two halves |
+| Print files in the assembly | 59 | 47 (46 if only one player insert is printed) | the 2 optional control-strip dummy parts of WP-001 are also gone: the electronics are fitted as standard |
+| Printed bodies | 61 | 49 | the base is one part in three colour layers and prints as two halves |
 | Screws | 87 (81 M3, 2 M5, 4 M2.5) | 68 (66 M3, 2 M5) | no M2.5 left |
 | Nuts | 21 (19 M3 hex, 2 M5 nyloc) | 15 (13 M3 hex, 2 M5 nyloc) | |
-| Bought mechanical parts other than screws and nuts | 0 | 0 | |
+| Heat-set inserts | 0 | 18 | allowed by the owner on 2026-12-01; only on joints opened in service (bezels, name plate, cable cover, control board, pawls, track plates). The other 35 M3 screws still cut their own thread |
+| Bought mechanical parts other than screws, nuts and inserts | 0 | 0 | |
 | Bought cable parts for the bank | 2 (USB-A lead, USB-A extension) | 1 (one short lead) | |
 | Interlocks | 1 (keyboard to stabilizer) | 0 | replaced by a rule of use |
 | Filament, all print files, with supports | 1.13 kg | 1.12 kg | Bambu Studio, 0.20 mm, 4 walls, 25 % gyroid, PETG. Effectively unchanged: the parts removed were small, and the one-piece door is printed solid |
-| Print time, every file printed alone | 44 h | 42 h | same basis |
+| Print time, every file printed alone | 44 h | 41 h | same basis |
 | As carried (R4, keyboard, bank) | 2.32 kg with a 220 g placeholder bank | 2.22 kg with a 150 g placeholder bank | the bank placeholder changed to a real model class; like for like the case is about 30 g lighter |
-| Test pieces before the enclosure | 40 pieces in 7 coupons | 15 pieces in 3 tests, 7 of them production parts that are used afterwards | 176 g, 9 h |
+| Test pieces before the enclosure | 40 pieces in 7 coupons | 14 pieces in 3 tests, 6 of them production parts that are used afterwards | 180 g, 9 h |
 | Checks asked of the owner | 40 on the coupons, 50 on the machine | 12 on the test pieces, 12 on the machine | `TESTS.md` |
 | Owner measurements asked for | 46 rows | 17 items (A to Q) | 7 dimensions now come from the makers' own CAD |
 | Documents to read | 16 | 9 | `START_HERE.md` lists them |
@@ -34,7 +35,7 @@ height and lid thickness are the same to the tenth of a millimetre.
 | Hinge ears, barrels, spine | **Retain** | Nothing changed | Separate ears print flat so the layers wrap the pivot; barrels are a different colour from the spine |
 | Rear stabilizer | **Consolidate** | Four guide strips became two U-shaped guides (one per rail); 10 screws for the two guides | The joined guide sets the gap that decides the sliding fit, instead of two strips placed by eye. Rail section, floor slot, click and stop are unchanged: a rail shallower than 6 mm does not carry the load |
 | Keyboard retention and interlock | **Simplify / Eliminate** | Interlock, two blocker parts, two M3 x 35 bolts and nuts removed. Two turn buttons on one screw each | An interlock for an ordinary action is not worth four parts. The pocket and the shut lid hold the keyboard; the buttons hold it when the machine is tilted |
-| Display cable through the hinge | **Retain**, aux lane kept | Nothing removed. A free service loop was drawn up and rejected | The guide that ends on the hinge axis means the moving span never changes length, so there is no slack to manage. This hinge shuts its spine to 1 mm above the rear rail: a loose loop there has somewhere to be pinched. The wedge has no fasteners; the cover has two |
+| Display cable through the hinge | **Retain**, wedge **eliminated** | Guide and cover kept; the printed wedge at the lid end is replaced by a strip of tape. A free service loop was drawn up and rejected | The guide that ends on the hinge axis means the moving span never changes length, so there is no slack to manage. This hinge shuts its spine to 1 mm above the rear rail: a loose loop there has somewhere to be pinched. The cover has two screws |
 | Audio door | **Consolidate** | Frame, separate window and four corner straps became one translucent amber part | Closer to the approved look (an amber door in a graphite surround) and one part fewer |
 | Audio door hinge | **Retain** | Filament pin, five knuckles | It is the standard printable hinge. The reported weakness (brittle pins) is accepted: PETG pin, light door, one minute to replace |
 | Audio door latch | **Retain** | Sliding printed bolt on two flexure arms, one part, no fasteners | Already one part. Strain 0.73 %, well inside what PETG takes repeatedly. A snap catch moulded into the door would have removed the orange pad the design shows |
@@ -46,7 +47,8 @@ height and lid thickness are the same to the tenth of a millimetre.
 | Rear rail (`base_rail`) | **Retain** | 4 screws | It ties the base halves, carries the pawls and the cable guide |
 | Decks, Pi hold-down | **Retain** | No screws at all: tongues, and posts over the Pi's holes | Already the simplest |
 | Name plate | **Simplify** | 2 screws instead of 4 | It hoods and clamps the cable; two diagonal screws do that |
-| Strip plate | **Simplify** | 2 screws instead of 4 | A 35 mm wide plate |
+| LCD bezel and strip plate | **Consolidate** | One fascia part; the strip end keeps 2 screws instead of 4 | Both were the same colour in the same plane |
+| Keys | **Consolidate** | The three graphite keys are one strip joined by two-layer webs (1.4 % strain, under 1 N extra per press); the orange power key stays separate | Two parts fewer; the orange key keeps its colour |
 | LCD bezel, door bezel, lid seam, spine | **Retain** | 4, 2, 2 and 7 screws | Each holds something in or carries hinge load |
 | Control strip (dial, four keys, board) | **Retain**, dummies **eliminated** | Encoder, four keys and LED fitted as standard (owner, 2026-12-01); the two printed dummy parts are dropped | Part of the approved face, and controls that do nothing are not worth printing |
 | Front clasp, feet, SD hatch, I/O panels, pull and accent inlays | **Retain** | Unchanged | Small, single-purpose. The SD hatch keeps its steel nut because the card is changed often |
@@ -55,9 +57,9 @@ height and lid thickness are the same to the tenth of a millimetre.
 ## What was removed, consolidated, reused, simplified, retained
 
 - **Removed:** keyboard blockers (2) and their long bolts; USB dock; LCD carrier bars (2); door window as a separate
-  part; every M2.5 screw; the shutter detent strips; the keyboard-to-stabilizer interlock; 19 screws and 6 nuts;
-  25 test pieces; 66 of the 90 owner checks; 29 owner measurements; 10 documents.
-- **Consolidated:** 4 stabilizer gibs into 2 guides; door frame and window into one door.
+  part; every M2.5 screw; the shutter detent strips; the cable wedge; the keyboard-to-stabilizer interlock; 19 screws and 6 nuts;
+  26 test pieces; 66 of the 90 owner checks; 29 owner measurements; 10 documents.
+- **Consolidated:** 4 stabilizer gibs into 2 guides; door frame and window into one door; LCD bezel and strip plate into one fascia; three keys into one strip.
 - **Reused:** no third-party geometry. The model sites refused automated access, so nothing could be checked well
   enough to copy; every reference served as a dimensional or mechanical guide (`REFERENCES.md`). The makers' own
   CAD for the Pi and the display was read directly and replaced seven estimated dimensions.

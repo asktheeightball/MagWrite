@@ -25,14 +25,14 @@ def tracks():
     for nm, a, e in (("l", xl - EAR, xl), ("r", xr, xr + EAR)):
         ec.join("track_rear", g.add("track_rear", a - (0 if nm == "l" else E), e + (E if nm == "l" else 0), g.R_GROOVE1, D, EAR_Z0, Z1, f"track_rear_ear_{nm}"))
         ec.cut("base", ec.box("base", a - 0.2, e + 0.2, g.R_GROOVE1, D + E, EAR_Z0 - 0.2, 28.0, f"track_rear_ear_seat_{nm}"))
-        ec.joint_p(f"trk_r{nm}1", [(a + e) / 2, D, SCREW_Z], "-Y", ["track_rear"], "base", V["track_lip"], 6.0,
+        ec.joint_i(f"trk_r{nm}1", [(a + e) / 2, D, SCREW_Z], "-Y", ["track_rear"], "base", V["track_lip"], 6.0, kind="short",
                    step="io", note="POWER/AUX track plate to the rear wall")
     # ---- DATA / NETWORK (left face)
     yf, yr = g.SW0 - 59.3, g.SW1 + 1.8
     for nm, a, e in (("f", yf - EAR, yf), ("r", yr, yr + EAR)):
         ec.join("track_side", g.add("track_side", 0, g.S_LIP, a - (0 if nm == "f" else E), e + (E if nm == "f" else 0), EAR_Z0, SIDE_Z1, f"track_side_ear_{nm}"))
         ec.cut("base", ec.box("base", -E, g.S_LIP, a - 0.2, e + 0.2, EAR_Z0 - 0.2, 31.0, f"track_side_ear_seat_{nm}"))
-        ec.joint_p(f"trk_s{nm}1", [0.0, (a + e) / 2, SCREW_Z], "+X", ["track_side"], "base", V["track_lip"], 6.0,
+        ec.joint_i(f"trk_s{nm}1", [0.0, (a + e) / 2, SCREW_Z], "+X", ["track_side"], "base", V["track_lip"], 6.0, kind="short",
                    step="io", note="DATA/NETWORK track plate to the left wall")
 
 

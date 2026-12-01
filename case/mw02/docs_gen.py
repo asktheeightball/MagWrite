@@ -51,7 +51,7 @@ def registry_table():
 def fasteners():
     m = meta()
     kind = {"P": "screw cuts its own thread in a printed pilot hole", "N": "screw into a steel nut held in a printed pocket or slot",
-            "T": "screw into the LCD's own threaded pillar", "F": "length of 1.75 mm filament used as a hinge pin"}
+            "I": "screw into a brass heat-set insert melted into the printed part (joints opened in service)", "F": "length of 1.75 mm filament used as a hinge pin"}
     lines = ["# Fasteners", "", f"Generated from `scripts/meta.json`, geometry revision `{m['geometry_rev']}`. {len(m['fasteners'])} entries.", "",
              "| Type | Meaning |", "|---|---|"] + [f"| {k} | {v} |" for k, v in kind.items()] + [
              "", "Position is the point on the face the head sits against (mm, model frame); axis is the direction the screw points.", "",

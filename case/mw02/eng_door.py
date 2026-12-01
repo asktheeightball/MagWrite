@@ -91,7 +91,7 @@ def bezel():
     for i, (a, e) in enumerate(((y0, Y0 - 0.2), (Y1 + 0.2, y1))):         # sockets for the rail ends
         ec.cut("lid_audio", ec.box("lid_audio", g.FX1 - E, g.FX1 + 1.5, a - 0.15, e + 0.15, ZF - 0.15, ZK + 0.15, f"bezel_rail_socket{i+1}"))
     for i, y in enumerate((11.5, 141.5)):
-        ec.joint_p(f"dbezel{i+1}", [(sx0 + sx1) / 2, y, ZF], "+Z", ["door_bezel"], "lid_audio", V["door_t"], 10.0,
+        ec.joint_i(f"dbezel{i+1}", [(sx0 + sx1) / 2, y, ZF], "+Z", ["door_bezel"], "lid_audio", V["door_t"], 10.0,
                    lid=True, step="audio", note="door bezel stile to the lid")
 
 

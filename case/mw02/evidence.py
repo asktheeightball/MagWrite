@@ -77,7 +77,7 @@ ALLOW = [
     ("thread forming", lambda a, b, v, st: _thread(a, b, v),
      "M3 screw modelled at 3.0 mm in the 2.7 mm pilot hole it cuts its own thread in"),
     ("switch travel", lambda a, b, v, st: st.get("expect") == "keys pressed" and v <= 3.0
-     and any(x.startswith("button") for x in (a, b)) and any(x.startswith("PROXY_tact") for x in (a, b)),
+     and any(x.startswith(("button", "key_strip")) for x in (a, b)) and any(x.startswith("PROXY_tact") for x in (a, b)),
      "a key cap pressed into its switch's plunger: the stand-in for the switch does not move, the real plunger does"),
     ("detent in transit", _detent,
      "a sprung detent bump between its notches: the model does not bend the finger, the print does"),

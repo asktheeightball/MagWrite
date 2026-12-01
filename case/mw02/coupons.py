@@ -86,14 +86,14 @@ def coupons(bodies):
              ("cpT1_lid", ["lid_display"], (0, x1 + 8.0, 130, 300, 39, 70), "-Z"),
              ("cpT1_spine", ["lid_spine"], (0, x1, 0, 300, 0, 100), "+Y"),
              ("cpT1_barrel_real", ["hinge_barrel_l"], None, "+X"), ("cpT1_ear_real", ["hinge_ear_l"], None, "+X"),
-             ("cpT1_pawl_real", ["hinge_pawl_l"], None, "+Z"), ("cpT1_cover_real", ["ffc_cover"], None, "+Z"), ("cpT1_wedge_real", ["ffc_clamp"], None, "-Z")]
-    out["T1"] = dict(title="Hinge and display cable: pivot, detent pawl, stop, ear fixing, cable guide, cover and wedge (left end, with a jig cheek as the second pivot)",
+             ("cpT1_pawl_real", ["hinge_pawl_l"], None, "+Z"), ("cpT1_cover_real", ["ffc_cover"], None, "+Z")]
+    out["T1"] = dict(title="Hinge and display cable: pivot, detent pawl, stop, ear fixing, cable guide and cover (left end, with a jig cheek as the second pivot)",
                      parts=parts, extra=jig,
                      hardware="2 x M5 x 25 button + nyloc nuts (the product's own); 2 x M3 x 20 csk (ear); 3 x M3 x 20 button (barrel, spine); 1 x M3 x 16 csk (rail); "
                               "3 x M3 x 10 csk (pawl, cover); the display cable")
     # ---------------------------------------------------------------- T2: screws in plastic, nut pockets
     blk = "cpT2_thread_block"
-    ex = [new_box(blk, 400, 470, 0, 24, 0, 12, "cpT2_block")]
+    ex = [new_box(blk, 400, 500, 0, 24, 0, 12, "cpT2_block")]
     for i, d in enumerate((2.5, 2.6, 2.7, 2.8, 2.9)):
         ex.append(C("solid.cylinder", diameter=d, height=10.0, base=[408 + 13 * i, 8, 3.0], axis="Z", operation="cut", targets=[blk], name=f"cpT2_pilot_v{i}"))
         ex.append(C("solid.cylinder", diameter=d, height=10.0, base=[408 + 13 * i, 24 - 10.0, 6.0], axis="Y", operation="cut", targets=[blk], name=f"cpT2_pilot_h{i}"))
@@ -105,9 +105,12 @@ def coupons(bodies):
         ex.append(C("solid.box", length=af, width=V["nut_m3_e"] + 0.4, height=V["nut_m3_h"] + 0.4, corner=[x - af / 2, 69 - (V["nut_m3_e"] + 0.4) / 2, 6.0 - V["nut_m3_h"] - 0.4],
                     operation="cut", targets=[nb], name=f"cpT2_nut_pocket{i}"))
         ex.append(C("solid.cylinder", diameter=V["m3_clear"], height=6.0 + 2 * E, base=[x, 69, -E], axis="Z", operation="cut", targets=[nb], name=f"cpT2_nut_bore{i}"))
-    out["T2"] = dict(title="Screw joints: M3 pilot holes 2.5 to 2.9 (upright and lying), hex nut pockets 5.7 / 5.9 / 6.1",
+    for i, d in enumerate((3.9, 4.0, 4.1)):                 # heat-set insert holes, 6.5 deep, in the thread block's free end
+        ex.append(C("solid.cylinder", diameter=d, height=6.5 + E, base=[478 + 8.0 * i, 12, 5.5], axis="Z", operation="cut", targets=[blk], name=f"cpT2_insert_hole{i}"))
+        ex.append(C("solid.box", length=d, width=0.6, height=0.6, corner=[478 + 8.0 * i - d / 2, 2, 11.5], operation="cut", targets=[blk], name=f"cpT2_insert_mark{i}"))
+    out["T2"] = dict(title="Screw joints: M3 pilot holes 2.5 to 2.9 (upright and lying), hex nut pockets 5.7 / 5.9 / 6.1, insert holes 3.9 / 4.0 / 4.1",
                      parts=[("cpT2_thread_block", [blk], None, "+Z"), ("cpT2_nut_block", [nb], None, "+Z")], extra=ex,
-                     hardware="a few M3 x 10 screws and three M3 hex nuts")
+                     hardware="a few M3 x 10 screws, three M3 hex nuts and three M3 heat-set inserts")
     # ---------------------------------------------------------------- T3: stabilizer slide, right side
     parts = [("cpT3_floor", ["base", "base_plinth", "base_stripe"], (255, W, 30, g.D, -1, 8), "+Z"),
              ("cpT3_bar", ["rear_bar"], (255, W, 0, 300, -10, 20), "+Z"),

@@ -13,11 +13,11 @@ Files: `manufacturing/coupons/` (print-oriented STL per piece, STEP in `step/`, 
 
 ## Before printing the enclosure
 
-### T1: hinge and display cable (about 9 pieces, the largest 140 mm long)
+### T1: hinge and display cable (8 pieces, the largest 140 mm long)
 
 What it is: the left 132 mm of the hinge line, cut from the real model: a slice of the base with its tower, a slice
 of the rear rail with the cable guide, a slice of the lid heel, a slice of the spine, and the real barrel, ear, pawl,
-cable cover and wedge. A cheek added to the rail slice and the lid slice carries the second pivot screw.
+and cable cover. A cheek added to the rail slice and the lid slice carries the second pivot screw.
 
 Build it as the assembly instructions build the real hinge (ASSEMBLY.md, hinge and cable steps), with both M5 screws.
 Tape or screw a 300 mm stick (a steel rule will do) along the lid slice, pointing where the lid would.
@@ -28,8 +28,8 @@ Tape or screw a 300 mm stick (a steel rule will do) along the lid slice, pointin
 | Holds | Clamp the base slice to the table edge. In the 70 degree notch, hang 75 g on the stick 250 mm from the axis (half the real lid's pull at that angle times 1.5, because the test has one pawl and the machine has two) | It stays in the notch. Add weight until it lets go and write the figure down |
 | Stop | Push the stick back at 115 degrees with a firm hand | Solid; nothing creaks, the rib and the rail show no white marks |
 | Wear | Open and shut 50 times | Still clicks; the pawl tip is not visibly rounded |
-| Cable goes in | Lay the display cable in the guide, fit the cover (2 screws), push the wedge in from the lid side with the lid slice open, cable just short of taut | The stiffened end passes without being bent; cover seats flat; wedge holds when you tug the cable gently |
-| Cable moves | Open and shut 50 times, watching the cable through the gap | No kink, no fold, no shiny rubbed line on the cable, and the cable does not creep through the wedge |
+| Cable goes in | Lay the display cable in the guide, fit the cover (2 screws), tape the cable down on the lid slice just inside the heel with the lid slice open, cable just short of taut | The stiffened end passes without being bent; cover seats flat; the tape holds when you tug the cable gently |
+| Cable moves | Open and shut 50 times, watching the cable through the gap | No kink, no fold, no shiny rubbed line on the cable, and the cable does not creep under the tape |
 
 If the lid lets go too easily: reprint the pawl thicker (`det_t` in `reg_eng.py`, 3.2 now; try 3.6). If it is too
 stiff to open: thinner (2.8). The pawl is a ten minute print and is the only thing that changes.
@@ -41,8 +41,9 @@ stiff to open: thinner (2.8). The pawl is a ten minute print and is the only thi
 | Pilot size, upright holes | Drive an M3 screw by hand into each upright hole (2.5 to 2.9 mm, marked by a notch as wide as the hole) | Pick the smallest hole the screw enters without the block whitening or splitting, and that still holds when you pull on the screw with pliers |
 | Pilot size, lying holes | Same in the holes that printed lying down | As above. Lying holes print tighter: expect to prefer one size up |
 | Nut pockets | Press an M3 hex nut into each pocket (5.7, 5.9, 6.1 mm across flats as drawn) and run a screw into it | The nut goes in with a push and does not turn when the screw tightens |
+| Insert holes | Melt an M3 heat-set insert into each of the three holes at the long end of the thread block (3.9, 4.0, 4.1 mm) | Pick the hole where the insert goes in straight with little plastic pushed up round it, and does not turn or pull out when a screw is tightened hard by hand |
 
-The design is drawn with 2.7 mm pilots and pockets that match the 5.9 column. If your result differs, change
+The design is drawn with 2.7 mm pilots, pockets that match the 5.9 column and 4.0 mm insert holes (`INS_HOLE` in `eng_common.py`). If your result differs, change
 `m3_pilot` or `nut_slot_clr` in `reg_eng.py` and rebuild before printing the shells. If only the lying holes are
 tight, leave the model alone and ease those holes with a 2.5 mm drill at assembly.
 
@@ -81,7 +82,7 @@ Do these once the machine is together. They are the tests that need the whole ma
 | 2 | Stands, bar out | Same with the bar pulled out | It slides on the desk before it tips | TPU feet; check the bar clicked fully out |
 | 3 | Keyboard out | Bar out, lift the keyboard out, type on the touchscreen | Stays put | Do not use it this way with the bar stowed: it will go over backward |
 | 4 | Lid holds | Park the lid in each notch and tap the desk | Stays in every notch; does not fall shut from 70 degrees | Thicker pawls |
-| 5 | Lid cable | Open and shut 50 times with the display running | Picture never flickers | Re-seat the wedge with a little more slack |
+| 5 | Lid cable | Open and shut 50 times with the display running | Picture never flickers | Re-tape the cable with a little more slack |
 | 6 | Keyboard | Turn both buttons, lift out by the finger recesses, put back | No tools, no wrestling; held when the machine is tilted 45 degrees forward | Reprint the buttons to the measured border height |
 | 7 | Audio door | Open, change the player, shut; shake gently, lid upright | Latch clicks; door stays shut with the R4 in | Latch is a 15 minute reprint |
 | 8 | Bank tray | Draw out 45 mm, unplug, remove, refit | Plug reachable with two fingers; tray clicks home | Shorter or right-angle cable |

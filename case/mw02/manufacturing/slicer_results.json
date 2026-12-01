@@ -1,5 +1,5 @@
 {
- "geometry_rev": "5b56da4464",
+ "geometry_rev": "103129711e",
  "slicer": "Bambu Studio 02.09.02.62",
  "printer": "Bambu Lab X1 Carbon 0.4 nozzle",
  "process": "0.20mm Standard @BBL X1C",
@@ -73,26 +73,26 @@
  "parts": {
   "base_l": {
    "ok": true,
-   "grams": 146.92,
-   "metres": 48.867,
-   "time": "4h36m",
-   "seconds": 16590,
+   "grams": 146.9,
+   "metres": 48.858,
+   "time": "4h37m",
+   "seconds": 16610,
    "layers": 413,
    "layer_height": 0.2,
    "first_layer": 0.2,
    "supports": true,
    "warnings": [],
    "error": null,
-   "part_grams": 143.4,
+   "part_grams": 143.38,
    "support_grams": 3.19,
-   "model_seconds": 16154,
+   "model_seconds": 16174,
    "object_layers": 280,
    "printed_height": 56.0,
    "support_setting": "from the plate only",
    "notes": [
     "133 of the 413 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 4.4,
+   "slicing_seconds": 6.5,
    "colour_change": {
     "6.0": {
      "on_layer_boundary": true,
@@ -106,26 +106,26 @@
   },
   "base_r": {
    "ok": true,
-   "grams": 144.48,
-   "metres": 48.056,
+   "grams": 144.47,
+   "metres": 48.052,
    "time": "4h24m",
-   "seconds": 15819,
+   "seconds": 15815,
    "layers": 411,
    "layer_height": 0.2,
    "first_layer": 0.2,
    "supports": true,
    "warnings": [],
    "error": null,
-   "part_grams": 140.59,
+   "part_grams": 140.58,
    "support_grams": 3.57,
-   "model_seconds": 15383,
+   "model_seconds": 15379,
    "object_layers": 280,
    "printed_height": 56.0,
    "support_setting": "from the plate only",
    "notes": [
     "131 of the 411 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 4.0,
+   "slicing_seconds": 6.5,
    "colour_change": {
     "6.0": {
      "on_layer_boundary": true,
@@ -139,26 +139,26 @@
   },
   "base_rail": {
    "ok": true,
-   "grams": 29.64,
-   "metres": 9.859,
-   "time": "1h17m",
-   "seconds": 4646,
+   "grams": 29.68,
+   "metres": 9.871,
+   "time": "1h18m",
+   "seconds": 4664,
    "layers": 127,
    "layer_height": 0.2,
    "first_layer": 0.2,
    "supports": false,
    "warnings": [],
    "error": null,
-   "part_grams": 29.31,
+   "part_grams": 29.35,
    "support_grams": 0.0,
-   "model_seconds": 4210,
+   "model_seconds": 4228,
    "object_layers": 127,
    "printed_height": 25.4,
    "support_setting": "none",
    "notes": [
     "the STL is 25.64 tall but the part's last layer is at 25.40: the slicer printed nothing of it above that (it drops walls too thin to print and says nothing)"
    ],
-   "slicing_seconds": 1.9
+   "slicing_seconds": 2.0
   },
   "base_keel": {
    "ok": true,
@@ -183,45 +183,45 @@
   },
   "deck_pi": {
    "ok": true,
-   "grams": 15.9,
-   "metres": 5.287,
+   "grams": 15.85,
+   "metres": 5.272,
    "time": "55m",
-   "seconds": 3275,
+   "seconds": 3272,
    "layers": 109,
    "layer_height": 0.2,
    "first_layer": 0.2,
    "supports": false,
    "warnings": [],
    "error": null,
-   "part_grams": 15.57,
+   "part_grams": 15.52,
    "support_grams": 0.0,
-   "model_seconds": 2839,
+   "model_seconds": 2836,
    "object_layers": 109,
    "printed_height": 21.8,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.5
+   "slicing_seconds": 1.6
   },
   "deck_bank": {
    "ok": true,
-   "grams": 25.11,
-   "metres": 8.353,
-   "time": "48m",
-   "seconds": 2858,
+   "grams": 25.09,
+   "metres": 8.345,
+   "time": "47m",
+   "seconds": 2847,
    "layers": 27,
    "layer_height": 0.2,
    "first_layer": 0.2,
    "supports": false,
    "warnings": [],
    "error": null,
-   "part_grams": 24.78,
+   "part_grams": 24.76,
    "support_grams": 0.0,
-   "model_seconds": 2422,
+   "model_seconds": 2411,
    "object_layers": 27,
    "printed_height": 5.4,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 0.9
+   "slicing_seconds": 1.0
   },
   "name_plate": {
    "ok": true,
@@ -454,7 +454,7 @@
    "printed_height": 9.8,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.1
+   "slicing_seconds": 1.0
   },
   "accent_bar": {
    "ok": true,
@@ -538,7 +538,7 @@
    "printed_height": 4.6,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.1
+   "slicing_seconds": 1.3
   },
   "rail_guide_r": {
    "ok": true,
@@ -559,7 +559,7 @@
    "printed_height": 4.6,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.0
+   "slicing_seconds": 1.2
   },
   "foot_l": {
    "ok": true,
@@ -582,7 +582,7 @@
    "notes": [
     "turned -45 degrees about Z by the arranger (its own choice of placement; the part is not tipped or scaled)"
    ],
-   "slicing_seconds": 1.0
+   "slicing_seconds": 1.1
   },
   "foot_r": {
    "ok": true,
@@ -605,7 +605,7 @@
    "notes": [
     "turned -45 degrees about Z by the arranger (its own choice of placement; the part is not tipped or scaled)"
    ],
-   "slicing_seconds": 1.0
+   "slicing_seconds": 1.1
   },
   "kb_latch_l": {
    "ok": true,
@@ -626,7 +626,7 @@
    "printed_height": 7.4,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.0
+   "slicing_seconds": 1.1
   },
   "kb_latch_r": {
    "ok": true,
@@ -689,7 +689,7 @@
    "printed_height": 4.8,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 0.8
+   "slicing_seconds": 1.2
   },
   "ffc_cover": {
    "ok": true,
@@ -714,31 +714,31 @@
   },
   "lid_display": {
    "ok": true,
-   "grams": 225.73,
-   "metres": 75.078,
+   "grams": 225.68,
+   "metres": 75.063,
    "time": "6h35m",
-   "seconds": 23716,
+   "seconds": 23695,
    "layers": 262,
    "layer_height": 0.2,
    "first_layer": 0.2,
    "supports": true,
    "warnings": [],
    "error": null,
-   "part_grams": 225.3,
+   "part_grams": 225.25,
    "support_grams": 0.1,
-   "model_seconds": 23280,
+   "model_seconds": 23259,
    "object_layers": 262,
    "printed_height": 52.4,
    "support_setting": "from the plate only",
    "notes": [],
-   "slicing_seconds": 6.3
+   "slicing_seconds": 6.4
   },
   "lid_audio": {
    "ok": true,
    "grams": 142.6,
-   "metres": 47.429,
-   "time": "4h25m",
-   "seconds": 15922,
+   "metres": 47.43,
+   "time": "4h26m",
+   "seconds": 15934,
    "layers": 299,
    "layer_height": 0.2,
    "first_layer": 0.2,
@@ -747,14 +747,14 @@
    "error": null,
    "part_grams": 140.42,
    "support_grams": 1.85,
-   "model_seconds": 15486,
+   "model_seconds": 15498,
    "object_layers": 262,
    "printed_height": 52.4,
    "support_setting": "from the plate only",
    "notes": [
     "37 of the 299 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 4.2
+   "slicing_seconds": 4.5
   },
   "lid_spine": {
    "ok": true,
@@ -777,7 +777,7 @@
    "notes": [
     "24 of the 114 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 1.8
+   "slicing_seconds": 2.2
   },
   "hinge_barrel_l": {
    "ok": true,
@@ -819,7 +819,7 @@
    "printed_height": 44.0,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.4
+   "slicing_seconds": 1.5
   },
   "hinge_ear_l": {
    "ok": true,
@@ -840,7 +840,7 @@
    "printed_height": 5.6,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.0
+   "slicing_seconds": 1.4
   },
   "hinge_ear_r": {
    "ok": true,
@@ -861,70 +861,28 @@
    "printed_height": 5.6,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.1
-  },
-  "ffc_clamp": {
-   "ok": true,
-   "grams": 1.2,
-   "metres": 0.398,
-   "time": "14m",
-   "seconds": 828,
-   "layers": 30,
-   "layer_height": 0.2,
-   "first_layer": 0.2,
-   "supports": false,
-   "warnings": [],
-   "error": null,
-   "part_grams": 0.87,
-   "support_grams": 0.0,
-   "model_seconds": 392,
-   "object_layers": 30,
-   "printed_height": 6.0,
-   "support_setting": "none",
-   "notes": [],
-   "slicing_seconds": 0.7
+   "slicing_seconds": 1.0
   },
   "lcd_bezel": {
    "ok": true,
-   "grams": 26.31,
-   "metres": 8.749,
-   "time": "49m",
-   "seconds": 2947,
+   "grams": 35.36,
+   "metres": 11.762,
+   "time": "1h06m",
+   "seconds": 3986,
    "layers": 12,
    "layer_height": 0.2,
    "first_layer": 0.2,
    "supports": false,
    "warnings": [],
    "error": null,
-   "part_grams": 25.98,
+   "part_grams": 35.03,
    "support_grams": 0.0,
-   "model_seconds": 2511,
+   "model_seconds": 3550,
    "object_layers": 12,
    "printed_height": 2.4,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.0
-  },
-  "strip_plate": {
-   "ok": true,
-   "grams": 9.64,
-   "metres": 3.206,
-   "time": "27m",
-   "seconds": 1596,
-   "layers": 12,
-   "layer_height": 0.2,
-   "first_layer": 0.2,
-   "supports": false,
-   "warnings": [],
-   "error": null,
-   "part_grams": 9.31,
-   "support_grams": 0.0,
-   "model_seconds": 1161,
-   "object_layers": 12,
-   "printed_height": 2.4,
-   "support_setting": "none",
-   "notes": [],
-   "slicing_seconds": 0.9
+   "slicing_seconds": 1.3
   },
   "knob": {
    "ok": true,
@@ -970,63 +928,21 @@
    "notes": [],
    "slicing_seconds": 0.8
   },
-  "button1": {
+  "key_strip": {
    "ok": true,
-   "grams": 1.04,
-   "metres": 0.346,
-   "time": "12m",
-   "seconds": 745,
+   "grams": 2.27,
+   "metres": 0.754,
+   "time": "14m",
+   "seconds": 818,
    "layers": 23,
    "layer_height": 0.2,
    "first_layer": 0.2,
    "supports": false,
    "warnings": [],
    "error": null,
-   "part_grams": 0.71,
+   "part_grams": 1.94,
    "support_grams": 0.0,
-   "model_seconds": 309,
-   "object_layers": 23,
-   "printed_height": 4.6,
-   "support_setting": "none",
-   "notes": [],
-   "slicing_seconds": 0.7
-  },
-  "button2": {
-   "ok": true,
-   "grams": 1.04,
-   "metres": 0.346,
-   "time": "12m",
-   "seconds": 745,
-   "layers": 23,
-   "layer_height": 0.2,
-   "first_layer": 0.2,
-   "supports": false,
-   "warnings": [],
-   "error": null,
-   "part_grams": 0.71,
-   "support_grams": 0.0,
-   "model_seconds": 309,
-   "object_layers": 23,
-   "printed_height": 4.6,
-   "support_setting": "none",
-   "notes": [],
-   "slicing_seconds": 0.7
-  },
-  "button3": {
-   "ok": true,
-   "grams": 1.04,
-   "metres": 0.346,
-   "time": "12m",
-   "seconds": 745,
-   "layers": 23,
-   "layer_height": 0.2,
-   "first_layer": 0.2,
-   "supports": false,
-   "warnings": [],
-   "error": null,
-   "part_grams": 0.71,
-   "support_grams": 0.0,
-   "model_seconds": 309,
+   "model_seconds": 382,
    "object_layers": 23,
    "printed_height": 4.6,
    "support_setting": "none",
@@ -1035,19 +951,19 @@
   },
   "button4": {
    "ok": true,
-   "grams": 1.04,
-   "metres": 0.346,
+   "grams": 0.97,
+   "metres": 0.324,
    "time": "12m",
-   "seconds": 745,
+   "seconds": 741,
    "layers": 23,
    "layer_height": 0.2,
    "first_layer": 0.2,
    "supports": false,
    "warnings": [],
    "error": null,
-   "part_grams": 0.71,
+   "part_grams": 0.64,
    "support_grams": 0.0,
-   "model_seconds": 309,
+   "model_seconds": 305,
    "object_layers": 23,
    "printed_height": 4.6,
    "support_setting": "none",
@@ -1159,7 +1075,7 @@
    "printed_height": 19.8,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.0
+   "slicing_seconds": 1.1
   },
   "insert_echo": {
    "ok": true,
@@ -1182,55 +1098,7 @@
    "notes": [
     "56 of the 155 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 1.2
-  },
-  "optional_ctrl_blank": {
-   "ok": true,
-   "grams": 4.82,
-   "metres": 1.605,
-   "time": "19m",
-   "seconds": 1132,
-   "layers": 33,
-   "layer_height": 0.2,
-   "first_layer": 0.2,
-   "supports": false,
-   "warnings": [],
-   "error": null,
-   "part_grams": 4.5,
-   "support_grams": 0.0,
-   "model_seconds": 696,
-   "object_layers": 33,
-   "printed_height": 6.6,
-   "support_setting": "from the plate only",
-   "notes": [
-    "not in manufacture.PARTS: PETG, supports from the plate only",
-    "supports were enabled but the slicer found nothing to support"
-   ],
-   "slicing_seconds": 0.8
-  },
-  "optional_dial_pin": {
-   "ok": true,
-   "grams": 2.89,
-   "metres": 0.961,
-   "time": "27m",
-   "seconds": 1638,
-   "layers": 126,
-   "layer_height": 0.2,
-   "first_layer": 0.2,
-   "supports": false,
-   "warnings": [],
-   "error": null,
-   "part_grams": 2.56,
-   "support_grams": 0.0,
-   "model_seconds": 1202,
-   "object_layers": 126,
-   "printed_height": 25.2,
-   "support_setting": "from the plate only",
-   "notes": [
-    "not in manufacture.PARTS: PETG, supports from the plate only",
-    "supports were enabled but the slicer found nothing to support"
-   ],
-   "slicing_seconds": 0.9
+   "slicing_seconds": 1.3
   }
  }
 }

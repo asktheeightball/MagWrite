@@ -4,7 +4,7 @@
   python bom.py      writes BOM.csv and prints the purchase summary
 
 Three groups, as the work package asks: hardware the owner already has, things to buy, printed parts.
-Owner rule (2026-11-30): the only mechanical hardware bought is M3 to M6 screws and nuts. Everything else on the
+Owner rule (2026-11-30): the only mechanical hardware bought is metric screws and nuts and, since 2026-12-01, heat-set inserts for the joints opened in service. Everything else on the
 'buy' list is electrical (cables, the control strip electronics) or the power bank itself.
 """
 import csv
@@ -53,6 +53,8 @@ def rows():
         if f["type"] == "N":
             nk = "DIN 985 M5 nyloc nut" if f["size"] == "M5" else "DIN 934 M3 hex nut"
             nuts[nk] = nuts.get(nk, 0) + 1
+        elif f["type"] == "I":
+            nuts[f["insert"]] = nuts.get(f["insert"], 0) + 1
     n = 0
     for (size, length, head), q in sorted(groups.items(), key=lambda kv: (kv[0][0], kv[0][1], kv[0][2])):
         n += 1
@@ -61,7 +63,7 @@ def rows():
             status="to buy", assembly_step=", ".join(sorted(steps[(size, length, head)])))
     for k, q in sorted(nuts.items()):
         n += 1
-        add(id=f"S{n:02d}", group="buy", description=k, qty=q, specification="standard metric, steel", material="steel",
+        add(id=f"S{n:02d}", group="buy", description=k, qty=q, specification="brass, printed hole 4.0 mm" if "insert" in k else "standard metric, steel", material="brass" if "insert" in k else "steel",
             supplier_or_reference="any metric fastener supplier", status="to buy", assembly_step="see ASSEMBLY.md")
 
     # ---- other purchases: electrical, not mechanical

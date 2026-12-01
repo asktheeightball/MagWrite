@@ -5,7 +5,7 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 1,
-  "n_against": 61
+  "n_against": 65
  },
  {
   "label": "keyboard to the shut lid's skirt (sideways)",
@@ -29,7 +29,7 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 1,
-  "n_against": 5
+  "n_against": 3
  },
  {
   "label": "R4 to door, window pads and insert",
@@ -95,7 +95,7 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 5,
-  "n_against": 22
+  "n_against": 18
  },
  {
   "label": "cable in the guide to guide walls and cover",
@@ -141,7 +141,7 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 1,
-  "n_against": 6
+  "n_against": 5
  },
  {
   "label": "flexing cable to hinge, chamber and guide, lid 30",
@@ -149,7 +149,7 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 1,
-  "n_against": 6
+  "n_against": 5
  },
  {
   "label": "flexing cable to hinge, chamber and guide, lid 60",
@@ -157,7 +157,7 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 1,
-  "n_against": 6
+  "n_against": 5
  },
  {
   "label": "flexing cable to hinge, chamber and guide, lid 90",
@@ -165,7 +165,7 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 1,
-  "n_against": 6
+  "n_against": 5
  },
  {
   "label": "flexing cable to hinge, chamber and guide, lid 115",
@@ -173,6 +173,6 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 1,
-  "n_against": 6
+  "n_against": 5
  }
 ]

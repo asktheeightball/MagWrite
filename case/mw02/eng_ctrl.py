@@ -23,22 +23,18 @@ AUX_Y = (115.5, 131.5)              # the auxiliary cable's lane where it crosse
 
 
 def plate():
-    def make():
-        b = "strip_plate"
-        c = ec.box(b, g.XS + 0.15, g.DOOR_GAP_X - 0.1, g.FY0 + 0.3, g.FY1 - 0.3, ZF, ZPB, "strip_blank", None)
-        for i in range(4):
-            c.append(g.cut(b, SX - 9, SX + 9, 14 + 5 * i, 16 + 5 * i, ZF - E, ZPB + E, f"strip_intake{i+1}"))
-        c.append(g.cyl(b, [SX, g.DIAL_Y, ZF - E], V["knob_d"] + 1.2, 2.5 + 2 * E, "Z", "strip_dial_hole", "cut"))
-        for i, y in enumerate(KEY_Y):
-            c.append(g.cut(b, SX - 8.2, SX + 8.2, y - 4.7, y + 4.7, ZF - E, ZPB + E, f"strip_key_hole{i+1}"))
-        c.append(g.cut(b, SX - 3, SX + 3, LED_Y - 0.8, LED_Y + 0.8, ZF - E, ZPB + E, "strip_led_window"))
-        return c
-    ec.NEW["strip_plate"] = make
-    ec.COL["strip_plate"] = g.CHAR
-    ec.LIDSET.append("strip_plate")
+    """The control strip is the right-hand end of the one graphite fascia (body lcd_bezel): LCD bezel and strip in one part."""
+    b = "lcd_bezel"
+    ec.join(b, g.add(b, g.XS - 0.15 - 0.5, g.DOOR_GAP_X - 0.1, g.FY0 + 0.3, g.FY1 - 0.3, ZF, ZPB, "fascia_strip_end"))
+    for i in range(4):
+        ec.cut(b, g.cut(b, SX - 9, SX + 9, 14 + 5 * i, 16 + 5 * i, ZF - E, ZPB + E, f"strip_intake{i+1}"))
+    ec.cut(b, g.cyl(b, [SX, g.DIAL_Y, ZF - E], V["knob_d"] + 1.2, 2.5 + 2 * E, "Z", "strip_dial_hole", "cut"))
+    for i, y in enumerate(KEY_Y):
+        ec.cut(b, g.cut(b, SX - 8.2, SX + 8.2, y - 4.7, y + 4.7, ZF - E, ZPB + E, f"strip_key_hole{i+1}"))
+    ec.cut(b, g.cut(b, SX - 3, SX + 3, LED_Y - 0.8, LED_Y + 0.8, ZF - E, ZPB + E, "strip_led_window"))
     for i, (dx, y) in enumerate(((-10.0, 8.8), (10.0, 144.2))):          # two, on a diagonal
-        ec.joint_p(f"strip{i+1}", [SX + dx, y, ZF], "+Z", ["strip_plate"], "lid_display", 2.5, 8.0, lid=True, step="controls",
-                   note="strip plate to the lid, visible graphite screw")
+        ec.joint_p(f"strip{i+1}", [SX + dx, y, ZF], "+Z", [b], "lid_display", 2.5, 8.0, lid=True, step="controls",
+                   note="strip end of the fascia to the lid, visible graphite screw")
 
 
 def dial():
@@ -78,17 +74,41 @@ def dial():
     ec.cut("lid_display", ec.box("lid_display", SX - 7, SX + 7, g.DIAL_Y - 8, g.DIAL_Y + 8, g.ZB - E, g.ZB + 1.5, "enc_pin_relief"))
 
 
-def keys():
-    for i, y in enumerate(KEY_Y):
-        b = f"button{i+1}"
+WEB_W, WEB_T = 3.0, 0.4             # webs that join the three graphite keys: two layers thick, on the print bed
 
-        def cap(b=b, y=y):
-            c = ec.box(b, SX - 8, SX + 8, y - 4.5, y + 4.5, ZC - PROUD, ZPB + E, b + "_cap", None)
-            c.append(g.add(b, SX - 9.2, SX + 9.2, y - 5.7, y + 5.7, ZPB + 0.05, ZPB + 1.0, b + "_flange"))
-            return c
-        ec.NEW[b] = cap
-        ec.COL[b] = g.ORANGE if i == 3 else g.CHAR
-        ec.LIDSET.append(b)
+
+def web_numbers(travel=0.3):
+    """Strain in a web and the extra force it adds when one key is pressed while its neighbour stays put."""
+    out = []
+    for a, b_ in zip(KEY_Y[:2], KEY_Y[1:3]):
+        span = (b_ - a) - 9.0
+        k = 12 * V["print_E"] * (WEB_W * WEB_T ** 3 / 12) / span ** 3
+        out.append(dict(span=span, strain_pct=round(100 * 3 * WEB_T * travel / span ** 2, 2), force_N=round(k * travel, 2)))
+    return out
+
+
+def keys():
+    """Keys 1 to 3 are one printed strip: three caps joined by thin webs behind the fascia. The orange key is its own part."""
+    def _cap(b, y, tag, new):
+        c = (ec.box(b, SX - 8, SX + 8, y - 4.5, y + 4.5, ZC - PROUD, ZPB + E, tag + "_cap", None) if new
+             else [g.add(b, SX - 8, SX + 8, y - 4.5, y + 4.5, ZC - PROUD, ZPB + E, tag + "_cap")])
+        c.append(g.add(b, SX - 9.2, SX + 9.2, y - 4.5, y + 4.5, ZPB + 0.05, ZPB + 1.0, tag + "_flange"))   # flanges at the two sides only
+        return c
+
+    def strip():
+        b = "key_strip"
+        c = _cap(b, KEY_Y[0], "key1", True)
+        for i in (1, 2):                 # each web is joined to the cap already there, then the next cap is joined to the web
+            a, e = KEY_Y[i - 1], KEY_Y[i]
+            c.append(g.add(b, SX - WEB_W / 2, SX + WEB_W / 2, a + 4.5 - 0.3, e - 4.5 + 0.3, ZPB + 1.0 - WEB_T, ZPB + 1.0, f"key_web{i}"))
+            c += _cap(b, e, f"key{i+1}", False)
+        return c
+    ec.NEW["key_strip"] = strip
+    ec.NEW["button4"] = lambda: _cap("button4", KEY_Y[3], "button4", True)
+    ec.COL.update({"key_strip": g.CHAR, "button4": g.ORANGE})
+    ec.LIDSET.extend(["key_strip", "button4"])
+    assert all(w["strain_pct"] <= 1.5 for w in web_numbers()), web_numbers()
+    for i, y in enumerate(KEY_Y):
         t = f"PROXY_tact{i+1}"
         ec.PROX[t] = (lambda t=t, y=y: ec.box(t, SX - 3, SX + 3, y - 3, y + 3, Z_SW - V["tact_h"] + 1.2, Z_SW, t + "_body", None)
                       + [g.cyl(t, [SX, y, Z_SW - V["tact_h"]], 3.5, 1.4, "Z", t + "_actuator", "join")])
@@ -106,7 +126,7 @@ def keys():
         ec.join("lid_display", ec.cyl("lid_display", [SX + dx, y, Z_SW + 1.7], "+Z", 8.0, g.ZB - Z_SW - 1.7 + E, f"board_post{i+1}", "join"))
         p = [SX + dx, y, Z_SW]
         fid = f"board{i+1}"
-        ec.joint_p(fid, p, "+Z", [], "lid_display", 1.7, 8.0, head="btn", lid=True, step="controls",
+        ec.joint_i(fid, p, "+Z", [], "lid_display", 1.7, 8.0, head="btn", lid=True, step="controls",
                    note="control board to a post on the lid's back wall (hole in the perfboard)")
 
 

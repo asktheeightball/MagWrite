@@ -1,5 +1,5 @@
 {
- "geometry_rev": "5b56da4464",
+ "geometry_rev": "103129711e",
  "rows": [
   {
    "check": "keycaps to everything on the shut lid's face (bezel, strip, dial, keys, door, LCD)",
@@ -19,7 +19,7 @@
    "overlaps": [],
    "unchecked": 0,
    "truncated": false,
-   "pairs": 22,
+   "pairs": 21,
    "passed": true
   },
   {
@@ -74,7 +74,7 @@
     "PROXY_lcd"
    ],
    "at": [
-    133.6,
+    133.5,
     111.7,
     56.4
    ],
@@ -234,7 +234,7 @@
    "overlaps": [],
    "unchecked": 0,
    "truncated": false,
-   "pairs": 20,
+   "pairs": 19,
    "passed": true
   },
   {
@@ -342,7 +342,7 @@
    "overlaps": [],
    "unchecked": 0,
    "truncated": false,
-   "pairs": 5,
+   "pairs": 4,
    "passed": true
   },
   {
@@ -363,7 +363,7 @@
    "overlaps": [],
    "unchecked": 0,
    "truncated": false,
-   "pairs": 5,
+   "pairs": 4,
    "passed": true
   },
   {
@@ -384,7 +384,7 @@
    "overlaps": [],
    "unchecked": 0,
    "truncated": false,
-   "pairs": 5,
+   "pairs": 4,
    "passed": true
   },
   {
@@ -405,7 +405,7 @@
    "overlaps": [],
    "unchecked": 0,
    "truncated": false,
-   "pairs": 5,
+   "pairs": 4,
    "passed": true
   },
   {
@@ -426,7 +426,7 @@
    "overlaps": [],
    "unchecked": 0,
    "truncated": false,
-   "pairs": 5,
+   "pairs": 4,
    "passed": true
   }
  ]

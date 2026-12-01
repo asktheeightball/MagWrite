@@ -1,9 +1,9 @@
 {
- "geometry_rev": "5b56da4464",
- "dir": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464",
+ "geometry_rev": "103129711e",
+ "dir": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e",
  "coupons": {
   "T1": {
-   "title": "Hinge and display cable: pivot, detent pawl, stop, ear fixing, cable guide, cover and wedge (left end, with a jig cheek as the second pivot)",
+   "title": "Hinge and display cable: pivot, detent pawl, stop, ear fixing, cable guide and cover (left end, with a jig cheek as the second pivot)",
    "hardware": "2 x M5 x 25 button + nyloc nuts (the product's own); 2 x M3 x 20 csk (ear); 3 x M3 x 20 button (barrel, spine); 1 x M3 x 16 csk (rail); 3 x M3 x 10 csk (pawl, cover); the display cable",
    "parts": [
     {
@@ -61,20 +61,13 @@
       "ffc_cover"
      ],
      "up": "+Z"
-    },
-    {
-     "id": "cpT1_wedge_real",
-     "bodies": [
-      "ffc_clamp"
-     ],
-     "up": "-Z"
     }
    ],
-   "steps": 48
+   "steps": 46
   },
   "T2": {
-   "title": "Screw joints: M3 pilot holes 2.5 to 2.9 (upright and lying), hex nut pockets 5.7 / 5.9 / 6.1",
-   "hardware": "a few M3 x 10 screws and three M3 hex nuts",
+   "title": "Screw joints: M3 pilot holes 2.5 to 2.9 (upright and lying), hex nut pockets 5.7 / 5.9 / 6.1, insert holes 3.9 / 4.0 / 4.1",
+   "hardware": "a few M3 x 10 screws, three M3 hex nuts and three M3 heat-set inserts",
    "parts": [
     {
      "id": "cpT2_thread_block",
@@ -91,7 +84,7 @@
      "up": "+Z"
     }
    ],
-   "steps": 29
+   "steps": 35
   },
   "T3": {
    "title": "Stabilizer slide: rail in its guide and floor slot, click at stowed and deployed, stop, bar joint (right side)",

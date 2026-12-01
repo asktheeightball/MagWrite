@@ -85,7 +85,7 @@ def views():
         hide=["lid_display", "lcd_bezel", "PROXY_lcd"])
     add("20_cable_detail", "Display cable through the hinge (lid at 60, shells cut away)", cam([110, g.AY - 10, g.AZ - 4], -PI / 2 + 0.25, 0.12, 190), lid=60.0, bar=True,
         hide=["name_plate", "lid_audio", "hinge_barrel_r", "audio_door", "door_bezel", "door_latch", "insert_r4", "PROXY_hiby_r4", "deck_bank",
-              "bank_carrier", "PROXY_power_bank", "strip_plate", "lcd_bezel"], section=dict(origin=[118.5, 0, 0], normal=[1, 0, 0]))
+              "bank_carrier", "PROXY_power_bank", "lcd_bezel"], section=dict(origin=[118.5, 0, 0], normal=[1, 0, 0]))
     add("21_fasteners", "Every screw and nut, printed parts hidden", cam(MID, -0.62, 0.5, 620), only_hardware=True)
     add("22_exploded", "Exploded assembly", cam([W / 2, 150, 110], -0.6, 0.35, 1150), explode=True)
     add("23_print_segmentation", "Print segmentation: printed parts only, apart", cam([W / 2, 150, 110], PI + 0.6, 0.35, 1150), explode=True, only_printed=True)
