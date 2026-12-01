@@ -1,6 +1,16 @@
 """Turn boot clips into the pack the Pi plays at start-up.
 
     python tools/make_bootart.py [art-folder] [out.pack] [--fps 24] [--size 800x480]
+                                 [--exact] [--dither]
+
+``--exact`` is for clean, losslessly stored artwork: every change is kept,
+however small, so the panel shows exactly the source. Without it, changes no
+bigger than video noise are dropped, which is right for encoded video and
+wrong for flat artwork, where it can leave a fade a shade short of finished.
+
+``--dither`` lets ffmpeg dither down to the panel's 16-bit colour, which
+hides banding in smooth glows but lays a fine pattern over flat colour. The
+default rounds each pixel to the nearest colour and adds nothing.
 
 Needs ffmpeg on the PATH and numpy. Reads ``intro``, ``loop`` and ``outro``
 from the art folder, each in any format ffmpeg reads (.mp4, .mov, .webm,
@@ -50,17 +60,25 @@ def find(art, name):
     raise SystemExit("no %s clip in %s (looked for %s)" % (name, art, ", ".join(KINDS)))
 
 
-def frames(path, width, height, fps):
+def frames(path, width, height, fps, dither=False):
     """Every frame of a clip as rows of 16-bit (5-6-5) pixels."""
     fit = ("scale={w}:{h}:force_original_aspect_ratio=decrease:flags=lanczos,"
            "pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:black,framerate=fps={fps}").format(w=width, h=height, fps=fps)
+    kind, deep = ("rgb565le", 2) if dither else ("rgb24", 3)
     raw = subprocess.run(
         ["ffmpeg", "-v", "error", "-i", path, "-vf", fit, "-f", "rawvideo",
-         "-pix_fmt", "rgb565le", "-"], check=True, capture_output=True).stdout
-    size = width * height * 2
+         "-pix_fmt", kind, "-"], check=True, capture_output=True).stdout
+    size = width * height * deep
     if not raw or len(raw) % size:
         raise SystemExit("%s: %d bytes is not a whole number of frames" % (path, len(raw)))
-    return numpy.frombuffer(raw, dtype="<u2").reshape(-1, height, width)
+    if dither:
+        return numpy.frombuffer(raw, dtype="<u2").reshape(-1, height, width)
+    # Each channel to its nearest step, and nothing added.
+    rgb = numpy.frombuffer(raw, dtype=numpy.uint8).reshape(-1, height, width, 3).astype(numpy.uint16)
+    red = (rgb[..., 0] * 31 + 127) // 255
+    green = (rgb[..., 1] * 63 + 127) // 255
+    blue = (rgb[..., 2] * 31 + 127) // 255
+    return ((red << 11) | (green << 5) | blue).astype("<u2")
 
 
 def channels(pixels):
@@ -68,18 +86,21 @@ def channels(pixels):
     return numpy.stack(((wide >> 11) & 31, ((wide >> 5) & 63) >> 1, wide & 31))
 
 
-def changed(strip, held):
-    """Whether a strip differs from what the panel holds by more than noise."""
+def changed(strip, held, exact=False):
+    """Whether a strip differs from what the panel holds: at all, if
+    ``exact``; otherwise by more than video noise."""
+    if exact:
+        return not numpy.array_equal(strip, held)
     gap = numpy.abs(channels(strip) - channels(held))
     return bool(gap.max() > LOUD or gap.mean() > MURMUR)
 
 
-def build(art, out, width=800, height=480, fps=24):
+def build(art, out, width=800, height=480, fps=24, exact=False, dither=False):
     index = {"v": 2, "w": width, "h": height, "bpp": 2, "fps": fps,
              "clips": {}, "frames": []}
     blobs, offset, carried, whole = [], 0, 0, 0
     for name in CLIPS:
-        clip = frames(find(art, name), width, height, fps)
+        clip = frames(find(art, name), width, height, fps, dither)
         index["clips"][name] = len(clip)
         held = None                       # what the panel shows, strip by strip
         for frame in clip:
@@ -89,7 +110,7 @@ def build(art, out, width=800, height=480, fps=24):
                 runs = []
                 for top in range(0, height, STRIP):
                     end = min(height, top + STRIP)
-                    if changed(frame[top:end], held[top:end]):
+                    if changed(frame[top:end], held[top:end], exact):
                         held[top:end] = frame[top:end]
                         if runs and runs[-1][1] == top:
                             runs[-1][1] = end
@@ -118,19 +139,23 @@ def build(art, out, width=800, height=480, fps=24):
 
 
 def main(argv):
-    names, fps, size = [], 24, (800, 480)
+    names, fps, size, exact, dither = [], 24, (800, 480), False, False
     words = list(argv[1:])
     while words:
         word = words.pop(0)
         if word == "--fps":
             fps = int(words.pop(0))
+        elif word == "--exact":
+            exact = True
+        elif word == "--dither":
+            dither = True
         elif word == "--size":
             size = tuple(int(n) for n in words.pop(0).lower().split("x"))
         else:
             names.append(word)
     art = names[0] if names else "boot-art"
     out = names[1] if len(names) > 1 else os.path.join("pi-card", "magwrite", "bootart.pack")
-    index, size_bytes, share = build(art, out, size[0], size[1], fps)
+    index, size_bytes, share = build(art, out, size[0], size[1], fps, exact, dither)
     print("%s: %dx%d at %d fps, %s, %.1f MB; an average frame carries %d%% of the picture" % (
         out, index["w"], index["h"], index["fps"],
         ", ".join("%s %d" % (name, index["clips"][name]) for name in CLIPS),

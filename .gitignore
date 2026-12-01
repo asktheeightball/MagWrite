@@ -5,3 +5,6 @@ pi-card/magwrite/bootart.pack
 pi-card/magwrite/bootart.id
 pi-card/backup/
 pi-card/magwrite/authorized_key.pub
+# Generated boot clips: rebuilt from brand-package by tools/make_brand_boot.py.
+boot-art/*.mkv
+boot-art-startup/

@@ -1,0 +1,2 @@
+MagWrite MW-02 — original artwork, active loop, matched typography
+800x480, 12fps, H.264 MP4, silent. Intro 5s, loop 8s, outro 3s. Play intro once, repeat loop until ready, then play outro; ideally transition at the loop boundary. This reconstructs the previous active loop from its original nine-frame GIF and prior animation settings, replacing modern monospace text with glyphs extracted from the original art. C and F are adapted from O and E. Diagnostics are illustrative, not live telemetry. Original GIF unchanged. Playback on Pi 2B not tested.
