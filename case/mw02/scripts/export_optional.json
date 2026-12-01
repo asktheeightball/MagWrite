@@ -1,0 +1,248 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 22.0,
+   "width": 78.4,
+   "height": 1.6,
+   "corner": [
+    154.65,
+    62.0,
+    49.1
+   ],
+   "name": "optional_ctrl_blank_plate",
+   "body_name": "optional_ctrl_blank"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.4,
+   "height": 3.6,
+   "base": [
+    158.65,
+    73.0,
+    48.1
+   ],
+   "axis": "Z",
+   "name": "optional_ctrl_blank_hole1",
+   "operation": "cut",
+   "targets": [
+    "optional_ctrl_blank"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.4,
+   "height": 3.6,
+   "base": [
+    172.65,
+    136.0,
+    48.1
+   ],
+   "axis": "Z",
+   "name": "optional_ctrl_blank_hole2",
+   "operation": "cut",
+   "targets": [
+    "optional_ctrl_blank"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 8.0,
+   "width": 8.0,
+   "height": 5.2,
+   "corner": [
+    161.65,
+    76.0,
+    44.1
+   ],
+   "name": "optional_ctrl_blank_pad1",
+   "operation": "join",
+   "targets": [
+    "optional_ctrl_blank"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 8.0,
+   "width": 8.0,
+   "height": 5.2,
+   "corner": [
+    161.65,
+    90.0,
+    44.1
+   ],
+   "name": "optional_ctrl_blank_pad2",
+   "operation": "join",
+   "targets": [
+    "optional_ctrl_blank"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 8.0,
+   "width": 8.0,
+   "height": 5.2,
+   "corner": [
+    161.65,
+    104.0,
+    44.1
+   ],
+   "name": "optional_ctrl_blank_pad3",
+   "operation": "join",
+   "targets": [
+    "optional_ctrl_blank"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 8.0,
+   "width": 8.0,
+   "height": 5.2,
+   "corner": [
+    161.65,
+    120.0,
+    44.1
+   ],
+   "name": "optional_ctrl_blank_pad4",
+   "operation": "join",
+   "targets": [
+    "optional_ctrl_blank"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\optional_ctrl_blank.stl",
+   "bodies": [
+    "optional_ctrl_blank"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\optional_ctrl_blank.step",
+   "bodies": [
+    "optional_ctrl_blank"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 20.0,
+   "width": 14.0,
+   "height": 10.2,
+   "corner": [
+    155.65,
+    45.0,
+    54.9
+   ],
+   "name": "optional_dial_pin_block",
+   "body_name": "optional_dial_pin"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 7.0,
+   "height": 2.4,
+   "base": [
+    165.65,
+    52.0,
+    52.7
+   ],
+   "axis": "Z",
+   "name": "optional_dial_pin_neck",
+   "operation": "join",
+   "targets": [
+    "optional_dial_pin"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 6.0,
+   "height": 13.0,
+   "base": [
+    165.65,
+    52.0,
+    39.9
+   ],
+   "axis": "Z",
+   "name": "optional_dial_pin_shaft",
+   "operation": "join",
+   "targets": [
+    "optional_dial_pin"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2.0,
+   "width": 7.0,
+   "height": 8.0,
+   "corner": [
+    167.15,
+    48.5,
+    38.9
+   ],
+   "name": "optional_dial_pin_flat",
+   "operation": "cut",
+   "targets": [
+    "optional_dial_pin"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\optional_dial_pin.stl",
+   "bodies": [
+    "optional_dial_pin"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\optional_dial_pin.step",
+   "bodies": [
+    "optional_dial_pin"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.0,
+   "width": 1.0,
+   "height": 1.0,
+   "corner": [
+    0,
+    0,
+    0
+   ],
+   "operation": "cut",
+   "targets": [
+    "THIS_BODY_DOES_NOT_EXIST"
+   ],
+   "name": "deliberate_failure_to_roll_the_optional_parts_back"
+  }
+ }
+]

@@ -51,11 +51,12 @@ Blocks printing = the part named must not be printed until the measurement is in
 | 38 | 6 | Your cables | Overmould width, thickness and length of: USB-A, RJ45 with boot, HDMI, micro-USB, 3.5 mm A/V | caliper | 0.5 | `plug_usb_h` | 7.6 | up to 7.8 each | upper and lower plug cannot both be in | No (openings are generous; confirm before printing the track plates) |
 | 39 | 6 | Your cables | Overmould width, thickness and length of: USB-A, RJ45 with boot, HDMI, micro-USB, 3.5 mm A/V | caliper | 0.5 | `plug_usb_l` | 32 | any | none | No (openings are generous; confirm before printing the track plates) |
 | 40 | 6 | Your cables | Overmould width, thickness and length of: USB-A, RJ45 with boot, HDMI, micro-USB, 3.5 mm A/V | caliper | 0.5 | `plug_usb_w` | 16 | up to 17.5 | two adjacent plugs foul each other or the window edge | No (openings are generous; confirm before printing the track plates) |
-| 41 | 7 | Control parts (optional) | EC11 body, bushing, shaft and pin lengths; tact switch height | caliper | 0.2 | `tact_h` | 5 | 5.0 +/- 0.2 | keys stand proud or have no travel | No (purchase constraint) |
-| 42 | 7 | Printed PETG | Friction and stiffness: from coupons A and C | see COUPONS.md | - | `hinge_mu` | 0.25 | 0.15 to 0.40 (holding torque changes about 2.5 times across it) | detents too light at 0.15, stiff at 0.40 | Yes (hinge sign-off) |
-| 43 | 7 | Printed PETG | Friction and stiffness: from coupons A and C | see COUPONS.md | - | `print_E` | 2000 | 1500 to 2200 (a pawl is a ten minute reprint at another thickness) | detents and clicks lighter or stiffer than computed, in proportion | No (tuned by pawl thickness) |
-| 44 | 7 | Printed PETG | Friction and stiffness: from coupons A and C | see COUPONS.md | - | `print_sy` | 45 | 35 and up keeps every reported margin above 1.5 | margins smaller than reported | No |
-| 45 | 7 | Printed parts | Weigh the first prints | kitchen scale | 1 g | `rho_print` | 0.7 | any; replaced by slicer weights | masses off by up to 25 % | No |
+| 41 | 6 | Keyboard receiver, any Wi-Fi or Bluetooth adapter | How far each stands out of a USB socket; width and thickness | caliper | 0.2 | (PROXY_nano_receiver) | 6.5 out, 14 x 5 | up to 7.0 out | the DATA / NETWORK shutter does not shut over it; it then stays open | - |
+| 42 | 7 | Control parts (optional) | EC11 body, bushing, shaft and pin lengths; tact switch height | caliper | 0.2 | `tact_h` | 5 | 5.0 +/- 0.2 | keys stand proud or have no travel | No (purchase constraint) |
+| 43 | 7 | Printed PETG | Friction and stiffness: from coupons A and C | see COUPONS.md | - | `hinge_mu` | 0.25 | 0.15 to 0.40 (holding torque changes about 2.5 times across it) | detents too light at 0.15, stiff at 0.40 | Yes (hinge sign-off) |
+| 44 | 7 | Printed PETG | Friction and stiffness: from coupons A and C | see COUPONS.md | - | `print_E` | 1800 | 1500 to 2050 (a pawl is a ten minute reprint at another thickness) | detents and clicks lighter or stiffer than computed, in proportion | No (tuned by pawl thickness) |
+| 45 | 7 | Printed PETG | Friction and stiffness: from coupons A and C | see COUPONS.md | - | `print_sy` | 34 | 30 and up keeps every reported margin above 2 | margins smaller than reported | No |
+| 46 | 7 | Printed parts | Weigh the first prints | kitchen scale | 1 g | `rho_print` | 0.7 | any; replaced by slicer weights | masses off by up to 25 % | No |
 
 Estimates with no measurement asked for, and why:
 

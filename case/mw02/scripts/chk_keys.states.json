@@ -1,0 +1,6 @@
+[
+ {
+  "name": "all four keys pressed 0.3 mm (0.1 free play + 0.2 of switch travel)",
+  "expect": "keys pressed"
+ }
+]

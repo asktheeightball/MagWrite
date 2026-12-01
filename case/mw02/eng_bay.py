@@ -17,11 +17,19 @@ CX, CY = (BX0 + BX1) / 2, (BY0 + BY1) / 2
 OX0, OX1, OY0, OY1 = BX0 + 0.3, BX1 - 0.3, BY0 + 0.3, BY1 - 0.3
 TAB_X = (BX0 + 8.0, BX0 + 18.0)    # sprung tab, in the far (lid front edge) rail
 LUGS = ((BX0 + 0.8, BX0 + 4.8), (BX1 - 9.3, BX1 - 5.3))
+LUG_Z = (Z1 - 5.0, Z1 - 2.0)       # the lugs, near the bay's back wall
+PIVOT_Z = LUG_Z[0]                 # an insert tips out about this line (the lugs' lower root edge) at the bay's hinge-end wall; used by the removal sweep, not by any geometry
+TIP_MAX = 12.0                     # degrees of tip the relief and the sockets allow; removal needs 10.8 (far end over the lid's face)
+RELIEF = 3.6                       # the hinge-end face is cut back this much at the door side, tapering to 0.3 just under the lugs
 
 
 def _retention(b, c):
     for i, (a, e) in enumerate(LUGS):
-        c.append(g.add(b, a, e, OY1 - E, BY1 + 1.8, Z1 - 5.0, Z1 - 2.0, f"{b}_lug{i+1}"))
+        c.append(g.add(b, a, e, OY1 - E, BY1 + 1.8, LUG_Z[0], LUG_Z[1], f"{b}_lug{i+1}"))
+    # everything on the door side of the lugs swings toward the end wall as the insert tips out: taper that face back
+    zt = LUG_Z[0] - 0.2
+    taper = [(OY1 + E, zt), (OY1 - 0.3, zt), (OY1 - RELIEF, Z0 - E), (OY1 + E, Z0 - E)]
+    c += g.yz_prism(b, [(round(y, 4), round(z, 4)) for y, z in taper], OX0 - E, OX1 - OX0 + 2 * E, f"{b}_tip_relief", "cut")
     for i, x in enumerate((TAB_X[0] - 0.6, TAB_X[1])):                    # free the tab on both sides
         c.append(g.cut(b, x, x + 0.6, OY0 - E, OY0 + 1.4 + E, Z0 - E, Z0 + 16.0, f"{b}_tab_slot{i+1}"))
     c.append(g.add(b, TAB_X[0] + 2.0, TAB_X[1] - 2.0, BY0 - 0.5, OY0 + E, Z0 + 1.5, Z0 + 4.0, f"{b}_tab_bump"))
@@ -32,7 +40,8 @@ def _retention(b, c):
 def bay_features():
     """Sockets for lugs and tab, and the side channel that gives fingers and plugs room beside the players."""
     for i, (a, e) in enumerate(LUGS):
-        ec.cut("lid_audio", ec.box("lid_audio", a - 0.3, e + 0.3, BY1 - E, BY1 + 2.1, Z1 - 5.3, Z1 - 1.7, f"bay_lug_socket{i+1}"))
+        # 0.5 above and below the lug and 0.6 beyond its tip: a lug 1.8 long and 3.0 tall turns 12 degrees in that
+        ec.cut("lid_audio", ec.box("lid_audio", a - 0.3, e + 0.3, BY1 - E, BY1 + 2.4, LUG_Z[0] - 0.5, LUG_Z[1] + 0.5, f"bay_lug_socket{i+1}"))
     ec.cut("lid_audio", ec.box("lid_audio", TAB_X[0] + 1.6, TAB_X[1] - 1.6, BY0 - 0.9, BY0 + E, Z0 + 1.1, Z0 + 4.4, "bay_tab_notch"))
     ec.cut("lid_audio", ec.box("lid_audio", BX1 - E, door.X1, BY0, BY1 + E, g.BAY_Z0 - E, g.BAY_Z0 + 14.5, "bay_side_channel"))
 

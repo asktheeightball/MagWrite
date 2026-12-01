@@ -17,28 +17,30 @@ Order: 1 measure (`OWNER_MEASUREMENTS.md`) and enter the numbers, 2 print and pa
 | P5 | Weigh every printed part | record; enter as `manufacturing/slicer_weights.json` style data or adjust `rho_print` |
 
 ## 2. Hardware fit
+These are FIT1 to FIT7. (F1 to F5 are coupon F's tests, E1 to E5 coupon E's: `COUPONS.md`.)
+
 | # | Test | Pass |
 |---|---|---|
-| F1 | Pi on its standoffs with both I/O panels in | every connector centred in its opening within 0.5 mm |
-| F2 | `deck_pi` lowered | all four pegs enter the Pi's holes; the board cannot lift |
-| F3 | LCD on its bars in the lid | glass 0.2 to 0.5 mm behind the bezel's inner lip; no contact with the bezel |
-| F4 | Lid shut on the installed keyboard | closes onto the clasp without force; a sheet of paper laid on the keycaps is not gripped |
-| F5 | R4 in its insert, door shut; then the Echo Mini | door latches; player does not rattle |
-| F6 | Cartridge with the chosen bank | slides in, clicks, the dock mates without being guided |
-| F7 | Every native plug, both shutters open | as coupon tests H1, H2, now on both faces |
+| FIT1 | Pi on its standoffs with both I/O panels in | every connector centred in its opening within 0.5 mm |
+| FIT2 | `deck_pi` lowered | all four pegs enter the Pi's holes; the board cannot lift |
+| FIT3 | LCD on its bars in the lid | glass 0.2 to 0.5 mm behind the bezel's inner lip; no contact with the bezel |
+| FIT4 | Lid shut on the installed keyboard | closes onto the clasp without force; a sheet of paper laid on the keycaps is not gripped |
+| FIT5 | R4 in its insert, door shut; then the Echo Mini | door latches; player does not rattle |
+| FIT6 | Cartridge with the chosen bank | slides in, clicks, the dock mates without being guided |
+| FIT7 | Every native plug, both shutters open | as coupon tests H1, H2, now on both faces |
 
 ## 3. Mechanisms
 | # | Test | Pass |
 |---|---|---|
 | M1 | Hinge: repeat coupon tests A1, A2, A4 on the machine (two pawls: double the torque window) | 0.36 to 1.0 N.m; clicks at shut, 70, 85, 100, 115; rests on the stop |
 | M2 | Hinge after a week of use | A1 at least 90 % of the first reading |
-| M3 | Lid swung 50 times with the display running | no flicker, no touch drop-out (also test E8) |
+| M3 | Lid swung 50 times with the display running | no flicker, no touch drop-out (also test EL8) |
 | M4 | Stabilizer: repeat C1, C2 | as the coupon |
 | M5 | Interlock: bar stowed, try to open each keyboard latch | each stops before the keyboard is free |
 | M6 | Interlock: a latch open, try to stow the bar | it will not go home |
 | M7 | Keyboard retention: latches shut, lid shut, turn the machine upside down and shake | keyboard does not move; no key is pressed |
 | M8 | Door retention: R4 in, door latched, shake the open lid face-down over a cushion | door stays shut |
-| M9 | Cartridge retention: stand the machine on its left end, cartridge uppermost... then on its right end | cartridge does not slide out; 3 to 15 N to draw it |
+| M9 | Cartridge retention: stand the machine on its left end, cartridge uppermost, then on its right end | cartridge does not slide out; 3 to 15 N to draw it |
 | M10 | Shutters: 50 cycles each | still click; cannot be lifted out |
 | M11 | Clasp: close and open 50 times | still snaps; no white marks on the strap |
 
@@ -49,24 +51,35 @@ Use a luggage scale hooked on the middle of the lid's top edge. Lid on its stop 
 | # | Configuration | Action | Pass |
 |---|---|---|---|
 | S1 | keyboard in, R4, bank, bar stowed | let go | stands; does not rock |
-| S2 | same | pull straight back, slowly | record the force at which the front feet lift or the machine slides (computed: lifts at 3.7 N, slides at 5.4 N) |
-| S3 | same, bar out | pull back | slides before it tips (computed: tips at 9.5 N, slides at 5.4 N) |
-| S4 | keyboard OUT, bar out (the only way the keyboard can be out) | let go, then pull back | stands; record the force (computed 5.0 N to tip, 4.2 N to slide) |
-| S5 | keyboard out, bank out, bar out | let go, then pull back | stands; record (computed 4.0 N to tip, 3.6 N to slide) |
+| S2 | same | pull straight back, slowly | record the force at which the front feet lift or the machine slides |
+| S3 | same, bar out | pull back | slides before it tips |
+| S4 | keyboard OUT, bar out (the only way the keyboard can be out) | let go, then pull back | stands; record the force |
+| S5 | keyboard out, bank out, bar out | let go, then pull back | stands; record the force |
 | S6 | keyboard in, bar stowed | press each corner of the touchscreen firmly, as in use | does not tip. If it does, the rule becomes: bar out whenever the lid is open |
 | S7 | as S1 | push the lid's top corner sideways | slides before it tips |
 
-The computed figures use estimated printed masses and a desk friction of 0.25. They are for comparison, not
+Computed figures to compare with (R4 in, lid on its stop; from `validation.json`):
+
+<!-- gen:s_computed -->
+| Test | Configuration | Front feet lift at (pull at the lid's top edge) | Slides at |
+|---|---|---|---|
+| S2 | keyboard in, 220 g bank, bar stowed | 4.0 N | 5.7 N |
+| S3 | same, bar out | 10.1 N | 5.7 N |
+| S4 | keyboard out, 220 g bank, bar out | 5.6 N | 4.5 N |
+| S5 | keyboard out, no bank, bar out | 4.5 N | 3.9 N |
+<!-- /gen:s_computed -->
+
+They use the masses of ENGINEERING_REVIEW section 10 and a desk friction of 0.25. They are for comparison, not
 acceptance. Acceptance is S1, S4, S5 and S6.
 
 ## 5. Electrical
-Tests E1 to E10 in `ELECTRICAL.md`, in that order. Add:
+Tests EL1 to EL10 in `ELECTRICAL.md` (section 7), in that order. Add:
 
 | # | Test | Pass |
 |---|---|---|
-| E11 | Startup current and steady current, with a USB meter between bank and dock | record; steady under 1.0 A |
-| E12 | Runtime from a full bank, screen on, typing | record hours |
-| E13 | Bank's own low-load cut-off: Pi idle, screen off, 30 minutes | bank still on |
+| EL11 | Startup current and steady current, with a USB meter between bank and dock | record; steady under 1.0 A |
+| EL12 | Runtime from a full bank, screen on, typing | record hours |
+| EL13 | Bank's own low-load cut-off: Pi idle, screen off, 30 minutes | bank still on |
 
 ## 6. Thermal
 Nothing has been measured, and two limits are not known: the R4's and the chosen bank's permitted case
@@ -98,9 +111,9 @@ fan is not provided for.
 | Result | Changes |
 |---|---|
 | P1, P2 out | slicer shrink compensation; reprint |
-| F1 out | `pi_*_over`, `pi_sd_y`; reprint the I/O panels only |
-| F3 out | `lcd_stack`, `lcd_pillar`; reprint the two carrier bars only |
-| F4 fails | `kb_h`; the lid's fascia depth |
+| FIT1 out | `pi_*_over`, `pi_sd_y`; reprint the I/O panels only |
+| FIT3 out | `lcd_stack`, `lcd_pillar`; reprint the two carrier bars only |
+| FIT4 fails | `kb_h`; the lid's fascia depth |
 | M1 out | `det_t`; reprint the two pawls |
 | S6 fails | operating rule (bar out with lid open), recorded in START_HERE and on the name plate label |
 | T1 fails | heatsink, then deck slot area |

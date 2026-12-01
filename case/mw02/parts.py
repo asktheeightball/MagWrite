@@ -26,7 +26,9 @@ PROXY_FIXED = {"PROXY_microsd": (0.3, "typical"), "PROXY_nano_receiver": (2.0, "
                "PROXY_encoder": (4.0, "typical"), "PROXY_ctrl_board": (5.0, "perfboard, estimated"), "PROXY_led": (0.2, "typical"),
                "PROXY_aux_breakout_lid": (3.0, "typical"), "PROXY_aux_breakout_base": (3.0, "typical"),
                "PROXY_usb_a_fixed": (12.0, "plug and lead, typical"),
-               "PROXY_usb_a_socket": (10.0, "socket and lead, typical")}
+               "PROXY_usb_a_socket": (10.0, "socket and lead, typical"),
+               "PROXY_ffc_base": (2.0, "both cables' base-side runs, typical for 15-way FFC"), "PROXY_ffc_lid": (1.5, "display cable in the lid, typical"),
+               "PROXY_ffc_aux_lid": (1.0, "auxiliary cable in the lid, typical")}
 CONFIG = [  # (pattern, configuration it belongs to); everything else is in every configuration
     (r"^(insert_r4|PROXY_hiby_r4)$", "player:r4"),
     (r"^(insert_echo|PROXY_echo_mini)$", "player:echo"),
@@ -55,7 +57,8 @@ def mass(body, vol):
     if body.startswith("PROXY_tact"):
         return 0.25, "typical"
     if body.startswith("PROXY_"):
-        return 0.0, "cable or plug stand-in: not part of the device mass" if ("ffc" in body or "plug" in body) else "NO MASS: add one"
+        return 0.0, ("flexing cable span at one lid angle: its mass is in the fixed runs" if "ffc_flex" in body else
+                     "plug of a cable that is not part of the machine" if "plug" in body else "NO MASS: add one")
     for prefix, (grams, why) in NUT_MASS.items():          # nuts are drawn as their bounding box: use the handbook mass
         if body.startswith(prefix) and not body.startswith("HW_nut_clasp"):
             return grams, why
@@ -83,7 +86,7 @@ def main():
             missing_mass.append(n)
         c, lo, hi = b["center_of_mass"], b["bbox"]["min"], b["bbox"]["max"]
         rows.append(dict(body=n, logical_part=logical, category=meta["category"].get(logical, "printed"), assembly="lid" if logical in lid else "base",
-                         configuration=config_of(n), geometry_rev=meta["geometry_rev"], volume_mm3=round(b["volume_mm3"], 2),
+                         configuration=config_of(n), qty=1, geometry_rev=meta["geometry_rev"], volume_mm3=round(b["volume_mm3"], 2),
                          cx=round(c[0], 3), cy=round(c[1], 3), cz=round(c[2], 3),
                          min_x=round(lo[0], 2), min_y=round(lo[1], 2), min_z=round(lo[2], 2), max_x=round(hi[0], 2), max_y=round(hi[1], 2),
                          max_z=round(hi[2], 2), mass_g=round(m, 2), mass_source=src, closed=b.get("closed", True)))

@@ -1,0 +1,70 @@
+[
+ {
+  "name": "bar 11 mm",
+  "transit": true
+ },
+ {
+  "name": "bar 22 mm",
+  "transit": true
+ },
+ {
+  "name": "bar 33 mm",
+  "transit": true
+ },
+ {
+  "name": "bar 44 mm",
+  "transit": true
+ },
+ {
+  "name": "bar 55 mm",
+  "transit": false
+ },
+ {
+  "name": "shutters 25 % open",
+  "transit": true
+ },
+ {
+  "name": "shutters 50 % open",
+  "transit": true
+ },
+ {
+  "name": "shutters 75 % open",
+  "transit": true
+ },
+ {
+  "name": "shutters 100 % open",
+  "transit": false
+ },
+ {
+  "name": "cartridge 25 mm out",
+  "transit": true
+ },
+ {
+  "name": "cartridge 50 mm out",
+  "transit": true
+ },
+ {
+  "name": "cartridge 75 mm out",
+  "transit": true
+ },
+ {
+  "name": "cartridge 100 mm out",
+  "transit": true
+ },
+ {
+  "name": "cartridge 125 mm out",
+  "transit": true
+ },
+ {
+  "name": "cartridge 150 mm out",
+  "transit": true
+ },
+ {
+  "name": "cartridge 175 mm out",
+  "transit": true
+ },
+ {
+  "name": "cartridge 200 mm out",
+  "transit": true
+ }
+]

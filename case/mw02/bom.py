@@ -69,7 +69,8 @@ def rows():
            ("C03", "Short USB-A extension (socket to plug), 10 to 15 cm", 1, "5 V, 2 A rated", "socket end clips into the cartridge; not needed if the bank mates the dock directly", "required unless direct-mate", "power"),
            ("P01", "USB power bank", 1, "USB-A out, 5 V at 1.5 A or more; no low-current auto-off; at most %(l)s x %(w)s x %(t)s mm" % dict(l="125.9", w="64.5", t="21.4"),
             "not chosen; see OWNER_MEASUREMENTS.md", "to choose", "power"),
-           ("X01", "EC11 rotary encoder with push switch, 15 mm shaft", 1, "12 x 12 mm body, M7 bushing", "optional: the strip works as a dummy without it", "optional", "controls"),
+           ("X01", "EC11 rotary encoder with push switch, 15 mm D-shaft (half shaft)", 1, "12 x 12 mm body, M7 bushing; shaft 6 mm with a flat, 4.5 across",
+            "optional. The dial's bore is keyed for the D-shaft: a knurled shaft does not fit. Without it, print optional_dial_pin", "optional", "controls"),
            ("X02", "6 x 6 mm tact switch, 5.0 mm high", 4, "through-hole", "optional", "optional", "controls"),
            ("X03", "3 mm LED and 1 kOhm resistor", 1, "any colour", "optional", "optional", "controls"),
            ("X04", "Perfboard about 22 x 78 mm", 1, "1.6 mm, two 3.2 mm holes", "optional", "optional", "controls"),
@@ -80,20 +81,51 @@ def rows():
     for i, d, q, spec, comp, status, step in buy:
         add(id=i, group="buy", description=d, qty=q, specification=spec, compatibility=comp, status=status, assembly_step=step)
 
-    # ---- printed parts
-    grams = {}
+    # ---- printed parts: the slicer's filament weight (with supports) where this revision has been sliced, else the estimate
+    grams, vol = {}, {}
     for p in parts:
         if p["category"] == "printed":
             grams[p["logical_part"]] = grams.get(p["logical_part"], 0.0) + float(p["mass_g"])
+            vol[p["logical_part"]] = vol.get(p["logical_part"], 0.0) + float(p["volume_mm3"])
+    sl_p = os.path.join(HERE, "manufacturing", "slicer_results.json")
+    sl = json.load(open(sl_p, encoding="utf-8")) if os.path.exists(sl_p) else {}
+    sliced = sl.get("parts", {}) if sl.get("geometry_rev") == meta["geometry_rev"] else {}
+    by_colour = {}
+
+    def colour_of(pid, colour, g):
+        if pid in man.SPLIT:                        # one part, three colours by height: split by the kernel's volumes
+            tot = vol["base"] + vol["base_plinth"] + vol["base_stripe"]
+            for c, b in (("graphite", "base_plinth"), ("orange", "base_stripe"), ("ivory", "base")):
+                by_colour[c] = by_colour.get(c, 0.0) + g * vol[b] / tot
+        else:
+            by_colour[colour] = by_colour.get(colour, 0.0) + g
+
+    def printed(pid, up, yaw, colour, sup, note, estimate, optional=False):
+        s = sliced.get(pid)
+        if s and s.get("ok"):
+            status = f"{s['grams']:.1f} g of filament with supports, {s['time']} (Bambu Studio)"
+            colour_of(pid, colour, s["grams"])
+        else:
+            status = (f"about {estimate:.0f} g (estimate; not sliced on this revision)" if estimate is not None else "not sliced on this revision")
+            if estimate is not None:
+                colour_of(pid, colour, estimate)
+        mat = "TPU 95A or PETG" if pid.startswith("foot") else "PETG, translucent" if pid == "door_window" else "PETG"
+        add(id="PR_" + pid, group="printed (optional)" if optional else "printed", description=pid.replace("_", " "), qty=1,
+            specification=f"prints with model {up} up" + (f", turned {yaw} deg on the plate" if yaw else "") + f"; supports: {sup}",
+            material=f"{mat}, {colour}", supplier_or_reference=f"manufacturing/print/{pid}.stl", compatibility=note, status=status, assembly_step="see ASSEMBLY.md")
+
     for pid, (names, up, yaw, colour, sup, note) in man.PARTS.items():
         m = sum(grams.get(nm, 0.0) for nm in names)
-        if pid in man.SPLIT:
-            m /= 2
-        mat = "TPU 95A or PETG" if pid.startswith("foot") else "PETG, translucent" if pid == "door_window" else "PETG"
-        add(id="PR_" + pid, group="printed", description=pid.replace("_", " "), qty=1,
-            specification=f"prints with model {up} up" + (f", turned {yaw} deg on the plate" if yaw else "") + f"; supports: {sup}",
-            material=f"{mat}, {colour}", supplier_or_reference=f"manufacturing/print/{pid}.stl", compatibility=note,
-            status=f"about {m:.0f} g (estimate until sliced)", assembly_step="see ASSEMBLY.md")
+        printed(pid, up, yaw, colour, sup, note, m / 2 if pid in man.SPLIT else m)
+    n_main = dict(by_colour)
+    for pid, (up, yaw, colour, sup, note) in man.OPTIONAL.items():
+        printed(pid, up, yaw, colour, sup, note, None, optional=True)
+    spare = 2 * (sliced.get("hinge_pawl_l", {}).get("grams") or 1.2)
+    for c, g in sorted(n_main.items(), key=lambda kv: -kv[1]):
+        add(id="FIL_" + c.split()[-1], group="buy", description=f"PETG filament, {c}", qty=1,
+            specification=f"{g:.0f} g in the parts and their supports" + (f", plus about {spare:.0f} g for two spare pawls" if c == "graphite" else ""),
+            material="PETG (TPU 95A for the two feet if available)" if c == "black" else "PETG", supplier_or_reference="same maker for all colours (PRINTING.md section 2)",
+            compatibility="allow for the coupons (manufacturing/coupons) and failed prints on top", status="from stock or to buy", assembly_step="printing")
     return out
 
 

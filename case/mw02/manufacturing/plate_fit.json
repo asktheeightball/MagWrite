@@ -1,0 +1,993 @@
+{
+ "geometry_rev": "05d2636b0e",
+ "plate": [
+  256.0,
+  256.0,
+  250.0
+ ],
+ "excluded_corner": [
+  18.0,
+  28.0
+ ],
+ "brim": 5.0,
+ "parts": {
+  "base_l": {
+   "size": [
+    148.0,
+    183.0,
+    56.0
+   ],
+   "footprint_with_brim": [
+    158.0,
+    193.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 39836,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "base_r": {
+   "size": [
+    148.0,
+    183.0,
+    56.0
+   ],
+   "footprint_with_brim": [
+    158.0,
+    193.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 32846,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "base_rail": {
+   "size": [
+    244.4,
+    16.8,
+    25.64
+   ],
+   "footprint_with_brim": [
+    254.4,
+    26.8
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 15342,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "base_keel": {
+   "size": [
+    20.0,
+    164.0,
+    6.0
+   ],
+   "footprint_with_brim": [
+    30.0,
+    174.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 4792,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "deck_pi": {
+   "size": [
+    107.4,
+    64.1,
+    21.8
+   ],
+   "footprint_with_brim": [
+    117.4,
+    74.1
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 19014,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "deck_bank": {
+   "size": [
+    170.4,
+    64.1,
+    5.5
+   ],
+   "footprint_with_brim": [
+    180.4,
+    74.1
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 4246,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "name_plate": {
+   "size": [
+    112.0,
+    54.0,
+    8.0
+   ],
+   "footprint_with_brim": [
+    122.0,
+    64.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 11236,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "io_rear": {
+   "size": [
+    66.4,
+    24.1,
+    10.0
+   ],
+   "footprint_with_brim": [
+    76.4,
+    34.1
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 634,
+   "up": "+Y",
+   "yaw": 0
+  },
+  "io_side": {
+   "size": [
+    24.1,
+    56.9,
+    2.0
+   ],
+   "footprint_with_brim": [
+    34.1,
+    66.9
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 436,
+   "up": "+X",
+   "yaw": 0
+  },
+  "track_rear": {
+   "size": [
+    141.6,
+    25.0,
+    2.0
+   ],
+   "footprint_with_brim": [
+    151.6,
+    35.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 3858,
+   "up": "+Y",
+   "yaw": 0
+  },
+  "track_side": {
+   "size": [
+    28.0,
+    132.1,
+    2.0
+   ],
+   "footprint_with_brim": [
+    38.0,
+    142.1
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 4206,
+   "up": "-X",
+   "yaw": 0
+  },
+  "shutter_rear": {
+   "size": [
+    62.0,
+    23.4,
+    4.6
+   ],
+   "footprint_with_brim": [
+    72.0,
+    33.4
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 752,
+   "up": "+Y",
+   "yaw": 0
+  },
+  "shutter_side": {
+   "size": [
+    23.4,
+    57.0,
+    4.6
+   ],
+   "footprint_with_brim": [
+    33.4,
+    67.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 762,
+   "up": "-X",
+   "yaw": 0
+  },
+  "bank_carrier": {
+   "size": [
+    173.5,
+    68.7,
+    24.0
+   ],
+   "footprint_with_brim": [
+    183.5,
+    78.7
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 8034,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "bank_pull": {
+   "size": [
+    1.0,
+    32.0,
+    10.0
+   ],
+   "footprint_with_brim": [
+    11.0,
+    42.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 376,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "sd_hatch": {
+   "size": [
+    21.4,
+    28.7,
+    10.2
+   ],
+   "footprint_with_brim": [
+    31.4,
+    38.7
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 2068,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "usb_dock": {
+   "size": [
+    16.0,
+    20.8,
+    15.9
+   ],
+   "footprint_with_brim": [
+    26.0,
+    30.8
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 4396,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "rear_bar": {
+   "size": [
+    206.48,
+    206.48,
+    9.8
+   ],
+   "footprint_with_brim": [
+    216.5,
+    216.5
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 2210,
+   "up": "+Z",
+   "yaw": 45
+  },
+  "accent_bar": {
+   "size": [
+    30.0,
+    2.5,
+    1.0
+   ],
+   "footprint_with_brim": [
+    40.0,
+    12.5
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 172,
+   "up": "+Y",
+   "yaw": 0
+  },
+  "rail_l": {
+   "size": [
+    17.7,
+    136.0,
+    6.2
+   ],
+   "footprint_with_brim": [
+    27.7,
+    146.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 3498,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "rail_r": {
+   "size": [
+    17.7,
+    136.0,
+    6.2
+   ],
+   "footprint_with_brim": [
+    27.7,
+    146.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 3472,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "rail_gib_lo": {
+   "size": [
+    9.0,
+    78.5,
+    4.6
+   ],
+   "footprint_with_brim": [
+    19.0,
+    88.5
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 3912,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "rail_gib_li": {
+   "size": [
+    9.7,
+    68.2,
+    4.6
+   ],
+   "footprint_with_brim": [
+    19.7,
+    78.2
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 3094,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "rail_gib_ro": {
+   "size": [
+    9.0,
+    78.5,
+    4.6
+   ],
+   "footprint_with_brim": [
+    19.0,
+    88.5
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 2324,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "rail_gib_ri": {
+   "size": [
+    9.7,
+    68.2,
+    4.6
+   ],
+   "footprint_with_brim": [
+    19.7,
+    78.2
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 1352,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "foot_l": {
+   "size": [
+    14.0,
+    14.0,
+    5.0
+   ],
+   "footprint_with_brim": [
+    24.0,
+    24.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 13184,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "foot_r": {
+   "size": [
+    14.0,
+    14.0,
+    5.0
+   ],
+   "footprint_with_brim": [
+    24.0,
+    24.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 13030,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "kb_latch_l": {
+   "size": [
+    20.5,
+    12.0,
+    32.0
+   ],
+   "footprint_with_brim": [
+    30.5,
+    22.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 28720,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "kb_latch_r": {
+   "size": [
+    20.5,
+    12.0,
+    32.0
+   ],
+   "footprint_with_brim": [
+    30.5,
+    22.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 29408,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "kb_block_l": {
+   "size": [
+    18.5,
+    11.0,
+    4.1
+   ],
+   "footprint_with_brim": [
+    28.5,
+    21.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 7070,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "kb_block_r": {
+   "size": [
+    18.5,
+    11.0,
+    4.1
+   ],
+   "footprint_with_brim": [
+    28.5,
+    21.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 6400,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "hinge_pawl_l": {
+   "size": [
+    31.7,
+    8.0,
+    4.7
+   ],
+   "footprint_with_brim": [
+    41.7,
+    18.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 8664,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "hinge_pawl_r": {
+   "size": [
+    31.7,
+    8.0,
+    4.7
+   ],
+   "footprint_with_brim": [
+    41.7,
+    18.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 8614,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "ffc_cover": {
+   "size": [
+    34.0,
+    11.28,
+    14.28
+   ],
+   "footprint_with_brim": [
+    44.0,
+    21.3
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 13264,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "lid_display": {
+   "size": [
+    193.6,
+    165.0,
+    52.5
+   ],
+   "footprint_with_brim": [
+    203.6,
+    175.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 42788,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "lid_audio": {
+   "size": [
+    115.4,
+    165.0,
+    52.5
+   ],
+   "footprint_with_brim": [
+    125.4,
+    175.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 45270,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "lid_spine": {
+   "size": [
+    155.6,
+    19.05,
+    18.0
+   ],
+   "footprint_with_brim": [
+    165.6,
+    29.1
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 14788,
+   "up": "+Y",
+   "yaw": 0
+  },
+  "hinge_barrel_l": {
+   "size": [
+    18.97,
+    18.0,
+    44.0
+   ],
+   "footprint_with_brim": [
+    29.0,
+    28.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 23878,
+   "up": "+X",
+   "yaw": 0
+  },
+  "hinge_barrel_r": {
+   "size": [
+    19.05,
+    18.0,
+    44.0
+   ],
+   "footprint_with_brim": [
+    29.1,
+    28.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 21906,
+   "up": "-X",
+   "yaw": 0
+  },
+  "hinge_ear_l": {
+   "size": [
+    15.8,
+    32.5,
+    5.6
+   ],
+   "footprint_with_brim": [
+    25.8,
+    42.5
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 12112,
+   "up": "+X",
+   "yaw": 0
+  },
+  "hinge_ear_r": {
+   "size": [
+    15.8,
+    32.5,
+    5.6
+   ],
+   "footprint_with_brim": [
+    25.8,
+    42.5
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 12110,
+   "up": "+X",
+   "yaw": 0
+  },
+  "ffc_clamp": {
+   "size": [
+    21.0,
+    8.0,
+    6.12
+   ],
+   "footprint_with_brim": [
+    31.0,
+    18.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 94,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "lcd_bezel": {
+   "size": [
+    141.85,
+    142.4,
+    2.5
+   ],
+   "footprint_with_brim": [
+    151.8,
+    152.4
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 3530,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "strip_plate": {
+   "size": [
+    35.05,
+    142.4,
+    2.5
+   ],
+   "footprint_with_brim": [
+    45.0,
+    152.4
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 4492,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "lcd_bar_l": {
+   "size": [
+    11.0,
+    121.0,
+    2.5
+   ],
+   "footprint_with_brim": [
+    21.0,
+    131.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 3694,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "lcd_bar_r": {
+   "size": [
+    11.0,
+    121.0,
+    2.5
+   ],
+   "footprint_with_brim": [
+    21.0,
+    131.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 3682,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "knob": {
+   "size": [
+    23.0,
+    23.0,
+    6.0
+   ],
+   "footprint_with_brim": [
+    33.0,
+    33.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 10408,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "dial_carrier": {
+   "size": [
+    24.0,
+    32.0,
+    2.0
+   ],
+   "footprint_with_brim": [
+    34.0,
+    42.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 5246,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "button1": {
+   "size": [
+    18.4,
+    11.4,
+    4.6
+   ],
+   "footprint_with_brim": [
+    28.4,
+    21.4
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 278,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "button2": {
+   "size": [
+    18.4,
+    11.4,
+    4.6
+   ],
+   "footprint_with_brim": [
+    28.4,
+    21.4
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 278,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "button3": {
+   "size": [
+    18.4,
+    11.4,
+    4.6
+   ],
+   "footprint_with_brim": [
+    28.4,
+    21.4
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 278,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "button4": {
+   "size": [
+    18.4,
+    11.4,
+    4.6
+   ],
+   "footprint_with_brim": [
+    28.4,
+    21.4
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 278,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "front_latch": {
+   "size": [
+    32.0,
+    19.0,
+    1.5
+   ],
+   "footprint_with_brim": [
+    42.0,
+    29.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 3764,
+   "up": "+Y",
+   "yaw": 0
+  },
+  "audio_door": {
+   "size": [
+    97.4,
+    137.0,
+    4.2
+   ],
+   "footprint_with_brim": [
+    107.4,
+    147.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 21316,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "door_window": {
+   "size": [
+    84.0,
+    128.0,
+    3.78
+   ],
+   "footprint_with_brim": [
+    94.0,
+    138.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 1694,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "door_bezel": {
+   "size": [
+    108.1,
+    142.4,
+    4.0
+   ],
+   "footprint_with_brim": [
+    118.1,
+    152.4
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 2812,
+   "up": "+Z",
+   "yaw": 0
+  },
+  "door_latch": {
+   "size": [
+    8.6,
+    100.0,
+    7.0
+   ],
+   "footprint_with_brim": [
+    18.6,
+    110.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 786,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "insert_r4": {
+   "size": [
+    85.4,
+    137.3,
+    19.8
+   ],
+   "footprint_with_brim": [
+    95.4,
+    147.3
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 4574,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "insert_echo": {
+   "size": [
+    85.4,
+    137.3,
+    19.8
+   ],
+   "footprint_with_brim": [
+    95.4,
+    147.3
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 4766,
+   "up": "-Z",
+   "yaw": 0
+  },
+  "optional_ctrl_blank": {
+   "size": [
+    22.0,
+    78.4,
+    6.6
+   ],
+   "footprint_with_brim": [
+    32.0,
+    88.4
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 2078,
+   "up": "-Z",
+   "yaw": 0,
+   "optional": true
+  },
+  "optional_dial_pin": {
+   "size": [
+    20.0,
+    14.0,
+    25.2
+   ],
+   "footprint_with_brim": [
+    30.0,
+    24.0
+   ],
+   "fits": true,
+   "needs_excluded_corner": false,
+   "triangles": 6730,
+   "up": "-Z",
+   "yaw": 0,
+   "optional": true
+  }
+ }
+}

@@ -1,98 +1,151 @@
-# MW-02 Option 3: print plan for the Bambu Lab X1C
+# MW-02 manufacturing: Bambu Lab X1C
 
-Status, 2026-11-30: **printability audit, not a print release.** Every part below was measured from
-the rebuilt assembly (`out/mw02_option3_board.sc`, SolidCraft `measure`), and the base was actually
-cut on its seam to measure the halves. Nothing has been sliced and nothing has been printed. The
-release is still blocked by the unmeasured hardware dimensions in `REVIEW.md`.
+Status: every printed part has been exported from the final CAD revision, turned into its print orientation,
+checked against the plate and sliced with Bambu Studio. Nothing has been printed. The slicer's layer previews
+were not looked at by a person: open each plate and look before printing it.
 
-Plate assumed: 256 x 256 x 256 mm nominal. Working limit used here: 250 mm on any axis, to leave
-room for a brim and for the corner the X1C keeps clear when the whole plate is in use.
+Files (`manufacturing/`):
 
-## Result
+| Folder or file | What |
+|---|---|
+| `print/<part>.stl` | each part in print orientation, minimum corner at the origin. Print these |
+| `step/<part>.step`, `step/MW02_assembly.step` | exact geometry, assembly frame |
+| `MW02_printed_parts.3mf` | every printed part at once, in the assembly frame, for looking at |
+| `MW02_assembly.glb` | the whole assembly for a 3D viewer. Kept locally, not in the repository (12 MB): the export script writes it again |
+| `base_colour_layers/` | each base half split into its three colour layers, for a multi-colour project |
+| `coupons/` | the test coupons (`docs/COUPONS.md`); print these first |
+| `plate_fit.json` | size of every part on the plate, from the mesh |
+| `slicer_results.json`, `slicer_weights.json` | what Bambu Studio made of each part |
+| `sliced/` | the sliced projects, kept locally (not in the repository: large). Regenerate with `python slice.py` |
 
-- Every printed part fits the plate. Three need care: the base is printed as two halves, and
-  `base_rail` (251.4 mm) and `rear_bar` (284 mm) go on the plate diagonally.
-- The tallest print is 56 mm (the base halves). Nothing comes near the 256 mm height.
-- Two places need support. Everything else is flat-bottomed with bridges of 21 mm or less, apart
-  from one 57 mm bridge over the bank door.
-- Three colours, but no part needs the AMS: every colour change is at a layer height or is a
-  separate part.
+The per-part table (orientation, colour, supports, size on the plate, sliced weight and time) is generated:
+`docs/tables/PRINT_TABLE.md`.
 
-## What the audit changed in the model
+## 1. Machine and plate
+- Bambu Lab X1 Carbon, 0.4 mm nozzle, textured PEI plate.
+- Usable volume taken as 256 x 256 x 250 mm with the slicer's 18 x 28 mm front-left corner kept clear
+  (`docs/research/HARDWARE_LOOKUP.md` section 9). Every part is checked with a 5 mm brim allowance all round.
+- The largest parts: `lid_display` 193.6 x 165, each base half 148 x 183, `base_rail` 244.4 x 16.8 (straight),
+  `rear_bar` 284 long, which lies at 45 degrees. All fit; none needs the excluded corner.
 
-| Problem found | Why it would not print | Change |
+## 2. Materials
+One family throughout: **PETG**, same maker for all colours, so that colour changes inside a part bond.
+
+| Use | Parts | Material | Why |
+|---|---|---|---|
+| Shell, ivory | lid halves, spine, name plate, cartridge, base above 8 mm | PETG | tougher than PLA and holds its shape about 12 degC higher (lookup section 10) |
+| Structure and mechanism, graphite | base below 6 mm, `base_rail`, decks, rails, gibs, bar, keel, barrels, ears, pawls, tracks, shutters, bezels, door, inserts, strip | PETG | same; the pawls, rails and latch arms bend in service and PETG is forgiving |
+| Accents, orange | base 6 to 8 mm, keyboard latches, door latch, fourth key, bar accent, cartridge pull | PETG | |
+| Window, translucent amber | `door_window` | PETG, translucent, 100 % infill, on a smooth plate if there is one | it will be translucent, not clear |
+| Feet, black | `foot_l`, `foot_r` | TPU 95A if the owner has it; otherwise PETG | grip on the desk. PETG feet slide at about a quarter of the machine's weight |
+| Wear parts | `hinge_pawl_l`, `hinge_pawl_r`, `hinge_ear_l`, `hinge_ear_r` | PETG; print two spare pawls | detent force is tuned by pawl thickness |
+
+Not PLA or PLA+ for anything loaded or left in a car: it softens near 55 degC and creeps under the pawls'
+and rails' loads. Do not mix PLA and PETG in one part. Dry the filament; wet PETG strings and weakens the
+thin flexures.
+
+Print properties used by the analysis are estimates until coupons A and C are measured: modulus 1800 MPa,
+yield 34 MPa along the layers (the lower of two makers' sheets). Masses are no longer a density estimate: the
+analysis takes each part's filament weight from the slicer (section 5). The first estimate, 0.70 g/cm3 of
+enclosed volume, was about 11 % light for this design at 4 walls and 25 % infill (0.92 kg estimated, 1.03 kg
+sliced).
+
+## 3. Settings
+Profile: Bambu Studio "0.20mm Standard @BBL X1C", "Bambu PETG Basic @BBL X1C", with these changes:
+
+| Setting | Value | Why |
 |---|---|---|
-| Shutter track lips were 1.2 mm skins on the base, with a 120 mm thumb slot and a 60 mm window through them | A 1.2 mm wall bridging 60 to 120 mm in mid-air, printed upright | They are now `track_rear` and `track_side`: flat graphite plates that screw on. Printed lying down they are trivial. This is also the brief's "replaceable tracks" |
-| Rear window top frame was 1.3 mm | Too thin to survive as a strip | Rear window lowered to 21 mm (the rear ports top out at 17), leaving 6.8 mm above it |
-| Grille on the lid sat in a panel sunk 1 mm | The lid prints back-down, so a 94 x 136 mm sunk panel starts in mid-air | Replaced with a 1.2 mm wide, 0.6 mm deep outline groove, which bridges |
-| Label seats 0.3 mm deep | Not a whole number of 0.2 mm layers | 0.4 mm |
-| Orange index marks beside the shutters | 0.6 mm pockets for 0.6 mm inlays: not worth a filament change | Removed. Use labels, as for the lettering |
+| Wall loops | 4 | every pilot hole and nut pocket is then in solid wall (least wall round a hole 1.6 mm) |
+| Sparse infill | 25 % gyroid | |
+| Window | 100 % infill | translucency |
+| Supports | per part: none, or "normal, on build plate only" | no support ever has to come out of an enclosed space |
+| Layer height | 0.20 mm, first layer 0.20 mm, no adaptive layers | the base's colour changes sit exactly on layers 30/31 and 40/41 |
+| Brim | the profile's automatic brim, which is what the slicing run used. Add a 5 mm brim by hand to `rear_bar`, the two rails, the two barrels and `lid_spine` if their first prints lift | long thin parts and tall narrow ones; the plate check allows for 5 mm all round on every part |
+| Seam | aligned, on a rear or hidden edge | |
 
-Re-checked after these changes, full rebuild: closed 0 interferences (58 bodies); both shutters open
-with the lid closed 0; both shutters open with the lid at 115 degrees 0. The hinge sweep and the
-door, keyboard and battery states were last run before these changes; the changes do not touch the
-parts they involve, but they were not repeated.
+Elephant's-foot compensation stays on (the profile's default): the rail slots, nut pockets and the gibs'
+sliding faces are all on the plate.
 
-## Parts
+### Three colours in the base
+Each base half is one part printed in three colours by height: graphite to Z 6.0, orange to 8.0, ivory above.
+With 0.20 mm layers and a 0.20 mm first layer those are whole layers: change after layer 30 and after layer 40
+(checked against the flattened slicer profile: `slicer_results.json` "colour_change"). In Bambu Studio: slice,
+drag the layer slider to 31 and 41, right-click, "change filament". Two filament changes per half.
+`manufacturing/base_colour_layers/` has the three layers of each half as separate meshes for anyone who would
+rather build a multi-part project. Without an AMS: two pauses and manual swaps do the same thing.
+If the orange layer is not wanted as a printed stripe, print the half in two colours and leave it out; nothing
+structural depends on the colour.
 
-Size is the bounding box in the assembly, mm. "Flat" means the largest face on the bed.
+## 4. Printability audit
+Orientation and supports for each part are in the print table. What was looked at, and what was found:
 
-| Part | Size | Fits | How to print it | Support | Colour |
-|---|---|---|---|---|---|
-| Base, left half | 148 x 183 x 56 | yes | Floor down. Swap filament at 6 mm and at 8 mm | Yes: under the rear bar seat, an 8 mm ledge 2 mm above the bed along the rear edge | graphite / orange / ivory by layer |
-| Base, right half | 148 x 183 x 56 | yes | Same | Same ledge. The bank door is a 57 mm bridge in a 3 mm wall | same |
-| `lid_display` | 180.6 x 165 x 52.5 | yes | Back (outside) face down: the bed gives the visible surface | None. Bridges: ribbon channel 18 mm, hinge ear pocket 6 mm | ivory |
-| `lid_audio` | 115.4 x 165 x 52.5 | yes | Back face down | None. The chin bridges 18 mm over the plug well | ivory, PETG (R4 heat) |
-| `lid_spine` | 155.6 x 18 x 16 | yes | Flat face down | None | ivory |
-| `hinge_barrel_l`, `_r` | 47.5 x 18 x 16 | yes | Web face down | None (the ribs step 0.8 mm) | warm grey, PETG |
-| `hinge_ear_l`, `_r` | 5.6 x 32.5 x 15.8 | yes | On its side, so the layers wrap the screw | None | graphite, PETG |
-| `base_rail` | 251.4 x 16.8 x 11 | diagonal | Flat, corner to corner | None | graphite |
-| `rear_bar` | 284 x 8 x 5.8 | diagonal | Flat, corner to corner (needs 207 mm each way) | None | graphite |
-| `rail_l`, `_r` | 18 x 105 x 3.6 | yes | Flange down | None | graphite |
-| `guide_la` to `_rb` | 7.7 x 46.5 x 3.6 | yes | Lip down | None | graphite |
-| `track_rear` | 125.6 x 25 x 1.2 | yes | Flat | None | graphite |
-| `track_side` | 116.1 x 28 x 1.2 | yes | Flat | None | graphite |
-| `shutter_rear`, `_side` | 62 x 23.4 x 3.8 | yes | Flat, ribs up | None | graphite |
-| `io_rear`, `io_side` | 66.4 x 24.1 x 2 | yes | Flat | None | graphite |
-| `deck_pi`, `deck_bank` | up to 170.4 x 60.4 x 2.5 | yes | Flat | None | graphite |
-| `name_plate` | 112 x 48 x 8 | yes | Underside down. The ribbon tunnel is a 21 mm bridge | None | ivory |
-| `bank_carrier` | 173.5 x 69.5 x 24 | yes | Open side up | None | ivory |
-| `lcd_bezel` | 141.9 x 142.4 x 2.5 | yes | Front face down | None | graphite |
-| `strip_plate` | 35.1 x 142.4 x 2.5 | yes | Front face down | None | graphite |
-| `door_bezel` | 106.6 x 142.4 x 4.5 | yes | Front face down | Yes: under the sunk hinge floor, a 2.9 mm strip 3.1 mm above the bed | graphite |
-| `audio_door` | 94.5 x 137 x 4.5 | yes | Outer face down, in translucent amber PETG. (3 mm acrylic is the brief's other option; the hinge knuckles would then be a separate strip) | None | amber, translucent |
-| `insert_r4`, `insert_echo` | 85.4 x 134.4 x 20.8 | yes | Back down | None | graphite, PETG for the R4 one |
-| `dial_carrier`, `knob`, buttons, latches, `sd_hatch`, `bank_pull`, `accent_bar` | all under 35 mm | yes | Flat | None | graphite or orange |
-| `foot_l`, `foot_r` | 12 x 12 x 4 | yes | TPU, or buy stick-on feet | None | graphite |
+| Check | Finding |
+|---|---|
+| Plate fit after the joints were added | from the exported meshes, not from old boxes: `plate_fit.json`. All fit |
+| Overhangs needing support | base halves: the ceiling of the rear bar's seat (an 8 mm ledge 2 mm above the plate, full width) and the cartridge doorway's lintel (a 70 mm bridge in the right half). Lid halves: as Option 3, printed on their backs. `sd_hatch`: 2 mm under its plate. `ffc_cover`: under its curved nose. `door_latch`: under its nose. All from the plate; none trapped |
+| Long bridges | rail slot roofs, 18 mm, 2 mm above the plate; POWER / AUX garage roof, 13 mm; side garage roof, 7.6 mm; cable chamber roof in the lid heel, 21 mm; door corner straps, about 12 mm diagonals. The 70 mm doorway is supported instead |
+| Horizontal holes | hinge bores 5.3 and counterbores 10.6 in the towers; spine and ear screw holes 2.7 to 3.4. Small enough to print round; ream the M5 bores if tight |
+| Unsupported islands | none on the plate side of any part in its chosen orientation. Revision B had four (the detent strip of each shutter, the arm of each keyboard blocker): Bambu Studio reported them as floating cantilevers, and they were designed out or turned over (DECISIONS E14) |
+| Echo Mini insert | its hollow is roofed by a 2 mm skin (the face seen through the window), and the tip relief cuts the end wall away under that skin's hinge-end edge. Bambu Studio flagged the edge as a floating cantilever; the insert therefore prints with supports from the plate, which stand inside the hollow and come out through its open back. The skin is unsupported along that edge in use too: it carries nothing, but it will flex under a finger |
+| Bridged ceilings with a hole in them | keyboard blockers: printed top face down, so the 7.2 mm shaft socket is roofed by a bridge with the screw hole in its middle. Expect a ragged hole: clear it with a 3.2 mm bit. Same for the bolt hole above the SD hatch's nut slot |
+| Knife edges | the top 0.2 mm of the cable shield on `base_rail` and of the lip on `ffc_cover` come to a point too thin to print; the slicer leaves that last layer out and says nothing. The edges come out blunt, which is wanted there |
+| Small bosses | name plate bosses 8 x 8; deck posts 5 mm round x 18 long (they carry the Pi's weight only); SD hatch boss 10 x 9 with its nut slot |
+| Layer direction against load | rails: along the rail. Pawls: flat, the finger bends in the plane of the layers. Hinge ears: flat on their side, layers wrap the pivot bore. Barrels: axis vertical, so the detent ring is cut in the plane of the layers. Keyboard latches: the M3 x 35 screw through the shaft carries the tension the layers cannot. Door latch arms and gib fingers: bend in the plane of the layers. Stop rib on the spine: loaded in compression |
+| Warping | the two lid halves and the base halves are large flat PETG parts: enclosure closed, plate at the PETG setting, brim if the corners lift |
+| Long sliding surfaces | rails in gibs (0.3 mm a side, 0.2 above and below); shutters (coupon D chooses 0.2 to 0.4); cartridge in its bay (0.5) |
+| Dimensional tolerance | fits are drawn at 0.15 to 0.3 mm a side; coupons D, E and G measure what this printer does |
+| Surface finish | visible faces are on the plate where the part allows: bezels, strip, door, name plate top, deck tops, lid backs |
+| Fastener installation | every pilot hole is vertical or horizontal in print, never at an angle; pilots are 2.7 as drawn and print nearer 2.5 |
+| Post-processing | remove support; break the edges of the cable guide's slot with a knife; clear the door pin bores with a 2.0 mm bit; run each self-tapping screw in once |
 
-The base seam is at X = 148. Cutting the three colour layers there in the model gave two halves,
-each 148 x 183 mm, with volumes that add back to the whole (ivory 87.3 + 92.5, graphite 88.4 + 86.3,
-orange 7.2 + 5.8 + 1.4 cm3). The joint between the halves (tongue, screws) is not modelled.
+Attention points named in the work package:
 
-## Colour without the AMS
+| Item | Assessment |
+|---|---|
+| Battery-bay openings | the doorway lintel is supported from the plate; the bay itself is open upward (the deck is a separate part) |
+| Hinge barrels | printed axis-up; their ribs are 0.8 mm ledges; the detent notches are in-plane features 0.6 mm deep |
+| Stabilizer rails | T section printed flange-down, no support, full-length layers |
+| Keeper lips | gone: replaced by screwed gib strips 4.6 mm thick |
+| Shutter-track plates | 2.0 mm, printed flat on their inner face |
+| Audio-insert back webs | gone: open cradles; two 0.8 mm straps on the plate carry only the player's weight |
+| Control buttons | caps print flange-down, no overhang |
+| Large shell sections | lid halves on their backs, as Option 3; support only inside the fascia recess edges and the skirt |
+| Structural seams | base seam: keel and ten screws; lid seam: two tabs that print flat with the lid's back |
 
-- **Base:** one print per half. Pause at 6.0 mm (layer 30 at 0.2 mm) for orange, pause at 8.0 mm
-  (layer 40) for ivory. The orange layer is the pinstripe; it is 2 mm tall all the way round.
-- **Everything else** is one colour per part.
-- **Lettering** is labels, by the owner's decision. Seats: 92 x 18 mm on the name plate, 80 x 13 mm
-  on the lid top, both 0.4 mm deep.
+### Sections at or under 1.2 mm
+| Where | Thickness | Why it is acceptable |
+|---|---|---|
+| Floor skin over each rail slot | 1.0 | a bridge 18 mm wide; the rail's flange is 0.2 under it and takes any load on it |
+| Roof between the POWER / AUX garage and `base_rail`'s seat | 1.0 | 13 mm bridge; `base_rail` rests on the walls either side |
+| Door front lip | 1.2 | six layers; carries the window's edge only |
+| Door corner straps | 0.8 | four layers, bridged; hold a 27 g window |
+| R4 insert back straps | 0.8 | on the plate; carry the player's weight in the closed lid only |
+| Door latch flexure arms | 1.0 x 2.5, 32 long | flexures by design: 0.73 % strain at full travel |
+| Shutter detent strips | 1.2 x 2.6, about 10 long | flexures by design, flat on the plate: about 15 MPa when sprung 0.5 mm |
+| Roof over the SD hatch's nut slot | 0.7 | unloaded: the screw pulls the nut down onto 4 mm of plastic |
+| Web between the keyboard blocker's nut and its shaft socket | 0.5 | in compression between the nut and the shaft's end |
+| Cartridge floor over the bump's groove | 1.1 | 4 mm wide groove on the plate side |
+| Clasp strap | 1.5 | flexure: 0.6 % strain |
+| Keyboard pocket ribs | 0.7 | part of the wall behind them |
 
-Filament in stock (PartPicker, 2026-11-30): beige PLA+ and black PETG. Ivory PETG, orange and
-translucent amber are not in stock. `lid_audio` and the R4 insert should not be PLA: the R4 is
-reported to run hot.
+## 5. Slicing results
+Every print file, both optional parts and every coupon piece was sliced with Bambu Studio's command line
+(`slice.py`), one part per run, with the settings of section 3. Per-part weight and time, the totals, and every
+warning or note are in `docs/tables/PRINT_TABLE.md` (generated from `slicer_results.json`).
 
-## What this audit does not show
+What the slicer run does and does not establish:
+- it does: each part slices in its stated orientation on an X1C plate, with the stated supports; its filament
+  weight and time; the colour-change heights are whole layers; whether Bambu Studio sees a floating region
+- it does not: that the print succeeds, that bridges and thin walls come out as modelled, or that any fit is
+  right. No preview was inspected by eye. Bambu Studio leaves out a wall too thin to print and says nothing
+  (see "Knife edges" in section 4)
 
-- **Nothing was sliced.** Print times, filament weights and whether Bambu Studio agrees about the
-  two support zones are unknown. Slice the left base half first; it is the hardest part.
-- **Clearances are designed, not proven.** Plates sit in their recesses with 0.3 mm all round; the
-  shutters have 0.2 mm each side in a 2.4 mm groove; the rear bar's slides have 0.3 mm. These are
-  the fits the brief wants coupons for before a full print.
-- **The shutter grooves** are slots 2.4 mm wide and 24 mm deep inside the base wall. They print
-  without support but will need cleaning out, and they are where stringing would jam a shutter.
-- **Thin walls were checked where I knew to look** (track plates, window frames, lips, label seats),
-  not exhaustively. The slicer's thin-wall warning on each part is the real check.
-- **Fasteners are not modelled:** heat-set insert bosses, the base seam joint, the track plate
-  screws, the rear bar's detent and end stop.
-- **Warping** on the two lid shells and the base halves (165 to 183 mm long in PETG) is a risk this
-  model cannot assess.
+The slicer was also the reviewer that found four unprintable features in an earlier revision (section 4,
+"Unsupported islands"). A warning in the print table on the final revision is a defect to fix before printing
+that part, not a remark.
+
+## 6. Print order
+1. Coupons (`docs/COUPONS.md`). About a day of printing. Pass them, and enter what they change.
+2. Small mechanism parts: pawls (four), ears, barrels, latches, gibs, rails, shutters, tracks.
+3. Base halves, lid halves, spine, `base_rail`.
+4. Everything else.

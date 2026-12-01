@@ -1,0 +1,100 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1148.0,
+   "width": 2000.0,
+   "height": 2000.0,
+   "corner": [
+    -1000.0,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "base",
+    "base_plinth",
+    "base_stripe"
+   ],
+   "name": "export_cut_base_r"
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_r.stl",
+   "bodies": [
+    "base",
+    "base_plinth",
+    "base_stripe"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_r.step",
+   "bodies": [
+    "base",
+    "base_plinth",
+    "base_stripe"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_r.3mf",
+   "bodies": [
+    "base",
+    "base_plinth",
+    "base_stripe"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_r__base.stl",
+   "bodies": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_r__base_plinth.stl",
+   "bodies": [
+    "base_plinth"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_r__base_stripe.stl",
+   "bodies": [
+    "base_stripe"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.0,
+   "width": 1.0,
+   "height": 1.0,
+   "corner": [
+    0,
+    0,
+    0
+   ],
+   "operation": "cut",
+   "targets": [
+    "THIS_BODY_DOES_NOT_EXIST"
+   ],
+   "name": "deliberate_failure_to_roll_the_cut_back"
+  }
+ }
+]

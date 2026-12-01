@@ -1,0 +1,27 @@
+[
+ {
+  "name": "closed",
+  "lid_angle": 0.0,
+  "transit": false
+ },
+ {
+  "name": "closed, Echo Mini",
+  "lid_angle": 0.0,
+  "transit": false
+ },
+ {
+  "name": "closed, no player",
+  "lid_angle": 0.0,
+  "transit": false
+ },
+ {
+  "name": "closed, shutters open, cables in",
+  "lid_angle": 0.0,
+  "transit": false
+ },
+ {
+  "name": "closed, bar out",
+  "lid_angle": 0.0,
+  "transit": false
+ }
+]

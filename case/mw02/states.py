@@ -53,7 +53,7 @@ KB = expand(["PROXY_th40"])
 
 class Script:
     def __init__(self, name):
-        self.name, self.do, self.undo, self.states, self.hidden, self.measures = name, [], [], [], set(), []
+        self.name, self.do, self.undo, self.states, self.hidden, self.measures, self.clears = name, [], [], [], set(), [], []
 
     def show(self, player="r4", lid_angle=0.0, plugs=False, hide=()):
         hidden = set(expand(hide))
@@ -95,8 +95,16 @@ class Script:
         self.do.append(C("inspect.measure"))
         self.measures.append(dict(measure=label, hidden=sorted(self.hidden)))
 
+    def clear(self, label, bodies, against, need, limit=6.0, contact=()):
+        """Smallest distance between two groups of bodies, by the kernel. need: the least the design allows (mm)."""
+        a, b = expand(bodies), [x for x in expand(against) if x not in expand(bodies)]
+        self.do.append(C("inspect.clearance", bodies=a, against=b, clearance=limit))
+        self.clears.append(dict(label=label, need=need, limit=limit, contact=list(contact), n_bodies=len(a), n_against=len(b)))
+
     def finish(self):
         cmds = self.do + self.undo
+        if self.clears:
+            json.dump(self.clears, open(os.path.join(HERE, "scripts", f"chk_{self.name}.clearances.json"), "w"), indent=1)
         if self.measures:
             json.dump(self.measures, open(os.path.join(HERE, "scripts", f"chk_{self.name}.measures.json"), "w"), indent=1)
         cmds += [C("browser.visibility", visible=True, items=ALL), C("browser.visibility", visible=False, items=sorted(set(ECHO) | set(PLUGS)
@@ -228,6 +236,46 @@ def sweeps():
     return files
 
 
+def audio_and_keys():
+    """Player lifted out of its insert, insert tipped out of the bay (both players), and the four keys pressed."""
+    import math
+    import eng_bay as bay
+    import eng_ctrl as ctrl
+    t = math.radians(A)
+    out = [0.0, -math.sin(t), -math.cos(t)]                    # "out of the bay" (the lid's own -Z) as the base sees it at open_angle
+    files = []
+    for player, body, ins in (("r4", "PROXY_hiby_r4", "insert_r4"), ("echo", "PROXY_echo_mini", "insert_echo")):
+        s = Script(f"sweep_audio_{player}")
+        s.show(player=player, lid_angle=A)
+        s.move(BAR, translate=[0, V["rail_travel"], 0], tag="bar")
+        s.lid(A)
+        s.move(DOOR, axis=_lid_axis(), angle=door.SIGN * door.OPEN, origin=_lid_point(door.PIVOT), tag="door")
+        s.check(f"{player}: door open {door.OPEN:g}", lid_angle=A)
+        for k in range(5):
+            s.move(expand([body]), translate=[6.0 * v for v in out], tag="player")
+            s.check(f"{player}: player lifted {6 * (k + 1)} mm out of its insert", lid_angle=A)
+        s.move(expand([body]), translate=[60.0 * v for v in out], tag="player")       # well clear before the insert moves
+        # the insert comes out as it does in the hand: tab pressed, far end tipped out about the two lugs until it is over
+        # the lid's face, then drawn off the lugs, then lifted away
+        pivot = _lid_point([0.0, bay.BY1, bay.PIVOT_Z])
+        steps = 4
+        for k in range(steps):
+            s.move(expand([ins]), axis=[1, 0, 0], angle=bay.TIP_MAX / steps, origin=pivot, tag="insert")
+            s.check(f"{player}: insert tipped {bay.TIP_MAX / steps * (k + 1):g} deg about its lugs (tab pressed)", lid_angle=A)
+        along = math.radians(180.0 - A + bay.TIP_MAX)                                # the tipped insert's own length, away from the hinge
+        s.move(expand([ins]), translate=[0.0, 3.0 * math.cos(along), 3.0 * math.sin(along)], tag="insert")
+        s.check(f"{player}: insert drawn 3 mm off its lugs", lid_angle=A)
+        s.move(expand([ins]), translate=[40.0 * v for v in out], tag="insert")
+        s.check(f"{player}: insert lifted 40 mm clear", lid_angle=A)
+        files.append((s.name, s.finish()))
+    s = Script("keys")
+    s.show()
+    s.move(expand(["button1", "button2", "button3", "button4"]), translate=[0, 0, 0.3], tag="keys")
+    s.check("all four keys pressed 0.3 mm (0.1 free play + 0.2 of switch travel)", expect="keys pressed")
+    files.append((s.name, s.finish()))
+    return files
+
+
 def envelope():
     """Closed and open envelopes from the kernel's own bounding boxes (finding N01)."""
     s = Script("envelope")
@@ -246,6 +294,65 @@ def envelope():
         s.do += back
         del s.undo[:len(s.undo) - n0]
     return [(s.name, s.finish())]
+
+
+def clearances():
+    """Critical minimum clearances, each measured by the kernel in the state where it matters."""
+    base = ["base", "base_plinth", "base_stripe"]
+    lid_printed = [b for b in asm.lid_bodies() if not b.startswith(("PROXY_", "HW_"))]
+    screws = [b for b in asm.all_bodies() if b.startswith(("HW_scr_", "HW_nut_", "HW_hinge_"))]
+    bought = ["PROXY_th40", "PROXY_pi2b", "PROXY_lcd", "PROXY_hiby_r4", "PROXY_power_bank", "PROXY_microsd", "PROXY_ctrl_board", "PROXY_encoder"]
+    s = Script("clearance")
+    s.show()
+    # ---- shut, everything in
+    shells = ["lid_display", "lid_audio", "lid_spine", "front_latch"]
+    s.clear("keycaps to everything on the shut lid's face (bezel, strip, dial, keys, door, LCD)", ["PROXY_th40"],
+            [b for b in asm.lid_bodies() if b not in shells], V["close_gap"] - 0.7)
+    s.clear("keyboard to the shut lid's skirt (sideways)", ["PROXY_th40"], shells, 0.5)
+    s.clear("keyboard to its latches, decks and name plate", ["PROXY_th40"], ["kb_latch_l", "kb_latch_r", "deck_pi", "deck_bank", "name_plate"], 0.25)
+    s.clear("LCD to bezel, lid and strip (it touches only its two carrier bars; its cable plugs into it)", ["PROXY_lcd"],
+            ["lid_display", "lcd_bezel", "strip_plate", "PROXY_ffc_aux_lid", "ffc_clamp"], 0.25)
+    s.clear("R4 to door, window pads and insert", ["PROXY_hiby_r4"], ["audio_door", "door_window", "insert_r4", "lid_audio", "door_bezel"], 0.15)
+    s.clear("Pi to base, deck posts, panels (it stands on four standoffs and under four posts)", ["PROXY_pi2b"],
+            base + ["deck_pi", "io_rear", "io_side", "sd_hatch", "usb_dock", "PROXY_ffc_base", "PROXY_ra_microusb"], 0.15,
+            contact=["base", "PROXY_ra_microusb", "PROXY_ffc_base"])      # standoffs under it; the power plug and the display cable are plugged into it
+    s.clear("power bank to cartridge and deck", ["PROXY_power_bank"], ["bank_carrier", "deck_bank", "PROXY_usb_a_socket"] + base, 0.3)
+    s.clear("shutters to their tracks, grooves and panels", ["shutter_rear", "shutter_side"], ["track_rear", "track_side", "io_rear", "io_side"] + base, 0.15)
+    s.clear("stabilizer rails to gibs and floor slots, stowed", ["rail_l", "rail_r"], ["rail_gib_lo", "rail_gib_li", "rail_gib_ro", "rail_gib_ri"] + base, 0.15,
+            contact=["rail_gib_li", "rail_gib_ri"])             # the detent bump sits in its notch
+    s.clear("screws and nuts to bought hardware", screws, bought, 0.15,
+            contact=["PROXY_lcd", "PROXY_ctrl_board"])          # the LCD's own pillar screws, the control board's two screws. Keel screw heads sit 0.2 under the keyboard
+    s.clear("shut lid to name plate, decks, rear rail and cable post", ["name_plate", "deck_pi", "deck_bank", "base_rail", "ffc_cover"], lid_printed, 0.5)
+    s.clear("cable in the guide to guide walls and cover", ["PROXY_ffc_base"], ["base_rail", "ffc_cover", "name_plate", "deck_pi", "deck_bank"], 0.0,
+            contact=["name_plate", "deck_pi"])                  # held between the name plate's rib and the deck
+    # ---- Echo Mini in place of the R4
+    s.show(player="echo")
+    s.clear("Echo Mini to door, window pads and insert", ["PROXY_echo_mini"], ["audio_door", "door_window", "insert_echo", "lid_audio", "door_bezel"], 0.15)
+    # ---- shutters open, every native plug in
+    s.show(plugs=True)
+    s.move(expand(["shutter_rear"]), translate=[io.TR_REAR, 0, 0], tag="shr")
+    s.move(expand(["shutter_side"]), translate=[0, -io.TR_SIDE, 0], tag="shs")
+    s.clear("native plugs to openings, track plates and each other", io.PLUG_SET,
+            ["io_rear", "io_side", "track_rear", "track_side", "shutter_rear", "shutter_side", "PROXY_nano_receiver"] + base + io.PLUG_SET, 0.5)
+    back = list(s.undo)
+    s.do += back
+    s.undo.clear()
+    # ---- bar out
+    s.show()
+    s.move(BAR, translate=[0, V["rail_travel"], 0], tag="bar")
+    s.clear("stabilizer rails to gibs and floor slots, deployed", ["rail_l", "rail_r"], ["rail_gib_lo", "rail_gib_li", "rail_gib_ro", "rail_gib_ri"] + base, 0.15,
+            contact=["rail_gib_li", "rail_gib_ri"])             # the stop lug stands 0.3 from the inner gib; contact there is the stop
+    s.do += list(s.undo)
+    s.undo.clear()
+    # ---- the flexing cable at each modelled lid angle
+    for a in cab.FLEX_ANGLES:
+        s.show(lid_angle=a)
+        if a:
+            s.lid(float(a))
+        s.clear(f"flexing cable to hinge, chamber and guide, lid {a}", [FLEX[a]], ["lid_spine", "lid_display", "base_rail", "ffc_cover", "ffc_clamp", "hinge_barrel_l"], 0.2)
+        s.do += list(s.undo)
+        s.undo.clear()
+    return [(s.name, s.finish() or len(s.clears))]
 
 
 def _lid_axis():
@@ -277,5 +384,5 @@ def paint():
 
 if __name__ == "__main__":
     paint()
-    for name, n in static_states() + sweeps() + envelope():
+    for name, n in static_states() + sweeps() + envelope() + clearances() + audio_and_keys():
         print(f"chk_{name}: {n} checks")

@@ -1,6 +1,6 @@
 # Fasteners
 
-Generated from `scripts/meta.json`, geometry revision `f1d987d360`. 88 entries.
+Generated from `scripts/meta.json`, geometry revision `05d2636b0e`. 88 entries.
 
 | Type | Meaning |
 |---|---|
@@ -26,8 +26,8 @@ Position is the point on the face the head sits against (mm, model frame); axis 
 | `sp5` | P | M3 x 8 | btn | lid_audio | lid_spine | 5 | 212, 162, 50 | +Y | lid | spine or barrel web to the lid heel |
 | `sp6` | P | M3 x 8 | btn | lid_audio | hinge_barrel_r | 5 | 240, 162, 50 | +Y | lid | spine or barrel web to the lid heel |
 | `sp7` | P | M3 x 8 | btn | lid_audio | hinge_barrel_r | 5 | 262, 162, 50 | +Y | lid | spine or barrel web to the lid heel |
-| `pawl_l` | P | M3 x 10 | csk | hinge_pawl_l | base_rail | 7 | 76, 175, 39 | -Z | base | detent pawl root to base_rail; the pawl is a wear part |
-| `pawl_r` | P | M3 x 10 | csk | hinge_pawl_r | base_rail | 7 | 220, 175, 39 | -Z | base | detent pawl root to base_rail; the pawl is a wear part |
+| `pawl_l` | P | M3 x 10 | csk | hinge_pawl_l | base_rail | 6.8 | 76, 175, 39 | -Z | base | detent pawl root to base_rail; the pawl is a wear part |
+| `pawl_r` | P | M3 x 10 | csk | hinge_pawl_r | base_rail | 6.8 | 220, 175, 39 | -Z | base | detent pawl root to base_rail; the pawl is a wear part |
 | `ffccover1` | P | M3 x 10 | csk | ffc_cover | base_rail | 5.8 | 96.1, 170.7, 39 | -Z | cables | cable guide cover to base_rail; fitted before the lid goes on its hinge |
 | `ffccover2` | P | M3 x 10 | csk | ffc_cover | base_rail | 5.8 | 122.1, 170.7, 39 | -Z | cables | cable guide cover to base_rail; fitted before the lid goes on its hinge |
 | `gib_l1` | P | M3 x 10 | csk | rail_gib_lo | base | 5.4 | 6.3, 100.5, -4.6 | +Z | stabilizer | gib strip to the base, from below into solid plastic |
@@ -58,10 +58,10 @@ Position is the point on the face the head sits against (mm, model frame); axis 
 | `rail3` | P | M3 x 35 | csk | base | base_rail | 9 | 204, 178.6, 2 | +Z | base | base_rail to the rear wall, from below |
 | `rail4` | P | M3 x 35 | csk | base | base_rail | 9 | 262, 178.6, 2 | +Z | base | base_rail to the rear wall, from below |
 | `rail1` | P | M3 x 16 | csk | base_rail | base | 5 | 31.5, 178.6, 39 | -Z | base | base_rail's left end to the rear-left corner, from above, before the lid goes on |
-| `plate1` | P | M3 x 10 | csk | name_plate | deck_pi | 5 | 109, 122, 38 | -Z | cables | name plate to a deck boss, from above; the last part on before the lid is closed |
-| `plate2` | P | M3 x 10 | csk | name_plate | deck_pi | 5 | 96.5, 156, 38 | -Z | cables | name plate to a deck boss, from above; the last part on before the lid is closed |
-| `plate3` | P | M3 x 10 | csk | name_plate | deck_bank | 5 | 187, 122, 38 | -Z | cables | name plate to a deck boss, from above; the last part on before the lid is closed |
-| `plate4` | P | M3 x 10 | csk | name_plate | deck_bank | 5 | 199, 156, 38 | -Z | cables | name plate to a deck boss, from above; the last part on before the lid is closed |
+| `plate1` | P | M3 x 16 | csk | name_plate | deck_pi | 8 | 109, 122, 38 | -Z | cables | name plate to deck_pi, from above; the last part on before the lid is closed |
+| `plate2` | P | M3 x 16 | csk | name_plate | deck_pi | 8 | 96.5, 156, 38 | -Z | cables | name plate to deck_pi, from above; the last part on before the lid is closed |
+| `plate3` | P | M3 x 10 | csk | name_plate | deck_bank | 5 | 187, 122, 38 | -Z | cables | name plate to a boss on deck_bank, from above; the last part on before the lid is closed |
+| `plate4` | P | M3 x 10 | csk | name_plate | deck_bank | 5 | 199, 156, 38 | -Z | cables | name plate to a boss on deck_bank, from above; the last part on before the lid is closed |
 | `lidseam1` | P | M3 x 20 | csk | lid_audio | lid_display | 6.5 | 188.1, 17, 44.5 | +Z | lid | lid halves; head under the door bezel's latch stile |
 | `lidseam2` | P | M3 x 20 | csk | lid_audio | lid_display | 6.5 | 188.1, 136, 44.5 | +Z | lid | lid halves; head under the door bezel's latch stile |
 | `bezel1` | P | M3 x 8 | csk | lcd_bezel | lid_display | 5.5 | 20, 9.5, 40.5 | +Z | lid | LCD bezel to the lid, visible graphite screw |
@@ -91,14 +91,14 @@ Position is the point on the face the head sits against (mm, model frame); axis 
 | `board2` | P | M3 x 8 | btn | - | lid_display | 6.3 | 172.65, 136, 49.1 | +Z | controls | control board to a post on the lid's back wall (hole in the perfboard) |
 | `kblatch_l` | N | M3 x 35 | btn | kb_latch_l, kb_block_l | HW_nut_kblatch_l | 2.4 | 8, 37, 30.6 | -Z | keyboard | clamps latch top, shaft and blocker together; tightened until the latch turns stiffly |
 | `kblatch_r` | N | M3 x 35 | btn | kb_latch_r, kb_block_r | HW_nut_kblatch_r | 2.4 | 288, 37, 30.6 | -Z | keyboard | clamps latch top, shaft and blocker together; tightened until the latch turns stiffly |
-| `trk_rl1` | P | M3 x 6 | csk | track_rear | base | 4 | 31.2, 183, 9.5 | -Y | io | POWER/AUX track plate to the rear wall |
-| `trk_rl2` | P | M3 x 6 | csk | track_rear | base | 4 | 31.2, 183, 17 | -Y | io | POWER/AUX track plate to the rear wall |
-| `trk_rr1` | P | M3 x 6 | csk | track_rear | base | 4 | 164.8, 183, 9.5 | -Y | io | POWER/AUX track plate to the rear wall |
-| `trk_rr2` | P | M3 x 6 | csk | track_rear | base | 4 | 164.8, 183, 17 | -Y | io | POWER/AUX track plate to the rear wall |
-| `trk_sf1` | P | M3 x 6 | csk | track_side | base | 4 | 0, 43.7, 9.5 | +X | io | DATA/NETWORK track plate to the left wall |
-| `trk_sf2` | P | M3 x 6 | csk | track_side | base | 4 | 0, 43.7, 17 | +X | io | DATA/NETWORK track plate to the left wall |
-| `trk_sr1` | P | M3 x 6 | csk | track_side | base | 4 | 0, 167.8, 9.5 | +X | io | DATA/NETWORK track plate to the left wall |
-| `trk_sr2` | P | M3 x 6 | csk | track_side | base | 4 | 0, 167.8, 17 | +X | io | DATA/NETWORK track plate to the left wall |
+| `trk_rl1` | P | M3 x 6 | csk | track_rear | base | 4 | 31.2, 183, 12 | -Y | io | POWER/AUX track plate to the rear wall |
+| `trk_rl2` | P | M3 x 6 | csk | track_rear | base | 4 | 31.2, 183, 19 | -Y | io | POWER/AUX track plate to the rear wall |
+| `trk_rr1` | P | M3 x 6 | csk | track_rear | base | 4 | 164.8, 183, 12 | -Y | io | POWER/AUX track plate to the rear wall |
+| `trk_rr2` | P | M3 x 6 | csk | track_rear | base | 4 | 164.8, 183, 19 | -Y | io | POWER/AUX track plate to the rear wall |
+| `trk_sf1` | P | M3 x 6 | csk | track_side | base | 4 | 0, 43.7, 12 | +X | io | DATA/NETWORK track plate to the left wall |
+| `trk_sf2` | P | M3 x 6 | csk | track_side | base | 4 | 0, 43.7, 19 | +X | io | DATA/NETWORK track plate to the left wall |
+| `trk_sr1` | P | M3 x 6 | csk | track_side | base | 4 | 0, 167.8, 12 | +X | io | DATA/NETWORK track plate to the left wall |
+| `trk_sr2` | P | M3 x 6 | csk | track_side | base | 4 | 0, 167.8, 19 | +X | io | DATA/NETWORK track plate to the left wall |
 | `sdhatch` | N | M3 x 10 | csk | sd_hatch | base | 2.4 | 102, 149, -2 | +Z | service | microSD hatch; the one screw to undo to change the card |
 | `usbdock` | P | M3 x 8 | csk | base | usb_dock | 4.9 | 112, 164.9, 0 | +Z | power | USB dock block to the floor, head under the base |
 

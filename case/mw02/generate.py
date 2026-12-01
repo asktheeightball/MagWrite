@@ -334,9 +334,10 @@ def io_rear():
 def io_side():
     b = "io_side"
     c = [box(b, S_PANEL0, S_PANEL1, RY0 + 0.8, PY1 + 0.2, FLOOR + 0.2, DECK_Z0 - 0.2, "io_side_blank")]
-    for nm, yc, hw, h in (("eth", PY1 - V["pi_eth_y"], 8.3, V["pi_eth_h"]), ("usb1", PY1 - V["pi_usb1_y"], 7.5, V["pi_usb_h"]),
+    # the connectors' own shells pass through with 0.5 mm all round (0.9 beside the USB stacks); plug overmoulds stop outside
+    for nm, yc, hw, h in (("eth", PY1 - V["pi_eth_y"], 8.5, V["pi_eth_h"]), ("usb1", PY1 - V["pi_usb1_y"], 7.5, V["pi_usb_h"]),
                           ("usb2", PY1 - V["pi_usb2_y"], 7.5, V["pi_usb_h"])):
-        c.append(cut(b, S_PANEL0 - E, S_PANEL1 + E, yc - hw, yc + hw, PZ1 - 0.3, PZ1 + h + 0.4, "io_side_" + nm))
+        c.append(cut(b, S_PANEL0 - E, S_PANEL1 + E, yc - hw, yc + hw, PZ1 - 0.5, PZ1 + h + 0.5, "io_side_" + nm))
     return c
 
 
@@ -662,16 +663,20 @@ def th40():
 def pi():
     b = "PROXY_pi2b"
     c = [box(b, PX0, PX1, PY0, PY1, PZ0, PZ1, "pi_pcb")]
-    z = PZ1 - 0.2
+    # Each connector is two boxes: the part over the board, drawn from 0.2 mm inside it so that it joins, and the part that
+    # overhangs the board's edge, drawn from the board's top face, which is where a real connector's underside is.
+    z, lap = PZ1 - 0.2, 0.5
+    xo = PX0 - V["pi_usb_over"]
     for nm, yr, h in (("usb1", V["pi_usb1_y"], V["pi_usb_h"]), ("usb2", V["pi_usb2_y"], V["pi_usb_h"])):
-        c.append(add(b, PX0 - V["pi_usb_over"], PX0 + 15.5, PY1 - yr - 6.6, PY1 - yr + 6.6, z, PZ1 + h, "pi_" + nm))
-    c.append(add(b, PX0 - V["pi_usb_over"], PX0 + 19, PY1 - V["pi_eth_y"] - 8, PY1 - V["pi_eth_y"] + 8, z,
-                 PZ1 + V["pi_eth_h"], "pi_eth"))
-    c.append(add(b, PX1 - V["pi_hdmi_x"] - 7.5, PX1 - V["pi_hdmi_x"] + 7.5, PY1 - 11, PY1 + V["pi_hdmi_over"], z,
-                 PZ1 + V["pi_hdmi_h"], "pi_hdmi"))
-    c.append(add(b, PX1 - V["pi_musb_x"] - 4, PX1 - V["pi_musb_x"] + 4, PY1 - 5.5, PY1 + 1.0, z, PZ1 + 2.8, "pi_musb"))
-    c.append(add(b, PX1 - V["pi_jack_x"] - 3.5, PX1 - V["pi_jack_x"] + 3.5, PY1 - 12, PY1 + V["pi_jack_over"], z,
-                 PZ1 + V["pi_jack_h"], "pi_av"))
+        c.append(add(b, PX0, PX0 + 15.5, PY1 - yr - 6.6, PY1 - yr + 6.6, z, PZ1 + h, "pi_" + nm))
+        c.append(add(b, xo, PX0 + lap, PY1 - yr - 6.6, PY1 - yr + 6.6, PZ1, PZ1 + h, "pi_" + nm + "_overhang"))
+    c.append(add(b, PX0, PX0 + 19, PY1 - V["pi_eth_y"] - 8, PY1 - V["pi_eth_y"] + 8, z, PZ1 + V["pi_eth_h"], "pi_eth"))
+    c.append(add(b, xo, PX0 + lap, PY1 - V["pi_eth_y"] - 8, PY1 - V["pi_eth_y"] + 8, PZ1, PZ1 + V["pi_eth_h"], "pi_eth_overhang"))
+    for nm, xc, hw, y0, over, h in (("hdmi", PX1 - V["pi_hdmi_x"], 7.5, PY1 - 11, V["pi_hdmi_over"], V["pi_hdmi_h"]),
+                                    ("musb", PX1 - V["pi_musb_x"], 4.0, PY1 - 5.5, 1.0, 2.8),
+                                    ("av", PX1 - V["pi_jack_x"], 3.5, PY1 - 12, V["pi_jack_over"], V["pi_jack_h"])):
+        c.append(add(b, xc - hw, xc + hw, y0, PY1, z, PZ1 + h, "pi_" + nm))
+        c.append(add(b, xc - hw, xc + hw, PY1 - lap, PY1 + over, PZ1, PZ1 + h, "pi_" + nm + "_overhang"))
     c.append(add(b, PX1 - 58, PX1 - 7, PY0 + 1, PY0 + 6, z, PZ1 + V["pi_gpio_h"], "pi_gpio"))
     c.append(add(b, PX1 - 5, PX1 - 1.1, PY1 - V["pi_dsi_y"] - 11, PY1 - V["pi_dsi_y"] + 11, z, PZ1 + 5.5, "pi_dsi"))
     return c

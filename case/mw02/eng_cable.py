@@ -39,6 +39,9 @@ DSI_Y = (g.PY1 - V["pi_dsi_y"] - V["ffc_w"] / 2, g.PY1 - V["pi_dsi_y"] + V["ffc_
 AUX_Y = (133.0, 149.0)                 # the auxiliary cable folds here and runs right, to its breakout
 AUX_BOARD = (126.5, 158.5, 130.5, 151.5, g.DECK_Z1 + 0.05)    # breakout board: x0, x1, y0, y1, underside (it lies on deck_bank)
 WEDGE_SLOPE = math.tan(math.radians(5.0))
+FLARE = 0.8                            # chamfer on each lip of the guide's slot
+FLEX_R0 = 2.0 + FLARE + 0.3            # the flexing span's stand-in starts here (from the axis): just past the flare
+FLEX_R1 = (AY - (g.LY1 - 14.0)) / abs(cg.u(cg.PHI_L)[0]) - 0.3     # and ends just short of the clamp seat's mouth in the chamber
 
 
 def _abs(pts):
@@ -47,6 +50,17 @@ def _abs(pts):
 
 def _prism(body, pts, x0, x1, name, op):
     return g.yz_prism(body, _abs(pts), x0, x1 - x0, name, op)
+
+
+def _flare(lip, side):
+    """The triangle that takes FLARE off one lip of the guide's slot, in the hinge-axis frame. lip: the lip's corner.
+    side: +1 for the rear lip, -1 for the front one. Two of its corners are FLARE down the slot wall and FLARE along
+    the lip's end face; the third stands 0.3 outside the corner so the cut does not end on the faces it removes."""
+    d = cg.u(cg.PHI_B)                              # the slot's direction at its mouth
+    n = (d[1], -d[0])                               # across the slot, toward the rear
+    return [(lip[0] - FLARE * d[0], lip[1] - FLARE * d[1]),
+            (lip[0] + 0.3 * d[0] - side * 0.3 * n[0], lip[1] + 0.3 * d[1] - side * 0.3 * n[1]),
+            (lip[0] + side * FLARE * n[0], lip[1] + side * FLARE * n[1])]
 
 
 def base_side():
@@ -61,6 +75,10 @@ def base_side():
     seats = ((SLX0 - EAR - 0.2, SLX0 + E), (SLX1 - E, SLX1 + EAR + 0.2))
     for i, (a, e) in enumerate(seats):
         ec.cut("base_rail", ec.box("base_rail", a, e, AY + YF - E, AY + EAR_Y1 + 0.2, AZ + z0, AZ + ZT + E, f"ffc_cover_ear_seat{i+1}"))
+    # flare the slot's mouth: the cable leaves the guide over a chamfer on each lip, not over a printed corner
+    # (cut as a triangular prism: the kernel's chamfer could not resolve the corners where the lip meets the cheeks)
+    lip_r = cg.offset_line(line, HALF_SLOT)[0]
+    ec.cut("base_rail", _prism("base_rail", _flare(lip_r, 1), SLX0 - 0.3, SLX1 + 0.3, "ffc_lip_flare_rear", "cut"))
     inner = [q for q in cg.offset_line(line, -HALF_SLOT) if q[0] >= YF]
     face = cg.offset_line(line, -HALF_POST)
     k = next(i for i, q in enumerate(face) if q[1] < ZT)                   # where the blade's front face meets the rail top
@@ -70,6 +88,7 @@ def base_side():
 
     def make():
         c = _prism("ffc_cover", poly, SLX0 + 0.15, SLX1 - 0.15, "ffc_cover_blank", "new")
+        c += _prism("ffc_cover", _flare(poly[0], -1), SLX0 - 0.4, SLX1 + 0.4, "ffc_lip_flare_front", "cut")
         for i, (a, e) in enumerate(((SLX0 - EAR, SLX0 + 0.3), (SLX1 - 0.3, SLX1 + EAR))):
             c.append(g.add("ffc_cover", a, e, AY + YF, AY + EAR_Y1, AZ + z0, AZ + ZT, f"ffc_cover_ear{i+1}"))
         return c
@@ -119,7 +138,8 @@ def proxies(zc):
     """Cable stand-ins. The flexing span is one body per lid angle, in the base frame at that angle."""
     for a in FLEX_ANGLES:
         b = f"PROXY_ffc_flex_{a:03d}"
-        pts = cg.offset_polygon(cg.free_span(a)[13:-2:3], T2 / 2)     # from just outside the guide's lips to just short of the clamp
+        span = [q for q in cg.free_span(a) if FLEX_R0 <= math.hypot(*q) <= FLEX_R1]      # between the lips' flare and the mouth of the clamp seat
+        pts = cg.offset_polygon(span[::3] + ([span[-1]] if (len(span) - 1) % 3 else []), T2 / 2)
         ec.PROX[b] = (lambda b=b, pts=pts: _sheet(b, pts, b + "_blank"))
         ec.COL[b] = "#e8e8e8"
     line = cg.guide_centreline()
@@ -161,7 +181,7 @@ def proxies(zc):
         b = "PROXY_ffc_lid"
         zr = lcd.ZT + lcd.BAR_T + 0.6               # the cable runs just behind the carrier bars
         fy0, fy1 = lcd.DSI_Y - V["ffc_w"] / 2, lcd.DSI_Y + V["ffc_w"] / 2
-        c = ec.box(b, CX0, CX1, 138.2, AY - cg.RHO - 0.3, zc - T2 / 2, zc + T2 / 2, b + "_clamped", None)
+        c = ec.box(b, CX0, CX1, 138.2, g.LY1 - 14.0, zc - T2 / 2, zc + T2 / 2, b + "_clamped", None)        # through the wedge and the seat, to the chamber
         c.append(g.add(b, CX0, CX1, 124.0, 138.6, zc - 0.3, zr + T2, b + "_rise"))         # up behind the LCD
         c.append(g.add(b, CX0, CX1, fy1 - 0.5, 124.5, zr, zr + T2, b + "_run"))
         c.append(g.add(b, CX0, CX1, fy0, fy1, zr, zr + 2 * T2, b + "_fold"))               # second 45 degree fold (static)

@@ -1,0 +1,122 @@
+[
+ {
+  "name": "lid 5",
+  "lid_angle": 5.0,
+  "transit": true
+ },
+ {
+  "name": "lid 10",
+  "lid_angle": 10.0,
+  "transit": true
+ },
+ {
+  "name": "lid 15",
+  "lid_angle": 15.0,
+  "transit": true
+ },
+ {
+  "name": "lid 20",
+  "lid_angle": 20.0,
+  "transit": true
+ },
+ {
+  "name": "lid 25",
+  "lid_angle": 25.0,
+  "transit": true
+ },
+ {
+  "name": "lid 30",
+  "lid_angle": 30.0,
+  "transit": true
+ },
+ {
+  "name": "lid 35",
+  "lid_angle": 35.0,
+  "transit": true
+ },
+ {
+  "name": "lid 40",
+  "lid_angle": 40.0,
+  "transit": true
+ },
+ {
+  "name": "lid 45",
+  "lid_angle": 45.0,
+  "transit": true
+ },
+ {
+  "name": "lid 50",
+  "lid_angle": 50.0,
+  "transit": true
+ },
+ {
+  "name": "lid 55",
+  "lid_angle": 55.0,
+  "transit": true
+ },
+ {
+  "name": "lid 60",
+  "lid_angle": 60.0,
+  "transit": true
+ },
+ {
+  "name": "lid 65",
+  "lid_angle": 65.0,
+  "transit": true
+ },
+ {
+  "name": "lid 70",
+  "lid_angle": 70.0,
+  "transit": false
+ },
+ {
+  "name": "lid 75",
+  "lid_angle": 75.0,
+  "transit": true
+ },
+ {
+  "name": "lid 80",
+  "lid_angle": 80.0,
+  "transit": true
+ },
+ {
+  "name": "lid 85",
+  "lid_angle": 85.0,
+  "transit": false
+ },
+ {
+  "name": "lid 90",
+  "lid_angle": 90.0,
+  "transit": true
+ },
+ {
+  "name": "lid 95",
+  "lid_angle": 95.0,
+  "transit": true
+ },
+ {
+  "name": "lid 100",
+  "lid_angle": 100.0,
+  "transit": false
+ },
+ {
+  "name": "lid 105",
+  "lid_angle": 105.0,
+  "transit": true
+ },
+ {
+  "name": "lid 110",
+  "lid_angle": 110.0,
+  "transit": true
+ },
+ {
+  "name": "lid 115",
+  "lid_angle": 115.0,
+  "transit": false
+ },
+ {
+  "name": "lid 116 (1 deg past the stop: the stop rib, and the pawls 1 deg out of their notch, must be the only overlaps)",
+  "lid_angle": 116.0,
+  "transit": true
+ }
+]

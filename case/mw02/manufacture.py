@@ -2,6 +2,7 @@
 """Manufacturing files for the Bambu Lab X1C: what each printed part is, how it lies on the plate, and the exports.
 
   python manufacture.py jobs      writes scripts/export_*.json (batches for the SolidCraft MCP server) and lists them
+  python manufacture.py collect   copies the kernel's exports into manufacturing/
   python manufacture.py orient    turns the exported assembly-frame STLs into print-frame STLs, checks the plate, writes
                                   manufacturing/plate_fit.json
   python manufacture.py table     prints the part table (PRINTING.md is written from it by docs.py)
@@ -48,7 +49,7 @@ PARTS = {
     "sd_hatch": (["sd_hatch"], "+Z", 0, GRAPHITE, S_PLATE, "2 mm of support under the plate; the ear is on the bed"),
     "usb_dock": (["usb_dock"], "+Z", 0, GRAPHITE, S_NONE, ""),
     "rear_bar": (["rear_bar"], "+Z", 45, GRAPHITE, S_NONE, "284 mm long: diagonal on the plate"),
-    "accent_bar": (["accent_bar"], "+Z", 0, ORANGE, S_NONE, ""),
+    "accent_bar": (["accent_bar"], "+Y", 0, ORANGE, S_NONE, "on its side: 30 x 2.5 on the plate, 1 mm tall"),
     "rail_l": (["rail_l"], "-Z", 0, GRAPHITE, S_NONE, "flange on the plate, layers run along the rail"),
     "rail_r": (["rail_r"], "-Z", 0, GRAPHITE, S_NONE, "flange on the plate"),
     "rail_gib_lo": (["rail_gib_lo"], "+Z", 0, GRAPHITE, S_NONE, ""),
@@ -59,8 +60,8 @@ PARTS = {
     "foot_r": (["foot_r"], "+Z", 0, BLACK, S_NONE, "TPU if available, otherwise PETG"),
     "kb_latch_l": (["kb_latch_l"], "-Z", 0, ORANGE, S_NONE, "hub top and arm on the plate"),
     "kb_latch_r": (["kb_latch_r"], "-Z", 0, ORANGE, S_NONE, ""),
-    "kb_block_l": (["kb_block_l"], "+Z", 0, GRAPHITE, S_NONE, ""),
-    "kb_block_r": (["kb_block_r"], "+Z", 0, GRAPHITE, S_NONE, ""),
+    "kb_block_l": (["kb_block_l"], "-Z", 0, GRAPHITE, S_NONE, "top face on the plate (hub and arm are flush there); nut pocket opens upward"),
+    "kb_block_r": (["kb_block_r"], "-Z", 0, GRAPHITE, S_NONE, "top face on the plate"),
     "hinge_pawl_l": (["hinge_pawl_l"], "+Z", 0, GRAPHITE, S_NONE, "wear part: print two spares"),
     "hinge_pawl_r": (["hinge_pawl_r"], "+Z", 0, GRAPHITE, S_NONE, "wear part: print two spares"),
     "ffc_cover": (["ffc_cover"], "+Z", 0, GRAPHITE, S_PLATE, "support under the curved nose; smooth that face afterwards"),
@@ -88,7 +89,12 @@ PARTS = {
     "door_bezel": (["door_bezel"], "+Z", 0, GRAPHITE, S_NONE, ""),
     "door_latch": (["door_latch"], "-Z", 0, ORANGE, S_PLATE, "arms on the plate; a little support under the nose"),
     "insert_r4": (["insert_r4"], "-Z", 0, GRAPHITE, S_NONE, "back straps on the plate"),
-    "insert_echo": (["insert_echo"], "-Z", 0, GRAPHITE, S_NONE, ""),
+    "insert_echo": (["insert_echo"], "-Z", 0, GRAPHITE, S_PLATE, "open back on the plate; supports stand inside the hollow under the 2 mm front skin and come out through the back"),
+}
+# Printed parts that are not in the assembly: id: (model direction up, yaw, colour, supports, note)
+OPTIONAL = {
+    "optional_ctrl_blank": ("-Z", 0, GRAPHITE, S_NONE, "only when the control electronics are NOT fitted: goes on the two board posts and backs the four keys"),
+    "optional_dial_pin": ("-Z", 0, GRAPHITE, S_NONE, "only when the encoder is NOT fitted: sits behind the dial carrier; the dial pushes on and turns"),
 }
 SPLIT = {"base_l": ("x_max", g.XS), "base_r": ("x_min", g.XS)}
 UP = {"+Z": ((1, 0, 0), (0, 1, 0), (0, 0, 1)), "-Z": ((1, 0, 0), (0, -1, 0), (0, 0, -1)),
@@ -127,11 +133,18 @@ def jobs():
     rev = meta["geometry_rev"]
     tdir = os.path.join(TEMP, "export_" + rev)
     plain, written = [], []
+    import csv
+    box = {}
+    for r in csv.DictReader(open(os.path.join(HERE, "PARTS.csv"), encoding="utf-8")):
+        assert r["geometry_rev"] == rev, "PARTS.csv is from another revision: run parts.py first"
+        box[r["body"]] = (float(r["min_x"]), float(r["max_x"]))
     for pid, (names, *_r) in PARTS.items():
         bs = expand(names, bodies)
         if pid in SPLIT:
             side, x = SPLIT[pid]
             x0, x1 = (x, 1000.0) if side == "x_max" else (-1000.0, x)       # what to cut away
+            # a piece that lies wholly in the other half would be removed by the cut and cannot be exported: leave it out
+            bs = [b for b in bs if (box[b][0] < x - 0.01 if side == "x_max" else box[b][1] > x + 0.01)]
             cmds = [g.C("solid.box", length=x1 - x0, width=2000.0, height=2000.0, corner=[x0, -1000.0, -1000.0], operation="cut",
                         targets=bs, name=f"export_cut_{pid}")]
             cmds.append(g.C("export", path=os.path.join(tdir, pid + ".stl"), bodies=bs))
@@ -154,6 +167,15 @@ def jobs():
     plain.append(g.C("export", path=os.path.join(tdir, "MW02_assembly.glb"), bodies=[b for b in bodies if "ffc_flex" not in b or b.endswith("_000")]))
     g.write("export_parts", plain)
     written.insert(0, "export_parts")
+    import eng_ctrl
+    opt = []
+    for oid, cmds in eng_ctrl.optional_parts().items():
+        assert oid in OPTIONAL
+        opt += cmds + [g.C("export", path=os.path.join(tdir, oid + ".stl"), bodies=[oid]), g.C("export", path=os.path.join(tdir, oid + ".step"), bodies=[oid])]
+    opt.append(g.C("solid.box", length=1.0, width=1.0, height=1.0, corner=[0, 0, 0], operation="cut",
+                   targets=["THIS_BODY_DOES_NOT_EXIST"], name="deliberate_failure_to_roll_the_optional_parts_back"))
+    g.write("export_optional", opt)
+    written.append("export_optional")
     json.dump(dict(geometry_rev=rev, dir=tdir, scripts=written), open(os.path.join(HERE, "scripts", "export_manifest.json"), "w"), indent=1)
     print("geometry_rev", rev, "| export folder", tdir)
     for w in written:
@@ -182,6 +204,55 @@ def write_stl(path, tris, name):
             f.write(struct.pack("<12fH", n[0] / m, n[1] / m, n[2] / m, *t, 0))
 
 
+def collect():
+    """Copy what the kernel exported (in the CAD server's own folder) into manufacturing/."""
+    import shutil
+    man = json.load(open(os.path.join(HERE, "scripts", "export_manifest.json"), encoding="utf-8"))
+    src = man["dir"]
+    n = 0
+    for f in sorted(os.listdir(src)):
+        p = os.path.join(src, f)
+        stem, ext = os.path.splitext(f)
+        if ext == ".stl" and "__" in stem:
+            dst = os.path.join(OUT, "base_colour_layers")        # colour layers stay in the assembly frame, so they register with each other
+        elif ext == ".stl":
+            dst = os.path.join(OUT, "stl_assembly_frame")
+        elif ext == ".step":
+            dst = os.path.join(OUT, "step")
+        else:
+            dst = OUT
+        os.makedirs(dst, exist_ok=True)
+        shutil.copyfile(p, os.path.join(dst, f))
+        n += 1
+    missing = [pid for pid in PARTS if not os.path.exists(os.path.join(OUT, "stl_assembly_frame", pid + ".stl"))]
+    print(f"{n} files collected from {src}; parts with no STL: {missing or 'none'}")
+
+
+def turn(tris, up, yaw=0):
+    """Triangles turned so the model direction `up` points up, then by yaw on the plate, then dropped onto the origin."""
+    m = UP[up]
+    cy, sy = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    out, lo, hi = [], [1e9] * 3, [-1e9] * 3
+    for t in tris:
+        q = []
+        for k in range(3):
+            v = t[3 * k:3 * k + 3]
+            x, y, z = (sum(m[r][c] * v[c] for c in range(3)) for r in range(3))
+            x, y = x * cy - y * sy, x * sy + y * cy
+            q += [x, y, z]
+            for i, w in enumerate((x, y, z)):
+                lo[i], hi[i] = min(lo[i], w), max(hi[i], w)
+        out.append(q)
+    return [[t[i] - lo[i % 3] for i in range(9)] for t in out], [round(hi[i] - lo[i], 2) for i in range(3)]
+
+
+def plate_check(size):
+    with_brim = [size[0] + 2 * BRIM, size[1] + 2 * BRIM]
+    ok = with_brim[0] <= PLATE[0] and with_brim[1] <= PLATE[1] and size[2] <= PLATE[2]
+    corner = with_brim[0] > PLATE[0] - EXCLUDE[0] and with_brim[1] > PLATE[1] - EXCLUDE[1]     # must it reach into the excluded corner?
+    return dict(size=size, footprint_with_brim=[round(v, 1) for v in with_brim], fits=bool(ok and not corner), needs_excluded_corner=bool(corner))
+
+
 def orient():
     man = json.load(open(os.path.join(HERE, "scripts", "export_manifest.json"), encoding="utf-8"))
     src = os.path.join(OUT, "stl_assembly_frame")
@@ -191,27 +262,17 @@ def orient():
     for pid, (names, up, yaw, colour, sup, note) in PARTS.items():
         p = os.path.join(src, pid + ".stl")
         assert os.path.exists(p), f"missing export {p}"
-        m = UP[up]
-        cy, sy = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
-        out, lo, hi = [], [1e9] * 3, [-1e9] * 3
-        for t in read_stl(p):
-            q = []
-            for k in range(3):
-                v = t[3 * k:3 * k + 3]
-                x, y, z = (sum(m[r][c] * v[c] for c in range(3)) for r in range(3))
-                x, y = x * cy - y * sy, x * sy + y * cy
-                q += [x, y, z]
-                for i, w in enumerate((x, y, z)):
-                    lo[i], hi[i] = min(lo[i], w), max(hi[i], w)
-            out.append(q)
-        out = [[t[i] - lo[i % 3] for i in range(9)] for t in out]
+        out, size = turn(read_stl(p), up, yaw)
         write_stl(os.path.join(dst, pid + ".stl"), out, f"MW02 {pid} rev {man['geometry_rev']}")
-        size = [round(hi[i] - lo[i], 2) for i in range(3)]
-        with_brim = [size[0] + 2 * BRIM, size[1] + 2 * BRIM]
-        ok = with_brim[0] <= PLATE[0] and with_brim[1] <= PLATE[1] and size[2] <= PLATE[2]
-        corner = with_brim[0] > PLATE[0] - EXCLUDE[0] and with_brim[1] > PLATE[1] - EXCLUDE[1]     # must it reach into the excluded corner?
-        fit[pid] = dict(size=size, footprint_with_brim=[round(v, 1) for v in with_brim], triangles=len(out), up=up, yaw=yaw,
-                        fits=bool(ok and not corner), needs_excluded_corner=bool(corner))
+        fit[pid] = dict(plate_check(size), triangles=len(out), up=up, yaw=yaw)
+    for oid, (up, yaw, colour, sup, note) in OPTIONAL.items():
+        p = os.path.join(src, oid + ".stl")
+        if not os.path.exists(p):
+            print("optional part not exported:", oid)
+            continue
+        out, size = turn(read_stl(p), up, yaw)
+        write_stl(os.path.join(dst, oid + ".stl"), out, f"MW02 {oid} rev {man['geometry_rev']}")
+        fit[oid] = dict(plate_check(size), triangles=len(out), up=up, yaw=yaw, optional=True)
     json.dump(dict(geometry_rev=man["geometry_rev"], plate=PLATE, excluded_corner=EXCLUDE, brim=BRIM, parts=fit),
               open(os.path.join(OUT, "plate_fit.json"), "w"), indent=1)
     bad = [k for k, v in fit.items() if not v["fits"]]
@@ -226,4 +287,4 @@ def table():
 
 
 if __name__ == "__main__":
-    {"jobs": jobs, "orient": orient, "table": table}[sys.argv[1]]()
+    {"jobs": jobs, "collect": collect, "orient": orient, "table": table}[sys.argv[1]]()

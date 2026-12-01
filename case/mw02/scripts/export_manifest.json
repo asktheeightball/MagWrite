@@ -1,0 +1,10 @@
+{
+ "geometry_rev": "05d2636b0e",
+ "dir": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e",
+ "scripts": [
+  "export_parts",
+  "export_base_l",
+  "export_base_r",
+  "export_optional"
+ ]
+}

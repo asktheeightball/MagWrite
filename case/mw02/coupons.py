@@ -24,10 +24,30 @@ C, E, AY, AZ, W = g.C, g.E, g.AY, g.AZ, g.W
 BIG = 1000.0
 
 
+_BOX = {}
+
+
+def _bbox(body):
+    """A built body's bounding box from PARTS.csv (the kernel's measure of this revision)."""
+    if not _BOX:
+        import csv
+        meta = json.load(open(os.path.join(HERE, "scripts", "meta.json"), encoding="utf-8"))
+        for r in csv.DictReader(open(os.path.join(HERE, "PARTS.csv"), encoding="utf-8")):
+            assert r["geometry_rev"] == meta["geometry_rev"], "PARTS.csv is from another revision: run parts.py first"
+            _BOX[r["body"]] = tuple(float(r[k]) for k in ("min_x", "max_x", "min_y", "max_y", "min_z", "max_z"))
+    return _BOX.get(body)
+
+
 def keep(names, box, bodies):
-    """Commands that cut away everything of `names` outside box = (x0, x1, y0, y1, z0, z1)."""
-    t = man.expand(names, bodies)
+    """Commands that cut away everything of `names` outside box = (x0, x1, y0, y1, z0, z1).
+    A body whose own box lies wholly outside is left out: a trim would remove it entirely, and the kernel then refuses the
+    next cut that still names it (a split piece such as 'base_stripe (1)', or a colour layer at another height)."""
     x0, x1, y0, y1, z0, z1 = box
+
+    def inside(b):
+        bb = _bbox(b)
+        return bb is None or (bb[0] < x1 - 0.01 and bb[1] > x0 + 0.01 and bb[2] < y1 - 0.01 and bb[3] > y0 + 0.01 and bb[4] < z1 - 0.01 and bb[5] > z0 + 0.01)
+    t = [b for b in man.expand(names, bodies) if inside(b)]
     slabs = [(-BIG, x0, -BIG, BIG, -BIG, BIG), (x1, BIG, -BIG, BIG, -BIG, BIG), (-BIG, BIG, -BIG, y0, -BIG, BIG),
              (-BIG, BIG, y1, BIG, -BIG, BIG), (-BIG, BIG, -BIG, BIG, -BIG, z0), (-BIG, BIG, -BIG, BIG, z1, BIG)]
     tag = re.sub(r"[^a-z0-9]+", "_", names[0].lower())
@@ -168,5 +188,41 @@ def write():
     json.dump(manifest, open(os.path.join(HERE, "scripts", "coupon_manifest.json"), "w"), indent=1)
 
 
+def collect():
+    """Copy the exported coupon pieces into manufacturing/coupons/, turn each into its print orientation, and write the piece table."""
+    import shutil
+    man_ = json.load(open(os.path.join(HERE, "scripts", "coupon_manifest.json"), encoding="utf-8"))
+    src, dst = man_["dir"], os.path.join(man.OUT, "coupons")
+    os.makedirs(os.path.join(dst, "step"), exist_ok=True)
+    lines = ["# Test coupon files", "", f"Cut by the kernel from geometry revision `{man_['geometry_rev']}` (`coupons.py`). Procedures: `docs/COUPONS.md`.", "",
+             "`<piece>.stl` is in print orientation with its lowest corner at the origin. `step/` has the exact geometry in the assembly frame;",
+             "`coupon_<x>.3mf` has all pieces of a coupon together, also in the assembly frame.", ""]
+    fit = {}
+    for key, cp in man_["coupons"].items():
+        lines += [f"## Coupon {key}: {cp['title']}", "", f"Hardware: {cp['hardware']}", "",
+                  "| Piece | Cut from | Up on the plate | Size on the plate (mm) | Fits the plate |", "|---|---|---|---|---|"]
+        for p in cp["parts"]:
+            stl = os.path.join(src, p["id"] + ".stl")
+            assert os.path.exists(stl), f"missing {stl}"
+            tris, size = man.turn(man.read_stl(stl), p["up"])
+            man.write_stl(os.path.join(dst, p["id"] + ".stl"), tris, f"MW02 coupon {p['id']} rev {man_['geometry_rev']}")
+            st = os.path.join(src, p["id"] + ".step")
+            if os.path.exists(st):
+                shutil.copyfile(st, os.path.join(dst, "step", p["id"] + ".step"))
+            f = man.plate_check(size)
+            fit[p["id"]] = dict(f, up=p["up"], triangles=len(tris))
+            cut = ", ".join(sorted({re.sub(r" \(\d+\)'*$", "", b) for b in p["bodies"]}))
+            lines.append(f"| `{p['id']}` | {cut} | {p['up']} | {size[0]:g} x {size[1]:g} x {size[2]:g} | {'yes' if f['fits'] else 'NO'} |")
+        m3 = os.path.join(src, f"coupon_{key}.3mf")
+        if os.path.exists(m3):
+            shutil.copyfile(m3, os.path.join(dst, f"coupon_{key}.3mf"))
+        lines.append("")
+    open(os.path.join(dst, "README.md"), "w", encoding="utf-8", newline="\n").write("\n".join(lines))
+    json.dump(dict(geometry_rev=man_["geometry_rev"], pieces=fit), open(os.path.join(dst, "plate_fit.json"), "w"), indent=1)
+    bad = [k for k, v in fit.items() if not v["fits"]]
+    print(f"{len(fit)} coupon pieces oriented; do not fit the plate: {bad or 'none'}")
+
+
 if __name__ == "__main__":
-    write()
+    import sys
+    collect() if sys.argv[1:] == ["collect"] else write()

@@ -1,7 +1,8 @@
 # MW-02 assembly procedure
 
-Status: written from the CAD and checked against it step by step for access (every screw below can be
-reached with a 2 mm hex key at the step where it is driven). It has not been carried out on printed parts.
+Status: written from the CAD. The order was reasoned from the geometry so that every screw can be reached
+with a 2 mm hex key at the step where it is driven; that reasoning was not checked by a tool-access
+simulation, and the procedure has not been carried out on printed parts. Expect to correct it at the first build.
 
 Fastener names in `code` are the ids in `BOM.csv` / `scripts/meta.json`; `docs/tables/FASTENERS.md` lists
 each with its position. Two joint types only:
@@ -59,8 +60,12 @@ Print the coupons and pass them first (`COUPONS.md`). Do not print the enclosure
 6. **Power dock.** Press the internal lead's USB-A plug into `usb_dock` (it snaps under two nibs), lead out
    through the slot. Set the dock on the floor against the bay partition, shell through the partition, and
    drive `usbdock` (M3 x 8 countersunk) from below. Lay the lead through the notch into the POWER/AUX garage.
-7. **Raspberry Pi.** Slide `io_side` and `io_rear` down into their slots. Set the Pi on its four standoffs,
-   connectors into the panels. Fit the display cable to the Pi's DISPLAY socket now (lift the latch, cable
+7. **Raspberry Pi.** Slide `io_side` and `io_rear` down into their slots. The Pi's connectors reach 1.5 mm into
+   both panels, so it does not drop straight in: hold it tilted, rear edge down, about 2 mm to the right of
+   its place, and enter the HDMI, micro-USB and A/V connectors into `io_rear` (those openings are plug-sized
+   and generous); lay it flat on the standoffs; then slide it left until the USB and Ethernet shells are in
+   `io_side` and the board's holes are over the standoffs. Nothing holds it yet: the deck's pegs do (step 9).
+   Fit the display cable to the Pi's DISPLAY socket now (lift the latch, cable
    in square, press the latch): this is the last moment the socket can be reached by hand. If the control
    electronics are fitted, push the ten female jumper leads onto the header pins listed in `ELECTRICAL.md`
    now as well. Plug the internal lead's micro-USB into the Pi (or hang it on the two prongs on `io_rear`).
@@ -95,9 +100,9 @@ Print the coupons and pass them first (`COUPONS.md`). Do not print the enclosure
 
 ## 3. Cables through the hinge, and joining the clamshell
 
-16. **Mark the cables.** On the display cable, measure from the edge of the stiffener at the Pi end and
-    make a fine mark at the distance given as `mark_from_pi_end` in `docs/tables/CABLE.md`. Same for the
-    auxiliary cable, if fitted, with its own figure.
+16. **Mark the cables.** On the display cable, measure from the edge of the stiffener at the base (Pi) end
+    and make a fine mark at the distance in the row "MARK" of `docs/tables/CABLE.md`. Same for the
+    auxiliary cable, if fitted, measuring from the stiffener at its breakout-board end, with its own figure.
 17. **Lay the cables in the guide.** Display cable below, auxiliary above. Run them back across the deck,
     up the open guide in `base_rail`: round the bend, up the rear blade to the lips. Fit `ffc_cover`:
     `ffccover1`, `ffccover2` (M3 x 10 countersunk). The cables must still slide.
@@ -109,9 +114,9 @@ Print the coupons and pass them first (`COUPONS.md`). Do not print the enclosure
     screws `hinge_l`, `hinge_r` through from outside into the nuts. Tighten until the lid moves with a light,
     even drag, no more: the pawls hold the lid, the screws only pivot it.
     *Inspect:* the lid clicks at shut, 70, 85, 100 and 115 degrees and rests on its stop rib at 115.
-20. **Lid clamp.** With the lid on its stop, draw each cable through until its mark is level with the rear
-    face of the clamp seat, then push `ffc_clamp` (the wedge) into the seat from the display cavity until it
-    is tight.
+20. **Lid clamp.** With the lid on its stop, draw each cable through until its mark is level with the mouth
+    of the clamp seat (where the seat opens into the display cavity), then push `ffc_clamp` (the wedge) into
+    the seat from the display cavity until it is tight.
     *Inspect:* open and close the lid slowly five times and watch the cable through the spine window: it
     must bow smoothly, never kink, and never be pulled tight.
 
@@ -120,8 +125,11 @@ Print the coupons and pass them first (`COUPONS.md`). Do not print the enclosure
 21. **Control strip** (optional electronics; see `ELECTRICAL.md`). Board onto its two posts with `board1`,
     `board2` (M3 x 8 button); encoder on `dial_carrier`, carrier onto its posts with `dial1`, `dial2` (M3 x 8
     countersunk); auxiliary cable into the breakout. Lay the four key caps on the switches. Fit
-    `strip_plate` over them with `strip1` to `strip4` (M3 x 8 countersunk). Press `knob` onto the shaft.
-    Without electronics, fit the printed blank (`optional_ctrl_blank`) on the two board posts instead.
+    `strip_plate` over them with `strip1` to `strip4` (M3 x 8 countersunk). Press `knob` onto the shaft, its
+    flat to the shaft's flat; if it will not go on by hand, ream the bore with a 6 mm drill held in the fingers.
+    *Without electronics:* put `optional_ctrl_blank` on the two board posts in place of the board (same two
+    screws, pads toward the keys), and drop `optional_dial_pin` into the cavity, shaft toward the front, before
+    the dial carrier goes over its neck; the knob then presses onto the pin. Everything else is the same.
 22. **Display.** Panel face-down on a cloth: `lcd_bar_l` and `lcd_bar_r` onto the four corner pillars with the
     four M2.5 screws from the panel's kit (`lcd_l1`, `lcd_l2`, `lcd_r1`, `lcd_r2`). Plug the display cable
     into the panel. Fold the cable as creased (one 45 degree fold) and lower the panel into the cavity.
@@ -160,4 +168,4 @@ Print the coupons and pass them first (`COUPONS.md`). Do not print the enclosure
 31. **Keyboard.** Bar out, latches open, keyboard in, latches shut, bar home.
 32. **Final inspection** before power: lid sweeps freely to its stop with every cable in view moving as in
     step 20; both shutters, the bar, the cartridge, the door and both latches work; nothing rattles.
-33. **First power-up:** follow tests E1 to E7 in `ELECTRICAL.md` in order.
+33. **First power-up:** follow tests EL1 to EL7 in `ELECTRICAL.md` in order.

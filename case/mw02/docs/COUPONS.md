@@ -9,6 +9,14 @@ piece, one 3MF per coupon. Material for all: the same PETG as the enclosure, 0.2
 gyroid infill, unless a row says otherwise. Orientation of every piece is the same as the production part it is
 cut from (`docs/tables/PRINT_TABLE.md`); the piece table in `manufacturing/coupons/README.md` repeats it.
 
+All 40 pieces were exported from the final geometry revision and sliced in Bambu Studio without a warning:
+about 450 g of filament and 22 hours of machine time if each piece is printed alone (less when plates are
+shared). One export note: the kernel reported three non-manifold edges in `cpB_lid`'s mesh, where the jig cheeks
+are joined to the lid slice; the slicer accepts it. Check that piece's preview before printing it.
+The coupon run allowed supports from the plate on every piece. When printing, give each piece the support
+setting of the production part it is cut from (`docs/tables/PRINT_TABLE.md`), so that the coupon shows what the
+part will do: the rail, gibs, pawl, shutters, latch and blocker print without supports.
+
 Equipment: caliper, kitchen scale, a luggage scale or known weights (water bottles on string do), a protractor
 or a phone's level, a marker, a multimeter.
 
@@ -20,9 +28,9 @@ Assemble as steps 10, 11, 13, 14, 18, 19 of `ASSEMBLY.md`. Clamp `cpA_base` to t
 
 | Test | Procedure | Pass |
 |---|---|---|
-| A1 Detent torque | Lid slice in the 100 degree notch. Hang weights on a string 100 mm from the axis until the lid leaves the notch. Torque = mass (kg) x 0.98 N.m. Repeat at 70 degrees | 0.18 to 0.50 N.m with one pawl (computed 0.31 at friction 0.25) |
+| A1 Detent torque | Lid slice in the 100 degree notch. Hang weights on a string 100 mm from the axis until the lid leaves the notch. Torque = mass (kg) x 0.98 N.m. Repeat at 70 degrees | 0.18 to 0.50 N.m with one pawl (computed 0.28 at friction 0.25 and a modulus of 1800 MPa) |
 | A2 Detent positions | Read each click with a protractor on the lid slice | shut, 70, 85, 100, 115, each within 3 degrees |
-| A3 Pawl stiffness | Press the pawl's tip down 0.5 mm with the scale (use a 0.5 mm shim as the stop) | 8 to 14 N (computed 11.2) |
+| A3 Pawl stiffness | Press the pawl's tip down 0.5 mm with the scale (use a 0.5 mm shim as the stop) | 7 to 14 N (computed 10.1 at a modulus of 1800 MPa) |
 | A4 Stop | Lid on the stop. Hang 1.6 kg at 100 mm for 60 s, then 3.2 kg once | on its stop at 115 +/- 2 degrees; no crack; no more than 1 degree of set |
 | A5 Creep | Park in the 100 degree notch with 100 g at 100 mm for 72 h at room temperature, then 2 h at 45 degC (a warm car, a radiator shelf) | no movement beyond the notch's own play; A1 afterwards at least 90 % of the first reading |
 | A6 Wear | 500 open and close cycles through every notch | A1 afterwards at least 80 % of the first reading; no crack in the pawl; no white stress marks |
@@ -57,15 +65,15 @@ Hardware: 1 M3 x 10 csk; 3 M3 x 6 csk + 3 hex nuts; 2 M3 x 8 csk.
 
 | Test | Procedure | Pass |
 |---|---|---|
-| C1 Travel | Slide stowed to deployed | 55 +/- 1 mm; clicks at both ends; 2 to 8 N to leave a detent; under 5 N to slide |
+| C1 Travel | Slide stowed to deployed | 55 +/- 1 mm; clicks at both ends; computed about 8 N to pull out of a detent and about 17 N to push back into the stowed one (accept 4 to 14 N out, 8 to 25 N in); under 5 N to slide between detents |
 | C2 Stop | Pull the bar with 30 N at full travel | stops on the inner gib; nothing marks |
-| C3 Stiffness | Clamp `cpC_base` flat with the bar out past the bench edge. Hang 1.1 kg on the bar over the rail | bar end drops 2 to 4.5 mm (computed 2.9 at a modulus of 2000 MPa) |
-| C4 Strength | Hang 2.2 kg for 60 s | no crack; returns to within 0.5 mm; drop under 9 mm |
+| C3 Stiffness | Clamp `cpC_base` flat with the bar out past the bench edge. Note the bar end's height with no load, pressing it lightly down to take up the play. Hang 1.2 kg on the bar over the rail (half the heaviest machine: one rail's share) | bar end drops under 5.0 mm (computed 3.5 at a modulus of 1800 MPa) |
+| C4 Strength | Hang 2.4 kg for 60 s (the whole machine on one rail) | no crack; returns to within 0.5 mm; drop under 10 mm (computed 7.0) |
 | C5 Cycling | 100 deploy and stow cycles | still clicks; no gib screw has moved |
 
-Changes in the registry: `print_E` = 2000 x 2.9 / (drop in C3); `rail_side_clr`, `rail_z_clr` if the rail binds.
-A drop over 5 mm at 1.1 kg means the base's rear edge would reach the desk before the bar carried the machine:
-finding B06 stays open and the rail section must grow.
+Changes in the registry: `print_E` = 1800 x 3.5 / (drop in C3, in mm); `rail_side_clr`, `rail_z_clr` if the rail
+binds. A drop over 5 mm at 1.2 kg means the base's rear edge would reach the desk before the bar carried the
+machine: finding B06 stays open and the rail section must grow.
 
 ## D and H. POWER / AUX wall: shutter, track, real plugs
 Pieces: `cpD_base` (rear wall slice with the two rear Pi standoffs), `cpD_panel`, `cpD_track`, and three

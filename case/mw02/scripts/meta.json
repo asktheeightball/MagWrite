@@ -1,6 +1,6 @@
 {
- "geometry_rev": "f1d987d360",
- "features": 1299,
+ "geometry_rev": "05d2636b0e",
+ "features": 1353,
  "open_angle": 115.0,
  "bodies": [
   "base",
@@ -67,7 +67,6 @@
   "PROXY_pi2b",
   "PROXY_microsd",
   "PROXY_hiby_r4",
-  "PROXY_echo_mini",
   "PROXY_nano_receiver",
   "PROXY_ra_microusb",
   "HW_hinge_scr_l",
@@ -156,6 +155,7 @@
   "HW_door_pin",
   "HW_scr_dbezel1",
   "HW_scr_dbezel2",
+  "PROXY_echo_mini",
   "PROXY_lcd",
   "HW_scr_lcd_l1",
   "HW_scr_lcd_l2",
@@ -197,7 +197,6 @@
   "HW_nut_sdhatch",
   "HW_scr_sdhatch",
   "PROXY_plug_usb1a",
-  "PROXY_plug_usb1b",
   "PROXY_plug_usb2a",
   "PROXY_plug_usb2b",
   "PROXY_plug_eth",
@@ -354,7 +353,6 @@
   "PROXY_pi2b": "proxy",
   "PROXY_microsd": "proxy",
   "PROXY_hiby_r4": "proxy",
-  "PROXY_echo_mini": "proxy",
   "PROXY_nano_receiver": "proxy",
   "PROXY_ra_microusb": "proxy",
   "HW_hinge_scr_l": "hardware",
@@ -443,6 +441,7 @@
   "HW_door_pin": "hardware",
   "HW_scr_dbezel1": "hardware",
   "HW_scr_dbezel2": "hardware",
+  "PROXY_echo_mini": "proxy",
   "PROXY_lcd": "proxy",
   "HW_scr_lcd_l1": "hardware",
   "HW_scr_lcd_l2": "hardware",
@@ -484,7 +483,6 @@
   "HW_nut_sdhatch": "hardware",
   "HW_scr_sdhatch": "hardware",
   "PROXY_plug_usb1a": "proxy",
-  "PROXY_plug_usb1b": "proxy",
   "PROXY_plug_usb2a": "proxy",
   "PROXY_plug_usb2b": "proxy",
   "PROXY_plug_eth": "proxy",
@@ -793,7 +791,7 @@
     "hinge_pawl_l"
    ],
    "into": "base_rail",
-   "engage": 7.0,
+   "engage": 6.8,
    "step": "base",
    "note": "detent pawl root to base_rail; the pawl is a wear part"
   },
@@ -814,7 +812,7 @@
     "hinge_pawl_r"
    ],
    "into": "base_rail",
-   "engage": 7.0,
+   "engage": 6.8,
    "step": "base",
    "note": "detent pawl root to base_rail; the pawl is a wear part"
   },
@@ -1452,7 +1450,7 @@
    "id": "plate1",
    "type": "P",
    "size": "M3",
-   "length": 10.0,
+   "length": 16.0,
    "head": "csk",
    "insert": "-",
    "pos": [
@@ -1465,15 +1463,15 @@
     "name_plate"
    ],
    "into": "deck_pi",
-   "engage": 5.0,
+   "engage": 8.0,
    "step": "cables",
-   "note": "name plate to a deck boss, from above; the last part on before the lid is closed"
+   "note": "name plate to deck_pi, from above; the last part on before the lid is closed"
   },
   {
    "id": "plate2",
    "type": "P",
    "size": "M3",
-   "length": 10.0,
+   "length": 16.0,
    "head": "csk",
    "insert": "-",
    "pos": [
@@ -1486,9 +1484,9 @@
     "name_plate"
    ],
    "into": "deck_pi",
-   "engage": 5.0,
+   "engage": 8.0,
    "step": "cables",
-   "note": "name plate to a deck boss, from above; the last part on before the lid is closed"
+   "note": "name plate to deck_pi, from above; the last part on before the lid is closed"
   },
   {
    "id": "plate3",
@@ -1509,7 +1507,7 @@
    "into": "deck_bank",
    "engage": 5.0,
    "step": "cables",
-   "note": "name plate to a deck boss, from above; the last part on before the lid is closed"
+   "note": "name plate to a boss on deck_bank, from above; the last part on before the lid is closed"
   },
   {
    "id": "plate4",
@@ -1530,7 +1528,7 @@
    "into": "deck_bank",
    "engage": 5.0,
    "step": "cables",
-   "note": "name plate to a deck boss, from above; the last part on before the lid is closed"
+   "note": "name plate to a boss on deck_bank, from above; the last part on before the lid is closed"
   },
   {
    "id": "lidseam1",
@@ -2152,7 +2150,7 @@
    "pos": [
     31.2,
     183.0,
-    9.5
+    12.0
    ],
    "axis": "-Y",
    "through": [
@@ -2173,7 +2171,7 @@
    "pos": [
     31.2,
     183.0,
-    17.0
+    19.0
    ],
    "axis": "-Y",
    "through": [
@@ -2194,7 +2192,7 @@
    "pos": [
     164.8,
     183.0,
-    9.5
+    12.0
    ],
    "axis": "-Y",
    "through": [
@@ -2215,7 +2213,7 @@
    "pos": [
     164.8,
     183.0,
-    17.0
+    19.0
    ],
    "axis": "-Y",
    "through": [
@@ -2236,7 +2234,7 @@
    "pos": [
     0.0,
     43.7,
-    9.5
+    12.0
    ],
    "axis": "+X",
    "through": [
@@ -2257,7 +2255,7 @@
    "pos": [
     0.0,
     43.7,
-    17.0
+    19.0
    ],
    "axis": "+X",
    "through": [
@@ -2278,7 +2276,7 @@
    "pos": [
     0.0,
     167.8,
-    9.5
+    12.0
    ],
    "axis": "+X",
    "through": [
@@ -2299,7 +2297,7 @@
    "pos": [
     0.0,
     167.8,
-    17.0
+    19.0
    ],
    "axis": "+X",
    "through": [

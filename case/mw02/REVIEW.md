@@ -1,5 +1,10 @@
 ﻿# MagWrite MW-02: integrated design and engineering review
 
+> **HISTORY. Not current.** This is the log of the Option 3 design cycle as it stood at commit `45b134a`, kept
+> for the record. Its numbers, its mechanisms (the printed friction hinge, the keeper-lip rails, the ribbon
+> slots marked unresolved) and its analysis were superseded by work package WP-MW02-001. Start at
+> `START_HERE.md`; the engineering record is `docs/ENGINEERING_REVIEW.md`.
+
 Status, 2026-11-30, revision 4: **review package. Not released for printing.** Revision 4 answers the owner's styling review (see "Revision 4" below): one-slab lid, one fascia, and a slide-out rear bar in place of the fold-out feet. Of 84 registry
 values, 16 are placeholder estimates and none has been measured on the hardware. Revision 3
 adds the printed friction hinge and the port positions found by lookup (see "Lookup"). The five

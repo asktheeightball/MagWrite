@@ -1,7 +1,7 @@
 # MW-02 electrical integration
 
 Status: design complete on paper. Nothing in this document has been powered or measured. Every check in
-section 6 is an owner test (see `OWNER_TEST_PLAN.md`).
+section 7 is an owner test (see `OWNER_TEST_PLAN.md`).
 
 Sources for the figures quoted here are in `research/HARDWARE_LOOKUP.md` (sections 3, 4 and 5).
 
@@ -89,12 +89,13 @@ case depends on them.
 
 ## 4. Control strip (optional electronics)
 
-The strip is fully printed and works as a dummy with nothing behind it: the dial turns on its post and
-the keys are captive. Fitting the electronics is the owner's choice. Parts, if fitted:
+The strip is fully printed and works as a dummy with two optional printed parts behind it in place of the
+electronics (`optional_dial_pin`, `optional_ctrl_blank`; ASSEMBLY step 21): the dial turns on the pin and the
+keys are captive. Fitting the electronics is the owner's choice. Parts, if fitted:
 
 | Part | Qty | Note |
 |---|---|---|
-| EC11 rotary encoder with push switch, 15 mm shaft | 1 | the 15 mm shaft is the only length that fits the lid |
+| EC11 rotary encoder with push switch, 15 mm D-shaft ("half shaft": 6 mm round with a flat, 4.5 mm across) | 1 | the 15 mm shaft is the only length that fits the lid; the dial's bore is keyed for the D-shaft and a knurled shaft does not enter it |
 | 6 x 6 mm tact switch, 5.0 mm overall height | 4 | |
 | 3 mm LED and a 1 kOhm resistor | 1 | on the 3V3 rail: shows the Pi is powered, nothing else |
 | perfboard, about 22 x 78 mm | 1 | two 3.2 mm holes at the posts |
@@ -149,17 +150,36 @@ F3 above). What they do is up to the writing software. No media, battery or stat
   Computed smallest radius over the whole travel: 7.16 mm (design limit 5 mm). The computation is an
   elastica model; it is confirmed only by the coupon and by cycling the real hinge.
 
-## 6. Tests the owner must run (none has been run)
+## 6. USB ports, radio and grounding
+
+- **Keyboard receiver.** The TH40's 2.4 GHz nano receiver lives in the upper socket of the Pi's rear USB stack
+  (the one further from the keyboard), behind the side shutter. It stays in with the shutter shut. The model's
+  receiver stands 6.5 mm out of the socket; one standing more than about 7 mm out would not clear the shutter,
+  so the real one must be measured (`OWNER_MEASUREMENTS.md`). The keyboard also works over its own USB-C
+  cable through the divider notch.
+- **Wireless adapter.** A Pi 2B has no radio of its own. A nano USB Wi-Fi or Bluetooth adapter, if wanted, takes
+  another of the four sockets and has the same 7 mm limit behind a shut shutter. Anything longer means that
+  shutter stays open. The case is plastic and does not screen either radio.
+- **The other sockets** are for use with their shutter open (a shutter cannot shut on a plug: KNOWN_LIMITATIONS).
+- **Grounding.** There is no metal structure to bond, and no exposed metal that is not already part of a bought
+  device. Signal ground is the Pi's: the DSI cable carries the panel's ground, the AUX cable carries two ground
+  conductors (1 and 10), the bank's ground arrives through the USB lead. No second ground path is added, so
+  there is no loop to manage. Printed PETG holds static charge: touch the Pi's USB shells before handling the
+  ribbon cables.
+- **Protection.** None is added. The Pi 2B's own input polyfuse and the bank's or supply's own protection are
+  what there is. The case contains no cell and no charging circuit of its own.
+
+## 7. Tests the owner must run (none has been run)
 
 | # | Test | Pass |
 |---|---|---|
-| E1 | Continuity of the internal lead, dock to Pi plug, before first power | each pin to its pin, no shorts |
-| E2 | Bank mode: voltage across the Pi's 5 V and GND header pins (2 and 6) while booting and idle | 4.9 V or more; `vcgencmd get_throttled` returns `0x0` |
-| E3 | Same with the keyboard dongle in and the LCD at full brightness | 4.8 V or more, `0x0` |
-| E4 | Bank does not drop out during 30 minutes idle | Pi still up |
-| E5 | External mode: internal lead parked, supply in; then swap back | both modes boot; nothing warm at the dock |
-| E6 | Pull the cartridge while running (a deliberate dirty power cut) and re-seat it | dock plug and socket re-mate without being guided by hand |
-| E7 | DSI cable dry fit, then first light | image on the panel, touch works |
-| E8 | Open and close the lid 50 times with the system running | no flicker, no touch drop-out |
-| E9 | Orange key: shutdown, then start | clean halt; restart from the key |
-| E10 | Encoder and keys, with `evtest` | every event appears once per action |
+| EL1 | Continuity of the internal lead, dock to Pi plug, before first power | each pin to its pin, no shorts |
+| EL2 | Bank mode: voltage across the Pi's 5 V and GND header pins (2 and 6) while booting and idle | 4.9 V or more; `vcgencmd get_throttled` returns `0x0` |
+| EL3 | Same with the keyboard dongle in and the LCD at full brightness | 4.8 V or more, `0x0` |
+| EL4 | Bank does not drop out during 30 minutes idle | Pi still up |
+| EL5 | External mode: internal lead parked, supply in; then swap back | both modes boot; nothing warm at the dock |
+| EL6 | Pull the cartridge while running (a deliberate dirty power cut) and re-seat it | dock plug and socket re-mate without being guided by hand |
+| EL7 | DSI cable dry fit, then first light | image on the panel, touch works |
+| EL8 | Open and close the lid 50 times with the system running | no flicker, no touch drop-out |
+| EL9 | Orange key: shutdown, then start | clean halt; restart from the key |
+| EL10 | Encoder and keys, with `evtest` | every event appears once per action |

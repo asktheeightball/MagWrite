@@ -30,8 +30,11 @@ open without either the keyboard's weight or the bar behind it.
 
 ## Audio player and insert
 Open the lid. Draw the orange latch pad toward the control strip and let the door swing out to 90 degrees.
-The player lifts straight out of its insert. To change the insert: press the sprung tab at the insert's far
-end toward the middle and tip the insert out; hook the other insert's two lugs in first, then click its tab.
+The player lifts straight out of its insert. To change the insert: take the player out; press the sprung tab at
+the insert's far end (the end away from the hinge) toward the middle and tip that end out of the bay, about the
+two lugs at the hinge end, until it stands clear of the lid's face (about 11 degrees, 25 mm at the far end);
+then draw the insert toward you off its lugs. To fit the other insert: hook its two lugs in at the same angle,
+lower the far end and click its tab.
 
 ## Power bank
 Hook a finger behind the orange pull at the right-hand end of the base and draw the cartridge out. The dock
@@ -86,6 +89,7 @@ the panel forward out of the cavity, release its cable latch, and take it out. T
 6. New cable: mark it (step 16), then steps 7, 9, 10, 17, 19, 20, 22 to 25.
 
 ## Raspberry Pi
-Steps 2 to 5 of the cable procedure, then unplug the power lead, the display cable and the jumper leads,
-slide the two I/O panels up out of their slots, and lift the Pi off its standoffs. Nothing is screwed to
-the Pi.
+Steps 2 to 5 of the cable procedure, then unplug the power lead, the display cable and the jumper leads.
+Slide the Pi 2 mm to the right, out of `io_side`; lift its front edge and draw it forward out of `io_rear`.
+Nothing is screwed to the Pi. The two I/O panels then lift up out of their slots if they are wanted out.
+Refit as assembly step 7.

@@ -18,6 +18,7 @@ Z_TIP = ZC - PROUD + 0.5            # encoder shaft tip, 0.5 mm inside the dial'
 Z_ENC = Z_TIP + V["enc_shaft_l"]    # encoder body's mounting face = back of the dial carrier
 Z_SW = ZPB + 1.0 + 0.1 + V["tact_h"]   # front face of the control board (key flange 1.0, 0.1 free play, switch)
 BOARD = (SX - 11.0, SX + 11.0, 62.0, 141.0 - 0.6)
+BOARD_HOLES = ((-7.0, 73.0), (7.0, 136.0))          # the first post stands clear of the dial carrier
 
 
 def plate():
@@ -43,7 +44,10 @@ def dial():
     def knob():
         c = ec.cyl("knob", [SX, g.DIAL_Y, ZC - PROUD], "+Z", V["knob_d"], V["knob_h"], "knob_blank", None)
         c.append(g.cyl("knob", [SX, g.DIAL_Y - 6.5, ZC - PROUD - E], 7.0, 1.2 + E, "Z", "knob_dimple", "cut"))
-        c.append(g.cyl("knob", [SX, g.DIAL_Y, Z_TIP], 6.1, V["knob_h"], "Z", "knob_shaft_bore", "cut"))
+        c.append(g.cyl("knob", [SX, g.DIAL_Y, Z_TIP], V["knob_bore_d"], V["knob_h"], "Z", "knob_shaft_bore", "cut"))
+        # the key: a flat in the bore, 0.05 clear of the shaft's flat as drawn. It turns the shaft and makes the push fit
+        c.append(g.add("knob", SX + V["enc_flat"] + 0.05, SX + 3.4, g.DIAL_Y - 2.7, g.DIAL_Y + 2.7, Z_TIP - 0.3, ZC - PROUD + V["knob_h"],
+                       "knob_bore_flat"))
         return c
 
     def encoder():
@@ -52,6 +56,7 @@ def dial():
         c = ec.box(b, SX - h, SX + h, g.DIAL_Y - h, g.DIAL_Y + h, Z_ENC, Z_ENC + V["enc_body_h"], "enc_body", None)
         c.append(g.cyl(b, [SX, g.DIAL_Y, Z_ENC - V["enc_bush_l"]], 7.0, V["enc_bush_l"] + 0.2, "Z", "enc_bushing", "join"))
         c.append(g.cyl(b, [SX, g.DIAL_Y, Z_TIP], 6.0, V["enc_shaft_l"] - V["enc_bush_l"] + 0.2, "Z", "enc_shaft", "join"))
+        c.append(g.cut(b, SX + V["enc_flat"], SX + 3.5, g.DIAL_Y - 3.5, g.DIAL_Y + 3.5, Z_TIP - E, Z_TIP + V["enc_flat_l"], "enc_shaft_flat"))
         c.append(g.cyl(b, [SX, g.DIAL_Y, Z_ENC - 2.0 - 2.0], 10.0, 2.0, "Z", "enc_nut", "join"))
         return c
 
@@ -89,7 +94,7 @@ def keys():
         ec.COL[t] = "#6a6f78"
         ec.LIDSET.append(t)
     x0, x1, y0, y1 = BOARD
-    holes = ((-7.0, 73.0), (7.0, 136.0))          # the first post stands clear of the dial carrier
+    holes = BOARD_HOLES
     ec.PROX["PROXY_ctrl_board"] = lambda: (ec.box("PROXY_ctrl_board", x0, x1, y0, y1, Z_SW, Z_SW + 1.6, "ctrl_board_blank", None)
                                            + [g.cyl("PROXY_ctrl_board", [SX + dx, y, Z_SW - E], 3.2, 1.6 + 2 * E, "Z", f"ctrl_board_hole{k+1}", "cut")
                                               for k, (dx, y) in enumerate(holes)])
@@ -122,6 +127,27 @@ def aux_cable():
                                                          "aux_breakout_lid_blank", None)
     ec.COL.update({"PROXY_ffc_aux_lid": "#e8e8e8", "PROXY_aux_breakout_lid": "#2f6f4a"})
     ec.LIDSET.extend(["PROXY_ffc_aux_lid", "PROXY_aux_breakout_lid"])
+
+
+def optional_parts():
+    """Two printed parts for a strip with no electronics behind it. They are not in the assembly (which shows the electronics
+    fitted); manufacture.py builds them beside it, exports them and rolls them back.
+      optional_ctrl_blank  the control board's outline on the same two posts, with four pads where the switches would be
+      optional_dial_pin    a block trapped between the dial carrier and the lid's back wall, with the encoder's bushing and D-shaft
+    """
+    x0, x1, y0, y1 = BOARD
+    b = "optional_ctrl_blank"
+    c = ec.box(b, x0, x1, y0, y1, Z_SW, Z_SW + 1.6, b + "_plate", None)
+    for k, (dx, y) in enumerate(BOARD_HOLES):
+        c.append(g.cyl(b, [SX + dx, y, Z_SW - E], 3.4, 1.6 + 2 * E, "Z", f"{b}_hole{k+1}", "cut"))
+    for i, y in enumerate(KEY_Y):
+        c.append(g.add(b, SX - 4.0, SX + 4.0, y - 4.0, y + 4.0, Z_SW - V["tact_h"], Z_SW + 0.2, f"{b}_pad{i+1}"))
+    p = "optional_dial_pin"
+    d = ec.box(p, SX - 10.0, SX + 10.0, g.DIAL_Y - 7.0, g.DIAL_Y + 7.0, Z_ENC, g.ZB - 0.4, p + "_block", None)
+    d.append(g.cyl(p, [SX, g.DIAL_Y, Z_ENC - 2.2], 7.0, 2.4, "Z", p + "_neck", "join"))
+    d.append(g.cyl(p, [SX, g.DIAL_Y, Z_TIP], 6.0, Z_ENC - 2.0 - Z_TIP, "Z", p + "_shaft", "join"))
+    d.append(g.cut(p, SX + V["enc_flat"], SX + 3.5, g.DIAL_Y - 3.5, g.DIAL_Y + 3.5, Z_TIP - E, Z_TIP + V["enc_flat_l"], p + "_flat"))
+    return {b: c, p: d}
 
 
 def build():

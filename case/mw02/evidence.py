@@ -76,6 +76,9 @@ def _detent(a, b, v, st):
 ALLOW = [
     ("thread forming", lambda a, b, v, st: _thread(a, b, v),
      "M3 screw modelled at 3.0 mm in the 2.7 mm pilot hole it cuts its own thread in"),
+    ("switch travel", lambda a, b, v, st: st.get("expect") == "keys pressed" and v <= 3.0
+     and any(x.startswith("button") for x in (a, b)) and any(x.startswith("PROXY_tact") for x in (a, b)),
+     "a key cap pressed into its switch's plunger: the stand-in for the switch does not move, the real plunger does"),
     ("detent in transit", _detent,
      "a sprung detent bump between its notches: the model does not bend the finger, the print does"),
     ("designed stop", lambda a, b, v, st: st.get("lid_angle", 0) > st.get("open_angle", 999) and v <= 40.0
@@ -160,10 +163,46 @@ def ingest(src, name):
     return reply
 
 
+def clearance_report():
+    """evidence/clearances.json: for each clearance check, the smallest distance the kernel found, and whether it meets the need."""
+    p = os.path.join(RAW, "chk_clearance.json")
+    sp = os.path.join(HERE, "scripts", "chk_clearance.clearances.json")
+    if not (os.path.exists(p) and os.path.exists(sp)):
+        return []
+    w = json.load(open(p, encoding="utf-8"))
+    spec = json.load(open(sp, encoding="utf-8"))
+    res = [r for r in w["reply"].get("results", []) if isinstance(r, dict) and "near" in r and "overlaps" in r]
+    assert len(res) == len(spec), f"{len(res)} clearance results for {len(spec)} checks"
+    out = []
+    for s, r in zip(spec, res):
+        near = [n for n in r["near"] if n["a"] not in s["contact"] and n["b"] not in s["contact"]
+                and _base(n["a"]) not in s["contact"] and _base(n["b"]) not in s["contact"]]
+        touching = [n for n in r["near"] if n not in near]
+        over = [o for o in r["overlaps"] if not _thread(o["a"], o["b"], o["volume_mm3"])]
+        m = min(near, key=lambda n: n["distance_mm"]) if near else None
+        row = dict(check=s["label"], need_mm=s["need"], searched_within_mm=s["limit"],
+                   min_mm=round(m["distance_mm"], 3) if m else None, pair=[m["a"], m["b"]] if m else None,
+                   at=[round(x, 1) for x in m["from"]] if m else None,
+                   intended_contacts=sorted({_base(n["a"]) + " / " + _base(n["b"]) for n in touching if n["distance_mm"] < 0.05}),
+                   overlaps=[dict(a=o["a"], b=o["b"], volume_mm3=round(o["volume_mm3"], 3)) for o in over],
+                   unchecked=len(r.get("unchecked", [])), truncated=r.get("truncated", False), pairs=r.get("pairs_checked"))
+        row["passed"] = (m is None or m["distance_mm"] >= s["need"] - 1e-6) and not over and not row["truncated"]
+        out.append(row)
+    json.dump(dict(geometry_rev=w["geometry_rev"], rows=out), open(os.path.join(HERE, "evidence", "clearances.json"), "w"), indent=1)
+    print(f"{len(out)} clearance checks; {sum(1 for r in out if r['passed'])} passed (geometry_rev {w['geometry_rev']})")
+    for r in out:
+        d = "more than %g" % r["searched_within_mm"] if r["min_mm"] is None else "%.2f" % r["min_mm"]
+        print(f"  {'ok  ' if r['passed'] else 'FAIL'} {d:>12} mm (need {r['need_mm']:g})  {r['check']}" + (f"  [{r['pair'][0]} / {r['pair'][1]}]" if r["pair"] else "")
+              + (f"  OVERLAPS {r['overlaps'][:2]}" if r["overlaps"] else ""))
+    return out
+
+
 def report():
     """Re-judge every raw reply against the current allow-list, using the state table each check script saved."""
     out = []
     for f in sorted(os.listdir(RAW)):
+        if not f.startswith("chk_") or f == "chk_clearance.json":
+            continue
         w = json.load(open(os.path.join(RAW, f), encoding="utf-8"))
         sp = os.path.join(HERE, "scripts", w["name"] + ".states.json")
         states = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else None
@@ -173,6 +212,7 @@ def report():
     rev = _meta()["geometry_rev"]
     stale = sorted({r["check"] for r in out if r["geometry_rev"] != rev})
     json.dump(dict(geometry_rev=rev, stale_checks=stale, rows=out), open(os.path.join(HERE, "evidence", "checks.json"), "w"), indent=1)
+    clearance_report()
     print(f"{len(out)} interference results; {sum(1 for r in out if r['passed'])} passed; stale (other revision): {stale or 'none'}")
     for r in out:
         if not r["passed"]:

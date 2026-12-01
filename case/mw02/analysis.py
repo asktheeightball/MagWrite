@@ -47,19 +47,28 @@ def load():
         for r in rows:
             if r["category"] == "printed":
                 by_part.setdefault(r["logical_part"], []).append(r)
+        part_g = sw["part_grams"]                   # the part alone: no supports, brim or purge
+        layers = ("base", "base_plinth", "base_stripe")
         hit = 0
-        for part, grams in sw["grams"].items():
-            pieces = by_part.get(part) or by_part.get({"base_all": "base"}.get(part, part))
-            if not pieces:
+        if "base_l" in part_g and "base_r" in part_g:      # the base is one three-colour body in CAD and two print files
+            pieces = [r for r in rows if r["logical_part"] in layers]
+            vol = sum(p["volume_mm3"] for p in pieces)
+            for p in pieces:
+                p["mass_g"] = (part_g["base_l"] + part_g["base_r"]) * p["volume_mm3"] / vol
+                p["mass_source"] = "slicer filament weight (two halves, shared out by volume)"
+            hit += 2
+        for part, grams in part_g.items():
+            pieces = by_part.get(part)
+            if not pieces or part in layers:
                 continue
-            if part == "base":                      # the three colour layers of the base are sliced as one object
-                pieces = [r for r in rows if r["logical_part"] in ("base", "base_plinth", "base_stripe")]
             vol = sum(p["volume_mm3"] for p in pieces)
             for p in pieces:
                 p["mass_g"] = grams * p["volume_mm3"] / vol
                 p["mass_source"] = "slicer filament weight"
             hit += 1
-        basis = f"slicer filament weight for {hit} printed parts; rho_print for the rest"
+        left = sorted({r["logical_part"] for r in rows if r["category"] == "printed" and "slicer" not in r["mass_source"]})
+        basis = (f"slicer filament weight, part only, for {hit} print files (0.20 mm layers, 4 walls, 25 % gyroid, PETG)"
+                 + (f"; volume x rho_print for {', '.join(left)}" if left else "; no printed part is on the density estimate"))
     return meta, rows, basis
 
 
@@ -219,14 +228,27 @@ def run():
             det[f"mu {mu:g}, E {e:g}"] = dict(hold_Nm=p["hold_torque"], tip_force_N=p["tip_force"], stress_MPa=p["stress"])
     nominal = hinge.pawl_numbers()
     holds = {}
+    low = hinge.pawl_numbers(mu=0.15, e=1500.0)["hold_torque"]
     for a in hinge.DET_ANGLES:
-        t = abs(lid[worst]["gravity_torque_Nm"][int(a)])
-        holds[int(a)] = dict(gravity_Nm=t, hold_Nm=nominal["hold_torque"], safety=round(nominal["hold_torque"] / t, 2) if t > 1e-6 else None)
+        g_t = lid[worst]["gravity_torque_Nm"][int(a)]
+        if a == 0:
+            note = "shut: gravity and the clasp hold the lid; the notch only unloads the pawl"
+        elif a >= A_OPEN:
+            note = "on the stop: gravity presses the lid onto the stop rib; the notch only stops it bouncing forward"
+        else:
+            note = "gravity " + ("closes" if g_t < 0 else "opens") + " the lid here; the detent has to hold it"
+        row = dict(gravity_Nm=g_t, hold_Nm=nominal["hold_torque"], note=note)
+        if 0 < a < A_OPEN:
+            row["safety"] = round(nominal["hold_torque"] / abs(g_t), 2) if abs(g_t) > 1e-6 else None
+            row["safety_low_friction_soft_print"] = round(low / abs(g_t), 2) if abs(g_t) > 1e-6 else None
+        holds[int(a)] = row
     lever = math.hypot(0.0 - AY, g.ZA - AZ)                                   # hinge axis to the lid's top front edge
     out["hinge"] = dict(
         concept="M5 screw pivots with nyloc nuts; two printed detent pawls; stop rib at open_angle. Drag from the pivot screws is not relied on.",
         detent_angles=[float(a) for a in hinge.DET_ANGLES], pawl=nominal, sensitivity=det, per_detent_R4_lid=holds,
         required_safety=V["hinge_sf"],
+        drag_from_pivot_screws=dict(faces=V["hinge_faces"], mean_radius_mm=5.77, Nm_per_N_of_clamp=round(V["hinge_faces"] * V["hinge_mu"] * 5.77 / 1000.0, 4),
+                                    note="informational: drag relaxes as the plastic creeps and is not counted on"),
         open_from_shut_Nm=round(nominal["hold_torque"] + abs(lid[worst]["gravity_torque_Nm"][0]), 3),
         force_at_front_edge_to_open_N=round((nominal["hold_torque"] + abs(lid[worst]["gravity_torque_Nm"][0])) / (lever / 1000.0), 1),
         pawl_stress_vs_yield=round(nominal["stress"] / V["print_sy"], 2),
@@ -250,10 +272,16 @@ def run():
         m, _ = mass_cg(rows, c)
         r_each = m / 1000.0 * G / 2                       # at the point of tipping the whole weight stands on the bar
         mom = r_each * a
+        area = stab.RW * (stab.Z_FB - stab.Z_RB) + stab.FW * stab.FT
+        defl = r_each * a * a * (a + e) / (3 * V["print_E"] * i_full)
+        roof = r_each * (1 + a / e)
         rail[label] = dict(mass_g=round(m, 1), load_per_rail_N=round(r_each, 2), moment_Nmm=round(mom, 1), stress_MPa=round(mom / s_full, 2),
-                           deflection_mm=round(r_each * a * a * (a + e) / (3 * V["print_E"] * i_full), 2),
-                           roof_reaction_N=round(r_each * (1 + a / e), 1), gib_reaction_N=round(r_each * a / e, 1),
-                           safety_on_yield=round(V["print_sy"] / (mom / s_full), 1))
+                           deflection_mm=round(defl, 2), deflection_with_guide_play_mm=round(defl + 2 * V["rail_z_clr"] * a / e, 2), foot_gap_mm=FH,
+                           shear_MPa=round(1.5 * roof / area, 2), roof_reaction_N=round(roof, 1), gib_reaction_N=round(r_each * a / e, 1),
+                           roof_bearing_MPa=round(roof / (stab.FW * 3.0), 2),
+                           safety_on_strength=round(V["print_sy"] / (mom / s_full), 1),
+                           one_rail_takes_all=dict(stress_MPa=round(2 * mom / s_full, 2), deflection_mm=round(2 * defl, 2),
+                                                   note="diagonal tip: if the deflection exceeds the foot gap the base's rear corner touches the desk first"))
     out["stabilizer"] = dict(section_I_mm4=round(i_full, 1), section_S_mm3=round(s_full, 1), cantilever_mm=round(a, 1), engaged_mm=round(e, 1),
                              material="printed PETG", E_MPa=V["print_E"], cases=rail,
                              note="Load case: machine on the point of tipping backward, all its weight on the deployed bar. Transient, not sustained.")
@@ -356,7 +384,8 @@ def summary(o):
     s = o["stop"]
     print(f"  stop: {s['rib_force_N']} N on {s['rib_area_mm2']} mm2 = {s['rib_bearing_MPa']} MPa; pivots {s['pivot_bearing_MPa']} MPa")
     for k, v in o["stabilizer"]["cases"].items():
-        print(f"  rail ({k}): {v['load_per_rail_N']} N, {v['stress_MPa']} MPa, {v['deflection_mm']} mm, safety {v['safety_on_yield']}")
+        print(f"  rail ({k}): {v['load_per_rail_N']} N, {v['stress_MPa']} MPa, {v['deflection_mm']} mm (+play {v['deflection_with_guide_play_mm']}), "
+              f"safety {v['safety_on_strength']}; one rail alone {v['one_rail_takes_all']['deflection_mm']} mm")
     bad = [r for r in o["stability"] if not r["stable"]]
     print(f"  stability: {len(o['stability'])} configurations, {len(bad)} statically unstable")
     for r in bad[:12]:

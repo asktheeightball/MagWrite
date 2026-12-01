@@ -6,10 +6,10 @@ Generated from the modules that own them.
 |---|---|---|
 | Hinge | detent angles | 0, 70, 85, 100, 115 deg |
 | Hinge | pawl finger (length x width x thickness) | 18 x 8 x 3.2 mm |
-| Hinge | pawl stiffness at the tip | 22.5 N/mm |
-| Hinge | tip force when lifted out of a notch | 11.2 N |
-| Hinge | holding torque, both pawls, friction 0.25 | 0.629 N.m |
-| Hinge | pawl bending stress while riding between notches | 14.8 MPa (0.74 % strain) |
+| Hinge | pawl stiffness at the tip | 20.2 N/mm |
+| Hinge | tip force when lifted out of a notch | 10.1 N |
+| Hinge | holding torque, both pawls, friction 0.25 | 0.566 N.m |
+| Hinge | pawl bending stress while riding between notches | 13.3 MPa (0.74 % strain) |
 | Hinge | stop rib contact area | 353 mm2 at 6.25 mm from the axis |
 | Stabilizer | rail section (I, least modulus) | 292 mm4, 88 mm3 |
 | Stabilizer | travel / cantilever when out / flange left in the base | 55 / 59.3 / 74.7 mm |

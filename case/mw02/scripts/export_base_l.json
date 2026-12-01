@@ -1,0 +1,113 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 852.0,
+   "width": 2000.0,
+   "height": 2000.0,
+   "corner": [
+    148.0,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "base",
+    "base_plinth",
+    "base_stripe",
+    "base_stripe (1)"
+   ],
+   "name": "export_cut_base_l"
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_l.stl",
+   "bodies": [
+    "base",
+    "base_plinth",
+    "base_stripe",
+    "base_stripe (1)"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_l.step",
+   "bodies": [
+    "base",
+    "base_plinth",
+    "base_stripe",
+    "base_stripe (1)"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_l.3mf",
+   "bodies": [
+    "base",
+    "base_plinth",
+    "base_stripe",
+    "base_stripe (1)"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_l__base.stl",
+   "bodies": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_l__base_plinth.stl",
+   "bodies": [
+    "base_plinth"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_l__base_stripe.stl",
+   "bodies": [
+    "base_stripe"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_l__base_stripe_1.stl",
+   "bodies": [
+    "base_stripe (1)"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.0,
+   "width": 1.0,
+   "height": 1.0,
+   "corner": [
+    0,
+    0,
+    0
+   ],
+   "operation": "cut",
+   "targets": [
+    "THIS_BODY_DOES_NOT_EXIST"
+   ],
+   "name": "deliberate_failure_to_roll_the_cut_back"
+  }
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "name": "r4: door open 90",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "r4: player lifted 6 mm out of its insert",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "r4: player lifted 12 mm out of its insert",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "r4: player lifted 18 mm out of its insert",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "r4: player lifted 24 mm out of its insert",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "r4: player lifted 30 mm out of its insert",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "r4: insert tipped 3 deg about its lugs (tab pressed)",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "r4: insert tipped 6 deg about its lugs (tab pressed)",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "r4: insert tipped 9 deg about its lugs (tab pressed)",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "r4: insert tipped 12 deg about its lugs (tab pressed)",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "r4: insert drawn 3 mm off its lugs",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "r4: insert lifted 40 mm clear",
+  "lid_angle": 115.0
+ }
+]

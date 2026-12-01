@@ -1,0 +1,33 @@
+[
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "base_stripe (1)"
+   ],
+   "color": "#d2601a",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "browser.visibility",
+  "params": {
+   "visible": false,
+   "items": [
+    "PROXY_echo_mini",
+    "PROXY_ffc_flex_030",
+    "PROXY_ffc_flex_060",
+    "PROXY_ffc_flex_090",
+    "PROXY_ffc_flex_115",
+    "PROXY_plug_av",
+    "PROXY_plug_eth",
+    "PROXY_plug_hdmi",
+    "PROXY_plug_musb_ext",
+    "PROXY_plug_usb1a",
+    "PROXY_plug_usb2a",
+    "PROXY_plug_usb2b",
+    "insert_echo"
+   ]
+  }
+ }
+]

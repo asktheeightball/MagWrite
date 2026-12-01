@@ -84,6 +84,8 @@ listed as such in `BOM.csv`.
 - Lid side: the spine has a window for the post; inside it the barrel keeps only the sector the post never
   sweeps. The cables flex inside a closed chamber in the lid heel and are held by a 5 degree printed wedge
   pushed in from the display cavity.
+- Both lips of the guide's slot are flared (0.8 mm chamfers), so the flexing cable bears on a slope and not on a
+  printed corner. Break the edges with a blade all the same (ASSEMBLY step 0).
 - Computed smallest radius over the whole travel 7.16 mm against a design limit of 5 mm (elastica model, both
   branches). No maker publishes a dynamic bend radius for this cable class; the limit is an engineering
   assumption and coupon B is the evidence.
@@ -117,12 +119,24 @@ listed as such in `BOM.csv`.
 - Latch: sliding bolt on two printed flexure arms, orange thumb pad in the stile window.
 - Door zone grows from 3.5 to 4.5 mm and the bay shrinks from 22 to 21 mm, so lid thickness is unchanged. The
   inserts are open cradles hooked by two lugs and one sprung tab.
+- An insert comes out by pressing the tab and tipping its far end out about the lugs until that end is over the
+  lid's face (10.8 degrees), then drawing it off the lugs. The lugs sit near the bay's back wall, so the insert's
+  hinge-end face swings toward the end wall as it tips: that face is tapered back, 3.6 mm at the door side, and
+  each lug socket has 0.5 mm above and below the lug. Both give room for 12 degrees.
 - R4 jacks face the hinge: headphone and USB-C plugs must be right-angle and leave through the chin slot. A use
   constraint, recorded as such.
 
 ## E09 Shutters (M03)
 - Track plates 2.0 mm with mounting ears beyond the shutter's travel, screwed into the wall. The thumb slot's
   ends are the open and shut stops. A sprung strip cut into each shutter carries the detent bump.
+- The strip is thinned to 1.2 mm on its outer face, the face that is up on the print bed, so the shutter prints
+  flat with nothing hanging. It springs inward (0.5 mm at most) while the bump rides on the track plate between
+  the two dimples. The garage is open behind it; where a wall stands behind it for the rest of its travel, the
+  wall is relieved 0.8 mm. An earlier revision thinned the inner face, and Bambu Studio flagged the strip as a
+  floating cantilever: that is why it changed.
+- A 3 mm partition crosses the POWER / AUX garage between the A/V and HDMI plugs and props the garage roof under
+  the hinge rail. It stops 1.2 mm short of the shutter groove to leave the strip its room.
+- 1.5 mm more room beside the USB stack nearest the keyboard: a 16 mm wide plug had 0.5 mm to the garage wall.
 
 ## E10 Power (M06, M09)
 - The cartridge blind-mates: a USB-A plug held in a printed dock meets a USB-A socket clipped in the
@@ -135,8 +149,13 @@ listed as such in `BOM.csv`.
 ## E11 Control strip (M12)
 - Real parts if the owner fits them: EC11 encoder, four tact switches, one LED on a perfboard, wired by the
   auxiliary cable to the Pi's header; stock device-tree overlays only. No media, battery or status claims.
-- If the owner does not fit them, a printed blank goes on the board posts and the strip is an honest dummy:
-  the keys and dial are there and move, and nothing claims they do anything.
+- The dial pushes onto a 6 mm D-shaft ("half shaft") encoder: its bore is drawn 6.05 mm with a flat, a light
+  push fit once printed. A knurled-shaft encoder does not enter the keyed bore, so the D-shaft type is a purchase
+  constraint. The earlier plain 6.1 mm bore held nothing.
+- If the owner does not fit the electronics, two optional printed parts make the strip an honest dummy:
+  `optional_ctrl_blank` goes on the two board posts and backs the four keys, and `optional_dial_pin` sits behind
+  the dial carrier in place of the encoder, so the dial pushes on and turns. Nothing claims they do anything.
+  Both are exported with the print files but are not in the assembly, which shows the electronics fitted.
 
 ## E12 Raspberry Pi mounting
 - The Pi's holes are for M2.5, which the owner rule excludes, and the board must not be drilled. The Pi stands
@@ -148,6 +167,21 @@ listed as such in `BOM.csv`.
   transcribed by hand. Every export, measurement and check carries the hash of the command script that built
   it (`geometry_rev`), and the analysis refuses mixed revisions.
 - Raw kernel replies are kept under `evidence/raw/`; `evidence/checks.json` is the judged summary.
+
+## E14 Four geometry revisions inside this work package
+The model was built and checked four times. Only the last is the deliverable; the others are recorded here
+because they explain features that would otherwise look arbitrary.
+
+| Revision | What the kernel or the slicer found | What changed |
+|---|---|---|
+| A (`f1d987d360`) | first whole-assembly interference run: name plate into the deck bosses; track ears into the orange layer's corner piece; rear openings smaller than real plug overmoulds; SD hatch boss across its own opening; a lead-park prong in the wall | fixed in the modules; see FINDINGS_CLOSURE under each finding |
+| B (`d9e1ed911d`) | 89 of 89 interference states explained. Clearance measurements: the cable's stand-in ran on into its clamp; 0.2 mm between cable and a printed lip; 0.5 mm beside one USB plug. Bambu Studio: floating cantilever in both shutters and both keyboard blockers; the dial's bore held nothing (found on review, not by a tool) | lip flares; cable stand-ins end at the clamp; USB plug room; garage partition; shutter strips thinned on the other face with wall reliefs; keyed dial bore; keyboard blockers and the accent bar turned over on the plate |
+| C (`b968c89268`) | two checks that were new in this revision. Insert removal: tipping an insert out about its lugs drove its hinge-end face into the bay's end wall (76 mm3 of overlap at 4 degrees, growing), for both inserts. Clearance: 0.10 mm under the Ethernet jack in its panel opening, which turned out to be the Pi stand-in drawn 0.2 mm low where a connector overhangs the board, not the panel | the inserts' hinge-end faces taper back below the lugs and the lug sockets have room for a 12 degree tip; the Pi stand-in's overhanging connectors start at the board's top face; the Ethernet opening goes from 0.3 to 0.5 mm all round anyway. The kernel's chamfer also failed on the cable guide's lip in this revision's first build, so the two lip flares are cut as prisms |
+| D (final; the revision named in `START_HERE.md`) | see `docs/tables/CHECKS.md` | - |
+
+Each superseded revision's evidence was deleted when the next was built, so that nothing in `evidence/` refers to
+a model that no longer exists. Revision C's run was stopped once its two failures were understood; its remaining
+sweeps were not run.
 
 ## Deviations from the Option 3 exterior
 | Change | Why |

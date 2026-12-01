@@ -1399,11 +1399,11 @@
   "params": {
    "length": 32.6,
    "width": 2.7,
-   "height": 4.3,
+   "height": 8.5,
    "corner": [
     131.7,
     -1.0,
-    12.7
+    8.5
    ],
    "name": "front_latch_seat",
    "operation": "cut",
@@ -1445,6 +1445,22 @@
    "operation": "join",
    "targets": [
     "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "base",
+   "distance": 0.5,
+   "tangent_chain": false,
+   "name": "clasp_rib_ramp",
+   "edges": [
+    [
+     148.0,
+     1.0,
+     14.8
+    ]
    ]
   }
  },
@@ -1595,13 +1611,67 @@
  {
   "command": "solid.box",
   "params": {
+   "length": 3.0,
+   "width": 11.6,
+   "height": 1.5,
+   "corner": [
+    52.25,
+    165.8,
+    4.5
+   ],
+   "name": "garage_partition_plinth",
+   "operation": "join",
+   "targets": [
+    "base_plinth"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.0,
+   "width": 11.6,
+   "height": 2.0,
+   "corner": [
+    52.25,
+    165.8,
+    6.0
+   ],
+   "name": "garage_partition_stripe",
+   "operation": "join",
+   "targets": [
+    "base_stripe"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.0,
+   "width": 11.6,
+   "height": 19.5,
+   "corner": [
+    52.25,
+    165.8,
+    8.0
+   ],
+   "name": "garage_partition_u",
+   "operation": "join",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
    "length": 10.0,
-   "width": 10.0,
-   "height": 4.0,
+   "width": 9.0,
+   "height": 3.5,
    "corner": [
     97.0,
-    144.0,
-    2.0
+    145.0,
+    2.5
    ],
    "name": "sd_hatch_boss_plinth",
    "operation": "join",
@@ -1614,17 +1684,51 @@
   "command": "solid.box",
   "params": {
    "length": 10.0,
-   "width": 10.0,
+   "width": 9.0,
    "height": 1.5,
    "corner": [
     97.0,
-    144.0,
+    145.0,
     6.0
    ],
    "name": "sd_hatch_boss_stripe",
    "operation": "join",
    "targets": [
     "base_stripe"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.0,
+   "height": 1.5,
+   "base": [
+    269.0,
+    141.0,
+    2.0
+   ],
+   "axis": "Z",
+   "name": "carrier_detent_bump_plinth",
+   "operation": "join",
+   "targets": [
+    "base_plinth"
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "base_plinth",
+   "distance": 0.4,
+   "tangent_chain": false,
+   "name": "carrier_detent_bump_ramp",
+   "edges": [
+    [
+     270.5,
+     141.0,
+     3.5
+    ]
    ]
   }
  },
@@ -1740,7 +1844,7 @@
   "command": "solid.cylinder",
   "params": {
    "diameter": 2.7,
-   "height": 6.4,
+   "height": 5.9,
    "base": [
     6.3,
     100.5,
@@ -1758,25 +1862,7 @@
   "command": "solid.cylinder",
   "params": {
    "diameter": 2.7,
-   "height": 6.4,
-   "base": [
-    6.3,
-    100.5,
-    0.0
-   ],
-   "axis": "Z",
-   "name": "fgib_l1_pilot_stripe",
-   "operation": "cut",
-   "targets": [
-    "base_stripe"
-   ]
-  }
- },
- {
-  "command": "solid.cylinder",
-  "params": {
-   "diameter": 2.7,
-   "height": 6.4,
+   "height": 5.9,
    "base": [
     6.3,
     170.0,
@@ -1787,24 +1873,6 @@
    "operation": "cut",
    "targets": [
     "base_plinth"
-   ]
-  }
- },
- {
-  "command": "solid.cylinder",
-  "params": {
-   "diameter": 2.7,
-   "height": 6.4,
-   "base": [
-    6.3,
-    170.0,
-    0.0
-   ],
-   "axis": "Z",
-   "name": "fgib_l2_pilot_stripe",
-   "operation": "cut",
-   "targets": [
-    "base_stripe"
    ]
   }
  },
@@ -1846,7 +1914,7 @@
   "command": "solid.cylinder",
   "params": {
    "diameter": 2.7,
-   "height": 6.4,
+   "height": 5.9,
    "base": [
     29.5,
     170.0,
@@ -1857,24 +1925,6 @@
    "operation": "cut",
    "targets": [
     "base_plinth"
-   ]
-  }
- },
- {
-  "command": "solid.cylinder",
-  "params": {
-   "diameter": 2.7,
-   "height": 6.4,
-   "base": [
-    29.5,
-    170.0,
-    0.0
-   ],
-   "axis": "Z",
-   "name": "fgib_l4_pilot_stripe",
-   "operation": "cut",
-   "targets": [
-    "base_stripe"
    ]
   }
  },
@@ -1918,7 +1968,7 @@
   "command": "solid.cylinder",
   "params": {
    "diameter": 2.7,
-   "height": 6.4,
+   "height": 5.9,
    "base": [
     289.7,
     100.5,
@@ -1929,24 +1979,6 @@
    "operation": "cut",
    "targets": [
     "base_plinth"
-   ]
-  }
- },
- {
-  "command": "solid.cylinder",
-  "params": {
-   "diameter": 2.7,
-   "height": 6.4,
-   "base": [
-    289.7,
-    100.5,
-    0.0
-   ],
-   "axis": "Z",
-   "name": "fgib_r1_pilot_stripe",
-   "operation": "cut",
-   "targets": [
-    "base_stripe"
    ]
   }
  },
@@ -2877,7 +2909,7 @@
   "params": {
    "length": 3.9,
    "width": 7.5,
-   "height": 4.4,
+   "height": 8.0,
    "corner": [
     6.3,
     37.0,
@@ -2967,7 +2999,7 @@
   "params": {
    "length": 3.9,
    "width": 7.5,
-   "height": 4.4,
+   "height": 8.0,
    "corner": [
     285.8,
     37.0,
@@ -2985,47 +3017,11 @@
   "params": {
    "length": 8.4,
    "width": 3.0,
-   "height": 25.4,
+   "height": 19.8,
    "corner": [
     27.0,
     181.0,
-    2.6
-   ],
-   "name": "track_rear_ear_seat_l_plinth",
-   "operation": "cut",
-   "targets": [
-    "base_plinth"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 8.4,
-   "width": 3.0,
-   "height": 25.4,
-   "corner": [
-    27.0,
-    181.0,
-    2.6
-   ],
-   "name": "track_rear_ear_seat_l_stripe",
-   "operation": "cut",
-   "targets": [
-    "base_stripe"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 8.4,
-   "width": 3.0,
-   "height": 25.4,
-   "corner": [
-    27.0,
-    181.0,
-    2.6
+    8.2
    ],
    "name": "track_rear_ear_seat_l_u",
    "operation": "cut",
@@ -3042,7 +3038,7 @@
    "base": [
     31.2,
     176.0,
-    9.5
+    12.0
    ],
    "axis": "Y",
    "name": "ftrk_rl1_pilot_u",
@@ -3060,7 +3056,7 @@
    "base": [
     31.2,
     176.0,
-    17.0
+    19.0
    ],
    "axis": "Y",
    "name": "ftrk_rl2_pilot_u",
@@ -3075,47 +3071,11 @@
   "params": {
    "length": 8.4,
    "width": 3.0,
-   "height": 25.4,
+   "height": 19.8,
    "corner": [
     160.6,
     181.0,
-    2.6
-   ],
-   "name": "track_rear_ear_seat_r_plinth",
-   "operation": "cut",
-   "targets": [
-    "base_plinth"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 8.4,
-   "width": 3.0,
-   "height": 25.4,
-   "corner": [
-    160.6,
-    181.0,
-    2.6
-   ],
-   "name": "track_rear_ear_seat_r_stripe",
-   "operation": "cut",
-   "targets": [
-    "base_stripe"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 8.4,
-   "width": 3.0,
-   "height": 25.4,
-   "corner": [
-    160.6,
-    181.0,
-    2.6
+    8.2
    ],
    "name": "track_rear_ear_seat_r_u",
    "operation": "cut",
@@ -3132,7 +3092,7 @@
    "base": [
     164.8,
     176.0,
-    9.5
+    12.0
    ],
    "axis": "Y",
    "name": "ftrk_rr1_pilot_u",
@@ -3150,7 +3110,7 @@
    "base": [
     164.8,
     176.0,
-    17.0
+    19.0
    ],
    "axis": "Y",
    "name": "ftrk_rr2_pilot_u",
@@ -3165,47 +3125,11 @@
   "params": {
    "length": 3.0,
    "width": 8.4,
-   "height": 28.4,
+   "height": 22.8,
    "corner": [
     -1.0,
     39.5,
-    2.6
-   ],
-   "name": "track_side_ear_seat_f_plinth",
-   "operation": "cut",
-   "targets": [
-    "base_plinth"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 3.0,
-   "width": 8.4,
-   "height": 28.4,
-   "corner": [
-    -1.0,
-    39.5,
-    2.6
-   ],
-   "name": "track_side_ear_seat_f_stripe",
-   "operation": "cut",
-   "targets": [
-    "base_stripe"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 3.0,
-   "width": 8.4,
-   "height": 28.4,
-   "corner": [
-    -1.0,
-    39.5,
-    2.6
+    8.2
    ],
    "name": "track_side_ear_seat_f_u",
    "operation": "cut",
@@ -3222,7 +3146,7 @@
    "base": [
     2.0,
     43.7,
-    9.5
+    12.0
    ],
    "axis": "X",
    "name": "ftrk_sf1_pilot_u",
@@ -3240,7 +3164,7 @@
    "base": [
     2.0,
     43.7,
-    17.0
+    19.0
    ],
    "axis": "X",
    "name": "ftrk_sf2_pilot_u",
@@ -3255,47 +3179,11 @@
   "params": {
    "length": 3.0,
    "width": 8.4,
-   "height": 28.4,
+   "height": 22.8,
    "corner": [
     -1.0,
     163.6,
-    2.6
-   ],
-   "name": "track_side_ear_seat_r_plinth",
-   "operation": "cut",
-   "targets": [
-    "base_plinth"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 3.0,
-   "width": 8.4,
-   "height": 28.4,
-   "corner": [
-    -1.0,
-    163.6,
-    2.6
-   ],
-   "name": "track_side_ear_seat_r_stripe",
-   "operation": "cut",
-   "targets": [
-    "base_stripe"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 3.0,
-   "width": 8.4,
-   "height": 28.4,
-   "corner": [
-    -1.0,
-    163.6,
-    2.6
+    8.2
    ],
    "name": "track_side_ear_seat_r_u",
    "operation": "cut",
@@ -3312,7 +3200,7 @@
    "base": [
     2.0,
     167.8,
-    9.5
+    12.0
    ],
    "axis": "X",
    "name": "ftrk_sr1_pilot_u",
@@ -3330,13 +3218,67 @@
    "base": [
     2.0,
     167.8,
-    17.0
+    19.0
    ],
    "axis": "X",
    "name": "ftrk_sr2_pilot_u",
    "operation": "cut",
    "targets": [
     "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 30.5,
+   "width": 1.8,
+   "height": 3.0,
+   "corner": [
+    96.0,
+    177.8,
+    24.0
+   ],
+   "name": "shutter_rear_strip_room_u",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.8,
+   "width": 35.5,
+   "height": 3.0,
+   "corner": [
+    3.4,
+    72.5,
+    5.0
+   ],
+   "name": "shutter_side_strip_room_plinth",
+   "operation": "cut",
+   "targets": [
+    "base_plinth"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.8,
+   "width": 35.5,
+   "height": 3.0,
+   "corner": [
+    3.4,
+    72.5,
+    5.0
+   ],
+   "name": "shutter_side_strip_room_stripe",
+   "operation": "cut",
+   "targets": [
+    "base_stripe"
    ]
   }
  },
@@ -3352,6 +3294,24 @@
     26.0
    ],
    "name": "eth_tab_notch_base_u",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 9.6,
+   "width": 2.5,
+   "height": 18.4,
+   "corner": [
+    3.4,
+    105.5,
+    8.7
+   ],
+   "name": "usb_plug_room_u",
    "operation": "cut",
    "targets": [
     "base"
@@ -3479,24 +3439,6 @@
      164.9,
      0.0
     ]
-   ]
-  }
- },
- {
-  "command": "solid.cylinder",
-  "params": {
-   "diameter": 3.6,
-   "height": 1.8,
-   "base": [
-    264.6,
-    141.0,
-    2.2
-   ],
-   "axis": "Z",
-   "name": "carrier_detent_dimple_plinth",
-   "operation": "cut",
-   "targets": [
-    "base_plinth"
    ]
   }
  },
@@ -3884,11 +3826,11 @@
   "params": {
    "length": 32.0,
    "width": 8.4,
-   "height": 4.0,
+   "height": 4.2,
    "corner": [
     50.15,
     170.8,
-    36.0
+    35.8
    ],
    "name": "pawl_pocket_l",
    "operation": "cut",
@@ -3906,7 +3848,7 @@
    "corner": [
     50.15,
     170.8,
-    35.0
+    34.8
    ],
    "name": "pawl_relief_l",
    "operation": "cut",
@@ -3919,7 +3861,7 @@
   "command": "solid.cylinder",
   "params": {
    "diameter": 2.7,
-   "height": 8.2,
+   "height": 8.0,
    "base": [
     76.0,
     175.0,
@@ -3938,11 +3880,11 @@
   "params": {
    "length": 32.0,
    "width": 8.4,
-   "height": 4.0,
+   "height": 4.2,
    "corner": [
     213.85,
     170.8,
-    36.0
+    35.8
    ],
    "name": "pawl_pocket_r",
    "operation": "cut",
@@ -3960,7 +3902,7 @@
    "corner": [
     225.85,
     170.8,
-    35.0
+    34.8
    ],
    "name": "pawl_relief_r",
    "operation": "cut",
@@ -3973,7 +3915,7 @@
   "command": "solid.cylinder",
   "params": {
    "diameter": 2.7,
-   "height": 8.2,
+   "height": 8.0,
    "base": [
     220.0,
     175.0,
@@ -4293,6 +4235,54 @@
     34.8
    ],
    "name": "ffc_cover_ear_seat2",
+   "operation": "cut",
+   "targets": [
+    "base_rail"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": 99.8,
+   "name": "sk_ffc_lip_flare_rear"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     175.1805,
+     49.4309
+    ],
+    [
+     174.4212,
+     50.2814
+    ],
+    [
+     175.5395,
+     50.5038
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_ffc_lip_flare_rear",
+   "distance": 18.599999999999994,
+   "name": "ffc_lip_flare_rear",
    "operation": "cut",
    "targets": [
     "base_rail"
@@ -4764,11 +4754,11 @@
   "params": {
    "length": 8.0,
    "width": 8.0,
-   "height": 4.0,
+   "height": 7.0,
    "corner": [
     105.0,
     118.0,
-    29.0
+    21.5
    ],
    "name": "plate_boss1",
    "operation": "join",
@@ -4782,31 +4772,13 @@
   "params": {
    "length": 8.0,
    "width": 8.0,
-   "height": 4.0,
+   "height": 7.0,
    "corner": [
     92.5,
     152.0,
-    29.0
+    21.5
    ],
    "name": "plate_boss2",
-   "operation": "join",
-   "targets": [
-    "deck_pi"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 18.0,
-   "width": 5.5,
-   "height": 4.68,
-   "corner": [
-    100.1,
-    160.0,
-    29.0
-   ],
-   "name": "ffc_pedestal",
    "operation": "join",
    "targets": [
     "deck_pi"
@@ -4835,11 +4807,11 @@
   "command": "solid.cylinder",
   "params": {
    "diameter": 2.7,
-   "height": 6.0,
+   "height": 9.0,
    "base": [
     109.0,
     122.0,
-    27.0
+    21.0
    ],
    "axis": "Z",
    "name": "fplate1_pilot",
@@ -4853,11 +4825,11 @@
   "command": "solid.cylinder",
   "params": {
    "diameter": 2.7,
-   "height": 6.0,
+   "height": 9.0,
    "base": [
     96.5,
     156.0,
-    27.0
+    21.0
    ],
    "axis": "Z",
    "name": "fplate2_pilot",
@@ -4994,47 +4966,11 @@
   "command": "solid.box",
   "params": {
    "length": 32.0,
-   "width": 2.0,
-   "height": 2.4,
-   "corner": [
-    126.5,
-    141.0,
-    29.0
-   ],
-   "name": "aux_seat_ledge1",
-   "operation": "join",
-   "targets": [
-    "deck_bank"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 32.0,
-   "width": 2.0,
-   "height": 2.4,
-   "corner": [
-    126.5,
-    160.0,
-    29.0
-   ],
-   "name": "aux_seat_ledge2",
-   "operation": "join",
-   "targets": [
-    "deck_bank"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 32.0,
    "width": 1.4,
-   "height": 4.0,
+   "height": 2.65,
    "corner": [
     126.5,
-    139.4,
+    128.9,
     29.0
    ],
    "name": "aux_seat_fence1",
@@ -5049,10 +4985,10 @@
   "params": {
    "length": 32.0,
    "width": 1.4,
-   "height": 4.0,
+   "height": 2.65,
    "corner": [
     126.5,
-    162.2,
+    151.7,
     29.0
    ],
    "name": "aux_seat_fence2",
@@ -5067,10 +5003,10 @@
   "params": {
    "length": 1.5,
    "width": 24.2,
-   "height": 4.0,
+   "height": 2.65,
    "corner": [
     158.7,
-    139.4,
+    128.9,
     29.0
    ],
    "name": "aux_seat_stop1",
@@ -5085,10 +5021,10 @@
   "params": {
    "length": 1.5,
    "width": 3.2,
-   "height": 4.0,
+   "height": 2.65,
    "corner": [
     124.8,
-    139.4,
+    128.9,
     29.0
    ],
    "name": "aux_seat_stop2",
@@ -5103,10 +5039,10 @@
   "params": {
    "length": 1.5,
    "width": 3.2,
-   "height": 4.0,
+   "height": 2.65,
    "corner": [
     124.8,
-    160.4,
+    149.9,
     29.0
    ],
    "name": "aux_seat_stop3",
@@ -5170,13 +5106,13 @@
  {
   "command": "solid.box",
   "params": {
-   "length": 9.2,
+   "length": 13.0,
    "width": 4.0,
-   "height": 3.9,
+   "height": 9.5,
    "corner": [
-    84.3,
+    82.4,
     162.5,
-    9.1
+    6.05
    ],
    "name": "io_rear_musb",
    "operation": "cut",
@@ -5188,13 +5124,13 @@
  {
   "command": "solid.box",
   "params": {
-   "length": 16.4,
+   "length": 23.0,
    "width": 4.0,
-   "height": 7.3,
+   "height": 13.0,
    "corner": [
-    59.3,
+    56.0,
     162.5,
-    9.1
+    6.15
    ],
    "name": "io_rear_hdmi",
    "operation": "cut",
@@ -5206,13 +5142,13 @@
  {
   "command": "solid.box",
   "params": {
-   "length": 7.6,
+   "length": 11.0,
    "width": 4.0,
-   "height": 6.9,
+   "height": 11.0,
    "corner": [
-    42.2,
+    40.5,
     162.5,
-    9.1
+    6.9
    ],
    "name": "io_rear_av",
    "operation": "cut",
@@ -5246,7 +5182,7 @@
    "width": 9.0,
    "height": 7.0,
    "corner": [
-    95.4,
+    94.9,
     164.5,
     19.5
    ],
@@ -5276,12 +5212,12 @@
   "command": "solid.box",
   "params": {
    "length": 4.0,
-   "width": 16.6,
-   "height": 14.2,
+   "width": 17.0,
+   "height": 14.5,
    "corner": [
     11.0,
-    143.95,
-    9.1
+    143.75,
+    8.9
    ],
    "name": "io_side_eth",
    "operation": "cut",
@@ -5295,11 +5231,11 @@
   "params": {
    "length": 4.0,
    "width": 15.0,
-   "height": 16.7,
+   "height": 17.0,
    "corner": [
     11.0,
     126.0,
-    9.1
+    8.9
    ],
    "name": "io_side_usb1",
    "operation": "cut",
@@ -5313,11 +5249,11 @@
   "params": {
    "length": 4.0,
    "width": 15.0,
-   "height": 16.7,
+   "height": 17.0,
    "corner": [
     11.0,
     108.0,
-    9.1
+    8.9
    ],
    "name": "io_side_usb2",
    "operation": "cut",
@@ -5404,12 +5340,44 @@
    "corner": [
     51.5,
     179.8,
-    25.0
+    24.6
    ],
    "name": "shutter_rear_bump",
    "operation": "join",
    "targets": [
     "shutter_rear"
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "shutter_rear",
+   "distance": 0.5,
+   "tangent_chain": false,
+   "name": "shutter_rear_bump_ramp1",
+   "edges": [
+    [
+     51.5,
+     181.5,
+     25.6
+    ]
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "shutter_rear",
+   "distance": 0.5,
+   "tangent_chain": false,
+   "name": "shutter_rear_bump_ramp2",
+   "edges": [
+    [
+     53.5,
+     181.5,
+     25.6
+    ]
    ]
   }
  },
@@ -5452,12 +5420,48 @@
  {
   "command": "solid.box",
   "params": {
-   "length": 12.0,
+   "length": 13.6,
+   "width": 4.0,
+   "height": 1.8,
+   "corner": [
+    50.4,
+    177.8,
+    26.9
+   ],
+   "name": "shutter_rear_strip_top",
+   "operation": "cut",
+   "targets": [
+    "shutter_rear"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.1,
    "width": 1.8,
    "height": 4.4,
    "corner": [
-    51.0,
-    177.8,
+    50.4,
+    180.0,
+    24.3
+   ],
+   "name": "shutter_rear_strip_thin_tip",
+   "operation": "cut",
+   "targets": [
+    "shutter_rear"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 9.5,
+   "width": 1.8,
+   "height": 4.4,
+   "corner": [
+    53.5,
+    180.0,
     24.3
    ],
    "name": "shutter_rear_strip_thin",
@@ -5545,12 +5549,44 @@
    "corner": [
     1.5,
     141.5,
-    5.0
+    5.4
    ],
    "name": "shutter_side_bump",
    "operation": "join",
    "targets": [
     "shutter_side"
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "shutter_side",
+   "distance": 0.5,
+   "tangent_chain": false,
+   "name": "shutter_side_bump_ramp1",
+   "edges": [
+    [
+     1.5,
+     141.5,
+     6.4
+    ]
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "shutter_side",
+   "distance": 0.5,
+   "tangent_chain": false,
+   "name": "shutter_side_bump_ramp2",
+   "edges": [
+    [
+     1.5,
+     143.5,
+     6.4
+    ]
    ]
   }
  },
@@ -5593,11 +5629,47 @@
  {
   "command": "solid.box",
   "params": {
+   "length": 4.0,
+   "width": 13.6,
+   "height": 1.8,
+   "corner": [
+    1.2,
+    131.0,
+    3.3
+   ],
+   "name": "shutter_side_strip_bottom",
+   "operation": "cut",
+   "targets": [
+    "shutter_side"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
    "length": 1.8,
-   "width": 12.0,
+   "width": 1.1,
    "height": 4.4,
    "corner": [
-    3.4,
+    1.2,
+    143.5,
+    3.3
+   ],
+   "name": "shutter_side_strip_thin_tip",
+   "operation": "cut",
+   "targets": [
+    "shutter_side"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.8,
+   "width": 9.5,
+   "height": 4.4,
+   "corner": [
+    1.2,
     132.0,
     3.3
    ],
@@ -5734,24 +5806,6 @@
  {
   "command": "solid.box",
   "params": {
-   "length": 2.0,
-   "width": 2.0,
-   "height": 1.7,
-   "corner": [
-    263.6,
-    140.0,
-    2.5
-   ],
-   "name": "carrier_tab_bump",
-   "operation": "join",
-   "targets": [
-    "bank_carrier"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
    "length": 3.6,
    "width": 13.2,
    "height": 5.8,
@@ -5815,6 +5869,42 @@
     2.2
    ],
    "name": "carrier_tab_slit3",
+   "operation": "cut",
+   "targets": [
+    "bank_carrier"
+   ]
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 3.6,
+   "height": 3.6,
+   "base": [
+    269.0,
+    141.0,
+    2.2
+   ],
+   "axis": "Z",
+   "name": "carrier_tab_hole",
+   "operation": "cut",
+   "targets": [
+    "bank_carrier"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 141.9,
+   "width": 4.0,
+   "height": 1.5,
+   "corner": [
+    121.5,
+    139.0,
+    2.2
+   ],
+   "name": "carrier_bump_groove",
    "operation": "cut",
    "targets": [
     "bank_carrier"
@@ -6009,13 +6099,49 @@
  {
   "command": "solid.box",
   "params": {
+   "length": 8.4,
+   "width": 8.4,
+   "height": 4.2,
+   "corner": [
+    182.8,
+    117.8,
+    29.0
+   ],
+   "name": "plate_boss_pocket3",
+   "operation": "cut",
+   "targets": [
+    "name_plate"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 8.4,
+   "width": 8.4,
+   "height": 4.2,
+   "corner": [
+    194.8,
+    151.8,
+    29.0
+   ],
+   "name": "plate_boss_pocket4",
+   "operation": "cut",
+   "targets": [
+    "name_plate"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
    "length": 8.0,
    "width": 8.0,
-   "height": 3.8,
+   "height": 6.9,
    "corner": [
     105.0,
     118.0,
-    33.2
+    30.1
    ],
    "name": "plate_roof_boss1",
    "operation": "join",
@@ -6029,11 +6155,11 @@
   "params": {
    "length": 8.0,
    "width": 8.0,
-   "height": 3.8,
+   "height": 6.9,
    "corner": [
     92.5,
     152.0,
-    33.2
+    30.1
    ],
    "name": "plate_roof_boss2",
    "operation": "join",
@@ -6082,14 +6208,32 @@
   "command": "solid.box",
   "params": {
    "length": 18.0,
-   "width": 5.5,
-   "height": 2.68,
+   "width": 6.0,
+   "height": 6.36,
    "corner": [
     100.1,
-    160.0,
-    34.32
+    150.0,
+    30.64
    ],
    "name": "ffc_clamp_rib",
+   "operation": "join",
+   "targets": [
+    "name_plate"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 5.0,
+   "width": 10.0,
+   "height": 2.65,
+   "corner": [
+    127.0,
+    136.0,
+    34.35
+   ],
+   "name": "aux_board_holddown",
    "operation": "join",
    "targets": [
     "name_plate"
@@ -6100,11 +6244,11 @@
   "command": "solid.cylinder",
   "params": {
    "diameter": 3.4,
-   "height": 6.3,
+   "height": 9.3,
    "base": [
     109.0,
     122.0,
-    32.7
+    29.7
    ],
    "axis": "Z",
    "name": "fplate1_clr_name_plate",
@@ -6134,11 +6278,11 @@
   "command": "solid.cylinder",
   "params": {
    "diameter": 3.4,
-   "height": 6.3,
+   "height": 9.3,
    "base": [
     96.5,
     156.0,
-    32.7
+    29.7
    ],
    "axis": "Z",
    "name": "fplate2_clr_name_plate",
@@ -8481,12 +8625,12 @@
   "command": "solid.box",
   "params": {
    "length": 4.6,
-   "width": 3.1,
-   "height": 3.6,
+   "width": 3.4,
+   "height": 4.0,
    "corner": [
     198.0,
     143.0,
-    60.0
+    59.8
    ],
    "name": "bay_lug_socket1",
    "operation": "cut",
@@ -8499,12 +8643,12 @@
   "command": "solid.box",
   "params": {
    "length": 4.6,
-   "width": 3.1,
-   "height": 3.6,
+   "width": 3.4,
+   "height": 4.0,
    "corner": [
     273.9,
     143.0,
-    60.0
+    59.8
    ],
    "name": "bay_lug_socket2",
    "operation": "cut",
@@ -10082,11 +10226,11 @@
   "params": {
    "length": 9.0,
    "width": 2.0,
-   "height": 25.0,
+   "height": 19.4,
    "corner": [
     27.2,
     181.0,
-    2.8
+    8.4
    ],
    "name": "track_rear_ear_l",
    "operation": "join",
@@ -10100,11 +10244,11 @@
   "params": {
    "length": 9.0,
    "width": 2.0,
-   "height": 25.0,
+   "height": 19.4,
    "corner": [
     159.8,
     181.0,
-    2.8
+    8.4
    ],
    "name": "track_rear_ear_r",
    "operation": "join",
@@ -10121,7 +10265,7 @@
    "base": [
     31.2,
     180.7,
-    9.5
+    12.0
    ],
    "axis": "Y",
    "name": "ftrk_rl1_clr_track_rear",
@@ -10142,7 +10286,7 @@
     [
      31.2,
      183.0,
-     11.2
+     13.7
     ]
    ]
   }
@@ -10155,7 +10299,7 @@
    "base": [
     31.2,
     180.7,
-    17.0
+    19.0
    ],
    "axis": "Y",
    "name": "ftrk_rl2_clr_track_rear",
@@ -10176,7 +10320,7 @@
     [
      31.2,
      183.0,
-     18.7
+     20.7
     ]
    ]
   }
@@ -10189,7 +10333,7 @@
    "base": [
     164.8,
     180.7,
-    9.5
+    12.0
    ],
    "axis": "Y",
    "name": "ftrk_rr1_clr_track_rear",
@@ -10210,7 +10354,7 @@
     [
      164.8,
      183.0,
-     11.2
+     13.7
     ]
    ]
   }
@@ -10223,7 +10367,7 @@
    "base": [
     164.8,
     180.7,
-    17.0
+    19.0
    ],
    "axis": "Y",
    "name": "ftrk_rr2_clr_track_rear",
@@ -10244,7 +10388,7 @@
     [
      164.8,
      183.0,
-     18.7
+     20.7
     ]
    ]
   }
@@ -10257,7 +10401,7 @@
    "base": [
     52.5,
     180.0,
-    26.0
+    25.6
    ],
    "axis": "Y",
    "name": "track_rear_dimple1",
@@ -10275,7 +10419,7 @@
    "base": [
     113.5,
     180.0,
-    26.0
+    25.6
    ],
    "axis": "Y",
    "name": "track_rear_dimple2",
@@ -10341,11 +10485,11 @@
   "params": {
    "length": 2.0,
    "width": 9.0,
-   "height": 28.0,
+   "height": 22.4,
    "corner": [
     0,
     39.7,
-    2.8
+    8.4
    ],
    "name": "track_side_ear_f",
    "operation": "join",
@@ -10359,11 +10503,11 @@
   "params": {
    "length": 2.0,
    "width": 9.0,
-   "height": 28.0,
+   "height": 22.4,
    "corner": [
     0,
     162.8,
-    2.8
+    8.4
    ],
    "name": "track_side_ear_r",
    "operation": "join",
@@ -10380,7 +10524,7 @@
    "base": [
     -1.0,
     43.7,
-    9.5
+    12.0
    ],
    "axis": "X",
    "name": "ftrk_sf1_clr_track_side",
@@ -10401,7 +10545,7 @@
     [
      0.0,
      45.4,
-     9.5
+     12.0
     ]
    ]
   }
@@ -10414,7 +10558,7 @@
    "base": [
     -1.0,
     43.7,
-    17.0
+    19.0
    ],
    "axis": "X",
    "name": "ftrk_sf2_clr_track_side",
@@ -10435,7 +10579,7 @@
     [
      0.0,
      45.4,
-     17.0
+     19.0
     ]
    ]
   }
@@ -10448,7 +10592,7 @@
    "base": [
     -1.0,
     167.8,
-    9.5
+    12.0
    ],
    "axis": "X",
    "name": "ftrk_sr1_clr_track_side",
@@ -10469,7 +10613,7 @@
     [
      0.0,
      169.5,
-     9.5
+     12.0
     ]
    ]
   }
@@ -10482,7 +10626,7 @@
    "base": [
     -1.0,
     167.8,
-    17.0
+    19.0
    ],
    "axis": "X",
    "name": "ftrk_sr2_clr_track_side",
@@ -10503,7 +10647,7 @@
     [
      0.0,
      169.5,
-     17.0
+     19.0
     ]
    ]
   }
@@ -10516,7 +10660,7 @@
    "base": [
     1.2,
     142.5,
-    6.0
+    6.4
    ],
    "axis": "X",
    "name": "track_side_dimple1",
@@ -10534,7 +10678,7 @@
    "base": [
     1.2,
     85.5,
-    6.0
+    6.4
    ],
    "axis": "X",
    "name": "track_side_dimple2",
@@ -10556,6 +10700,24 @@
     26.0
    ],
    "name": "eth_tab_notch_track_side",
+   "operation": "cut",
+   "targets": [
+    "track_side"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 4.0,
+   "width": 2.5,
+   "height": 18.4,
+   "corner": [
+    -1.0,
+    105.5,
+    8.7
+   ],
+   "name": "track_side_usb_plug_room",
    "operation": "cut",
    "targets": [
     "track_side"
@@ -10777,11 +10939,11 @@
   "params": {
    "length": 12.0,
    "width": 8.0,
-   "height": 3.0,
+   "height": 3.2,
    "corner": [
     70.0,
     171.0,
-    36.0
+    35.8
    ],
    "name": "hinge_pawl_l_root",
    "body_name": "hinge_pawl_l"
@@ -10790,13 +10952,13 @@
  {
   "command": "solid.box",
   "params": {
-   "length": 21.7,
+   "length": 20.2,
    "width": 8.0,
-   "height": 3.0,
+   "height": 3.2,
    "corner": [
-    49.3,
+    50.3,
     171.0,
-    36.0
+    35.8
    ],
    "name": "hinge_pawl_l_finger",
    "operation": "join",
@@ -10810,11 +10972,11 @@
   "params": {
    "length": 3.4,
    "width": 1.5351,
-   "height": 1.95,
+   "height": 1.47,
    "corner": [
     50.3,
     174.2325,
-    38.0
+    38.5
    ],
    "name": "hinge_pawl_l_pedestal",
    "operation": "join",
@@ -10838,11 +11000,11 @@
    "points": [
     [
      174.2325,
-     38.95
+     39.95
     ],
     [
      175.7675,
-     38.95
+     39.95
     ],
     [
      175.45,
@@ -10879,11 +11041,11 @@
   "command": "solid.cylinder",
   "params": {
    "diameter": 3.4,
-   "height": 4.3,
+   "height": 4.5,
    "base": [
     76.0,
     175.0,
-    35.7
+    35.5
    ],
    "axis": "Z",
    "name": "fpawl_l_clr_hinge_pawl_l",
@@ -10914,11 +11076,11 @@
   "params": {
    "length": 12.0,
    "width": 8.0,
-   "height": 3.0,
+   "height": 3.2,
    "corner": [
     214.0,
     171.0,
-    36.0
+    35.8
    ],
    "name": "hinge_pawl_r_root",
    "body_name": "hinge_pawl_r"
@@ -10927,13 +11089,13 @@
  {
   "command": "solid.box",
   "params": {
-   "length": 21.7,
+   "length": 20.2,
    "width": 8.0,
-   "height": 3.0,
+   "height": 3.2,
    "corner": [
-    225.0,
+    225.5,
     171.0,
-    36.0
+    35.8
    ],
    "name": "hinge_pawl_r_finger",
    "operation": "join",
@@ -10947,11 +11109,11 @@
   "params": {
    "length": 3.4,
    "width": 1.5351,
-   "height": 1.95,
+   "height": 1.47,
    "corner": [
     242.3,
     174.2325,
-    38.0
+    38.5
    ],
    "name": "hinge_pawl_r_pedestal",
    "operation": "join",
@@ -10975,11 +11137,11 @@
    "points": [
     [
      174.2325,
-     38.95
+     39.95
     ],
     [
      175.7675,
-     38.95
+     39.95
     ],
     [
      175.45,
@@ -11016,11 +11178,11 @@
   "command": "solid.cylinder",
   "params": {
    "diameter": 3.4,
-   "height": 4.3,
+   "height": 4.5,
    "base": [
     220.0,
     175.0,
-    35.7
+    35.5
    ],
    "axis": "Z",
    "name": "fpawl_r_clr_hinge_pawl_r",
@@ -11410,6 +11572,54 @@
    "name": "ffc_cover_blank",
    "operation": "new",
    "body_name": "ffc_cover"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": 99.69999999999999,
+   "name": "sk_ffc_lip_flare_front"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     173.7486,
+     48.717
+    ],
+    [
+     173.5263,
+     49.8353
+    ],
+    [
+     172.6757,
+     49.076
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_ffc_lip_flare_front",
+   "distance": 18.80000000000001,
+   "name": "ffc_lip_flare_front",
+   "operation": "cut",
+   "targets": [
+    "ffc_cover"
+   ]
   }
  },
  {
@@ -11942,16 +12152,58 @@
   }
  },
  {
-  "command": "solid.box",
+  "command": "sketch.create",
   "params": {
-   "length": 1.7,
-   "width": 2.4,
-   "height": 3.4,
-   "corner": [
-    23.95,
-    138.8,
-    -4.0
-   ],
+   "plane": "XY",
+   "offset": -4.0,
+   "name": "sk_rail_gib_li_detent_bump"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     24.95,
+     138.1
+    ],
+    [
+     24.65,
+     138.1
+    ],
+    [
+     23.95,
+     138.8
+    ],
+    [
+     23.95,
+     141.2
+    ],
+    [
+     24.65,
+     141.6039
+    ],
+    [
+     24.95,
+     141.6039
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_rail_gib_li_detent_bump",
+   "distance": 3.4,
    "name": "rail_gib_li_detent_bump",
    "operation": "join",
    "targets": [
@@ -12359,16 +12611,58 @@
   }
  },
  {
-  "command": "solid.box",
+  "command": "sketch.create",
   "params": {
-   "length": 1.7,
-   "width": 2.4,
-   "height": 3.4,
-   "corner": [
-    270.35,
-    138.8,
-    -4.0
-   ],
+   "plane": "XY",
+   "offset": -4.0,
+   "name": "sk_rail_gib_ri_detent_bump"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     271.05,
+     138.1
+    ],
+    [
+     271.35,
+     138.1
+    ],
+    [
+     272.05,
+     138.8
+    ],
+    [
+     272.05,
+     141.2
+    ],
+    [
+     271.35,
+     141.6039
+    ],
+    [
+     271.05,
+     141.6039
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_rail_gib_ri_detent_bump",
+   "distance": 3.4,
    "name": "rail_gib_ri_detent_bump",
    "operation": "join",
    "targets": [
@@ -13093,11 +13387,11 @@
   "params": {
    "length": 32.0,
    "width": 1.5,
-   "height": 17.0,
+   "height": 19.0,
    "corner": [
     132.0,
     0.0,
-    13.0
+    11.0
    ],
    "name": "front_latch_blank",
    "body_name": "front_latch"
@@ -13471,6 +13765,24 @@
   }
  },
  {
+  "command": "solid.box",
+  "params": {
+   "length": 6.4,
+   "width": 139.0,
+   "height": 1.0,
+   "corner": [
+    286.0,
+    7.0,
+    39.5
+   ],
+   "name": "door_knuckle_flat",
+   "operation": "cut",
+   "targets": [
+    "audio_door"
+   ]
+  }
+ },
+ {
   "command": "solid.cylinder",
   "params": {
    "diameter": 2.1,
@@ -13493,7 +13805,7 @@
   "params": {
    "length": 2.8,
    "width": 18.0,
-   "height": 3.2,
+   "height": 2.2,
    "corner": [
     193.0,
     66.0,
@@ -13503,6 +13815,22 @@
    "operation": "cut",
    "targets": [
     "audio_door"
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "audio_door",
+   "distance": 1.6,
+   "tangent_chain": false,
+   "name": "door_latch_leadin",
+   "edges": [
+    [
+     194.0,
+     75.0,
+     44.5
+    ]
    ]
   }
  },
@@ -14031,6 +14359,58 @@
   }
  },
  {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": 196.8,
+   "name": "sk_insert_r4_tip_relief"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     144.7,
+     60.1
+    ],
+    [
+     143.4,
+     60.1
+    ],
+    [
+     140.1,
+     44.5
+    ],
+    [
+     144.7,
+     44.5
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_insert_r4_tip_relief",
+   "distance": 87.39999999999998,
+   "name": "insert_r4_tip_relief",
+   "operation": "cut",
+   "targets": [
+    "insert_r4"
+   ]
+  }
+ },
+ {
   "command": "solid.box",
   "params": {
    "length": 0.6,
@@ -14081,6 +14461,22 @@
    "operation": "join",
    "targets": [
     "insert_r4"
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "insert_r4",
+   "distance": 0.6,
+   "tangent_chain": false,
+   "name": "insert_r4_tab_bump_ramp",
+   "edges": [
+    [
+     210.5,
+     8.5,
+     49.5
+    ]
    ]
   }
  },
@@ -14244,6 +14640,58 @@
   }
  },
  {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": 196.8,
+   "name": "sk_insert_echo_tip_relief"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     144.7,
+     60.1
+    ],
+    [
+     143.4,
+     60.1
+    ],
+    [
+     140.1,
+     44.5
+    ],
+    [
+     144.7,
+     44.5
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_insert_echo_tip_relief",
+   "distance": 87.39999999999998,
+   "name": "insert_echo_tip_relief",
+   "operation": "cut",
+   "targets": [
+    "insert_echo"
+   ]
+  }
+ },
+ {
   "command": "solid.box",
   "params": {
    "length": 0.6,
@@ -14294,6 +14742,22 @@
    "operation": "join",
    "targets": [
     "insert_echo"
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "insert_echo",
+   "distance": 0.6,
+   "tangent_chain": false,
+   "name": "insert_echo_tab_bump_ramp",
+   "edges": [
+    [
+     210.5,
+     8.5,
+     49.5
+    ]
    ]
   }
  },
@@ -14903,7 +15367,7 @@
  {
   "command": "solid.cylinder",
   "params": {
-   "diameter": 6.1,
+   "diameter": 6.05,
    "height": 6.0,
    "base": [
     165.65,
@@ -14913,6 +15377,24 @@
    "axis": "Z",
    "name": "knob_shaft_bore",
    "operation": "cut",
+   "targets": [
+    "knob"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.85,
+   "width": 5.4,
+   "height": 5.8,
+   "corner": [
+    167.2,
+    49.3,
+    39.6
+   ],
+   "name": "knob_bore_flat",
+   "operation": "join",
    "targets": [
     "knob"
    ]
@@ -15172,7 +15654,7 @@
   "params": {
    "length": 14.5,
    "width": 3.4,
-   "height": 3.0,
+   "height": 7.0,
    "corner": [
     8.0,
     35.3,
@@ -15330,7 +15812,7 @@
   "params": {
    "length": 14.5,
    "width": 3.4,
-   "height": 3.0,
+   "height": 7.0,
    "corner": [
     273.5,
     35.3,
@@ -15641,11 +16123,11 @@
  {
   "command": "solid.box",
   "params": {
-   "length": 17.5,
+   "length": 15.5,
    "width": 13.2,
    "height": 16.2,
    "corner": [
-    12.5,
+    14.5,
     126.9,
     9.2
    ],
@@ -15659,11 +16141,29 @@
  {
   "command": "solid.box",
   "params": {
-   "length": 17.5,
+   "length": 2.5,
+   "width": 13.2,
+   "height": 16.0,
+   "corner": [
+    12.5,
+    126.9,
+    9.4
+   ],
+   "name": "pi_usb1_overhang",
+   "operation": "join",
+   "targets": [
+    "PROXY_pi2b"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 15.5,
    "width": 13.2,
    "height": 16.2,
    "corner": [
-    12.5,
+    14.5,
     108.9,
     9.2
    ],
@@ -15677,11 +16177,29 @@
  {
   "command": "solid.box",
   "params": {
-   "length": 21.0,
+   "length": 2.5,
+   "width": 13.2,
+   "height": 16.0,
+   "corner": [
+    12.5,
+    108.9,
+    9.4
+   ],
+   "name": "pi_usb2_overhang",
+   "operation": "join",
+   "targets": [
+    "PROXY_pi2b"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 19.0,
    "width": 16.0,
    "height": 13.7,
    "corner": [
-    12.5,
+    14.5,
     144.25,
     9.2
    ],
@@ -15695,8 +16213,26 @@
  {
   "command": "solid.box",
   "params": {
+   "length": 2.5,
+   "width": 16.0,
+   "height": 13.5,
+   "corner": [
+    12.5,
+    144.25,
+    9.4
+   ],
+   "name": "pi_eth_overhang",
+   "operation": "join",
+   "targets": [
+    "PROXY_pi2b"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
    "length": 15.0,
-   "width": 12.2,
+   "width": 11.0,
    "height": 6.7,
    "corner": [
     60.0,
@@ -15713,8 +16249,26 @@
  {
   "command": "solid.box",
   "params": {
+   "length": 15.0,
+   "width": 1.7,
+   "height": 6.5,
+   "corner": [
+    60.0,
+    162.0,
+    9.4
+   ],
+   "name": "pi_hdmi_overhang",
+   "operation": "join",
+   "targets": [
+    "PROXY_pi2b"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
    "length": 8.0,
-   "width": 6.5,
+   "width": 5.5,
    "height": 3.0,
    "corner": [
     84.9,
@@ -15731,8 +16285,26 @@
  {
   "command": "solid.box",
   "params": {
+   "length": 8.0,
+   "width": 1.5,
+   "height": 2.8,
+   "corner": [
+    84.9,
+    162.0,
+    9.4
+   ],
+   "name": "pi_musb_overhang",
+   "operation": "join",
+   "targets": [
+    "PROXY_pi2b"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
    "length": 7.0,
-   "width": 14.5,
+   "width": 12.0,
    "height": 6.2,
    "corner": [
     42.5,
@@ -15740,6 +16312,24 @@
     9.2
    ],
    "name": "pi_av",
+   "operation": "join",
+   "targets": [
+    "PROXY_pi2b"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 7.0,
+   "width": 3.0,
+   "height": 6.0,
+   "corner": [
+    42.5,
+    162.0,
+    9.4
+   ],
+   "name": "pi_av_overhang",
    "operation": "join",
    "targets": [
     "PROXY_pi2b"
@@ -15882,21 +16472,6 @@
    ],
    "name": "r4_blank",
    "body_name": "PROXY_hiby_r4"
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 80.0,
-   "width": 54.5,
-   "height": 14.5,
-   "corner": [
-    200.5,
-    49.25,
-    45.8
-   ],
-   "name": "echo_blank",
-   "body_name": "PROXY_echo_mini"
   }
  },
  {
@@ -16715,16 +17290,8 @@
    "closed": true,
    "points": [
     [
-     173.4914,
-     49.6167
-    ],
-    [
-     173.1257,
-     49.973
-    ],
-    [
-     172.745,
-     50.299
+     172.7523,
+     50.2933
     ],
     [
      172.3443,
@@ -16891,44 +17458,20 @@
      50.3915
     ],
     [
-     151.7552,
-     50.3586
+     151.7565,
+     50.3587
     ],
     [
-     151.2273,
-     50.3392
+     151.4062,
+     50.3442
     ],
     [
-     150.6985,
-     50.3344
+     151.3814,
+     50.9437
     ],
     [
-     150.1691,
-     50.3454
-    ],
-    [
-     149.6449,
-     50.373
-    ],
-    [
-     149.6765,
-     50.9722
-    ],
-    [
-     150.1912,
-     50.945
-    ],
-    [
-     150.702,
-     50.9344
-    ],
-    [
-     151.2136,
-     50.939
-    ],
-    [
-     151.7254,
-     50.9579
+     151.7241,
+     50.9578
     ],
     [
      152.2373,
@@ -17095,16 +17638,8 @@
      51.0909
     ],
     [
-     173.1209,
-     50.7666
-    ],
-    [
-     173.5304,
-     50.416
-    ],
-    [
-     173.91,
-     50.0465
+     173.1136,
+     50.7724
     ]
    ]
   }
@@ -17141,396 +17676,356 @@
    "closed": true,
    "points": [
     [
-     173.7892,
-     49.9326
+     173.4478,
+     50.7285
     ],
     [
-     173.5841,
-     50.4107
+     173.2415,
+     51.2048
     ],
     [
-     173.3791,
-     50.8878
+     173.0321,
+     51.6777
     ],
     [
-     173.1721,
-     51.3628
+     172.8175,
+     52.1468
     ],
     [
-     172.9613,
-     51.8345
+     172.5957,
+     52.6113
     ],
     [
-     172.7445,
-     52.3022
+     172.365,
+     53.07
     ],
     [
-     172.5199,
-     52.7649
+     172.1237,
+     53.522
     ],
     [
-     172.2858,
-     53.2215
+     171.8703,
+     53.9661
     ],
     [
-     172.0406,
-     53.6709
+     171.6036,
+     54.4011
     ],
     [
-     171.7829,
-     54.1121
+     171.3225,
+     54.8259
     ],
     [
-     171.5115,
-     54.5439
+     171.0261,
+     55.2392
     ],
     [
-     171.2254,
-     54.965
+     170.7139,
+     55.6398
     ],
     [
-     170.9238,
-     55.3742
+     170.3855,
+     56.0265
     ],
     [
-     170.6063,
-     55.7703
+     170.0408,
+     56.398
     ],
     [
-     170.2724,
-     56.1521
+     169.6799,
+     56.7534
     ],
     [
-     169.9223,
-     56.5183
+     169.3032,
+     57.0916
     ],
     [
-     169.556,
-     56.8681
+     168.9111,
+     57.4119
     ],
     [
-     169.1741,
-     57.2004
+     168.5046,
+     57.7136
     ],
     [
-     168.7772,
-     57.5146
+     168.0844,
+     57.9963
     ],
     [
-     168.366,
-     57.8099
+     167.6515,
+     58.2598
     ],
     [
-     167.9414,
-     58.0862
+     167.207,
+     58.5041
     ],
     [
-     167.5046,
-     58.3433
+     166.7521,
+     58.7296
     ],
     [
-     167.0565,
-     58.5814
+     166.2878,
+     58.9369
     ],
     [
-     166.5983,
-     58.8007
+     165.8153,
+     59.1266
     ],
     [
-     166.1312,
-     59.002
+     165.3355,
+     59.2998
     ],
     [
-     165.6561,
-     59.1861
+     164.8495,
+     59.4579
     ],
     [
-     165.1741,
-     59.3542
+     164.3581,
+     59.6022
     ],
     [
-     164.6862,
-     59.5075
+     163.8622,
+     59.7344
     ],
     [
-     164.1932,
-     59.6476
+     163.3624,
+     59.8563
     ],
     [
-     163.696,
-     59.7761
+     162.8593,
+     59.9698
     ],
     [
-     163.195,
-     59.895
+     162.3536,
+     60.077
     ],
     [
-     162.691,
-     60.0061
+     161.8457,
+     60.1799
     ],
     [
-     162.1846,
-     60.1116
+     161.3361,
+     60.2808
     ],
     [
-     161.676,
-     60.2136
+     160.8251,
+     60.3819
     ],
     [
-     161.1659,
-     60.3143
+     160.3133,
+     60.4854
     ],
     [
-     160.6546,
-     60.416
+     159.8012,
+     60.5937
     ],
     [
-     160.1426,
-     60.5209
+     159.2892,
+     60.7088
     ],
     [
-     159.6305,
-     60.6312
+     158.7781,
+     60.8329
     ],
     [
-     159.1187,
-     60.749
+     158.2686,
+     60.9681
     ],
     [
-     158.6081,
-     60.8766
+     157.7616,
+     61.1163
     ],
     [
-     158.0993,
-     61.016
+     157.258,
+     61.2792
     ],
     [
-     157.5933,
-     61.1689
+     156.759,
+     61.4585
     ],
     [
-     157.0911,
-     61.3371
+     156.2657,
+     61.6555
     ],
     [
-     156.5939,
-     61.5222
+     155.7851,
+     61.8689
     ],
     [
-     156.1028,
-     61.7253
+     156.0285,
+     62.4172
     ],
     [
-     155.6193,
-     61.9477
+     156.4988,
+     62.2084
     ],
     [
-     155.1448,
-     62.1899
+     156.9717,
+     62.0195
     ],
     [
-     154.6807,
-     62.4526
+     157.4518,
+     61.8471
     ],
     [
-     154.2341,
-     62.7322
+     157.9381,
+     61.6897
     ],
     [
-     154.5526,
-     63.2407
+     158.4297,
+     61.5461
     ],
     [
-     154.9877,
-     62.9681
+     158.9259,
+     61.4144
     ],
     [
-     155.429,
-     62.7183
+     159.4259,
+     61.293
     ],
     [
-     155.8811,
-     62.4875
+     159.929,
+     61.1799
     ],
     [
-     156.3429,
-     62.2752
+     160.4348,
+     61.073
     ],
     [
-     156.8132,
-     62.0806
+     160.9429,
+     60.9702
     ],
     [
-     157.291,
-     61.9028
+     161.4526,
+     60.8694
     ],
     [
-     157.7754,
-     61.7406
+     161.9636,
+     60.7682
     ],
     [
-     158.2653,
-     61.5925
+     162.4754,
+     60.6645
     ],
     [
-     158.7601,
-     61.4571
+     162.9876,
+     60.5559
     ],
     [
-     159.2588,
-     61.3325
+     163.4995,
+     60.4404
     ],
     [
-     159.761,
-     61.2168
+     164.0105,
+     60.3158
     ],
     [
-     160.266,
-     61.1081
+     164.5199,
+     60.18
     ],
     [
-     160.7733,
-     61.0042
+     165.0268,
+     60.0311
     ],
     [
-     161.2825,
-     60.9029
+     165.5302,
+     59.8674
     ],
     [
-     161.7931,
-     60.8021
+     166.029,
+     59.6872
     ],
     [
-     162.3047,
-     60.6995
+     166.5219,
+     59.4893
     ],
     [
-     162.8168,
-     60.5928
+     167.0077,
+     59.2725
     ],
     [
-     163.3289,
-     60.4798
+     167.4849,
+     59.0359
     ],
     [
-     163.8403,
-     60.3585
+     167.9521,
+     58.779
     ],
     [
-     164.3503,
-     60.2266
+     168.4079,
+     58.5016
     ],
     [
-     164.8582,
-     60.0823
+     168.8509,
+     58.2036
     ],
     [
-     165.3629,
-     59.9237
+     169.2798,
+     57.8853
     ],
     [
-     165.8633,
-     59.7492
+     169.6935,
+     57.5473
     ],
     [
-     166.3583,
-     59.5573
+     170.0909,
+     57.1905
     ],
     [
-     166.8466,
-     59.3469
+     170.4713,
+     56.8159
     ],
     [
-     167.3268,
-     59.117
+     170.8342,
+     56.4248
     ],
     [
-     167.7976,
-     58.867
+     171.1793,
+     56.0185
     ],
     [
-     168.2573,
-     58.5964
+     171.5066,
+     55.5985
     ],
     [
-     168.7047,
-     58.3052
+     171.8166,
+     55.1663
     ],
     [
-     169.1385,
-     57.9936
+     172.1096,
+     54.7235
     ],
     [
-     169.5574,
-     57.6621
+     172.3867,
+     54.2716
     ],
     [
-     169.9603,
-     57.3115
+     172.6489,
+     53.812
     ],
     [
-     170.3464,
-     56.9427
+     172.8977,
+     53.3461
     ],
     [
-     170.7152,
-     56.557
+     173.1345,
+     52.8754
     ],
     [
-     171.0662,
-     56.1556
+     173.361,
+     52.4009
     ],
     [
-     171.3995,
-     55.7399
+     173.5793,
+     51.9239
     ],
     [
-     171.7152,
-     55.3117
+     173.7911,
+     51.4454
     ],
     [
-     172.0138,
-     54.8722
-    ],
-    [
-     172.2961,
-     54.4231
-    ],
-    [
-     172.5631,
-     53.9659
-    ],
-    [
-     172.8162,
-     53.502
-    ],
-    [
-     173.0568,
-     53.0328
-    ],
-    [
-     173.2865,
-     52.5594
-    ],
-    [
-     173.5073,
-     52.0831
-    ],
-    [
-     173.721,
-     51.605
-    ],
-    [
-     173.9297,
-     51.1261
-    ],
-    [
-     174.1355,
-     50.6474
-    ],
-    [
-     174.3406,
-     50.1691
+     173.9983,
+     50.967
     ]
    ]
   }
@@ -17567,396 +18062,356 @@
    "closed": true,
    "points": [
     [
-     173.9725,
-     50.0724
+     173.8306,
+     50.953
     ],
     [
-     173.8792,
-     50.592
+     173.7812,
+     51.4775
     ],
     [
-     173.8119,
-     51.1228
+     173.7547,
+     52.0095
     ],
     [
-     173.7699,
-     51.6548
+     173.749,
+     52.5405
     ],
     [
-     173.7507,
-     52.1866
+     173.7608,
+     53.0696
     ],
     [
-     173.7512,
-     52.7171
+     173.7868,
+     53.5962
     ],
     [
-     173.7681,
-     53.2454
+     173.8233,
+     54.1202
     ],
     [
-     173.798,
-     53.7712
+     173.8666,
+     54.6416
     ],
     [
-     173.8371,
-     54.2943
+     173.9129,
+     55.1605
     ],
     [
-     173.8819,
-     54.8148
+     173.9586,
+     55.6774
     ],
     [
-     173.9284,
-     55.3331
+     174.0,
+     56.1925
     ],
     [
-     173.9731,
-     55.8493
+     174.0335,
+     56.7061
     ],
     [
-     174.0122,
-     56.3639
+     174.0557,
+     57.2183
     ],
     [
-     174.0423,
-     56.877
+     174.0632,
+     57.729
     ],
     [
-     174.0599,
-     57.3887
+     174.053,
+     58.2378
     ],
     [
-     174.0619,
-     57.8988
+     174.0225,
+     58.7442
     ],
     [
-     174.0453,
-     58.4069
+     173.9691,
+     59.2472
     ],
     [
-     174.0073,
-     58.9123
+     173.8908,
+     59.7457
     ],
     [
-     173.9458,
-     59.414
+     173.7859,
+     60.2382
     ],
     [
-     173.8588,
-     59.9106
+     173.6535,
+     60.7232
     ],
     [
-     173.7449,
-     60.4008
+     173.4928,
+     61.199
     ],
     [
-     173.6031,
-     60.8829
+     173.3037,
+     61.664
     ],
     [
-     173.4329,
-     61.3553
+     173.0866,
+     62.1165
     ],
     [
-     173.2344,
-     61.8163
+     172.8424,
+     62.5554
     ],
     [
-     173.0082,
-     62.2644
+     172.5724,
+     62.9794
     ],
     [
-     172.7552,
-     62.6984
+     172.2781,
+     63.388
     ],
     [
-     172.4769,
-     63.1173
+     171.9616,
+     63.7808
     ],
     [
-     172.175,
-     63.5207
+     171.6249,
+     64.1582
     ],
     [
-     171.8515,
-     63.9083
+     171.2702,
+     64.5208
     ],
     [
-     171.5086,
-     64.2807
+     170.8999,
+     64.8699
     ],
     [
-     171.1484,
-     64.6386
+     170.5163,
+     65.2069
     ],
     [
-     170.7734,
-     64.9834
+     170.1217,
+     65.5339
     ],
     [
-     170.3859,
-     65.3169
+     169.7183,
+     65.8533
     ],
     [
-     169.9881,
-     65.6411
+     169.3083,
+     66.1677
     ],
     [
-     169.5822,
-     65.9585
+     168.894,
+     66.4799
     ],
     [
-     169.1705,
-     66.2719
+     168.4775,
+     66.7928
     ],
     [
-     168.7553,
-     66.584
+     168.0612,
+     67.1095
     ],
     [
-     168.3386,
-     66.8978
+     167.6474,
+     67.4328
     ],
     [
-     167.9229,
-     67.2164
+     167.2385,
+     67.7655
     ],
     [
-     167.5104,
-     67.5425
+     166.8371,
+     68.1102
     ],
     [
-     167.1037,
-     67.8789
+     166.4458,
+     68.4691
     ],
     [
-     166.7054,
-     68.2281
+     166.0676,
+     68.844
     ],
     [
-     166.3182,
-     68.5922
+     165.7051,
+     69.2363
     ],
     [
-     165.9449,
-     68.9728
+     165.3664,
+     69.6406
     ],
     [
-     165.5884,
-     69.3711
+     165.8264,
+     70.0259
     ],
     [
-     165.2515,
-     69.7877
+     166.1556,
+     69.6326
     ],
     [
-     164.9369,
-     70.2227
+     166.4992,
+     69.2608
     ],
     [
-     164.6473,
-     70.6756
+     166.8599,
+     68.9033
     ],
     [
-     164.389,
-     71.1372
+     167.2354,
+     68.5589
     ],
     [
-     164.9126,
-     71.4301
+     167.6233,
+     68.2258
     ],
     [
-     165.1621,
-     70.9838
+     168.0215,
+     67.9019
     ],
     [
-     165.433,
-     70.5603
+     168.4275,
+     67.5847
     ],
     [
-     165.728,
-     70.1523
+     168.8394,
+     67.2714
     ],
     [
-     166.0453,
-     69.7599
+     169.2547,
+     66.9593
     ],
     [
-     166.3827,
-     69.3831
+     169.6714,
+     66.6454
     ],
     [
-     166.7379,
-     69.0209
+     170.087,
+     66.3266
     ],
     [
-     167.1087,
-     68.6724
+     170.4993,
+     66.0001
     ],
     [
-     167.4928,
-     68.3357
+     170.9058,
+     65.6633
     ],
     [
-     167.8877,
-     68.009
+     171.3038,
+     65.3136
     ],
     [
-     168.2914,
-     67.6898
+     171.6906,
+     64.949
     ],
     [
-     168.7016,
-     67.3756
+     172.0633,
+     64.5678
     ],
     [
-     169.116,
-     67.0634
+     172.4192,
+     64.1689
     ],
     [
-     169.5325,
-     66.7504
+     172.7554,
+     63.7516
     ],
     [
-     169.9487,
-     66.4336
+     173.0691,
+     63.316
     ],
     [
-     170.3624,
-     66.11
+     173.3578,
+     62.8625
     ],
     [
-     170.7711,
-     65.7769
+     173.6195,
+     62.3923
     ],
     [
-     171.1722,
-     65.4317
+     173.8523,
+     61.9069
     ],
     [
-     171.5631,
-     65.0723
+     174.0551,
+     61.4082
     ],
     [
-     171.9408,
-     64.6968
+     174.2274,
+     60.8984
     ],
     [
-     172.3027,
-     64.3039
+     174.369,
+     60.3798
     ],
     [
-     172.6457,
-     63.8928
+     174.4808,
+     59.8548
     ],
     [
-     172.9672,
-     63.4632
+     174.564,
+     59.3255
     ],
     [
-     173.2645,
-     63.0156
+     174.6204,
+     58.794
     ],
     [
-     173.5354,
-     62.5508
+     174.6526,
+     58.2619
     ],
     [
-     173.778,
-     62.0702
+     174.6632,
+     57.7305
     ],
     [
-     173.9909,
-     61.5757
+     174.6554,
+     57.2009
     ],
     [
-     174.1734,
-     61.0694
+     174.6326,
+     56.6736
     ],
     [
-     174.3252,
-     60.5535
+     174.5984,
+     56.149
     ],
     [
-     174.4468,
-     60.0304
+     174.5565,
+     55.627
     ],
     [
-     174.5393,
-     59.5023
+     174.5106,
+     55.1074
     ],
     [
-     174.6044,
-     58.9713
+     174.4643,
+     54.5901
     ],
     [
-     174.6444,
-     58.4392
+     174.4215,
+     54.0745
     ],
     [
-     174.6618,
-     57.9075
+     174.3858,
+     53.5606
     ],
     [
-     174.6598,
-     57.3772
+     174.3605,
+     53.0481
     ],
     [
-     174.6417,
-     56.8491
+     174.349,
+     52.537
     ],
     [
-     174.6109,
-     56.3236
+     174.3545,
+     52.0276
     ],
     [
-     174.5711,
-     55.8007
+     174.3797,
+     51.5205
     ],
     [
-     174.5261,
-     55.2803
-    ],
-    [
-     174.4796,
-     54.7623
-    ],
-    [
-     174.4352,
-     54.2462
-    ],
-    [
-     174.3967,
-     53.7317
-    ],
-    [
-     174.3675,
-     53.2187
-    ],
-    [
-     174.3511,
-     52.7072
-    ],
-    [
-     174.3506,
-     52.1972
-    ],
-    [
-     174.3689,
-     51.6893
-    ],
-    [
-     174.4087,
-     51.1842
-    ],
-    [
-     174.4723,
-     50.6829
-    ],
-    [
-     174.5631,
-     50.1786
+     174.428,
+     51.0093
     ]
    ]
   }
@@ -17993,396 +18448,356 @@
    "closed": true,
    "points": [
     [
-     173.7065,
-     49.8729
+     173.3173,
+     50.6544
     ],
     [
-     173.4722,
-     50.3392
+     173.092,
+     51.1262
     ],
     [
-     173.242,
-     50.81
+     172.8735,
+     51.6045
     ],
     [
-     173.0182,
-     51.2851
+     172.6646,
+     52.0883
     ],
     [
-     172.8027,
-     51.7652
+     172.4669,
+     52.5778
     ],
     [
-     172.5973,
-     52.2508
+     172.2824,
+     53.0735
     ],
     [
-     172.4039,
-     52.7423
+     172.1128,
+     53.5754
     ],
     [
-     172.2242,
-     53.2401
+     171.9598,
+     54.0834
     ],
     [
-     172.0599,
-     53.744
+     171.8248,
+     54.5972
     ],
     [
-     171.9127,
-     54.254
+     171.7094,
+     55.1165
     ],
     [
-     171.7841,
-     54.7697
+     171.6148,
+     55.6405
     ],
     [
-     171.6755,
-     55.2906
+     171.542,
+     56.1684
     ],
     [
-     171.588,
-     55.816
+     171.492,
+     56.6993
     ],
     [
-     171.5228,
-     56.3451
+     171.4654,
+     57.2321
     ],
     [
-     171.4805,
-     56.8767
+     171.4626,
+     57.7657
     ],
     [
-     171.4618,
-     57.4099
+     171.4836,
+     58.2989
     ],
     [
-     171.4669,
-     57.9435
+     171.5285,
+     58.8305
     ],
     [
-     171.4959,
-     58.4763
+     171.5967,
+     59.3594
     ],
     [
-     171.5486,
-     59.0072
+     171.6877,
+     59.8846
     ],
     [
-     171.6246,
-     59.5349
+     171.8007,
+     60.405
     ],
     [
-     171.723,
-     60.0586
+     171.9344,
+     60.92
     ],
     [
-     171.843,
-     60.5773
+     172.0878,
+     61.4289
     ],
     [
-     171.9835,
-     61.0903
+     172.2593,
+     61.9311
     ],
     [
-     172.143,
-     61.597
+     172.4475,
+     62.4265
     ],
     [
-     172.3203,
-     62.097
+     172.6507,
+     62.9151
     ],
     [
-     172.5136,
-     62.5901
+     172.8671,
+     63.3969
     ],
     [
-     172.7214,
-     63.0764
+     173.095,
+     63.8722
     ],
     [
-     172.9419,
-     63.556
+     173.3326,
+     64.3416
     ],
     [
-     173.1732,
-     64.0293
+     173.578,
+     64.8058
     ],
     [
-     173.4136,
-     64.4969
+     173.8295,
+     65.2654
     ],
     [
-     173.6613,
-     64.9595
+     174.0851,
+     65.7214
     ],
     [
-     173.9143,
-     65.4178
+     174.3432,
+     66.1747
     ],
     [
-     174.171,
-     65.8727
+     174.6018,
+     66.6263
     ],
     [
-     174.4294,
-     66.3253
+     174.8592,
+     67.0772
     ],
     [
-     174.6878,
-     66.7766
+     175.1136,
+     67.5285
     ],
     [
-     174.9444,
-     67.2275
+     175.3633,
+     67.9811
     ],
     [
-     175.1974,
-     67.6791
+     175.6065,
+     68.4359
     ],
     [
-     175.4452,
-     68.1324
+     175.8415,
+     68.8937
     ],
     [
-     175.6858,
-     68.5881
+     176.0666,
+     69.3553
     ],
     [
-     175.9177,
-     69.0471
+     176.2803,
+     69.8212
     ],
     [
-     176.1392,
-     69.5101
+     176.4808,
+     70.2919
     ],
     [
-     176.3487,
-     69.9776
+     176.6667,
+     70.7676
     ],
     [
-     176.5445,
-     70.4499
+     176.8365,
+     71.2484
     ],
     [
-     176.7251,
-     70.9273
+     176.9904,
+     71.7397
     ],
     [
-     176.8892,
-     71.4098
+     177.5629,
+     71.5602
     ],
     [
-     177.0354,
-     71.8972
+     177.4057,
+     71.0587
     ],
     [
-     177.1625,
-     72.3894
+     177.2291,
+     70.5585
     ],
     [
-     177.2694,
-     72.8858
+     177.0363,
+     70.0651
     ],
     [
-     177.3563,
-     73.3923
+     176.829,
+     69.5786
     ],
     [
-     177.9477,
-     73.2908
+     176.609,
+     69.0987
     ],
     [
-     177.8585,
-     72.7719
+     176.3781,
+     68.6252
     ],
     [
-     177.7464,
-     72.2512
+     176.1379,
+     68.1574
     ],
     [
-     177.6134,
-     71.736
+     175.8905,
+     67.6947
     ],
     [
-     177.4607,
-     71.227
+     175.6376,
+     67.2362
     ],
     [
-     177.2898,
-     70.7245
+     175.3811,
+     66.7812
     ],
     [
-     177.1022,
-     70.2288
+     175.1227,
+     66.3285
     ],
     [
-     176.8996,
-     69.74
+     174.8642,
+     65.8772
     ],
     [
-     176.6837,
-     69.258
+     174.6075,
+     65.4262
     ],
     [
-     176.4561,
-     68.7824
+     174.3544,
+     64.9747
     ],
     [
-     176.2189,
-     68.3127
+     174.1064,
+     64.5215
     ],
     [
-     175.9737,
-     67.8484
+     173.8655,
+     64.0659
     ],
     [
-     175.7224,
-     67.3886
+     173.6332,
+     63.607
     ],
     [
-     175.4669,
-     66.9325
+     173.4113,
+     63.1442
     ],
     [
-     175.2089,
-     66.4792
+     173.2014,
+     62.6769
     ],
     [
-     174.9503,
-     66.0275
+     173.005,
+     62.2048
     ],
     [
-     174.6928,
-     65.5766
+     172.8238,
+     61.7276
     ],
     [
-     174.4383,
-     65.1253
+     172.659,
+     61.2453
     ],
     [
-     174.1884,
-     64.6728
+     172.5121,
+     60.758
     ],
     [
-     173.9449,
-     64.2181
+     172.3843,
+     60.266
     ],
     [
-     173.7096,
-     63.7604
+     172.2766,
+     59.7697
     ],
     [
-     173.484,
-     63.299
+     172.19,
+     59.2698
     ],
     [
-     173.2699,
-     62.8332
+     172.1251,
+     58.7669
     ],
     [
-     173.0689,
-     62.3627
+     172.0825,
+     58.2618
     ],
     [
-     172.8824,
-     61.8872
+     172.0625,
+     57.7554
     ],
     [
-     172.712,
-     61.4066
+     172.0652,
+     57.2487
     ],
     [
-     172.559,
-     60.921
+     172.0905,
+     56.7424
     ],
     [
-     172.4247,
-     60.4305
+     172.138,
+     56.2375
     ],
     [
-     172.3102,
-     59.9356
+     172.2073,
+     55.7348
     ],
     [
-     172.2165,
-     59.4368
+     172.2976,
+     55.2349
     ],
     [
-     172.1443,
-     58.9348
+     172.4079,
+     54.7386
     ],
     [
-     172.0942,
-     58.4303
+     172.5373,
+     54.2461
     ],
     [
-     172.0666,
-     57.9243
+     172.6844,
+     53.758
     ],
     [
-     172.0617,
-     57.4176
+     172.8479,
+     53.2742
     ],
     [
-     172.0795,
-     56.911
+     173.0263,
+     52.7948
     ],
     [
-     172.1197,
-     56.4056
+     173.2182,
+     52.3196
     ],
     [
-     172.1819,
-     55.902
+     173.4218,
+     51.8482
     ],
     [
-     172.2652,
-     55.4012
+     173.6356,
+     51.3801
     ],
     [
-     172.369,
-     54.9036
-    ],
-    [
-     172.4921,
-     54.4098
-    ],
-    [
-     172.6334,
-     53.9202
-    ],
-    [
-     172.7916,
-     53.435
-    ],
-    [
-     172.9653,
-     52.9541
-    ],
-    [
-     173.1528,
-     52.4775
-    ],
-    [
-     173.3527,
-     52.0049
-    ],
-    [
-     173.5633,
-     51.5358
-    ],
-    [
-     173.7829,
-     51.0696
-    ],
-    [
-     174.0098,
-     50.6057
-    ],
-    [
-     174.2426,
-     50.1423
+     173.8587,
+     50.913
     ]
    ]
   }
@@ -18419,16 +18834,8 @@
    "closed": true,
    "points": [
     [
-     174.0216,
-     50.1022
-    ],
-    [
-     173.9549,
-     50.6277
-    ],
-    [
-     173.9213,
-     51.1657
+     173.9212,
+     51.175
     ],
     [
      173.9211,
@@ -18595,44 +19002,20 @@
      67.9784
     ],
     [
-     186.6447,
-     68.368
+     186.6455,
+     68.369
     ],
     [
-     186.9678,
-     68.7655
+     186.8631,
+     68.6342
     ],
     [
-     187.2794,
-     69.1712
+     187.327,
+     68.2537
     ],
     [
-     187.5784,
-     69.5855
-    ],
-    [
-     187.8664,
-     70.013
-    ],
-    [
-     188.3639,
-     69.6776
-    ],
-    [
-     188.0705,
-     69.2423
-    ],
-    [
-     187.7607,
-     68.8129
-    ],
-    [
-     187.4386,
-     68.3935
-    ],
-    [
-     187.1054,
-     67.9836
+     187.1046,
+     67.9826
     ],
     [
      186.7622,
@@ -18799,16 +19182,8 @@
      51.6864
     ],
     [
-     174.521,
-     51.1845
-    ],
-    [
-     174.5523,
-     50.6843
-    ],
-    [
-     174.6168,
-     50.1778
+     174.5212,
+     51.1752
     ]
    ]
   }
@@ -19309,14 +19684,66 @@
   "command": "solid.box",
   "params": {
    "length": 16.0,
-   "width": 23.7,
+   "width": 2.5,
    "height": 0.6,
    "corner": [
     101.1,
-    143.0,
+    164.2,
     33.7
    ],
-   "name": "PROXY_ffc_base_run",
+   "name": "PROXY_ffc_base_exit",
+   "operation": "join",
+   "targets": [
+    "PROXY_ffc_base"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": 101.1,
+   "name": "sk_PROXY_ffc_base_ramp"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     164.5,
+     34.3
+    ],
+    [
+     156.5,
+     30.62
+    ],
+    [
+     156.5,
+     30.02
+    ],
+    [
+     164.5,
+     33.7
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_PROXY_ffc_base_ramp",
+   "distance": 16.0,
+   "name": "PROXY_ffc_base_ramp",
    "operation": "join",
    "targets": [
     "PROXY_ffc_base"
@@ -19327,32 +19754,14 @@
   "command": "solid.box",
   "params": {
    "length": 16.0,
-   "width": 16.0,
-   "height": 0.35,
+   "width": 7.5,
+   "height": 0.6,
    "corner": [
     101.1,
-    143.5,
-    34.25
+    149.5,
+    30.02
    ],
-   "name": "PROXY_ffc_base_aux_fold",
-   "operation": "join",
-   "targets": [
-    "PROXY_ffc_base"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 9.7,
-   "width": 16.0,
-   "height": 0.3,
-   "corner": [
-    116.6,
-    143.5,
-    34.0
-   ],
-   "name": "PROXY_ffc_base_aux_cross",
+   "name": "PROXY_ffc_base_clamped",
    "operation": "join",
    "targets": [
     "PROXY_ffc_base"
@@ -19363,12 +19772,12 @@
   "command": "solid.box",
   "params": {
    "length": 16.0,
-   "width": 17.0,
+   "width": 23.5,
    "height": 0.3,
    "corner": [
     101.1,
     126.5,
-    33.7
+    30.02
    ],
    "name": "PROXY_ffc_base_dsi_run",
    "operation": "join",
@@ -19382,11 +19791,11 @@
   "params": {
    "length": 16.0,
    "width": 16.0,
-   "height": 0.35,
+   "height": 0.32,
    "corner": [
     101.1,
     126.5,
-    33.95
+    30.3
    ],
    "name": "PROXY_ffc_base_dsi_fold",
    "operation": "join",
@@ -19404,7 +19813,7 @@
    "corner": [
     96.3,
     126.5,
-    33.7
+    30.02
    ],
    "name": "PROXY_ffc_base_dsi_cross",
    "operation": "join",
@@ -19418,7 +19827,7 @@
   "params": {
    "length": 0.3,
    "width": 16.0,
-   "height": 18.75,
+   "height": 15.07,
    "corner": [
     96.3,
     126.5,
@@ -19434,13 +19843,67 @@
  {
   "command": "solid.box",
   "params": {
+   "length": 16.0,
+   "width": 17.0,
+   "height": 0.32,
+   "corner": [
+    101.1,
+    133.0,
+    30.6
+   ],
+   "name": "PROXY_ffc_base_aux_run",
+   "operation": "join",
+   "targets": [
+    "PROXY_ffc_base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 16.0,
+   "width": 16.0,
+   "height": 0.32,
+   "corner": [
+    101.1,
+    133.0,
+    30.9
+   ],
+   "name": "PROXY_ffc_base_aux_fold",
+   "operation": "join",
+   "targets": [
+    "PROXY_ffc_base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 7.9,
+   "width": 16.0,
+   "height": 0.3,
+   "corner": [
+    116.6,
+    133.0,
+    30.62
+   ],
+   "name": "PROXY_ffc_base_aux_cross",
+   "operation": "join",
+   "targets": [
+    "PROXY_ffc_base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
    "length": 32.0,
    "width": 21.0,
    "height": 1.6,
    "corner": [
     126.5,
-    141.0,
-    31.4
+    130.5,
+    30.05
    ],
    "name": "PROXY_aux_breakout_base_board",
    "body_name": "PROXY_aux_breakout_base"
@@ -19454,8 +19917,8 @@
    "height": 3.5,
    "corner": [
     126.5,
-    142.0,
-    32.0
+    131.5,
+    30.65
    ],
    "name": "PROXY_aux_breakout_base_connector",
    "operation": "join",
@@ -19468,7 +19931,7 @@
   "command": "solid.box",
   "params": {
    "length": 16.0,
-   "width": 10.5,
+   "width": 12.8,
    "height": 0.6,
    "corner": [
     101.1,
@@ -21435,11 +21898,11 @@
   "command": "solid.cylinder",
   "params": {
    "diameter": 3.0,
-   "height": 9.7,
+   "height": 15.7,
    "base": [
     109.0,
     122.0,
-    28.0
+    22.0
    ],
    "axis": "Z",
    "name": "HW_scr_plate1_shank",
@@ -21485,11 +21948,11 @@
   "command": "solid.cylinder",
   "params": {
    "diameter": 3.0,
-   "height": 9.7,
+   "height": 15.7,
    "base": [
     96.5,
     156.0,
-    28.0
+    22.0
    ],
    "axis": "Z",
    "name": "HW_scr_plate2_shank",
@@ -22149,6 +22612,21 @@
    "targets": [
     "HW_scr_dbezel2"
    ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 80.0,
+   "width": 54.5,
+   "height": 14.5,
+   "corner": [
+    199.5,
+    49.25,
+    45.8
+   ],
+   "name": "echo_blank",
+   "body_name": "PROXY_echo_mini"
   }
  },
  {
@@ -22952,6 +23430,24 @@
   }
  },
  {
+  "command": "solid.box",
+  "params": {
+   "length": 2.0,
+   "width": 7.0,
+   "height": 8.0,
+   "corner": [
+    167.15,
+    48.5,
+    38.9
+   ],
+   "name": "enc_shaft_flat",
+   "operation": "cut",
+   "targets": [
+    "PROXY_encoder"
+   ]
+  }
+ },
+ {
   "command": "solid.cylinder",
   "params": {
    "diameter": 10.0,
@@ -23526,7 +24022,7 @@
    "base": [
     31.2,
     181.5,
-    9.5
+    12.0
    ],
    "axis": "Y",
    "name": "HW_scr_trk_rl1_head",
@@ -23545,7 +24041,7 @@
     [
      31.2,
      181.5,
-     12.5
+     15.0
     ]
    ]
   }
@@ -23558,7 +24054,7 @@
    "base": [
     31.2,
     177.0,
-    9.5
+    12.0
    ],
    "axis": "Y",
    "name": "HW_scr_trk_rl1_shank",
@@ -23576,7 +24072,7 @@
    "base": [
     31.2,
     181.5,
-    17.0
+    19.0
    ],
    "axis": "Y",
    "name": "HW_scr_trk_rl2_head",
@@ -23595,7 +24091,7 @@
     [
      31.2,
      181.5,
-     20.0
+     22.0
     ]
    ]
   }
@@ -23608,7 +24104,7 @@
    "base": [
     31.2,
     177.0,
-    17.0
+    19.0
    ],
    "axis": "Y",
    "name": "HW_scr_trk_rl2_shank",
@@ -23626,7 +24122,7 @@
    "base": [
     164.8,
     181.5,
-    9.5
+    12.0
    ],
    "axis": "Y",
    "name": "HW_scr_trk_rr1_head",
@@ -23645,7 +24141,7 @@
     [
      164.8,
      181.5,
-     12.5
+     15.0
     ]
    ]
   }
@@ -23658,7 +24154,7 @@
    "base": [
     164.8,
     177.0,
-    9.5
+    12.0
    ],
    "axis": "Y",
    "name": "HW_scr_trk_rr1_shank",
@@ -23676,7 +24172,7 @@
    "base": [
     164.8,
     181.5,
-    17.0
+    19.0
    ],
    "axis": "Y",
    "name": "HW_scr_trk_rr2_head",
@@ -23695,7 +24191,7 @@
     [
      164.8,
      181.5,
-     20.0
+     22.0
     ]
    ]
   }
@@ -23708,7 +24204,7 @@
    "base": [
     164.8,
     177.0,
-    17.0
+    19.0
    ],
    "axis": "Y",
    "name": "HW_scr_trk_rr2_shank",
@@ -23726,7 +24222,7 @@
    "base": [
     0.2,
     43.7,
-    9.5
+    12.0
    ],
    "axis": "X",
    "name": "HW_scr_trk_sf1_head",
@@ -23745,7 +24241,7 @@
     [
      1.5,
      46.7,
-     9.5
+     12.0
     ]
    ]
   }
@@ -23758,7 +24254,7 @@
    "base": [
     0.3,
     43.7,
-    9.5
+    12.0
    ],
    "axis": "X",
    "name": "HW_scr_trk_sf1_shank",
@@ -23776,7 +24272,7 @@
    "base": [
     0.2,
     43.7,
-    17.0
+    19.0
    ],
    "axis": "X",
    "name": "HW_scr_trk_sf2_head",
@@ -23795,7 +24291,7 @@
     [
      1.5,
      46.7,
-     17.0
+     19.0
     ]
    ]
   }
@@ -23808,7 +24304,7 @@
    "base": [
     0.3,
     43.7,
-    17.0
+    19.0
    ],
    "axis": "X",
    "name": "HW_scr_trk_sf2_shank",
@@ -23826,7 +24322,7 @@
    "base": [
     0.2,
     167.8,
-    9.5
+    12.0
    ],
    "axis": "X",
    "name": "HW_scr_trk_sr1_head",
@@ -23845,7 +24341,7 @@
     [
      1.5,
      170.8,
-     9.5
+     12.0
     ]
    ]
   }
@@ -23858,7 +24354,7 @@
    "base": [
     0.3,
     167.8,
-    9.5
+    12.0
    ],
    "axis": "X",
    "name": "HW_scr_trk_sr1_shank",
@@ -23876,7 +24372,7 @@
    "base": [
     0.2,
     167.8,
-    17.0
+    19.0
    ],
    "axis": "X",
    "name": "HW_scr_trk_sr2_head",
@@ -23895,7 +24391,7 @@
     [
      1.5,
      170.8,
-     17.0
+     19.0
     ]
    ]
   }
@@ -23908,7 +24404,7 @@
    "base": [
     0.3,
     167.8,
-    17.0
+    19.0
    ],
    "axis": "X",
    "name": "HW_scr_trk_sr2_shank",
@@ -24014,21 +24510,6 @@
    ],
    "name": "PROXY_plug_usb1a_blank",
    "body_name": "PROXY_plug_usb1a"
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 31.0,
-   "width": 16.0,
-   "height": 7.6,
-   "corner": [
-    -19.5,
-    125.5,
-    18.0
-   ],
-   "name": "PROXY_plug_usb1b_blank",
-   "body_name": "PROXY_plug_usb1b"
   }
  },
  {
@@ -24217,6 +24698,24 @@
    ],
    "name": "PROXY_usb_a_socket_overmould",
    "body_name": "PROXY_usb_a_socket"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 12.0,
+   "width": 12.4,
+   "height": 4.8,
+   "corner": [
+    123.1,
+    158.7,
+    10.8
+   ],
+   "name": "PROXY_usb_a_socket_mouth",
+   "operation": "cut",
+   "targets": [
+    "PROXY_usb_a_socket"
+   ]
   }
  },
  {
@@ -24416,7 +24915,6 @@
     "PROXY_nano_receiver",
     "PROXY_ra_microusb",
     "PROXY_plug_usb1a",
-    "PROXY_plug_usb1b",
     "PROXY_plug_usb2a",
     "PROXY_plug_usb2b",
     "PROXY_plug_eth",
