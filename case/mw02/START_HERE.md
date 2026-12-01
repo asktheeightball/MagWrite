@@ -93,6 +93,20 @@ not in git: rebuild from `scripts/full.json`), `manufacturing/step/` (the assemb
 - How well screws hold in your filament at the drawn pilot size, and which insert hole size suits it (T2).
 - Anything about heat or power: nothing has been powered.
 
+## Possible later additions (not designed yet)
+
+Ideas that were talked through and set aside. None of them needs anything changed now.
+
+- **Carry strap.** Two small printed lugs, one on each side face at the hinge, each held under a longer M5 hinge
+  screw (about M5 x 35 in place of M5 x 25), with a bought strap between them. The hinge towers and their steel
+  screws are the strongest part of the case, so this is the place to carry it from. It is a retrofit: print two lugs,
+  swap one screw at a time, the lid never comes off. Still to check when it is designed: that the lugs clear the lid
+  through its whole swing, and that the hinge screw stays only lightly tightened so the lid still turns.
+- **The rear bar is not a handle.** It is 8 mm deep and bows about 10 mm under the machine's own weight if gripped
+  in the middle; a jolt would crack it. Do not carry the machine by it.
+- **Spine and hinge barrels as one part.** They were separate for colour. With the case all ivory they could be
+  merged, saving two parts and four screws.
+
 ## Rebuild after a change
 
 The CAD kernel is SolidCraft, driven through its MCP server. Change a number in `registry.py` or `reg_eng.py`, then:

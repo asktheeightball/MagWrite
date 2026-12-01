@@ -212,6 +212,8 @@ Second rule of use: PLA softens at about 55 to 60 degC. Do not leave the machine
 
 ## Service
 
+Do not carry the machine by the rear bar: it is a foot and a stabilizer, not a handle (`START_HERE.md`, possible later additions).
+
 Not yet done on printed parts. A type P screw tolerates a limited number of removals: start it by turning it backward until it
 drops into the existing thread, then drive it. The SD hatch screw runs in a steel nut.
 
