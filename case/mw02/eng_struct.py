@@ -48,8 +48,11 @@ def keel():
 def rail_fixing():
     """base_rail is pulled down onto the rear wall by long screws from below; their heads hide in the bar's seat."""
     z0, y = g.BAR_Z1 + 0.2, D - 4.4
+    grip = g.DECK_Z0 + 0.5 - z0
+    length = 5.0 * round((grip + 9.0) / 5.0)          # stock length nearest to 9 mm of thread in the rail (40 since the deck went up; was 35)
+    assert 6.0 <= length - grip <= (g.ZC - 1.0) - (g.DECK_Z0 + 0.5) - 2.0, "rail screws: thread in base_rail, and plastic left above the pilot"
     for i, x in enumerate((174.0, 204.0, 262.0)):
-        ec.joint_p(f"rail{i+2}", [x, y, z0], "+Z", ["base"], "base_rail", g.DECK_Z0 + 0.5 - z0, 35.0, step="base",
+        ec.joint_p(f"rail{i+2}", [x, y, z0], "+Z", ["base"], "base_rail", grip, length, step="base",
                    note="base_rail to the rear wall, from below")
     # the left end has the POWER/AUX track's fixings beside it: one screw from above instead, into the solid corner
     ec.joint_p("rail1", [31.5, y, g.ZC - 1.0], "-Z", ["base_rail"], "base", g.ZC - 1.0 - (g.DECK_Z0 + 0.5), 16.0, step="base",
@@ -134,28 +137,40 @@ def lcd_bezel_screws():
                    note="LCD bezel to the lid, visible screw")
 
 
+CLASP_T = 2.2      # strap thickness. The strap is 24 mm long now (was 13), so it is thicker than the old 1.5 to keep a usable snap
+
+
 def clasp():
-    """Front transport clasp: a sprung strap bolted to the lid's front skirt; a window in it snaps over a rib on the base."""
+    """Front transport clasp: a sprung strap bolted to the lid's front skirt; a window in it snaps over a rib on the base.
+
+    All of it rides on the front face, Y = g.YF. The rib and the window stay at the height of the base's front lip (lip_h).
+    The two bolts and their loose nuts are at g.CLASP_ZB: the nuts stand 2.4 mm into the keyboard pocket from the skirt's
+    inside face, where the keyboard's case is 1 mm away, so they have to be ABOVE its case border. With the border at 31
+    (owner) that put them 11 mm higher than before (38.5, was 27.5), which makes the strap's free length 24.3 mm instead of
+    13.3 and the snap about six times softer. If the keyboard's FRONT edge proves lower than its sides, CLASP_ZB can come down."""
     x0, x1 = 132.0, 164.0
     lh = V["lip_h"] + 0.5
+    yf, zb = g.YF, g.CLASP_ZB
+    yn = g.KY0                                        # inside face of the skirt's front wall: the nuts sit on it
+    assert abs(yn - (yf + 3.0)) < 1e-9 and zb - 3.0 >= g.ZKB + 1.5, "clasp nuts: on the skirt's inside face, above the keyboard's case border"
 
     def make():
-        c = ec.box("front_latch", x0, x1, 0.0, 1.5, 11.0, 30.0, "front_latch_blank", None)
-        c.append(g.cut("front_latch", x0 + 7.6, x1 - 7.6, -E, 1.5 + E, 13.3, 15.1, "front_latch_window"))
+        c = ec.box("front_latch", x0, x1, yf - (CLASP_T - 1.5), yf + 1.5, 11.0, g.CLASP_Z1, "front_latch_blank", None)     # thicker than the 1.5 seat: it stands proud
+        c.append(g.cut("front_latch", x0 + 7.6, x1 - 7.6, yf - (CLASP_T - 1.5) - E, yf + 1.5 + E, 13.3, 15.1, "front_latch_window"))
         return c
     ec.NEW["front_latch"] = make
     ec.COL["front_latch"] = g.CHAR
     ec.LIDSET.append("front_latch")
-    ec.join("base", ec.box("base", x0 + 8.0, x1 - 8.0, 1.0, 1.7 + E, 13.6, 14.8, "clasp_rib", "join"))
-    ec.join("base", g.chamfer("base", [[(x0 + x1) / 2, 1.0, 14.8]], 0.5, "clasp_rib_ramp"))
+    ec.join("base", ec.box("base", x0 + 8.0, x1 - 8.0, yf + 1.0, yf + 1.7 + E, 13.6, 14.8, "clasp_rib", "join"))
+    ec.join("base", g.chamfer("base", [[(x0 + x1) / 2, yf + 1.0, 14.8]], 0.5, "clasp_rib_ramp"))
     for i, x in enumerate((x0 + 6.0, x1 - 6.0)):      # through-bolts: button head outside, nut inside the skirt
-        p = [x, 0.0, 27.5]
+        p = [x, yf - (CLASP_T - 1.5), zb]          # on the strap's front face
         for t in ("front_latch", "lid_display"):
             ec.cut(t, ec.cyl(t, ec.at(p, "+Y", -E), "+Y", V["m3_clear"], 3.0 + 2 * E, f"fclasp{i+1}_clr_{t}"))
         ec.screw(f"clasp{i+1}", p, "+Y", "M3", 6.0, "btn", lid=True)
         nb = f"HW_nut_clasp{i+1}"
-        ec.PROX[nb] = (lambda nb=nb, x=x: ec.cyl(nb, [x, 3.0, 27.5], "+Y", 6.0, V["nut_m3_h"], nb + "_blank", None)
-                       + [g.cyl(nb, [x, 3.0 - E, 27.5], 3.0, V["nut_m3_h"] + 2 * E, "Y", nb + "_bore", "cut")])
+        ec.PROX[nb] = (lambda nb=nb, x=x: ec.cyl(nb, [x, yn, zb], "+Y", 6.0, V["nut_m3_h"], nb + "_blank", None)
+                       + [g.cyl(nb, [x, yn - E, zb], 3.0, V["nut_m3_h"] + 2 * E, "Y", nb + "_bore", "cut")])
         ec.COL[nb] = ec.STEEL
         ec.LIDSET.append(nb)
         ec.FAST.append(dict(id=f"clasp{i+1}", type="N", size="M3", length=6.0, head="btn", insert="DIN 934 M3 hex nut, loose", pos=p,

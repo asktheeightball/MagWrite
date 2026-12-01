@@ -2,7 +2,8 @@
 """MagWrite MW-02: generate SolidCraft command scripts from registry.py.
 
 Frame (device closed, sitting on the desk, seen from the typing side):
-  X to the right, Y toward the rear, Z up. Origin: front-left-bottom corner.
+  X to the right, Y toward the rear, Z up. Origin: on the left face and the underside, at the Y where the front face was
+  when the keyboard was taken as 97 deep. The front face is now at Y = YF (negative): see the note at YF.
 The lid is modelled CLOSED so that closed-state interference is checked directly;
 open states rotate the lid group about the hinge axis (and the audio door about its own).
 
@@ -23,10 +24,21 @@ WALL = V["wall"]
 FLOOR = V["floor"]
 KX0 = (W - (V["kb_w"] + 2 * V["kb_clr"])) / 2          # keyboard pocket
 KX1 = W - KX0
-KY0 = WALL
+# The frame's origin is where the front-left-bottom corner was when the keyboard was taken as 97 deep. The measured keyboard
+# is deeper, and the extra goes in FRONT: the front face of base and lid is at YF (negative), so that everything behind the
+# keyboard (pocket rear wall, Pi, bays, decks, hinge, lid interior) keeps the Y it had.
+YF = -(V["kb_d"] - 97.0)                                # front face of base and lid
+KY0 = YF + WALL
 KY1 = KY0 + V["kb_d"] + 2 * V["kb_clr"]
+assert abs(KY1 - 102.0) < 1e-9, "the pocket's rear wall must stay at Y 102: everything behind it is placed in absolute Y"
 RY0 = KY1 + WALL                                        # rear zone starts
 ZC = FLOOR + V["kb_h"] + V["close_gap"]                 # parting plane = lid inner face (closed)
+ZKB = FLOOR + V["kb_case_h"]                            # top of the keyboard's case border
+# front clasp: its two bolts carry loose nuts on the inside of the lid's front skirt, 1 mm in front of the keyboard's case.
+# They must sit above the case border (nut 6.0 across, 1.5 clear), or at 27.5 where they were when the border was lower.
+CLASP_ZB = max(27.5, ZKB + 1.5 + 3.0)                   # clasp bolt axis
+CLASP_Z1 = CLASP_ZB + 2.5                               # top of the clasp strap
+assert CLASP_ZB + 3.0 <= ZC - 1.0, "clasp nuts must stay inside the skirt, under the lid's inner face"
 DECK_Z1 = V["deck_z"]
 DECK_Z0 = DECK_Z1 - V["deck_t"]
 
@@ -77,6 +89,12 @@ LS = DOOR_GAP_X - 2.7                                   # lid print seam: under 
 SP0, SP1 = SX - 12.2, SX + 12.2                         # strip cavity
 DIAL_Y = 52.0
 PLINTH_Z, STRIPE_Z = 6.0, 8.0                           # base colour changes by layer: graphite, orange, ivory
+FINGER = (8.0, 35.0, 70.0, 22.0)                        # finger recess in each cheek: width out from the pocket wall, Y0, Y1, floor Z
+# Moulded strap loop on the TH40's left side (owner, approximate): 5 mm proud, from about 11 mm to about 41 mm ahead of the
+# keyboard's rear-left corner. The slot for it in the left pocket wall: depth (X), Y0, Y1 (3 mm spare at each end).
+LOOP_OUT, LOOP_Y = 5.0, (KY1 - V["kb_clr"] - 41.0, KY1 - V["kb_clr"] - 11.0)
+LOOP_SLOT = (6.0, LOOP_Y[0] - 3.0, LOOP_Y[1] + 3.0)
+assert LOOP_SLOT[1:] == (57.0, 93.0), LOOP_SLOT
 ZB = ZA - 3.5                                           # inner face of the lid back
 SLOT_X0, SLOT_P = 14.5, 8.0                             # R4 insert vent pitch
 GR_X0, GR_X1, GR_Y0, GR_P, GR_N = BAY_X0 + 7.5, BAY_X1 - 5.5, 14.0, 7.0, 18   # lid grille over the audio bay only
@@ -89,7 +107,7 @@ TL = V["hinge_leaf_out"] + V["ear_t"] + 2 * V["ear_gap"] + V["hinge_leaf_in"]   
 BARREL_X0 = TL + V["barrel_gap"]
 
 DERIVED = {k: round(v, 3) for k, v in dict(
-    W=W, D=D, ZC=ZC, closed_h_lcd=ZL, closed_h_audio=ZA, lid_len=AY, hinge_y=AY, hinge_z=AZ,
+    W=W, D=D, front_y=YF, depth=D - YF, ZC=ZC, closed_h_lcd=ZL, closed_h_audio=ZA, lid_len=AY - YF, hinge_y=AY, hinge_z=AZ,
     kb_pocket_w=KX1 - KX0, kb_pocket_d=KY1 - KY0, pi_x0=PX0, pi_x1=PX1, pi_y0=PY0, pi_y1=PY1,
     bank_bay_l=BKX1 - BKX0, bank_bay_w=BKY1 - RY0, bank_bay_h=DECK_Z0 - FLOOR).items()}
 
@@ -244,13 +262,13 @@ def base():
     b = "base"
     P, S = "base_plinth", "base_stripe"
     ch = V["chamf"]
-    c = [box(P, 0, W, 0, D, 0, PLINTH_Z, "plinth_blank"), box(S, 0, W, 0, D, PLINTH_Z, STRIPE_Z, "stripe_blank"),
-         box(b, 0, W, 0, D, STRIPE_Z, ZC, "base_blank")]
+    c = [box(P, 0, W, YF, D, 0, PLINTH_Z, "plinth_blank"), box(S, 0, W, YF, D, PLINTH_Z, STRIPE_Z, "stripe_blank"),
+         box(b, 0, W, YF, D, STRIPE_Z, ZC, "base_blank")]
     for body, zm, nm in ((P, PLINTH_Z / 2, "plinth"), (S, (PLINTH_Z + STRIPE_Z) / 2, "stripe"), (b, ZC / 2 + 4, "base")):
-        c.append(chamfer(body, [[0, 0, zm], [W, 0, zm], [0, D, zm], [W, D, zm]], ch, nm + "_corners"))
-    c.append(chamfer(P, [[W / 2, 0, 0]], 4.0, "base_front_toe"))
-    # sloped parting line: low front lip rising to full height
-    c += yz_prism(b, [(-E, V["lip_h"]), (KY0, V["lip_h"]), (V["ramp_y"], ZC), (V["ramp_y"], ZC + E), (-E, ZC + E)],
+        c.append(chamfer(body, [[0, YF, zm], [W, YF, zm], [0, D, zm], [W, D, zm]], ch, nm + "_corners"))
+    c.append(chamfer(P, [[W / 2, YF, 0]], 4.0, "base_front_toe"))
+    # sloped parting line: low front lip rising to full height (ramp_y is an absolute Y; the slope starts at the pocket's front wall)
+    c += yz_prism(b, [(YF - E, V["lip_h"]), (KY0, V["lip_h"]), (V["ramp_y"], ZC), (V["ramp_y"], ZC + E), (YF - E, ZC + E)],
                   -E, W + 2 * E, "base_ramp", "cut")
     c += bcut(KX0, KX1, KY0, KY1, FLOOR, ZC + E, "kb_pocket")
     # rear zone: Pi bay, SD/ribbon zone, bank bay
@@ -282,11 +300,16 @@ def base():
     c += bcut(S_GROOVE1 - E, S_PANEL0 + E, SW0, SW1, 5, 27, "side_garage")
     c += bcut(S_LIP, S_GROOVE1, SW0 - 59.5, SW1 + 2, 4, 28, "side_groove")
     c += bcut(-E, S_LIP, SW0 - 59.5, SW1 + 2, TRK_Z0, 31, "side_track_seat")
-    # keyboard: finger recesses and a PLACEHOLDER notch for the rear USB-C/switch (position unknown)
-    c += bcut(KX0 - 8, KX0 + E, 35, 70, 22, ZC + E, "finger_l")
-    c += bcut(KX1 - E, KX1 + 8, 35, 70, 22, ZC + E, "finger_r")
-    # TH40 USB-C and mode switch are at the LEFT end of its rear edge (reviewers; no mm figure): position is a PLACEHOLDER
-    c += bcut(KX0 + 12, KX0 + 52, KY1 - E, RY0 + E, DECK_Z1, ZC + E, "kb_port_notch_PLACEHOLDER")
+    # keyboard: finger recesses, placed from the pocket's side walls and (in Y) from its rear
+    fw, fy0, fy1, fz = FINGER
+    c += bcut(KX0 - fw, KX0 + E, fy0, fy1, fz, ZC + E, "finger_l")
+    c += bcut(KX1 - E, KX1 + fw, fy0, fy1, fz, ZC + E, "finger_r")
+    # slot in the LEFT pocket wall for the keyboard's strap loop: from the pocket floor up through the top, so the keyboard
+    # still drops straight in. (The 1 mm floor skin over the left stabilizer rail's slot stays: the slot starts at FLOOR.)
+    sd, sy0, sy1 = LOOP_SLOT
+    c += bcut(KX0 - sd, KX0 + E, sy0, sy1, FLOOR, ZC + E, "kb_strap_loop_slot")
+    # The TH40's USB-C socket and mode switch are on its rear edge near the left, facing the Pi bay's wall: nothing can be
+    # plugged in while it is docked (owner, 2026-12-01), so the divider wall behind the keyboard stays whole.
     # Pi: standoffs, microSD service opening in the floor, floor vents
     hx, hy = V["pi_hole_inset"], V["pi_hole_inset"]
     for i, (dx, dy) in enumerate([(0, 0), (V["pi_hole_dx"], 0), (0, V["pi_hole_dy"]), (V["pi_hole_dx"], V["pi_hole_dy"])]):
@@ -298,7 +321,7 @@ def base():
     c += slats(P, 34, PY0 + 6, PY1 - 6, -E, FLOOR + E, 8, "floor_vent")      # starts clear of the left rail tray
     c += bcut(5.7, W - 5.7, BAR_Y0 - 0.3, D + E, -E, BAR_Z1 + 0.2, "rear_bar_seat")
     # front latch seat (the latch itself rides on the lid)
-    c += bcut(131.7, 164.3, -E, 1.7, 8.5, V["lip_h"] + E, "front_latch_seat")      # 2.5 mm under the strap for a fingernail
+    c += bcut(131.7, 164.3, YF - E, YF + 1.7, 8.5, V["lip_h"] + E, "front_latch_seat")      # 2.5 mm under the strap for a fingernail
     c += bcut(SX - 9, SX + 9, KY1 - E, RY0 + E, ZC - 1.2, ZC + E, "button_relief")   # third button closes over the divider
     return c
 
@@ -335,8 +358,8 @@ def io_side():
     b = "io_side"
     c = [box(b, S_PANEL0, S_PANEL1, RY0 + 0.8, PY1 + 0.2, FLOOR + 0.2, DECK_Z0 - 0.2, "io_side_blank")]
     # the connectors' own shells pass through with 0.5 mm all round (0.9 beside the USB stacks); plug overmoulds stop outside
-    for nm, yc, hw, h in (("eth", PY1 - V["pi_eth_y"], 8.5, V["pi_eth_h"]), ("usb1", PY1 - V["pi_usb1_y"], 7.5, V["pi_usb_h"]),
-                          ("usb2", PY1 - V["pi_usb2_y"], 7.5, V["pi_usb_h"])):
+    for nm, yc, hw, h in (("eth", PY1 - V["pi_eth_y"], 8.5, V["pi_eth_h"]), ("usb1", PY1 - V["pi_usb1_y"], 7.75, V["pi_usb_h"]),
+                          ("usb2", PY1 - V["pi_usb2_y"], 7.75, V["pi_usb_h"])):       # 15.5 wide, as the proven MakerWorld 2B/3B snap case has them (docs/REFERENCES.md)
         c.append(cut(b, S_PANEL0 - E, S_PANEL1 + E, yc - hw, yc + hw, PZ1 - 0.5, PZ1 + h + 0.5, "io_side_" + nm))
     return c
 
@@ -404,8 +427,9 @@ def sd_hatch():
 def _skirt(b, x0, length, xi0, xi1):
     lh = V["lip_h"] + 0.5
     yend = KY0 + (ZC - lh) / ((ZC - V["lip_h"]) / (V["ramp_y"] - KY0))
-    c = yz_prism(b, [(0, lh), (KY0, lh), (yend, ZC), (0, ZC)], x0, length, b + "_skirt", "join")
-    c.append(cut(b, xi0, xi1, WALL, V["ramp_y"] + 1, V["lip_h"] - 1, ZC, b + "_skirt_inside"))
+    c = yz_prism(b, [(YF, lh), (KY0, lh), (yend, ZC), (YF, ZC)], x0, length, b + "_skirt", "join")
+    # hollow from the pocket's front wall line back: the keyboard's case border (kb_case_h) stands higher than the lip
+    c.append(cut(b, xi0, xi1, KY0, V["ramp_y"] + 1, V["lip_h"] - 1, ZC, b + "_skirt_inside"))
     return c
 
 
@@ -421,10 +445,10 @@ def _grille(b):
 def lid_display():
     """Left lid part: display and control strip. The seam to the audio part hides under the strip/door joint."""
     b = "lid_display"
-    c = [box(b, 0, LS, 0, LY1, ZC, ZA, "lidd_blank")]
+    c = [box(b, 0, LS, YF, LY1, ZC, ZA, "lidd_blank")]      # the front wall is thicker by -YF; FY0 and everything inside keep their Y
     c += _skirt(b, 0, LS, WALL, LS + E)
-    c.append(chamfer(b, [[0, 0, 50]], V["chamf"], "lidd_corner"))
-    c.append(chamfer(b, [[LS / 2, 0, ZA]], 6.0, "lidd_brow"))
+    c.append(chamfer(b, [[0, YF, ZC + 10]], V["chamf"], "lidd_corner"))
+    c.append(chamfer(b, [[LS / 2, YF, ZA]], 6.0, "lidd_brow"))
     c.append(chamfer(b, [[LS / 2, LY1, ZA]], 5.0, "lidd_heel"))
     c.append(chamfer(b, [[0, LY1 / 2, ZA]], 5.0, "lidd_side"))
     c.append(cut(b, FX0, LS + E, FY0, FY1, ZC - E, ZC + 3, "lidd_fascia_recess"))
@@ -432,7 +456,7 @@ def lid_display():
     c.append(cut(b, SP0, SP1, 12, 141, ZC + 3 - E, ZB, "strip_pocket"))
     c.append(cut(b, EAR["l"][0] - 0.2, EAR["l"][1] + 0.2, LY1 - 15, LY1 + E, ZC + 4, ZC + 16, "ear_pocket_l"))
     lh = V["lip_h"] + 0.5
-    c.append(cut(b, 131.7, 164.3, -E, 1.7, lh - E, 30.3, "front_latch_pocket"))
+    c.append(cut(b, 131.7, 164.3, YF - E, YF + 1.7, lh - E, CLASP_Z1 + 0.3, "front_latch_pocket"))
     c.append(cut(b, 14, 94, 142, 155, ZA - 0.4, ZA + E, "lid_label_seat"))   # label seat (MAGWRITE MW-02 ///)
     return c
 
@@ -440,10 +464,10 @@ def lid_display():
 def lid_audio():
     b = "lid_audio"
     xm = (LS + W) / 2
-    c = [box(b, LS, W, 0, LY1, ZC, ZA, "lida_blank")]
+    c = [box(b, LS, W, YF, LY1, ZC, ZA, "lida_blank")]
     c += _skirt(b, LS, W - LS, LS - E, W - WALL)
-    c.append(chamfer(b, [[W, 0, 50]], V["chamf"], "lida_corner"))
-    c.append(chamfer(b, [[xm, 0, ZA]], 6.0, "lida_brow"))
+    c.append(chamfer(b, [[W, YF, ZC + 10]], V["chamf"], "lida_corner"))
+    c.append(chamfer(b, [[xm, YF, ZA]], 6.0, "lida_brow"))
     c.append(chamfer(b, [[xm, LY1, ZA]], 5.0, "lida_heel"))
     c.append(chamfer(b, [[W, LY1 / 2, ZA]], 5.0, "lida_side"))
     c.append(cut(b, LS - E, DOOR_GAP_X + E, FY0, FY1, ZC - E, ZC + 3, "lida_fascia_recess"))
@@ -512,7 +536,7 @@ def dial_carrier():
 
 def front_latch():
     """Graphite clasp on the lid's front edge; it drops into a seat in the base lip."""
-    return [box("front_latch", 132, 164, 0, 1.5, 13, 30, "front_latch_blank")]
+    return [box("front_latch", 132, 164, YF, YF + 1.5, 13, CLASP_Z1, "front_latch_blank")]
 
 
 def name_plate():
@@ -566,7 +590,7 @@ def audio_door():
 
 
 def foot(nm, x):
-    return [cyl(f"foot_{nm}", [x, 12, -V["foot_h"]], 12.0, V["foot_h"], "Z", f"foot_{nm}_blank")]
+    return [cyl(f"foot_{nm}", [x, YF + 12, -V["foot_h"]], 12.0, V["foot_h"], "Z", f"foot_{nm}_blank")]
 
 
 SUPPORT_Y = D - 4.0          # centre of the rear bar, stowed
@@ -657,6 +681,9 @@ def th40():
     b = "PROXY_th40"
     c = [box(b, KX0 + 1, KX1 - 1, KY0 + 1, KY1 - 1, FLOOR, FLOOR + V["kb_case_h"], "th40_case")]
     c.append(add(b, KX0 + 5, KX1 - 5, KY0 + 5, KY1 - 5, FLOOR + V["kb_case_h"] - 0.5, FLOOR + V["kb_h"], "th40_keys"))
+    # strap loop on the left side (owner, approximate). Its height is not measured ("low on the case"): 12 mm is a stand-in,
+    # and nothing depends on it because the slot in the pocket wall is open to the top.
+    c.append(add(b, KX0 + 1 - LOOP_OUT, KX0 + 1 + 0.5, LOOP_Y[0], LOOP_Y[1], FLOOR, FLOOR + 12.0, "th40_strap_loop_APPROX"))
     return c
 
 

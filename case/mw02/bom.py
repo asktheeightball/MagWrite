@@ -34,7 +34,7 @@ def rows():
     # ---- existing hardware
     own = [("E01", "Raspberry Pi 2 Model B", 1, "85 x 56 mm board; 40-pin header; DSI socket at the microSD end", "base bay, connectors native", "pi"),
            ("E02", "Waveshare 5inch DSI LCD, board Rev 2.2", 1, "800 x 480; PCB 121 x 76; four corner pillars on 113 x 68, M2.5", "stands on four printed posts; its M2.5 screws are not used", "lcd"),
-           ("E04", "Epomaker TH40 keyboard, unmodified", 1, "258 x 97 x 35 mm nominal", "pocket and latch height provisional until measured", "keyboard"),
+           ("E04", "Epomaker TH40 keyboard, unmodified", 1, "about 260 x 101 x 41 mm as measured by the owner (published 258 x 97 x 35)", "pocket and latch height provisional until measured", "keyboard"),
            ("E05", "TH40 2.4 GHz receiver", 1, "nano USB-A receiver", "sits in a native USB port behind the DATA shutter", "io"),
            ("E06", "HiBy R4", 1, "129.6 x 68.3 x 18.5 mm, 231 g", "insert_r4", "audio"),
            ("E07", "Snowsky Echo Mini", 1, "80 x 54.5 x 14.5 mm, 55 g", "insert_echo", "audio"),

@@ -57,7 +57,8 @@ def r4():
         c.append(g.cut(b, CX - 30, CX + 30, CY + hl - E, OY1 + E, Z0 - E, Z1 + E, "r4_jacks_bottom"))
         c.append(g.cut(b, CX + hw - E, OX1 + E, 20, 110, Z0 - E, Z0 + 14.5, "r4_right_buttons_PLACEHOLDER"))
         c.append(g.cut(b, OX0 - E, CX - hw + E, 20, 110, Z0 - E, Z0 + 14.5, "r4_left_volume_sd_PLACEHOLDER"))
-        c.append(g.cut(b, CX - 6, CX + 30, OY0 - E, CY - hl + E, Z0 - E, Z0 + 14.5, "r4_top_edge_PLACEHOLDER"))
+        # owner, 2026-12-01: the R4's power button is at the top LEFT, so the top-edge notch runs the pocket's full width
+        c.append(g.cut(b, CX - 30, CX + 30, OY0 - E, CY - hl + E, Z0 - E, Z0 + 14.5, "r4_top_edge_PLACEHOLDER"))
         for i, y in enumerate((CY - 40.0, CY + 40.0)):      # two straps across the back: the player rests on them
             c.append(g.add(b, CX - hw - E, CX + hw + E, y - 8, y + 8, Z1 - 0.8, Z1, f"r4_back_strap{i+1}"))
         return _retention(b, c)

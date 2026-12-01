@@ -7,7 +7,7 @@ completion work package); both are merged into REG.
 
 class (the seven of work package WP-MW02-001, section 6.1)
   MFR   Manufacturer verified: printed by the maker (the note says where). Not re-measured.
-  MEAS  Owner measured on the actual hardware.                     <- none yet
+  MEAS  Owner measured on the actual hardware.
   DRV   CAD derived: computed by the geometry code from other rows. Listed in DERIVED, not here.
   ASM   Engineering assumption: a design decision, a stock size, or a third-party statement.
         The note says which.
@@ -18,10 +18,10 @@ class (the seven of work package WP-MW02-001, section 6.1)
 
 REG = [
     # ---------------------------------------------------------------- keyboard
-    ("kb_w", 258.0, "MFR", "Epomaker TH40 '258 x 97 x 35 mm' (epomaker.com); owner confirmed these three figures 2026-11-30"),
-    ("kb_d", 97.0, "MFR", "same"),
-    ("kb_h", 35.0, "MFR", "same; owner confirmed. Taken as desk to keycap tops with the flip-out feet folded"),
-    ("kb_case_h", 20.0, "EST", "TH40 case height without keycaps (decides lip height and finger recesses)"),
+    ("kb_w", 260.0, "MEAS", "Epomaker TH40 width: owner, approximate (not caliper-exact), 2026-12-01. The maker's published 258 was too small"),
+    ("kb_d", 101.0, "MEAS", "TH40 depth: owner, approximate, 2026-12-01: 100 to 101, the loose side taken (published: 97). The extra depth is added at the FRONT of the case (generate.YF)"),
+    ("kb_h", 41.0, "MEAS", "TH40, desk to the top of the tallest keycap: owner, approximate, 2026-12-01 (published: 35)"),
+    ("kb_case_h", 31.0, "MEAS", "TH40, desk to the top of the case edge, the same on both sides: owner, approximate, 2026-12-01 (was an estimate of 20). Sets the turn buttons' height; the front edge was not measured separately"),
     ("kb_mass", 500.0, "MFR", "'Approx. 0.5 kg' (g)"),
     ("kb_clr", 1.0, "TOL", "keyboard to pocket wall, per side (brief: provisional pocket 260 x 99)"),
     ("close_gap", 2.0, "TOL", "keycap tops to the lid's inner face when closed"),
@@ -92,7 +92,7 @@ REG = [
     ("floor", 3.0, "ASM", "design decision: base floor"),
     ("lip_h", 16.0, "ASM", "design decision: front lip height in front of the keyboard"),
     ("ramp_y", 43.0, "ASM", "design decision: where the sloped parting line reaches full height"),
-    ("deck_z", 30.0, "ASM", "design decision: top of the rear deck over the Pi and bank (10 below the parting plane, so the knob and plugs clear)"),
+    ("deck_z", 36.0, "ASM", "design decision: top of the rear deck over the Pi and bank (10 below the parting plane, so the knob and plugs clear)"),
     ("deck_t", 2.5, "ASM", "design decision: rear deck thickness"),
     ("lid_t_lcd", 29.0, "ASM", "design decision: lid thickness behind the LCD: set equal to the audio side so the lid is one slab (the LCD itself needs only 20)"),
     ("lid_t_audio", 29.0, "ASM", "design decision: lid thickness at the audio bay: 3.5 door zone + 22 bay + 3.5 back"),

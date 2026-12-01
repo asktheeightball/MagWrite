@@ -64,10 +64,12 @@ def hinge():
     # where the leaf's edge and the door's knuckles swing, the recess wall steps back; its far face stops the door at about 100 deg
     for i, (a, e) in enumerate(DOOR_K):
         ec.cut("lid_audio", ec.box("lid_audio", g.FX1 - E, XP + 2.35, a - 0.3, e + 0.3, ZC - E, ZK + 0.4, f"door_hinge_relief{i+1}"))
-    ec.cut("lid_audio", ec.cyl("lid_audio", [XP, -E, ZP], "+Y", BORE, Y1 + E, "door_pin_bore_lid"))
-    ec.cut("lid_audio", ec.box("lid_audio", XP - 1.5, XP + 3.5, -E, 2.5, ZP - 1.5, ZP + 1.5, "door_pin_hook_recess"))
-    pin = ec.hw_cyl("door_pin", [XP, 0.5, ZP], "+Y", V["door_pin_d"], Y1 - 0.7, colour=g.CHAR, lid=True)
-    ec.FAST.append(dict(id="door_pin", type="F", size="1.75 mm filament", length=round(Y1 - 0.7, 1), head="bent end", insert="-", pos=[XP, 0.5, ZP],
+    yf = g.YF                                      # the lid's front edge: the pin goes in from there
+    pin_l = (Y1 - 0.2) - (yf + 0.5)                # from 0.5 inside the front edge to 0.2 short of the door's far end
+    ec.cut("lid_audio", ec.cyl("lid_audio", [XP, yf - E, ZP], "+Y", BORE, Y1 - yf + E, "door_pin_bore_lid"))
+    ec.cut("lid_audio", ec.box("lid_audio", XP - 1.5, XP + 3.5, yf - E, yf + 2.5, ZP - 1.5, ZP + 1.5, "door_pin_hook_recess"))
+    pin = ec.hw_cyl("door_pin", [XP, yf + 0.5, ZP], "+Y", V["door_pin_d"], pin_l, colour=g.CHAR, lid=True)
+    ec.FAST.append(dict(id="door_pin", type="F", size="1.75 mm filament", length=round(pin_l, 1), head="bent end", insert="-", pos=[XP, yf + 0.5, ZP],
                         axis="+Y", through=["lid_audio", "audio_door"], into=pin, engage=0, step="audio",
                         note="door hinge pin: a length of printer filament pushed in from the lid's front edge; its end is bent over into a recess"))
 

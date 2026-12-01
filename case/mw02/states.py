@@ -220,7 +220,7 @@ def sweeps():
     for k in range(4):
         s.latches(dock.OPEN_DEG / 4)
         s.check(f"lid open, bar out, latches {dock.OPEN_DEG / 4 * (k + 1):g} deg", lid_angle=A)
-    for k in range(5):
+    for k in range(6):
         s.move(KB, translate=[0, 0, 8.0], tag="kb")
         s.check(f"lid open, keyboard lifted {8 * (k + 1)} mm", lid_angle=A)
     files.append((s.name, s.finish()))

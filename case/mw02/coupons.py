@@ -73,7 +73,7 @@ def coupons(bodies):
     out = {}
     # ---------------------------------------------------------------- T1: hinge and display cable, left end of the hinge line
     x1 = 132.0
-    jig = [C("solid.box", length=3.6 + E, width=18.0, height=AZ + 8.0 - 28.0, corner=[x1 - E, AY - 9.0, 28.0], operation="join", targets=["base_rail"],
+    jig = [C("solid.box", length=3.6 + E, width=18.0, height=AZ + 8.0 - (g.DECK_Z0 + 0.5), corner=[x1 - E, AY - 9.0, g.DECK_Z0 + 0.5], operation="join", targets=["base_rail"],
              name="cpT1_base_cheek"),
            C("solid.box", length=4.0, width=AY + 8.0 - 150.0, height=16.0, corner=[x1 + 4.0, 150.0, g.ZC], operation="join", targets=["lid_display"],
              name="cpT1_lid_cheek"),
@@ -81,9 +81,9 @@ def coupons(bodies):
              name="cpT1_lid_cheek_bridge"),
            C("solid.cylinder", diameter=V["m5_clear"], height=12.0, base=[x1 - 2.0, AY, AZ], axis="X", operation="cut",
              targets=["base_rail", "lid_display"], name="cpT1_pivot_bore")]
-    parts = [("cpT1_base", ["base", "base_plinth", "base_stripe"], (0, x1, 150, g.D, -1, 60), "+Z"),
+    parts = [("cpT1_base", ["base", "base_plinth", "base_stripe"], (0, x1, 150, g.D, -1, AZ + 12.0), "+Z"),
              ("cpT1_rail", ["base_rail"], (0, x1 + 3.6, 0, 300, 0, 100), "+Z"),
-             ("cpT1_lid", ["lid_display"], (0, x1 + 8.0, 130, 300, 39, 70), "-Z"),
+             ("cpT1_lid", ["lid_display"], (0, x1 + 8.0, 130, 300, g.ZC - 1.0, g.ZA + 1.0), "-Z"),
              ("cpT1_spine", ["lid_spine"], (0, x1, 0, 300, 0, 100), "+Y"),
              ("cpT1_barrel_real", ["hinge_barrel_l"], None, "+X"), ("cpT1_ear_real", ["hinge_ear_l"], None, "+X"),
              ("cpT1_pawl_real", ["hinge_pawl_l"], None, "+Z"), ("cpT1_cover_real", ["ffc_cover"], None, "+Z")]

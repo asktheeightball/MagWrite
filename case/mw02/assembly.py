@@ -102,6 +102,29 @@ def check_unknown_targets():
     assert not bad, f"features target bodies that are not built: {bad}"
 
 
+def check_strap_slot():
+    """The slot for the keyboard's strap loop (left pocket wall) must leave the DATA shutter groove its wall, keep the floor
+    skin over the left stabilizer rail's slot, and miss every screw, pilot, insert and nut by 1.5 mm or more."""
+    import eng_stab as stab
+    depth, y0, y1 = g.LOOP_SLOT
+    lo, hi = (g.KX0 - depth, y0, g.FLOOR), (g.KX0 + g.E, y1, g.ZC + g.E)
+    assert lo[0] - g.S_GROOVE1 >= 5.0, ("strap-loop slot to the DATA shutter groove", lo[0] - g.S_GROOVE1)
+    assert lo[2] - stab.Z_ROOF >= g.V["rail_roof"] - 1e-6 and lo[2] >= 2.0, "strap-loop slot must not reach the rail slot under the floor"
+    assert g.LOOP_OUT + 1.0 <= depth and y0 >= g.FINGER[1], "slot depth: the loop plus the pocket's clearance; slot inside the cheek"
+    r, m = 3.2, 1.5                                  # envelope radius (an M3 nut's corner, a 6.4 countersink) and margin
+    for f in ec.FAST:
+        i, s = ec.AX[f["axis"]]
+        a = list(f["pos"])
+        b = list(a)
+        b[i] += s * (float(f["length"]) + 1.5)       # past the screw's end: pilot run-out, insert tail
+        flo = [min(a[k], b[k]) - (0 if k == i else r) for k in range(3)]
+        fhi = [max(a[k], b[k]) + (0 if k == i else r) for k in range(3)]
+        hit = all(flo[k] < hi[k] + m and fhi[k] > lo[k] - m for k in range(3))
+        assert not hit, ("fastener too near the strap-loop slot", f["id"], f["pos"])
+
+
+check_strap_slot()
+
 if __name__ == "__main__":
     check_unknown_targets()
     only = sys.argv[1:] or None

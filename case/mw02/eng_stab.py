@@ -58,7 +58,7 @@ def guide(nm):
                    X c0+6.65  .. c0+15.65     GIB_IN_Y0 .. TY1      (its front step is the deployed stop)
         tie        both legs' full width      TIE_Y0 .. TIE_Y1      (1 mm ahead of the stowed rail)
     All of it lies in the foot gap, Z GIB_Z0 .. 0, flat against the base's underside. Above the tie is the keyboard
-    pocket's floor (3 mm, X 18 .. 278) and, outboard of it, the solid cheek beside the pocket; nothing hangs below
+    pocket's floor (3 mm, X KX0 .. KX1 = 17 .. 279) and, outboard of it, the solid cheek beside the pocket; nothing hangs below
     the base there. It is one box with the rail's channel and the lug's lane cut out of it."""
     c0 = cx(nm)
     s = 1 if nm == "l" else -1                    # +1: the machine's centre is toward +X
@@ -148,17 +148,22 @@ def bar():
         ec.cut("base", ec.box("base", c0 - 9.4, c0 + 9.4, g.BAR_Y0 - 0.3, D + E, -E, BOSS_TOP + 0.2, f"rear_bar_boss_seat_{nm}"))
 
 
+FOOT_X, FOOT_D = 9.0, 14.0                        # front feet: in from each side face, and their diameter
+FOOT_Y = g.YF + 12.0                              # 12 mm behind the front face, wherever that is (analysis.py reads these)
+assert FOOT_X + V["m3_pilot"] / 2 + V["boss_wall"] <= g.KX0 and FOOT_Y - FOOT_D / 2 >= g.YF + 4.0, "foot screws in the solid cheeks; feet behind the front toe chamfer"
+
+
 def foot(nm):
-    x = 9.0 if nm == "l" else W - 9.0
+    x = FOOT_X if nm == "l" else W - FOOT_X
     b = f"foot_{nm}"
 
     def make():
-        c = ec.cyl(b, [x, 12.0, -FH], "+Z", 14.0, FH, b + "_blank", None)
-        c.append(g.cyl(b, [x, 12.0, -FH - E], 6.6, 2.0 + E, "Z", b + "_counterbore", "cut"))
+        c = ec.cyl(b, [x, FOOT_Y, -FH], "+Z", FOOT_D, FH, b + "_blank", None)
+        c.append(g.cyl(b, [x, FOOT_Y, -FH - E], 6.6, 2.0 + E, "Z", b + "_counterbore", "cut"))
         return c
     ec.NEW[b] = make
     ec.COL[b] = ec.SOFT
-    ec.joint_p(f"foot_{nm}", [x, 12.0, -FH + 2.0], "+Z", [b], "base", FH - 2.0, 8.0, head="btn", step="feet",
+    ec.joint_p(f"foot_{nm}", [x, FOOT_Y, -FH + 2.0], "+Z", [b], "base", FH - 2.0, 8.0, head="btn", step="feet",
                note="printed foot (TPU if the owner has it, otherwise PLA); screw head sunk 0.35 mm below the sole")
 
 

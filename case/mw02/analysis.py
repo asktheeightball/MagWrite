@@ -163,8 +163,9 @@ def support(bar_out):
     """What actually touches the desk: the two front feet (14 mm discs) and the rear bar's underside."""
     dy = V["rail_travel"] if bar_out else 0.0
     pts = [(6.0, g.BAR_Y0 + dy), (W - 6.0, g.BAR_Y0 + dy), (6.0, D + dy), (W - 6.0, D + dy)]
-    for cx in (9.0, W - 9.0):
-        pts += [(cx + 7.0 * math.cos(math.radians(a)), 12.0 + 7.0 * math.sin(math.radians(a))) for a in range(0, 360, 15)]
+    r = stab.FOOT_D / 2
+    for cx in (stab.FOOT_X, W - stab.FOOT_X):
+        pts += [(cx + r * math.cos(math.radians(a)), stab.FOOT_Y + r * math.sin(math.radians(a))) for a in range(0, 360, 15)]
     return hull(pts)
 
 
@@ -242,7 +243,7 @@ def run():
             row["safety"] = round(nominal["hold_torque"] / abs(g_t), 2) if abs(g_t) > 1e-6 else None
             row["safety_low_friction_soft_print"] = round(low / abs(g_t), 2) if abs(g_t) > 1e-6 else None
         holds[int(a)] = row
-    lever = math.hypot(0.0 - AY, g.ZA - AZ)                                   # hinge axis to the lid's top front edge
+    lever = math.hypot(g.YF - AY, g.ZA - AZ)                                  # hinge axis to the lid's top front edge
     out["hinge"] = dict(
         concept="M5 screw pivots with nyloc nuts; two printed detent pawls; stop rib at open_angle. Drag from the pivot screws is not relied on.",
         detent_angles=[float(a) for a in hinge.DET_ANGLES], pawl=nominal, sensitivity=det, per_detent_R4_lid=holds,
@@ -297,7 +298,7 @@ def run():
                         m, cg = mass_cg(rows, c)
                         wgt = m / 1000.0 * G
                         marg = edge_margins(support(bar), cg[0], cg[1])
-                        ty, tz = turn_lid(0.0, g.ZA, ang)                 # the lid's top front edge
+                        ty, tz = turn_lid(g.YF, g.ZA, ang)                # the lid's top front edge
                         h = tz + FH                                       # its height above the desk
                         rear_y = D + (V["rail_travel"] if bar else 0.0)
                         row = dict(config=c.label, mass_g=round(m, 1), cg=[round(v, 1) for v in cg],

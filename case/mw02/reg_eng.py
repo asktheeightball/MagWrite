@@ -46,7 +46,7 @@ REG_ENG = [
     ("print_E", 2700.0, "EST", "bending modulus of printed PLA along the layers, MPa (Bambu PLA Basic sheet: 2750 bending, 2680 tensile; the owner prints in PLA since 2026-12-01). Was 1800 for PETG. Makers' sheets: 1500 tensile (Prusament), 1810 tensile and 2050 bending (Bambu PETG HF); docs/research/HARDWARE_LOOKUP.md section 10"),
     ("print_sy", 39.0, "EST", "strength of printed PLA along the layers, MPa (Bambu PLA Basic sheet: 39 +/- 2 tensile). Was 34 for PETG: the lower of two makers' sheets (Bambu PETG HF 34 +/- 4 tensile; Prusament 47 yield)"),
     ("print_s_long", 10.0, "ASM", "design limit: stress a printed part may carry continuously without creeping out of shape, MPa (under a third of strength; an assumption, not a tested value)"),
-    ("pi_heatsink_max", 14.0, "ASM", "design decision: tallest heatsink that fits on the Pi's SoC under deck_pi (18 mm from the board to the deck)"),
+    ("pi_heatsink_max", 14.0, "ASM", "design decision: tallest heatsink that fits on the Pi's SoC under deck_pi (it was sized when the deck was 18 mm above the board; that is 24 mm now)"),
     ("stop_y0", 4.5, "ASM", "design decision: stop rib contact band starts this far behind the hinge axis (lid open)"),
     ("stop_y1", 8.0, "ASM", "design decision: stop rib contact band ends here"),
     ("abuse_push", 20.0, "ASM", "design load: push at the lid's top edge with the lid on its stop, N"),
@@ -127,9 +127,6 @@ REG_ENG = [
 
 # Every EST row, here or in registry.py, needs an entry (the registry asserts it).
 EST_INFO = {
-    "kb_case_h": dict(var="16 to 24", affects="keyboard latch height, finger recess floor, lip height",
-                      fail="latch arm misses or jams on the case border", range="19.5 to 20.5 as built; latch tops are a reprint",
-                      test="caliper: desk to top of the case border, feet folded, at the latch position", blocks="No (latch tops only)"),
     "pi_pcb_t": dict(var="1.2 to 1.7", affects="connector heights in both I/O panels", fail="panel openings sit up to 0.3 off",
                      range="1.2 to 1.6", test="caliper on the board edge", blocks="No"),
     "lcd_mass": dict(var="110 to 190", affects="lid mass, hinge torque, tipping", fail="hinge clamp set point off by up to 4 %",

@@ -32,6 +32,9 @@ EAR, EAR_Y1 = 8.0, 0.2                 # cover ears: length each side, and how f
 T2 = V["ffc_t"] * V["ffc_n"]           # the two cables together
 ZCAB = AZ + V["ffc_exit_z"]            # cable pair's mid-height where it leaves base_rail and crosses the deck
 ZLAY = g.DECK_Z1 + 0.02                # underside of the cables where they lie on the deck
+# the guide's exit hangs from the hinge axis and the cables lie on the deck: the deck must follow the parting plane, or the
+# ramp between them, the name plate's hood and the clamp rib all change. 3.98 is the checked value (deck 10 below the parting plane).
+assert abs((ZCAB - ZLAY) - 3.98) < 1e-6, ("deck_z must stay 10 below the parting plane", ZCAB - ZLAY)
 CLAMP_Y = (150.0, 156.0)               # where the name plate's rib presses the pair onto the deck: the base-side strain relief
 RAMP_Y = (156.5, 164.5)                # between base_rail and the clamp the pair comes down from the guide's height to the deck
 DSI_X = g.PX1 - 3.05                   # the Pi's DSI connector (top entry), and the cable's width along Y there
