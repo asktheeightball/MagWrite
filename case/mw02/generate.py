@@ -270,7 +270,7 @@ def base():
     c += bcut(S_PANEL0, S_PANEL1 + E, RY0 + 0.5, PY1 + 0.5, FLOOR, DECK_Z0, "side_panel_slot")
     c += bcut(S_GROOVE1 - E, S_PANEL0 + E, SW0, SW1, 5, 27, "side_garage")
     c += bcut(S_LIP, S_GROOVE1, SW0 - 59.5, SW1 + 2, 4, 28, "side_groove")
-    c += bcut(-E, S_LIP + E, SW0 - 59.5, SW1 + 2, TRK_Z0, 31, "side_track_seat")
+    c += bcut(-E, S_LIP, SW0 - 59.5, SW1 + 2, TRK_Z0, 31, "side_track_seat")
     # keyboard: finger recesses and a PLACEHOLDER notch for the rear USB-C/switch (position unknown)
     c += bcut(KX0 - 8, KX0 + E, 35, 70, 22, ZC + E, "finger_l")
     c += bcut(KX1 - E, KX1 + 8, 35, 70, 22, ZC + E, "finger_r")
@@ -284,7 +284,7 @@ def base():
         c.append(cyl(S, [x, y, PLINTH_Z], 6.0, PZ0 - PLINTH_Z, "Z", f"pi_standoff{i+1}_s", "join"))
     sdy = PY1 - V["pi_sd_y"]
     c += bcut(PX1 - 5.5, PX1 + 16.5, sdy - 10.5, sdy + 10.5, -E, FLOOR + E, "sd_opening")
-    c += slats(P, 31, PY0 + 6, PY1 - 6, -E, FLOOR + E, 9, "floor_vent")
+    c += slats(P, 34, PY0 + 6, PY1 - 6, -E, FLOOR + E, 8, "floor_vent")      # starts clear of the left rail tray
     c += bcut(5.7, W - 5.7, BAR_Y0 - 0.3, D + E, -E, BAR_Z1 + 0.2, "rear_bar_seat")
     # front latch seat (the latch itself rides on the lid)
     c += bcut(131.7, 164.3, -E, 1.7, 12.7, V["lip_h"] + E, "front_latch_seat")
@@ -336,7 +336,7 @@ def track_rear():
     b = "track_rear"
     c = [box(b, RW0 - 1.8, RW1 + 63.8, R_GROOVE1, D, TRK_Z0 + 0.2, 27.8, "track_rear_blank")]
     c.append(cut(b, RW0, RW1, R_GROOVE1 - E, D + E, 5.5, 21, "track_rear_window"))
-    c.append(cut(b, RW0, RW1 + 60, R_GROOVE1 - E, D + E, 13, 19, "track_rear_thumb_slot"))
+    c.append(cut(b, RW0 + 1.7, RW0 + 8.3 + 61.0, R_GROOVE1 - E, D + E, 13, 19, "track_rear_thumb_slot"))   # grip + travel: its ends are the stops
     return c
 
 
@@ -344,8 +344,8 @@ def track_side():
     """DATA / NETWORK track, same idea."""
     b = "track_side"
     c = [box(b, 0, S_LIP, SW0 - 59.3, SW1 + 1.8, TRK_Z0 + 0.2, 30.8, "track_side_blank")]
-    c.append(cut(b, -E, S_LIP + E, SW0, SW1, 5.5, 26.5, "track_side_window"))
-    c.append(cut(b, -E, S_LIP + E, SW0 - 57.5, SW1, 13, 19, "track_side_thumb_slot"))
+    c.append(cut(b, -E, S_LIP + E, SW0, SW1, 8.5, 26.5, "track_side_window"))
+    c.append(cut(b, -E, S_LIP + E, SW1 - 8.3 - 57.0, SW1 - 1.7, 13, 19, "track_side_thumb_slot"))
     return c
 
 
@@ -417,7 +417,6 @@ def lid_display():
     c.append(cut(b, FX0, LS + E, FY0, FY1, ZC - E, ZC + 3, "lidd_fascia_recess"))
     c.append(cut(b, 9, 146, 14, 139, ZC + 3 - E, ZB, "lcd_cavity"))
     c.append(cut(b, SP0, SP1, 12, 141, ZC + 3 - E, ZB, "strip_pocket"))
-    c.append(cut(b, PX1 + 0.5, PX1 + 18.5, 137, LY1 + E, ZC + 11, ZC + 17, "ribbon_channel"))
     c.append(cut(b, EAR["l"][0] - 0.2, EAR["l"][1] + 0.2, LY1 - 15, LY1 + E, ZC + 4, ZC + 16, "ear_pocket_l"))
     lh = V["lip_h"] + 0.5
     c.append(cut(b, 131.7, 164.3, -E, 1.7, lh - E, 30.3, "front_latch_pocket"))

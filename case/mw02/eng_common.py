@@ -159,7 +159,7 @@ def joint_a(fid, p, axis, through, into, grip, length, size="M3", head="csk", in
     il = _v(ins_l or s["ins_l"])
     for t in through:
         cut(t, cyl(t, at(p, axis, -E), axis, _v(s["clear"]), grip + E + 0.3, f"f{fid}_clr_{t}"))
-    if head == "csk":
+    if head == "csk" and through:
         cut(through[0], countersink(through[0], p, axis, size, f"f{fid}_csk"))
     q = at(p, axis, grip)
     cut(into, cyl(into, q, axis, _v(s["ins_hole"]), il + 1.0, f"f{fid}_inshole"))

@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Keep raw SolidCraft replies and judge them.
+
+  python evidence.py ingest <reply file> <name>     copy a kernel reply into evidence/raw/<name>.json and summarise it
+  python evidence.py report                         re-judge everything in evidence/raw/ and write evidence/checks.json
+
+A reply file is what the MCP client saved (a JSON list of content blocks) or the bare reply JSON.
+Every overlap the kernel reports is classified by ALLOW below; anything that matches no rule is UNEXPLAINED and
+fails the check. Nothing is ignored silently: allowed overlaps are counted and listed by rule.
+"""
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RAW = os.path.join(HERE, "evidence", "raw")
+
+
+def _meta():
+    return json.load(open(os.path.join(HERE, "scripts", "meta.json"), encoding="utf-8"))
+
+
+def load_reply(path):
+    data = json.load(open(path, encoding="utf-8"))
+    if isinstance(data, list) and data and isinstance(data[0], dict) and "text" in data[0]:
+        text = data[0]["text"]
+        try:
+            return json.loads(text)
+        except json.JSONDecodeError:                 # an error reply: message, then the JSON body
+            return json.loads(text[text.index("{"):])
+    return data
+
+
+def cat(body):
+    return "proxy" if body.startswith("PROXY_") else "hardware" if body.startswith("HW_") else "printed"
+
+
+# (rule name, test(a, b, volume, state) -> bool, why it is intended)
+ALLOW = [
+    ("press fit", lambda a, b, v, st: any(x.startswith("HW_ins_") for x in (a, b)) and v <= 40.0,
+     "heat-set insert modelled at its real diameter in a hole of the as-printed diameter"),
+    ("designed stop", lambda a, b, v, st: st.get("lid_angle", 0) > st.get("open_angle", 999) and v <= 5.0
+     and {a, b} & {"base_rail"} and any(x in (a, b) for x in ("lid_spine", "hinge_barrel_l", "hinge_barrel_r")),
+     "stop rib driven past open_angle on purpose, to show that the stop engages"),
+]
+
+
+def classify(pair, state):
+    a, b, v = pair["a"], pair["b"], pair.get("volume_mm3", 0.0)
+    for name, test, why in ALLOW:
+        if test(a, b, v, state):
+            return name
+    return "UNEXPLAINED"
+
+
+def interference_results(reply):
+    return [r for r in reply.get("results", []) if isinstance(r, dict) and "interferences" in r and "pairs_candidate" in r]
+
+
+def judge(reply, states=None):
+    """One row per inspect.interference result in the reply. `states` gives lid_angle etc. per result, in order."""
+    rows = []
+    meta = _meta()
+    for i, r in enumerate(interference_results(reply)):
+        st = dict(open_angle=meta.get("open_angle", 115.0))
+        if states and i < len(states):
+            st.update(states[i])
+        by_rule, bad = {}, []
+        for p in r["interferences"]:
+            rule = classify(p, st)
+            by_rule[rule] = by_rule.get(rule, 0) + 1
+            if rule == "UNEXPLAINED":
+                bad.append(dict(a=p["a"], b=p["b"], volume_mm3=round(p["volume_mm3"], 3),
+                                bbox=[[round(x, 1) for x in p["bbox"]["min"]], [round(x, 1) for x in p["bbox"]["max"]]]))
+        unchecked = [dict(a=u.get("a"), b=u.get("b"), reason=(u.get("reason") or "")[:90]) for u in r.get("unchecked", [])]
+        rows.append(dict(state=st.get("name", f"result {i}"), checked=r.get("checked"), reported=len(r["interferences"]), by_rule=by_rule,
+                         unexplained=bad, unchecked=unchecked, truncated=r.get("truncated", False), budget_exceeded=r.get("budget_exceeded", False),
+                         passed=not bad and not unchecked and not r.get("truncated") and not r.get("budget_exceeded")))
+    return rows
+
+
+def build_summary(reply):
+    res = reply.get("results", [])
+    created, warnings = [], []
+    for r in res:
+        if not isinstance(r, dict):
+            continue
+        created += r.get("created_bodies", []) or []
+        if r.get("warning"):
+            warnings.append((r.get("name"), r["warning"]))
+    out = dict(ok=reply.get("ok"), completed=reply.get("completed"), created=len(created))
+    if reply.get("failed"):
+        out["failed"] = reply["failed"]
+    odd = [w for w in warnings if "doesn't touch `base_stripe`" not in w[1]]
+    out["warnings"] = len(warnings)
+    out["warnings_other_than_stripe_islands"] = odd
+    out["multi_piece_names"] = sorted(b for b in created if " (" in b)
+    return out, created
+
+
+def ingest(src, name):
+    reply = load_reply(src)
+    os.makedirs(RAW, exist_ok=True)
+    meta = _meta()
+    wrapped = dict(geometry_rev=meta["geometry_rev"], name=name, reply=reply)
+    json.dump(wrapped, open(os.path.join(RAW, name + ".json"), "w", encoding="utf-8"))
+    out, created = build_summary(reply)
+    if created and out["created"] > 20:              # a build: remember what the kernel actually named the bodies
+        json.dump(dict(geometry_rev=meta["geometry_rev"], bodies=created), open(os.path.join(HERE, "evidence", "bodies.json"), "w"), indent=1)
+        expected = set(meta["bodies"])
+        got = set(created)
+        out["missing_bodies"] = sorted(expected - got)
+        out["unexpected_bodies"] = sorted(b for b in got - expected if not re.sub(r" \(\d+\)'*$", "", b) in expected)
+    rows = judge(reply)
+    print(json.dumps(out, indent=1, default=str))
+    for row in rows:
+        print(json.dumps({k: row[k] for k in ("state", "checked", "reported", "by_rule", "unexplained", "unchecked", "passed")}))
+    return reply
+
+
+def report():
+    """Re-judge every raw reply against the current allow-list, using the state table each check script saved."""
+    out = []
+    for f in sorted(os.listdir(RAW)):
+        w = json.load(open(os.path.join(RAW, f), encoding="utf-8"))
+        sp = os.path.join(HERE, "scripts", w["name"] + ".states.json")
+        states = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else None
+        for row in judge(w["reply"], states):
+            row.update(check=w["name"], geometry_rev=w["geometry_rev"])
+            out.append(row)
+    rev = _meta()["geometry_rev"]
+    stale = sorted({r["check"] for r in out if r["geometry_rev"] != rev})
+    json.dump(dict(geometry_rev=rev, stale_checks=stale, rows=out), open(os.path.join(HERE, "evidence", "checks.json"), "w"), indent=1)
+    print(f"{len(out)} interference results; {sum(1 for r in out if r['passed'])} passed; stale (other revision): {stale or 'none'}")
+    for r in out:
+        if not r["passed"]:
+            print("FAIL", r["check"], r["state"], r["unexplained"][:3], r["unchecked"][:2])
+    return out
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "ingest":
+        ingest(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == "report":
+        report()

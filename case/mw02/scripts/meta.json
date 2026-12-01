@@ -1,6 +1,7 @@
 {
- "geometry_rev": "dcdc0d8af9",
- "features": 399,
+ "geometry_rev": "72b1b1ae99",
+ "features": 1298,
+ "open_angle": 115.0,
  "bodies": [
   "base",
   "base_plinth",
@@ -23,41 +24,46 @@
   "hinge_barrel_l",
   "hinge_barrel_r",
   "lcd_bezel",
-  "strip_plate",
-  "dial_carrier",
-  "knob",
-  "button1",
-  "button2",
-  "button3",
-  "button4",
-  "audio_door",
-  "door_latch",
-  "front_latch",
-  "insert_r4",
-  "insert_echo",
-  "foot_l",
-  "foot_r",
-  "rear_bar",
   "accent_bar",
-  "rail_l",
-  "rail_r",
-  "guide_la",
-  "guide_lb",
-  "guide_ra",
-  "guide_rb",
-  "door_bezel",
   "track_rear",
   "track_side",
   "hinge_ear_l",
   "hinge_ear_r",
+  "ffc_clamp",
+  "ffc_former",
+  "rear_bar",
+  "rail_tray_l",
+  "foot_l",
+  "rail_tray_r",
+  "foot_r",
+  "base_keel",
+  "front_latch",
+  "audio_door",
+  "door_ring",
+  "door_window",
+  "door_bezel",
+  "door_latch",
+  "insert_r4",
+  "insert_echo",
+  "lcd_bar_l",
+  "lcd_bar_r",
+  "strip_plate",
+  "knob",
+  "dial_carrier",
+  "button1",
+  "button2",
+  "button3",
+  "button4",
+  "kb_latch_l",
+  "kb_block_l",
+  "kb_latch_r",
+  "kb_block_r",
+  "usb_dock",
   "PROXY_th40",
   "PROXY_pi2b",
   "PROXY_microsd",
-  "PROXY_lcd",
-  "PROXY_dsi_ribbon",
   "PROXY_hiby_r4",
   "PROXY_echo_mini",
-  "PROXY_power_bank",
   "PROXY_nano_receiver",
   "PROXY_ra_microusb",
   "HW_hinge_scr_l",
@@ -87,7 +93,192 @@
   "HW_ins_sp6",
   "HW_scr_sp6",
   "HW_ins_sp7",
-  "HW_scr_sp7"
+  "HW_scr_sp7",
+  "HW_ins_former",
+  "HW_scr_former",
+  "PROXY_ffc_flex_000",
+  "PROXY_ffc_flex_030",
+  "PROXY_ffc_flex_060",
+  "PROXY_ffc_flex_090",
+  "PROXY_ffc_flex_115",
+  "PROXY_ffc_base",
+  "PROXY_ffc_lid",
+  "HW_ins_tray_l1",
+  "HW_scr_tray_l1",
+  "HW_nut_tray_l2",
+  "HW_scr_tray_l2",
+  "HW_ins_tray_l3",
+  "HW_scr_tray_l3",
+  "HW_ins_tray_l4",
+  "HW_scr_tray_l4",
+  "HW_rail_l",
+  "HW_rail_stop_l",
+  "HW_scr_bar_l1",
+  "HW_scr_bar_l2",
+  "HW_bar_pad_l",
+  "HW_ins_foot_l",
+  "HW_scr_foot_l",
+  "HW_ins_tray_r1",
+  "HW_scr_tray_r1",
+  "HW_nut_tray_r2",
+  "HW_scr_tray_r2",
+  "HW_nut_tray_r3",
+  "HW_scr_tray_r3",
+  "HW_nut_tray_r4",
+  "HW_scr_tray_r4",
+  "HW_rail_r",
+  "HW_rail_stop_r",
+  "HW_scr_bar_r1",
+  "HW_scr_bar_r2",
+  "HW_bar_pad_r",
+  "HW_ins_foot_r",
+  "HW_scr_foot_r",
+  "HW_nut_keel1",
+  "HW_scr_keel1",
+  "HW_nut_keel2",
+  "HW_scr_keel2",
+  "HW_nut_keel3",
+  "HW_scr_keel3",
+  "HW_nut_keel4",
+  "HW_scr_keel4",
+  "HW_nut_keel5",
+  "HW_scr_keel5",
+  "HW_nut_keel6",
+  "HW_scr_keel6",
+  "HW_nut_keel7",
+  "HW_scr_keel7",
+  "HW_nut_keel8",
+  "HW_scr_keel8",
+  "HW_nut_keel9",
+  "HW_scr_keel9",
+  "HW_nut_keel10",
+  "HW_scr_keel10",
+  "HW_ins_rail2",
+  "HW_scr_rail2",
+  "HW_ins_rail3",
+  "HW_scr_rail3",
+  "HW_ins_rail4",
+  "HW_scr_rail4",
+  "HW_ins_rail1",
+  "HW_scr_rail1",
+  "HW_ins_plate1",
+  "HW_scr_plate1",
+  "HW_ins_plate2",
+  "HW_scr_plate2",
+  "HW_ins_lidseam1",
+  "HW_scr_lidseam1",
+  "HW_ins_lidseam2",
+  "HW_scr_lidseam2",
+  "HW_ins_bezel1",
+  "HW_scr_bezel1",
+  "HW_ins_bezel2",
+  "HW_scr_bezel2",
+  "HW_ins_bezel3",
+  "HW_scr_bezel3",
+  "HW_ins_bezel4",
+  "HW_scr_bezel4",
+  "HW_scr_clasp1",
+  "HW_nut_clasp1",
+  "HW_scr_clasp2",
+  "HW_nut_clasp2",
+  "HW_scr_ring1",
+  "HW_scr_ring2",
+  "HW_scr_ring3",
+  "HW_scr_ring4",
+  "HW_scr_ring5",
+  "HW_scr_ring6",
+  "HW_door_pin",
+  "HW_ins_dbezel1",
+  "HW_scr_dbezel1",
+  "HW_ins_dbezel2",
+  "HW_scr_dbezel2",
+  "HW_r4_back_pad1",
+  "HW_r4_back_pad2",
+  "HW_door_pad1",
+  "HW_door_pad2",
+  "HW_door_pad3",
+  "HW_door_pad4",
+  "PROXY_lcd",
+  "HW_scr_lcd_l1",
+  "HW_scr_lcd_l2",
+  "HW_ins_lcdlid_l1",
+  "HW_scr_lcdlid_l1",
+  "HW_ins_lcdlid_l2",
+  "HW_scr_lcdlid_l2",
+  "HW_scr_lcd_r1",
+  "HW_scr_lcd_r2",
+  "HW_ins_lcdlid_r1",
+  "HW_scr_lcdlid_r1",
+  "HW_ins_lcdlid_r2",
+  "HW_scr_lcdlid_r2",
+  "HW_ins_strip1",
+  "HW_scr_strip1",
+  "HW_ins_strip2",
+  "HW_scr_strip2",
+  "HW_ins_strip3",
+  "HW_scr_strip3",
+  "HW_ins_strip4",
+  "HW_scr_strip4",
+  "PROXY_encoder",
+  "HW_ins_dial1",
+  "HW_scr_dial1",
+  "HW_ins_dial2",
+  "HW_scr_dial2",
+  "PROXY_tact1",
+  "PROXY_tact2",
+  "PROXY_tact3",
+  "PROXY_tact4",
+  "PROXY_ctrl_board",
+  "PROXY_led",
+  "HW_ins_board1",
+  "HW_scr_board1",
+  "HW_ins_board2",
+  "HW_scr_board2",
+  "PROXY_ffc_aux_lid",
+  "PROXY_aux_breakout_lid",
+  "HW_scr_kblatch_l",
+  "HW_nut_kblatch_l",
+  "HW_scr_kblatch_r",
+  "HW_nut_kblatch_r",
+  "HW_kb_pad_side1",
+  "HW_kb_pad_side2",
+  "HW_kb_pad_side3",
+  "HW_kb_pad_side4",
+  "HW_kb_pad_front1",
+  "HW_kb_pad_rear1",
+  "HW_kb_pad_front2",
+  "HW_kb_pad_rear2",
+  "HW_ins_trk_rl1",
+  "HW_scr_trk_rl1",
+  "HW_ins_trk_rl2",
+  "HW_scr_trk_rl2",
+  "HW_ins_trk_rr1",
+  "HW_scr_trk_rr1",
+  "HW_ins_trk_rr2",
+  "HW_scr_trk_rr2",
+  "HW_ins_trk_sf1",
+  "HW_scr_trk_sf1",
+  "HW_ins_trk_sf2",
+  "HW_scr_trk_sf2",
+  "HW_ins_trk_sr1",
+  "HW_scr_trk_sr1",
+  "HW_ins_trk_sr2",
+  "HW_scr_trk_sr2",
+  "HW_ins_sdhatch",
+  "HW_scr_sdhatch",
+  "PROXY_plug_usb1a",
+  "PROXY_plug_usb1b",
+  "PROXY_plug_usb2a",
+  "PROXY_plug_usb2b",
+  "PROXY_plug_eth",
+  "PROXY_plug_hdmi",
+  "PROXY_plug_musb_ext",
+  "PROXY_plug_av",
+  "HW_ins_usbdock",
+  "HW_scr_usbdock",
+  "PROXY_usb_a_fixed",
+  "PROXY_usb_a_socket",
+  "PROXY_power_bank"
  ],
  "lid": [
   "lid_display",
@@ -109,7 +300,6 @@
   "insert_r4",
   "insert_echo",
   "PROXY_lcd",
-  "PROXY_dsi_ribbon",
   "PROXY_hiby_r4",
   "PROXY_echo_mini",
   "hinge_ear_l",
@@ -136,7 +326,83 @@
   "HW_ins_sp6",
   "HW_scr_sp6",
   "HW_ins_sp7",
-  "HW_scr_sp7"
+  "HW_scr_sp7",
+  "ffc_clamp",
+  "PROXY_ffc_lid",
+  "HW_ins_lidseam1",
+  "HW_scr_lidseam1",
+  "HW_ins_lidseam2",
+  "HW_scr_lidseam2",
+  "HW_ins_bezel1",
+  "HW_scr_bezel1",
+  "HW_ins_bezel2",
+  "HW_scr_bezel2",
+  "HW_ins_bezel3",
+  "HW_scr_bezel3",
+  "HW_ins_bezel4",
+  "HW_scr_bezel4",
+  "HW_scr_clasp1",
+  "HW_nut_clasp1",
+  "HW_scr_clasp2",
+  "HW_nut_clasp2",
+  "door_ring",
+  "door_window",
+  "HW_scr_ring1",
+  "HW_scr_ring2",
+  "HW_scr_ring3",
+  "HW_scr_ring4",
+  "HW_scr_ring5",
+  "HW_scr_ring6",
+  "HW_door_pin",
+  "HW_ins_dbezel1",
+  "HW_scr_dbezel1",
+  "HW_ins_dbezel2",
+  "HW_scr_dbezel2",
+  "HW_r4_back_pad1",
+  "HW_r4_back_pad2",
+  "HW_door_pad1",
+  "HW_door_pad2",
+  "HW_door_pad3",
+  "HW_door_pad4",
+  "lcd_bar_l",
+  "HW_scr_lcd_l1",
+  "HW_scr_lcd_l2",
+  "HW_ins_lcdlid_l1",
+  "HW_scr_lcdlid_l1",
+  "HW_ins_lcdlid_l2",
+  "HW_scr_lcdlid_l2",
+  "lcd_bar_r",
+  "HW_scr_lcd_r1",
+  "HW_scr_lcd_r2",
+  "HW_ins_lcdlid_r1",
+  "HW_scr_lcdlid_r1",
+  "HW_ins_lcdlid_r2",
+  "HW_scr_lcdlid_r2",
+  "HW_ins_strip1",
+  "HW_scr_strip1",
+  "HW_ins_strip2",
+  "HW_scr_strip2",
+  "HW_ins_strip3",
+  "HW_scr_strip3",
+  "HW_ins_strip4",
+  "HW_scr_strip4",
+  "PROXY_encoder",
+  "HW_ins_dial1",
+  "HW_scr_dial1",
+  "HW_ins_dial2",
+  "HW_scr_dial2",
+  "PROXY_tact1",
+  "PROXY_tact2",
+  "PROXY_tact3",
+  "PROXY_tact4",
+  "PROXY_ctrl_board",
+  "PROXY_led",
+  "HW_ins_board1",
+  "HW_scr_board1",
+  "HW_ins_board2",
+  "HW_scr_board2",
+  "PROXY_ffc_aux_lid",
+  "PROXY_aux_breakout_lid"
  ],
  "category": {
   "base": "printed",
@@ -160,41 +426,46 @@
   "hinge_barrel_l": "printed",
   "hinge_barrel_r": "printed",
   "lcd_bezel": "printed",
-  "strip_plate": "printed",
-  "dial_carrier": "printed",
-  "knob": "printed",
-  "button1": "printed",
-  "button2": "printed",
-  "button3": "printed",
-  "button4": "printed",
-  "audio_door": "printed",
-  "door_latch": "printed",
-  "front_latch": "printed",
-  "insert_r4": "printed",
-  "insert_echo": "printed",
-  "foot_l": "printed",
-  "foot_r": "printed",
-  "rear_bar": "printed",
   "accent_bar": "printed",
-  "rail_l": "printed",
-  "rail_r": "printed",
-  "guide_la": "printed",
-  "guide_lb": "printed",
-  "guide_ra": "printed",
-  "guide_rb": "printed",
-  "door_bezel": "printed",
   "track_rear": "printed",
   "track_side": "printed",
   "hinge_ear_l": "printed",
   "hinge_ear_r": "printed",
+  "ffc_clamp": "printed",
+  "ffc_former": "printed",
+  "rear_bar": "printed",
+  "rail_tray_l": "printed",
+  "foot_l": "printed",
+  "rail_tray_r": "printed",
+  "foot_r": "printed",
+  "base_keel": "printed",
+  "front_latch": "printed",
+  "audio_door": "printed",
+  "door_ring": "printed",
+  "door_window": "printed",
+  "door_bezel": "printed",
+  "door_latch": "printed",
+  "insert_r4": "printed",
+  "insert_echo": "printed",
+  "lcd_bar_l": "printed",
+  "lcd_bar_r": "printed",
+  "strip_plate": "printed",
+  "knob": "printed",
+  "dial_carrier": "printed",
+  "button1": "printed",
+  "button2": "printed",
+  "button3": "printed",
+  "button4": "printed",
+  "kb_latch_l": "printed",
+  "kb_block_l": "printed",
+  "kb_latch_r": "printed",
+  "kb_block_r": "printed",
+  "usb_dock": "printed",
   "PROXY_th40": "proxy",
   "PROXY_pi2b": "proxy",
   "PROXY_microsd": "proxy",
-  "PROXY_lcd": "proxy",
-  "PROXY_dsi_ribbon": "proxy",
   "PROXY_hiby_r4": "proxy",
   "PROXY_echo_mini": "proxy",
-  "PROXY_power_bank": "proxy",
   "PROXY_nano_receiver": "proxy",
   "PROXY_ra_microusb": "proxy",
   "HW_hinge_scr_l": "hardware",
@@ -224,7 +495,192 @@
   "HW_ins_sp6": "hardware",
   "HW_scr_sp6": "hardware",
   "HW_ins_sp7": "hardware",
-  "HW_scr_sp7": "hardware"
+  "HW_scr_sp7": "hardware",
+  "HW_ins_former": "hardware",
+  "HW_scr_former": "hardware",
+  "PROXY_ffc_flex_000": "proxy",
+  "PROXY_ffc_flex_030": "proxy",
+  "PROXY_ffc_flex_060": "proxy",
+  "PROXY_ffc_flex_090": "proxy",
+  "PROXY_ffc_flex_115": "proxy",
+  "PROXY_ffc_base": "proxy",
+  "PROXY_ffc_lid": "proxy",
+  "HW_ins_tray_l1": "hardware",
+  "HW_scr_tray_l1": "hardware",
+  "HW_nut_tray_l2": "hardware",
+  "HW_scr_tray_l2": "hardware",
+  "HW_ins_tray_l3": "hardware",
+  "HW_scr_tray_l3": "hardware",
+  "HW_ins_tray_l4": "hardware",
+  "HW_scr_tray_l4": "hardware",
+  "HW_rail_l": "hardware",
+  "HW_rail_stop_l": "hardware",
+  "HW_scr_bar_l1": "hardware",
+  "HW_scr_bar_l2": "hardware",
+  "HW_bar_pad_l": "hardware",
+  "HW_ins_foot_l": "hardware",
+  "HW_scr_foot_l": "hardware",
+  "HW_ins_tray_r1": "hardware",
+  "HW_scr_tray_r1": "hardware",
+  "HW_nut_tray_r2": "hardware",
+  "HW_scr_tray_r2": "hardware",
+  "HW_nut_tray_r3": "hardware",
+  "HW_scr_tray_r3": "hardware",
+  "HW_nut_tray_r4": "hardware",
+  "HW_scr_tray_r4": "hardware",
+  "HW_rail_r": "hardware",
+  "HW_rail_stop_r": "hardware",
+  "HW_scr_bar_r1": "hardware",
+  "HW_scr_bar_r2": "hardware",
+  "HW_bar_pad_r": "hardware",
+  "HW_ins_foot_r": "hardware",
+  "HW_scr_foot_r": "hardware",
+  "HW_nut_keel1": "hardware",
+  "HW_scr_keel1": "hardware",
+  "HW_nut_keel2": "hardware",
+  "HW_scr_keel2": "hardware",
+  "HW_nut_keel3": "hardware",
+  "HW_scr_keel3": "hardware",
+  "HW_nut_keel4": "hardware",
+  "HW_scr_keel4": "hardware",
+  "HW_nut_keel5": "hardware",
+  "HW_scr_keel5": "hardware",
+  "HW_nut_keel6": "hardware",
+  "HW_scr_keel6": "hardware",
+  "HW_nut_keel7": "hardware",
+  "HW_scr_keel7": "hardware",
+  "HW_nut_keel8": "hardware",
+  "HW_scr_keel8": "hardware",
+  "HW_nut_keel9": "hardware",
+  "HW_scr_keel9": "hardware",
+  "HW_nut_keel10": "hardware",
+  "HW_scr_keel10": "hardware",
+  "HW_ins_rail2": "hardware",
+  "HW_scr_rail2": "hardware",
+  "HW_ins_rail3": "hardware",
+  "HW_scr_rail3": "hardware",
+  "HW_ins_rail4": "hardware",
+  "HW_scr_rail4": "hardware",
+  "HW_ins_rail1": "hardware",
+  "HW_scr_rail1": "hardware",
+  "HW_ins_plate1": "hardware",
+  "HW_scr_plate1": "hardware",
+  "HW_ins_plate2": "hardware",
+  "HW_scr_plate2": "hardware",
+  "HW_ins_lidseam1": "hardware",
+  "HW_scr_lidseam1": "hardware",
+  "HW_ins_lidseam2": "hardware",
+  "HW_scr_lidseam2": "hardware",
+  "HW_ins_bezel1": "hardware",
+  "HW_scr_bezel1": "hardware",
+  "HW_ins_bezel2": "hardware",
+  "HW_scr_bezel2": "hardware",
+  "HW_ins_bezel3": "hardware",
+  "HW_scr_bezel3": "hardware",
+  "HW_ins_bezel4": "hardware",
+  "HW_scr_bezel4": "hardware",
+  "HW_scr_clasp1": "hardware",
+  "HW_nut_clasp1": "hardware",
+  "HW_scr_clasp2": "hardware",
+  "HW_nut_clasp2": "hardware",
+  "HW_scr_ring1": "hardware",
+  "HW_scr_ring2": "hardware",
+  "HW_scr_ring3": "hardware",
+  "HW_scr_ring4": "hardware",
+  "HW_scr_ring5": "hardware",
+  "HW_scr_ring6": "hardware",
+  "HW_door_pin": "hardware",
+  "HW_ins_dbezel1": "hardware",
+  "HW_scr_dbezel1": "hardware",
+  "HW_ins_dbezel2": "hardware",
+  "HW_scr_dbezel2": "hardware",
+  "HW_r4_back_pad1": "hardware",
+  "HW_r4_back_pad2": "hardware",
+  "HW_door_pad1": "hardware",
+  "HW_door_pad2": "hardware",
+  "HW_door_pad3": "hardware",
+  "HW_door_pad4": "hardware",
+  "PROXY_lcd": "proxy",
+  "HW_scr_lcd_l1": "hardware",
+  "HW_scr_lcd_l2": "hardware",
+  "HW_ins_lcdlid_l1": "hardware",
+  "HW_scr_lcdlid_l1": "hardware",
+  "HW_ins_lcdlid_l2": "hardware",
+  "HW_scr_lcdlid_l2": "hardware",
+  "HW_scr_lcd_r1": "hardware",
+  "HW_scr_lcd_r2": "hardware",
+  "HW_ins_lcdlid_r1": "hardware",
+  "HW_scr_lcdlid_r1": "hardware",
+  "HW_ins_lcdlid_r2": "hardware",
+  "HW_scr_lcdlid_r2": "hardware",
+  "HW_ins_strip1": "hardware",
+  "HW_scr_strip1": "hardware",
+  "HW_ins_strip2": "hardware",
+  "HW_scr_strip2": "hardware",
+  "HW_ins_strip3": "hardware",
+  "HW_scr_strip3": "hardware",
+  "HW_ins_strip4": "hardware",
+  "HW_scr_strip4": "hardware",
+  "PROXY_encoder": "proxy",
+  "HW_ins_dial1": "hardware",
+  "HW_scr_dial1": "hardware",
+  "HW_ins_dial2": "hardware",
+  "HW_scr_dial2": "hardware",
+  "PROXY_tact1": "proxy",
+  "PROXY_tact2": "proxy",
+  "PROXY_tact3": "proxy",
+  "PROXY_tact4": "proxy",
+  "PROXY_ctrl_board": "proxy",
+  "PROXY_led": "proxy",
+  "HW_ins_board1": "hardware",
+  "HW_scr_board1": "hardware",
+  "HW_ins_board2": "hardware",
+  "HW_scr_board2": "hardware",
+  "PROXY_ffc_aux_lid": "proxy",
+  "PROXY_aux_breakout_lid": "proxy",
+  "HW_scr_kblatch_l": "hardware",
+  "HW_nut_kblatch_l": "hardware",
+  "HW_scr_kblatch_r": "hardware",
+  "HW_nut_kblatch_r": "hardware",
+  "HW_kb_pad_side1": "hardware",
+  "HW_kb_pad_side2": "hardware",
+  "HW_kb_pad_side3": "hardware",
+  "HW_kb_pad_side4": "hardware",
+  "HW_kb_pad_front1": "hardware",
+  "HW_kb_pad_rear1": "hardware",
+  "HW_kb_pad_front2": "hardware",
+  "HW_kb_pad_rear2": "hardware",
+  "HW_ins_trk_rl1": "hardware",
+  "HW_scr_trk_rl1": "hardware",
+  "HW_ins_trk_rl2": "hardware",
+  "HW_scr_trk_rl2": "hardware",
+  "HW_ins_trk_rr1": "hardware",
+  "HW_scr_trk_rr1": "hardware",
+  "HW_ins_trk_rr2": "hardware",
+  "HW_scr_trk_rr2": "hardware",
+  "HW_ins_trk_sf1": "hardware",
+  "HW_scr_trk_sf1": "hardware",
+  "HW_ins_trk_sf2": "hardware",
+  "HW_scr_trk_sf2": "hardware",
+  "HW_ins_trk_sr1": "hardware",
+  "HW_scr_trk_sr1": "hardware",
+  "HW_ins_trk_sr2": "hardware",
+  "HW_scr_trk_sr2": "hardware",
+  "HW_ins_sdhatch": "hardware",
+  "HW_scr_sdhatch": "hardware",
+  "PROXY_plug_usb1a": "proxy",
+  "PROXY_plug_usb1b": "proxy",
+  "PROXY_plug_usb2a": "proxy",
+  "PROXY_plug_usb2b": "proxy",
+  "PROXY_plug_eth": "proxy",
+  "PROXY_plug_hdmi": "proxy",
+  "PROXY_plug_musb_ext": "proxy",
+  "PROXY_plug_av": "proxy",
+  "HW_ins_usbdock": "hardware",
+  "HW_scr_usbdock": "hardware",
+  "PROXY_usb_a_fixed": "proxy",
+  "PROXY_usb_a_socket": "proxy",
+  "PROXY_power_bank": "proxy"
  },
  "fasteners": [
   {
@@ -461,6 +917,1603 @@
    "engage": 5.0,
    "step": "lid",
    "note": "spine or barrel web to the lid heel"
+  },
+  {
+   "id": "former",
+   "type": "A",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    112.8,
+    150.0,
+    0.0
+   ],
+   "axis": "+Z",
+   "through": [
+    "base"
+   ],
+   "into": "ffc_former",
+   "engage": 4.9,
+   "step": "pi",
+   "note": "cable fold former to the floor, head under the base"
+  },
+  {
+   "id": "tray_l1",
+   "type": "A",
+   "size": "M3",
+   "length": 10.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    7.85,
+    98.0,
+    -4.73
+   ],
+   "axis": "+Z",
+   "through": [
+    "rail_tray_l"
+   ],
+   "into": "base",
+   "engage": 5.27,
+   "step": "stabilizer",
+   "note": "rail tray to the base, insert in solid plastic above"
+  },
+  {
+   "id": "tray_l2",
+   "type": "B",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "DIN 562 M3 nut",
+   "pos": [
+    28.15,
+    98.0,
+    3.0
+   ],
+   "axis": "-Z",
+   "through": [
+    "base"
+   ],
+   "into": "rail_tray_l",
+   "engage": 1.8,
+   "step": "stabilizer",
+   "note": "rail tray to the base through the 3 mm floor, nut trapped in the tray wall"
+  },
+  {
+   "id": "tray_l3",
+   "type": "A",
+   "size": "M3",
+   "length": 10.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    28.15,
+    170.0,
+    -4.73
+   ],
+   "axis": "+Z",
+   "through": [
+    "rail_tray_l"
+   ],
+   "into": "base",
+   "engage": 5.27,
+   "step": "stabilizer",
+   "note": "rail tray to the base, insert in solid plastic above"
+  },
+  {
+   "id": "tray_l4",
+   "type": "A",
+   "size": "M3",
+   "length": 10.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    7.85,
+    170.0,
+    -4.73
+   ],
+   "axis": "+Z",
+   "through": [
+    "rail_tray_l"
+   ],
+   "into": "base",
+   "engage": 5.27,
+   "step": "stabilizer",
+   "note": "rail tray to the base, insert in solid plastic above"
+  },
+  {
+   "id": "bar_l1",
+   "type": "T",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "tapped hole in the rail",
+   "pos": [
+    14.5,
+    179.0,
+    4.8
+   ],
+   "axis": "-Z",
+   "through": [
+    "rear_bar"
+   ],
+   "into": "HW_rail_l",
+   "engage": 3.05,
+   "step": "stabilizer",
+   "note": "bar to rail; drill 2.5 and tap M3 in the aluminium"
+  },
+  {
+   "id": "bar_l2",
+   "type": "T",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "tapped hole in the rail",
+   "pos": [
+    21.5,
+    179.0,
+    4.8
+   ],
+   "axis": "-Z",
+   "through": [
+    "rear_bar"
+   ],
+   "into": "HW_rail_l",
+   "engage": 3.05,
+   "step": "stabilizer",
+   "note": "bar to rail; drill 2.5 and tap M3 in the aluminium"
+  },
+  {
+   "id": "foot_l",
+   "type": "A",
+   "size": "M3",
+   "length": 8.0,
+   "head": "btn",
+   "insert": "M3 x 5.7",
+   "pos": [
+    9.0,
+    12.0,
+    -3.0
+   ],
+   "axis": "+Z",
+   "through": [
+    "foot_l"
+   ],
+   "into": "base",
+   "engage": 5.0,
+   "step": "feet",
+   "note": "TPU foot, screw head sunk 0.35 mm below the sole"
+  },
+  {
+   "id": "tray_r1",
+   "type": "A",
+   "size": "M3",
+   "length": 10.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    288.15,
+    98.0,
+    -4.73
+   ],
+   "axis": "+Z",
+   "through": [
+    "rail_tray_r"
+   ],
+   "into": "base",
+   "engage": 5.27,
+   "step": "stabilizer",
+   "note": "rail tray to the base, insert in solid plastic above"
+  },
+  {
+   "id": "tray_r2",
+   "type": "B",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "DIN 562 M3 nut",
+   "pos": [
+    267.85,
+    98.0,
+    3.0
+   ],
+   "axis": "-Z",
+   "through": [
+    "base"
+   ],
+   "into": "rail_tray_r",
+   "engage": 1.8,
+   "step": "stabilizer",
+   "note": "rail tray to the base through the 3 mm floor, nut trapped in the tray wall"
+  },
+  {
+   "id": "tray_r3",
+   "type": "B",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "DIN 562 M3 nut",
+   "pos": [
+    267.85,
+    170.0,
+    3.0
+   ],
+   "axis": "-Z",
+   "through": [
+    "base"
+   ],
+   "into": "rail_tray_r",
+   "engage": 1.8,
+   "step": "stabilizer",
+   "note": "rail tray to the base through the 3 mm floor, nut trapped in the tray wall"
+  },
+  {
+   "id": "tray_r4",
+   "type": "B",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "DIN 562 M3 nut",
+   "pos": [
+    288.15,
+    170.0,
+    3.0
+   ],
+   "axis": "-Z",
+   "through": [
+    "base"
+   ],
+   "into": "rail_tray_r",
+   "engage": 1.8,
+   "step": "stabilizer",
+   "note": "rail tray to the base through the 3 mm floor, nut trapped in the tray wall"
+  },
+  {
+   "id": "bar_r1",
+   "type": "T",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "tapped hole in the rail",
+   "pos": [
+    274.5,
+    179.0,
+    4.8
+   ],
+   "axis": "-Z",
+   "through": [
+    "rear_bar"
+   ],
+   "into": "HW_rail_r",
+   "engage": 3.05,
+   "step": "stabilizer",
+   "note": "bar to rail; drill 2.5 and tap M3 in the aluminium"
+  },
+  {
+   "id": "bar_r2",
+   "type": "T",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "tapped hole in the rail",
+   "pos": [
+    281.5,
+    179.0,
+    4.8
+   ],
+   "axis": "-Z",
+   "through": [
+    "rear_bar"
+   ],
+   "into": "HW_rail_r",
+   "engage": 3.05,
+   "step": "stabilizer",
+   "note": "bar to rail; drill 2.5 and tap M3 in the aluminium"
+  },
+  {
+   "id": "foot_r",
+   "type": "A",
+   "size": "M3",
+   "length": 8.0,
+   "head": "btn",
+   "insert": "M3 x 5.7",
+   "pos": [
+    287.0,
+    12.0,
+    -3.0
+   ],
+   "axis": "+Z",
+   "through": [
+    "foot_r"
+   ],
+   "into": "base",
+   "engage": 5.0,
+   "step": "feet",
+   "note": "TPU foot, screw head sunk 0.35 mm below the sole"
+  },
+  {
+   "id": "keel1",
+   "type": "B",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "DIN 562 M3 nut",
+   "pos": [
+    142.0,
+    15.0,
+    3.0
+   ],
+   "axis": "-Z",
+   "through": [
+    "base"
+   ],
+   "into": "base_keel",
+   "engage": 1.8,
+   "step": "base",
+   "note": "keel to one base half; head flush in the pocket or bay floor"
+  },
+  {
+   "id": "keel2",
+   "type": "B",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "DIN 562 M3 nut",
+   "pos": [
+    154.0,
+    15.0,
+    3.0
+   ],
+   "axis": "-Z",
+   "through": [
+    "base"
+   ],
+   "into": "base_keel",
+   "engage": 1.8,
+   "step": "base",
+   "note": "keel to one base half; head flush in the pocket or bay floor"
+  },
+  {
+   "id": "keel3",
+   "type": "B",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "DIN 562 M3 nut",
+   "pos": [
+    142.0,
+    55.0,
+    3.0
+   ],
+   "axis": "-Z",
+   "through": [
+    "base"
+   ],
+   "into": "base_keel",
+   "engage": 1.8,
+   "step": "base",
+   "note": "keel to one base half; head flush in the pocket or bay floor"
+  },
+  {
+   "id": "keel4",
+   "type": "B",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "DIN 562 M3 nut",
+   "pos": [
+    154.0,
+    55.0,
+    3.0
+   ],
+   "axis": "-Z",
+   "through": [
+    "base"
+   ],
+   "into": "base_keel",
+   "engage": 1.8,
+   "step": "base",
+   "note": "keel to one base half; head flush in the pocket or bay floor"
+  },
+  {
+   "id": "keel5",
+   "type": "B",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "DIN 562 M3 nut",
+   "pos": [
+    142.0,
+    95.0,
+    3.0
+   ],
+   "axis": "-Z",
+   "through": [
+    "base"
+   ],
+   "into": "base_keel",
+   "engage": 1.8,
+   "step": "base",
+   "note": "keel to one base half; head flush in the pocket or bay floor"
+  },
+  {
+   "id": "keel6",
+   "type": "B",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "DIN 562 M3 nut",
+   "pos": [
+    154.0,
+    95.0,
+    3.0
+   ],
+   "axis": "-Z",
+   "through": [
+    "base"
+   ],
+   "into": "base_keel",
+   "engage": 1.8,
+   "step": "base",
+   "note": "keel to one base half; head flush in the pocket or bay floor"
+  },
+  {
+   "id": "keel7",
+   "type": "B",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "DIN 562 M3 nut",
+   "pos": [
+    142.0,
+    115.0,
+    3.0
+   ],
+   "axis": "-Z",
+   "through": [
+    "base"
+   ],
+   "into": "base_keel",
+   "engage": 1.8,
+   "step": "base",
+   "note": "keel to one base half; head flush in the pocket or bay floor"
+  },
+  {
+   "id": "keel8",
+   "type": "B",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "DIN 562 M3 nut",
+   "pos": [
+    154.0,
+    115.0,
+    3.0
+   ],
+   "axis": "-Z",
+   "through": [
+    "base"
+   ],
+   "into": "base_keel",
+   "engage": 1.8,
+   "step": "base",
+   "note": "keel to one base half; head flush in the pocket or bay floor"
+  },
+  {
+   "id": "keel9",
+   "type": "B",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "DIN 562 M3 nut",
+   "pos": [
+    142.0,
+    165.0,
+    3.0
+   ],
+   "axis": "-Z",
+   "through": [
+    "base"
+   ],
+   "into": "base_keel",
+   "engage": 1.8,
+   "step": "base",
+   "note": "keel to one base half; head flush in the pocket or bay floor"
+  },
+  {
+   "id": "keel10",
+   "type": "B",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "DIN 562 M3 nut",
+   "pos": [
+    154.0,
+    165.0,
+    3.0
+   ],
+   "axis": "-Z",
+   "through": [
+    "base"
+   ],
+   "into": "base_keel",
+   "engage": 1.8,
+   "step": "base",
+   "note": "keel to one base half; head flush in the pocket or bay floor"
+  },
+  {
+   "id": "rail2",
+   "type": "A",
+   "size": "M3",
+   "length": 30.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    174.0,
+    178.6,
+    2.0
+   ],
+   "axis": "+Z",
+   "through": [
+    "base"
+   ],
+   "into": "base_rail",
+   "engage": 4.0,
+   "step": "base",
+   "note": "base_rail to the rear wall; these three carry the lid's stop load"
+  },
+  {
+   "id": "rail3",
+   "type": "A",
+   "size": "M3",
+   "length": 30.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    215.0,
+    178.6,
+    2.0
+   ],
+   "axis": "+Z",
+   "through": [
+    "base"
+   ],
+   "into": "base_rail",
+   "engage": 4.0,
+   "step": "base",
+   "note": "base_rail to the rear wall; these three carry the lid's stop load"
+  },
+  {
+   "id": "rail4",
+   "type": "A",
+   "size": "M3",
+   "length": 30.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    262.0,
+    178.6,
+    2.0
+   ],
+   "axis": "+Z",
+   "through": [
+    "base"
+   ],
+   "into": "base_rail",
+   "engage": 4.0,
+   "step": "base",
+   "note": "base_rail to the rear wall; these three carry the lid's stop load"
+  },
+  {
+   "id": "rail1",
+   "type": "A",
+   "size": "M3",
+   "length": 16.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    31.5,
+    178.6,
+    39.0
+   ],
+   "axis": "-Z",
+   "through": [
+    "base_rail"
+   ],
+   "into": "base",
+   "engage": 5.0,
+   "step": "base",
+   "note": "base_rail's left end to the rear-left corner, from above, before the lid goes on"
+  },
+  {
+   "id": "plate1",
+   "type": "A",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    105.0,
+    136.0,
+    27.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "deck_pi"
+   ],
+   "into": "name_plate",
+   "engage": 5.5,
+   "step": "base",
+   "note": "name plate to a deck, from below before the deck goes in"
+  },
+  {
+   "id": "plate2",
+   "type": "A",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    180.0,
+    136.0,
+    27.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "deck_bank"
+   ],
+   "into": "name_plate",
+   "engage": 5.5,
+   "step": "base",
+   "note": "name plate to a deck, from below before the deck goes in"
+  },
+  {
+   "id": "lidseam1",
+   "type": "A",
+   "size": "M3",
+   "length": 20.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    188.1,
+    17.0,
+    44.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "lid_audio"
+   ],
+   "into": "lid_display",
+   "engage": 5.7,
+   "step": "lid",
+   "note": "lid halves; head under the door bezel's latch stile"
+  },
+  {
+   "id": "lidseam2",
+   "type": "A",
+   "size": "M3",
+   "length": 20.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    188.1,
+    136.0,
+    44.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "lid_audio"
+   ],
+   "into": "lid_display",
+   "engage": 5.7,
+   "step": "lid",
+   "note": "lid halves; head under the door bezel's latch stile"
+  },
+  {
+   "id": "bezel1",
+   "type": "A",
+   "size": "M2.5",
+   "length": 6.0,
+   "head": "csk",
+   "insert": "M2.5 x 4",
+   "pos": [
+    20.0,
+    9.5,
+    40.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "lcd_bezel"
+   ],
+   "into": "lid_display",
+   "engage": 3.5,
+   "step": "lid",
+   "note": "LCD bezel to the lid, visible graphite screw"
+  },
+  {
+   "id": "bezel2",
+   "type": "A",
+   "size": "M2.5",
+   "length": 6.0,
+   "head": "csk",
+   "insert": "M2.5 x 4",
+   "pos": [
+    132.0,
+    9.5,
+    40.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "lcd_bezel"
+   ],
+   "into": "lid_display",
+   "engage": 3.5,
+   "step": "lid",
+   "note": "LCD bezel to the lid, visible graphite screw"
+  },
+  {
+   "id": "bezel3",
+   "type": "A",
+   "size": "M2.5",
+   "length": 6.0,
+   "head": "csk",
+   "insert": "M2.5 x 4",
+   "pos": [
+    20.0,
+    143.5,
+    40.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "lcd_bezel"
+   ],
+   "into": "lid_display",
+   "engage": 3.5,
+   "step": "lid",
+   "note": "LCD bezel to the lid, visible graphite screw"
+  },
+  {
+   "id": "bezel4",
+   "type": "A",
+   "size": "M2.5",
+   "length": 6.0,
+   "head": "csk",
+   "insert": "M2.5 x 4",
+   "pos": [
+    132.0,
+    143.5,
+    40.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "lcd_bezel"
+   ],
+   "into": "lid_display",
+   "engage": 3.5,
+   "step": "lid",
+   "note": "LCD bezel to the lid, visible graphite screw"
+  },
+  {
+   "id": "clasp1",
+   "type": "N",
+   "size": "M3",
+   "length": 6.0,
+   "head": "btn",
+   "insert": "DIN 562 M3 nut, loose",
+   "pos": [
+    138.0,
+    0.0,
+    27.5
+   ],
+   "axis": "+Y",
+   "through": [
+    "front_latch",
+    "lid_display"
+   ],
+   "into": "HW_nut_clasp1",
+   "engage": 1.8,
+   "step": "clamshell",
+   "note": "clasp to the lid skirt; nut held from inside the skirt"
+  },
+  {
+   "id": "clasp2",
+   "type": "N",
+   "size": "M3",
+   "length": 6.0,
+   "head": "btn",
+   "insert": "DIN 562 M3 nut, loose",
+   "pos": [
+    158.0,
+    0.0,
+    27.5
+   ],
+   "axis": "+Y",
+   "through": [
+    "front_latch",
+    "lid_display"
+   ],
+   "into": "HW_nut_clasp2",
+   "engage": 1.8,
+   "step": "clamshell",
+   "note": "clasp to the lid skirt; nut held from inside the skirt"
+  },
+  {
+   "id": "ring1",
+   "type": "S",
+   "size": "M2",
+   "length": 4.0,
+   "head": "csk",
+   "insert": "thread-forming, 1.7 pilot",
+   "pos": [
+    196.25,
+    28.0,
+    40.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "door_ring"
+   ],
+   "into": "audio_door",
+   "engage": 2.8,
+   "step": "audio",
+   "note": "door ring to door frame; traps the window sheet"
+  },
+  {
+   "id": "ring2",
+   "type": "S",
+   "size": "M2",
+   "length": 4.0,
+   "head": "csk",
+   "insert": "thread-forming, 1.7 pilot",
+   "pos": [
+    196.25,
+    125.0,
+    40.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "door_ring"
+   ],
+   "into": "audio_door",
+   "engage": 2.8,
+   "step": "audio",
+   "note": "door ring to door frame; traps the window sheet"
+  },
+  {
+   "id": "ring3",
+   "type": "S",
+   "size": "M2",
+   "length": 4.0,
+   "head": "csk",
+   "insert": "thread-forming, 1.7 pilot",
+   "pos": [
+    284.4,
+    42.0,
+    40.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "door_ring"
+   ],
+   "into": "audio_door",
+   "engage": 2.8,
+   "step": "audio",
+   "note": "door ring to door frame; traps the window sheet"
+  },
+  {
+   "id": "ring4",
+   "type": "S",
+   "size": "M2",
+   "length": 4.0,
+   "head": "csk",
+   "insert": "thread-forming, 1.7 pilot",
+   "pos": [
+    284.4,
+    111.0,
+    40.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "door_ring"
+   ],
+   "into": "audio_door",
+   "engage": 2.8,
+   "step": "audio",
+   "note": "door ring to door frame; traps the window sheet"
+  },
+  {
+   "id": "ring5",
+   "type": "S",
+   "size": "M2",
+   "length": 4.0,
+   "head": "csk",
+   "insert": "thread-forming, 1.7 pilot",
+   "pos": [
+    240.5,
+    10.25,
+    40.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "door_ring"
+   ],
+   "into": "audio_door",
+   "engage": 2.8,
+   "step": "audio",
+   "note": "door ring to door frame; traps the window sheet"
+  },
+  {
+   "id": "ring6",
+   "type": "S",
+   "size": "M2",
+   "length": 4.0,
+   "head": "csk",
+   "insert": "thread-forming, 1.7 pilot",
+   "pos": [
+    240.5,
+    142.75,
+    40.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "door_ring"
+   ],
+   "into": "audio_door",
+   "engage": 2.8,
+   "step": "audio",
+   "note": "door ring to door frame; traps the window sheet"
+  },
+  {
+   "id": "door_pin",
+   "type": "P",
+   "size": "2 mm rod",
+   "length": 144.3,
+   "head": "hook",
+   "insert": "-",
+   "pos": [
+    289.2,
+    0.5,
+    42.5
+   ],
+   "axis": "+Y",
+   "through": [
+    "lid_audio",
+    "audio_door"
+   ],
+   "into": "HW_door_pin",
+   "engage": 0,
+   "step": "audio",
+   "note": "door hinge pin, pushed in from the lid's front edge; its bent end sits in a recess there"
+  },
+  {
+   "id": "dbezel1",
+   "type": "A",
+   "size": "M2.5",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "M2.5 x 4",
+   "pos": [
+    190.0,
+    11.5,
+    40.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "door_bezel"
+   ],
+   "into": "lid_audio",
+   "engage": 4.0,
+   "step": "audio",
+   "note": "door bezel stile to the lid"
+  },
+  {
+   "id": "dbezel2",
+   "type": "A",
+   "size": "M2.5",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "M2.5 x 4",
+   "pos": [
+    190.0,
+    141.5,
+    40.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "door_bezel"
+   ],
+   "into": "lid_audio",
+   "engage": 4.0,
+   "step": "audio",
+   "note": "door bezel stile to the lid"
+  },
+  {
+   "id": "lcd_l1",
+   "type": "T",
+   "size": "M2.5",
+   "length": 5.0,
+   "head": "btn",
+   "insert": "LCD's own M2.5 pillar",
+   "pos": [
+    20.5,
+    42.5,
+    58.8
+   ],
+   "axis": "-Z",
+   "through": [
+    "lcd_bar_l"
+   ],
+   "into": "PROXY_lcd",
+   "engage": 2.5,
+   "step": "lcd",
+   "note": "carrier bar to the LCD's threaded pillar, before the panel goes into the lid"
+  },
+  {
+   "id": "lcd_l2",
+   "type": "T",
+   "size": "M2.5",
+   "length": 5.0,
+   "head": "btn",
+   "insert": "LCD's own M2.5 pillar",
+   "pos": [
+    20.5,
+    110.5,
+    58.8
+   ],
+   "axis": "-Z",
+   "through": [
+    "lcd_bar_l"
+   ],
+   "into": "PROXY_lcd",
+   "engage": 2.5,
+   "step": "lcd",
+   "note": "carrier bar to the LCD's threaded pillar, before the panel goes into the lid"
+  },
+  {
+   "id": "lcdlid_l1",
+   "type": "A",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    20.5,
+    22.0,
+    56.3
+   ],
+   "axis": "+Z",
+   "through": [
+    "lcd_bar_l"
+   ],
+   "into": "lid_display",
+   "engage": 5.4,
+   "step": "lcd",
+   "note": "LCD carrier bar to a lid boss, reachable with the bezel off"
+  },
+  {
+   "id": "lcdlid_l2",
+   "type": "A",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    20.5,
+    131.0,
+    56.3
+   ],
+   "axis": "+Z",
+   "through": [
+    "lcd_bar_l"
+   ],
+   "into": "lid_display",
+   "engage": 5.4,
+   "step": "lcd",
+   "note": "LCD carrier bar to a lid boss, reachable with the bezel off"
+  },
+  {
+   "id": "lcd_r1",
+   "type": "T",
+   "size": "M2.5",
+   "length": 5.0,
+   "head": "btn",
+   "insert": "LCD's own M2.5 pillar",
+   "pos": [
+    133.5,
+    42.5,
+    58.8
+   ],
+   "axis": "-Z",
+   "through": [
+    "lcd_bar_r"
+   ],
+   "into": "PROXY_lcd",
+   "engage": 2.5,
+   "step": "lcd",
+   "note": "carrier bar to the LCD's threaded pillar, before the panel goes into the lid"
+  },
+  {
+   "id": "lcd_r2",
+   "type": "T",
+   "size": "M2.5",
+   "length": 5.0,
+   "head": "btn",
+   "insert": "LCD's own M2.5 pillar",
+   "pos": [
+    133.5,
+    110.5,
+    58.8
+   ],
+   "axis": "-Z",
+   "through": [
+    "lcd_bar_r"
+   ],
+   "into": "PROXY_lcd",
+   "engage": 2.5,
+   "step": "lcd",
+   "note": "carrier bar to the LCD's threaded pillar, before the panel goes into the lid"
+  },
+  {
+   "id": "lcdlid_r1",
+   "type": "A",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    133.5,
+    22.0,
+    56.3
+   ],
+   "axis": "+Z",
+   "through": [
+    "lcd_bar_r"
+   ],
+   "into": "lid_display",
+   "engage": 5.4,
+   "step": "lcd",
+   "note": "LCD carrier bar to a lid boss, reachable with the bezel off"
+  },
+  {
+   "id": "lcdlid_r2",
+   "type": "A",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    133.5,
+    131.0,
+    56.3
+   ],
+   "axis": "+Z",
+   "through": [
+    "lcd_bar_r"
+   ],
+   "into": "lid_display",
+   "engage": 5.4,
+   "step": "lcd",
+   "note": "LCD carrier bar to a lid boss, reachable with the bezel off"
+  },
+  {
+   "id": "strip1",
+   "type": "A",
+   "size": "M2.5",
+   "length": 6.0,
+   "head": "csk",
+   "insert": "M2.5 x 4",
+   "pos": [
+    155.65,
+    8.6,
+    40.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "strip_plate"
+   ],
+   "into": "lid_display",
+   "engage": 3.5,
+   "step": "controls",
+   "note": "strip plate to the lid, visible graphite screw"
+  },
+  {
+   "id": "strip2",
+   "type": "A",
+   "size": "M2.5",
+   "length": 6.0,
+   "head": "csk",
+   "insert": "M2.5 x 4",
+   "pos": [
+    175.65,
+    8.6,
+    40.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "strip_plate"
+   ],
+   "into": "lid_display",
+   "engage": 3.5,
+   "step": "controls",
+   "note": "strip plate to the lid, visible graphite screw"
+  },
+  {
+   "id": "strip3",
+   "type": "A",
+   "size": "M2.5",
+   "length": 6.0,
+   "head": "csk",
+   "insert": "M2.5 x 4",
+   "pos": [
+    155.65,
+    144.6,
+    40.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "strip_plate"
+   ],
+   "into": "lid_display",
+   "engage": 3.5,
+   "step": "controls",
+   "note": "strip plate to the lid, visible graphite screw"
+  },
+  {
+   "id": "strip4",
+   "type": "A",
+   "size": "M2.5",
+   "length": 6.0,
+   "head": "csk",
+   "insert": "M2.5 x 4",
+   "pos": [
+    175.65,
+    144.6,
+    40.5
+   ],
+   "axis": "+Z",
+   "through": [
+    "strip_plate"
+   ],
+   "into": "lid_display",
+   "engage": 3.5,
+   "step": "controls",
+   "note": "strip plate to the lid, visible graphite screw"
+  },
+  {
+   "id": "dial1",
+   "type": "A",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    165.65,
+    40.5,
+    52.9
+   ],
+   "axis": "+Z",
+   "through": [
+    "dial_carrier"
+   ],
+   "into": "lid_display",
+   "engage": 5.7,
+   "step": "controls",
+   "note": "dial carrier to a post on the lid's back wall"
+  },
+  {
+   "id": "dial2",
+   "type": "A",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    165.65,
+    63.5,
+    52.9
+   ],
+   "axis": "+Z",
+   "through": [
+    "dial_carrier"
+   ],
+   "into": "lid_display",
+   "engage": 5.7,
+   "step": "controls",
+   "note": "dial carrier to a post on the lid's back wall"
+  },
+  {
+   "id": "board1",
+   "type": "A",
+   "size": "M3",
+   "length": 8.0,
+   "head": "btn",
+   "insert": "M3 x 5.7",
+   "pos": [
+    158.65,
+    66.0,
+    49.1
+   ],
+   "axis": "+Z",
+   "through": [],
+   "into": "lid_display",
+   "engage": 5.7,
+   "step": "controls",
+   "note": "control board to a post on the lid's back wall (hole in the perfboard)"
+  },
+  {
+   "id": "board2",
+   "type": "A",
+   "size": "M3",
+   "length": 8.0,
+   "head": "btn",
+   "insert": "M3 x 5.7",
+   "pos": [
+    172.65,
+    136.0,
+    49.1
+   ],
+   "axis": "+Z",
+   "through": [],
+   "into": "lid_display",
+   "engage": 5.7,
+   "step": "controls",
+   "note": "control board to a post on the lid's back wall (hole in the perfboard)"
+  },
+  {
+   "id": "kblatch_l",
+   "type": "N",
+   "size": "M3",
+   "length": 35.0,
+   "head": "btn",
+   "insert": "DIN 562 M3 nut in the blocker",
+   "pos": [
+    8.0,
+    37.0,
+    30.6
+   ],
+   "axis": "-Z",
+   "through": [
+    "kb_latch_l",
+    "kb_block_l"
+   ],
+   "into": "HW_nut_kblatch_l",
+   "engage": 1.8,
+   "step": "keyboard",
+   "note": "clamps latch top, shaft and blocker together; tightened until the latch turns stiffly"
+  },
+  {
+   "id": "kblatch_r",
+   "type": "N",
+   "size": "M3",
+   "length": 35.0,
+   "head": "btn",
+   "insert": "DIN 562 M3 nut in the blocker",
+   "pos": [
+    288.0,
+    37.0,
+    30.6
+   ],
+   "axis": "-Z",
+   "through": [
+    "kb_latch_r",
+    "kb_block_r"
+   ],
+   "into": "HW_nut_kblatch_r",
+   "engage": 1.8,
+   "step": "keyboard",
+   "note": "clamps latch top, shaft and blocker together; tightened until the latch turns stiffly"
+  },
+  {
+   "id": "trk_rl1",
+   "type": "A",
+   "size": "M3",
+   "length": 6.0,
+   "head": "csk",
+   "insert": "M3 x 4",
+   "pos": [
+    31.2,
+    183.0,
+    9.5
+   ],
+   "axis": "-Y",
+   "through": [
+    "track_rear"
+   ],
+   "into": "base",
+   "engage": 4.0,
+   "step": "io",
+   "note": "POWER/AUX track plate to the rear wall"
+  },
+  {
+   "id": "trk_rl2",
+   "type": "A",
+   "size": "M3",
+   "length": 6.0,
+   "head": "csk",
+   "insert": "M3 x 4",
+   "pos": [
+    31.2,
+    183.0,
+    17.0
+   ],
+   "axis": "-Y",
+   "through": [
+    "track_rear"
+   ],
+   "into": "base",
+   "engage": 4.0,
+   "step": "io",
+   "note": "POWER/AUX track plate to the rear wall"
+  },
+  {
+   "id": "trk_rr1",
+   "type": "A",
+   "size": "M3",
+   "length": 6.0,
+   "head": "csk",
+   "insert": "M3 x 4",
+   "pos": [
+    164.8,
+    183.0,
+    9.5
+   ],
+   "axis": "-Y",
+   "through": [
+    "track_rear"
+   ],
+   "into": "base",
+   "engage": 4.0,
+   "step": "io",
+   "note": "POWER/AUX track plate to the rear wall"
+  },
+  {
+   "id": "trk_rr2",
+   "type": "A",
+   "size": "M3",
+   "length": 6.0,
+   "head": "csk",
+   "insert": "M3 x 4",
+   "pos": [
+    164.8,
+    183.0,
+    17.0
+   ],
+   "axis": "-Y",
+   "through": [
+    "track_rear"
+   ],
+   "into": "base",
+   "engage": 4.0,
+   "step": "io",
+   "note": "POWER/AUX track plate to the rear wall"
+  },
+  {
+   "id": "trk_sf1",
+   "type": "A",
+   "size": "M3",
+   "length": 6.0,
+   "head": "csk",
+   "insert": "M3 x 4",
+   "pos": [
+    0.0,
+    43.7,
+    9.5
+   ],
+   "axis": "+X",
+   "through": [
+    "track_side"
+   ],
+   "into": "base",
+   "engage": 4.0,
+   "step": "io",
+   "note": "DATA/NETWORK track plate to the left wall"
+  },
+  {
+   "id": "trk_sf2",
+   "type": "A",
+   "size": "M3",
+   "length": 6.0,
+   "head": "csk",
+   "insert": "M3 x 4",
+   "pos": [
+    0.0,
+    43.7,
+    17.0
+   ],
+   "axis": "+X",
+   "through": [
+    "track_side"
+   ],
+   "into": "base",
+   "engage": 4.0,
+   "step": "io",
+   "note": "DATA/NETWORK track plate to the left wall"
+  },
+  {
+   "id": "trk_sr1",
+   "type": "A",
+   "size": "M3",
+   "length": 6.0,
+   "head": "csk",
+   "insert": "M3 x 4",
+   "pos": [
+    0.0,
+    167.8,
+    9.5
+   ],
+   "axis": "+X",
+   "through": [
+    "track_side"
+   ],
+   "into": "base",
+   "engage": 4.0,
+   "step": "io",
+   "note": "DATA/NETWORK track plate to the left wall"
+  },
+  {
+   "id": "trk_sr2",
+   "type": "A",
+   "size": "M3",
+   "length": 6.0,
+   "head": "csk",
+   "insert": "M3 x 4",
+   "pos": [
+    0.0,
+    167.8,
+    17.0
+   ],
+   "axis": "+X",
+   "through": [
+    "track_side"
+   ],
+   "into": "base",
+   "engage": 4.0,
+   "step": "io",
+   "note": "DATA/NETWORK track plate to the left wall"
+  },
+  {
+   "id": "sdhatch",
+   "type": "A",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "M3 x 4",
+   "pos": [
+    102.0,
+    149.0,
+    -2.0
+   ],
+   "axis": "+Z",
+   "through": [
+    "sd_hatch"
+   ],
+   "into": "base",
+   "engage": 4.0,
+   "step": "service",
+   "note": "microSD hatch; the one screw to undo to change the card"
+  },
+  {
+   "id": "usbdock",
+   "type": "A",
+   "size": "M3",
+   "length": 8.0,
+   "head": "csk",
+   "insert": "M3 x 5.7",
+   "pos": [
+    112.0,
+    164.9,
+    0.0
+   ],
+   "axis": "+Z",
+   "through": [
+    "base"
+   ],
+   "into": "usb_dock",
+   "engage": 4.9,
+   "step": "power",
+   "note": "USB dock block to the floor, head under the base"
   }
  ]
 }

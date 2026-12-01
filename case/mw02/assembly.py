@@ -7,6 +7,7 @@
 The build is run through the SolidCraft MCP server (batch {path: scripts/full.json}).
 geometry_rev is the hash of the command script: every export, measurement and check records it.
 """
+import fnmatch
 import hashlib
 import importlib
 import json
@@ -16,7 +17,7 @@ import sys
 import eng_common as ec
 import generate as g
 
-MODULES = ["eng_hinge"]          # extended as each mechanism is engineered
+MODULES = ["eng_hinge", "eng_cable", "eng_stab", "eng_struct", "eng_door", "eng_bay", "eng_lcd", "eng_ctrl", "eng_dock", "eng_io", "eng_power"]          # extended as each mechanism is engineered
 for _m in MODULES:
     importlib.import_module(_m).build()
 
@@ -100,12 +101,16 @@ def check_unknown_targets():
 if __name__ == "__main__":
     check_unknown_targets()
     only = sys.argv[1:] or None
+    if only:                                   # names or wildcards, e.g.  base "HW_*tray*";  --lid = everything that turns with the lid
+        keys = list(printed()) + list(proxies())
+        lid = set(lid_bodies()) if "--lid" in only else set()
+        only = [k for k in keys if any(fnmatch.fnmatch(k, pat) for pat in only) or (lid and any(n in lid for n in names(k)))]
     cmds = build_cmds(only)
     os.makedirs(os.path.join(g.HERE, "scripts"), exist_ok=True)
     name = "group" if only else "full"
     g.write(name, cmds)
     if not only:
-        meta = dict(geometry_rev=geometry_rev(cmds), features=len(cmds), bodies=all_bodies(), lid=lid_bodies(),
+        meta = dict(geometry_rev=geometry_rev(cmds), features=len(cmds), open_angle=g.V["open_angle"], bodies=all_bodies(), lid=lid_bodies(),
                     category={b: category(b) for b in all_bodies()}, fasteners=ec.FAST)
         json.dump(meta, open(os.path.join(g.HERE, "scripts", "meta.json"), "w", encoding="utf-8"), indent=1)
         print("geometry_rev", meta["geometry_rev"], "| features", len(cmds), "| bodies", len(meta["bodies"]),

@@ -77,8 +77,8 @@ REG = [
     ("bay_h", 135.0, "ASM", "design decision: common audio bay height (brief: 133 provisional for the R4)"),
     ("bay_d", 21.0, "ASM", "design decision: common audio bay depth (brief: 22)"),
     # ---------------------------------------------------------------- power bank
-    ("bank_l", 140.0, "EST", "NO BANK SELECTED (owner: to be decided). Placeholder slim 10 Ah bank"),
-    ("bank_w", 65.0, "EST", "same"),
+    ("bank_l", 122.0, "EST", "NO BANK SELECTED (owner: to be decided). Placeholder slim 10 Ah bank"),
+    ("bank_w", 60.0, "EST", "same"),
     ("bank_t", 16.0, "EST", "same"),
     ("bank_mass", 220.0, "EST", "same (g)"),
     # ---------------------------------------------------------------- hinge
