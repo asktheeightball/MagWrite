@@ -1,0 +1,22 @@
+# MagWrite boot sequence: draws on the panel while Linux starts.
+# Installed and switched on by apply.sh. An empty file named 'nosplash' beside
+# apply.sh switches it off from the boot after next.
+#
+# It asks for nothing but a writable root, so it starts in the first seconds
+# of boot; it waits for the panel's driver itself.
+[Unit]
+Description=MagWrite boot sequence
+DefaultDependencies=no
+After=systemd-remount-fs.service
+ConditionPathExists=/opt/writerdeck/splash.py
+
+[Service]
+Type=simple
+Environment=PYTHONPATH=/opt PYTHONPYCACHEPREFIX=/var/cache/writerdeck
+ExecStart=/usr/bin/python3 -m writerdeck.splash
+# Whatever happened, the login script must not be left waiting.
+ExecStopPost=/bin/sh -c 'mkdir -p /run/magwrite; touch /run/magwrite/done'
+TimeoutStopSec=5
+
+[Install]
+WantedBy=sysinit.target

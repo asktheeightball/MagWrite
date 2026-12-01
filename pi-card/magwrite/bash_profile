@@ -1,0 +1,33 @@
+# MagWrite login script for the panel console (tty1).
+[ -f ~/.bashrc ] && . ~/.bashrc
+
+# writerdeck: the writing shell. Type 'deck' at a prompt to start it by hand.
+deck() {
+    PYTHONPATH=/opt PYTHONPYCACHEPREFIX="$HOME/.cache/writerdeck" \
+        python3 -m writerdeck "$@"
+}
+
+if [ "$(tty)" = /dev/tty1 ]; then
+  printf '\033[?25h'   # the boot hides the cursor; the prompt wants it back
+  if [ -d /opt/writerdeck ] && [ ! -e /boot/firmware/magwrite/noshell ]; then
+    clear
+    if [ -d /run/magwrite ] && [ ! -e /run/magwrite/done ]; then
+      # The boot sequence is still on the panel. The deck loads underneath
+      # it and creates this file once its first screen is drawn; only then
+      # does the sequence let go.
+      export WRITERDECK_READY_FLAG=/run/magwrite/ready
+      export WRITERDECK_SHOWN_FLAG=/run/magwrite/done
+      export WRITERDECK_BOOT_LOG=/run/magwrite/deck.log
+      echo "$(cut -d' ' -f1 /proc/uptime) login script starting the deck" >> /run/magwrite/deck.log
+    fi
+    deck
+    status=$?
+    [ -n "$WRITERDECK_BOOT_LOG" ] && echo "$(cut -d' ' -f1 /proc/uptime) deck exited $status" >> /run/magwrite/deck.log
+    unset WRITERDECK_READY_FLAG WRITERDECK_SHOWN_FLAG WRITERDECK_BOOT_LOG
+    # If the deck never drew, do not leave the sequence holding the panel.
+    [ -d /run/magwrite ] && : > /run/magwrite/ready
+    echo "writerdeck exited (status $status). Type 'deck' to go back in."
+  else
+    echo "MAGWRITE TERMINAL. WRITER NOT STARTED. Type 'deck' to start it."
+  fi
+fi
