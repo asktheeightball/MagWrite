@@ -5,7 +5,7 @@
 > since been taken apart. `ARCHITECTURE.md`, `PROTOCOL.md`, `HARDWARE.md`,
 > `ROADMAP.md`, `PRIORITY.md`, `docs/` and the `fruitjam/`, `magtag/` and
 > `host-tests/` trees describe that retired prototype and are kept as a record.
-> Nothing in this document has been built or tested yet.
+> Only the display bring-up below has been tested; nothing else is built yet.
 
 ## Vision
 
@@ -39,9 +39,9 @@ A writer or journaler who wants to:
 - **Multiple documents and a journal.** A document list, dated journal entries,
   and switching between drafts.
 - **Word count and goals.** Live count, plus a session or daily target.
-- **Export.** Wi-Fi sync to a PC or repository, and plain files on a removable
-  SD card. Copy-to-USB-stick on a key press stands in for a USB cable to a PC
-  (see Constraints).
+- **Export.** Plain files on a removable SD card, and copy-to-USB-stick on a
+  key press, which stands in for a USB cable to a PC (see Constraints). Wi-Fi
+  sync is deferred (decided 2026-11-30): the device is offline for now.
 - **Screen under 7 inches.**
 - **Retro-future terminal look.** A typed terminal in the vein of The Matrix or
   Severance, but not green: amber or pale blue-white phosphor on black, a chunky
@@ -73,7 +73,7 @@ HW numbers are PartPicker IDs.
 | Computer | Raspberry Pi 2 Model B V1.1 (HW-265) | Quad-core, 1 GB, four USB ports, DSI connector. No Wi-Fi. |
 | Screen | Waveshare 5inch DSI LCD, 800x480, Rev2.2 (HW-266) | One ribbon carries video, touch and power. The Pi bolts to its back. |
 | Keyboard | 40% mechanical, black/cream/red caps (HW-004) | USB, plugs into the Pi. HW-221 (full-size, beige/grey/red) is the alternative for a larger desk terminal. |
-| Wi-Fi | USB Wi-Fi dongle | **To buy.** Not in inventory. |
+| Wi-Fi | USB Wi-Fi dongle | Deferred. Not in inventory; buy only when sync is wanted. |
 | Power switch | Covered missile toggle, red (HW-032) | Check its LED wiring before use. |
 | Sound, optional | PAM8302 amp (HW-020) and 40 mm speaker (HW-022) | Driven from the Pi's 3.5 mm jack. |
 | Case | Beige PLA+ (HW-140) body, black PETG (HW-142) trim | Printed on the X1-Carbon (256 mm bed). Heat-set inserts and M3 screws from stock. |
@@ -103,8 +103,10 @@ released back to inventory.
 - **Text:** Markdown files, one per chapter or entry. 800x480 gives about 66
   columns by 20 rows at a 12x24 font.
 - **Book export:** Pandoc to a printable manuscript and EPUB.
-- **Sync and history:** git or Syncthing over Wi-Fi. Git also provides version
-  history.
+- **History:** local version history of every save. Sync over Wi-Fi (git or
+  Syncthing) is deferred.
+- **Offline setup:** with no network, software reaches the device on the SD
+  card. Anything beyond the base image has to be copied onto the card from a PC.
 - **Look:** amber or pale blue-white on black, a bitmap terminal font, typed
   boot text, a status line with document, word count, goal and save state.
 
@@ -118,8 +120,14 @@ docked) is decided once the keyboard is chosen.
 
 ## Constraints and open questions
 
-- **Nothing here is verified.** The first step is to boot the Pi 2 with the
-  panel on current Raspberry Pi OS and confirm the display works.
+- **Verified on the bench, 2026-11-30:** the Pi 2 boots Raspberry Pi OS Lite
+  (Trixie, 32-bit, 2026-11-30 image) and the 5 inch DSI panel shows a picture
+  with the two overlay lines above. Nothing else here is verified.
+- **The Pi 2's microSD latch is worn.** The card backs out of contact and the
+  board shows only its red light. The case needs a clip that holds the card in.
+- **Offline by choice for now.** The Pi 2 has no Wi-Fi and has not been on
+  Ethernet, so no software beyond the base image is installed. Pandoc for book
+  export is not in the base image and would have to be side-loaded.
 - **No USB cable to a PC.** A Pi 2 cannot act as a USB device. A Pi 4 could.
 - **Dimensions are unmeasured.** Waveshare do not publish the panel's board
   size as text, and the 40% keyboard's width decides whether the case prints in
@@ -138,7 +146,7 @@ docked) is decided once the keyboard is chosen.
 3. A chaptered manuscript exports to a printable file and an EPUB.
 4. Documents, journal entries and a word goal are all reachable from the
    keyboard alone.
-5. Writing reaches a PC over Wi-Fi with no manual step, and is also readable
-   straight off the SD card.
+5. Writing is readable straight off the SD card and copies to a USB stick
+   from the keyboard. (Wi-Fi sync is deferred.)
 6. A 30-minute writing session is comfortable to read and type.
 7. It looks like it belongs on the desk of a 1980s vision of the future.
