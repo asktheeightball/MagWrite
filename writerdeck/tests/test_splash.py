@@ -174,26 +174,34 @@ class SplashTest(unittest.TestCase):
             with open(device, "rb") as handle:
                 self.assertEqual(handle.read()[-1], 2)
 
-    def make_pack(self, folder, formats=(2,), size=(800, 480), clips=(3, 4, 2)):
+    def make_pack(self, folder, bpp=2, size=(800, 480), clips=(3, 4, 2), fps=12):
+        # Frame n paints one 16-row strip with the value n + 1; the first
+        # frame of each clip paints everything.
         import json
         import os
         import struct
         import zlib
         width, height = size
-        index = {"w": width, "h": height, "fps": 12, "frames": {},
+        index = {"v": 2, "w": width, "h": height, "bpp": bpp, "fps": fps, "frames": [],
                  "clips": dict(zip(("intro", "loop", "outro"), clips))}
-        blobs, offset = [], 0
-        for bpp in formats:
-            table = index["frames"][str(bpp)] = []
-            for number in range(sum(clips)):
-                blob = zlib.compress(bytes([number + 1]) * (width * height * bpp))
-                table.append([offset, len(blob)])
+        blobs, offset, number = [], 0, 0
+        for count in clips:
+            for position in range(count):
+                if position == 0:
+                    runs = [[0, height]]
+                else:
+                    top = (position * 16) % (height - 16)
+                    runs = [[top, top + 16]]
+                rows = sum(end - top for top, end in runs)
+                blob = zlib.compress(bytes([number + 1]) * (width * rows * bpp))
+                index["frames"].append([offset, len(blob), runs])
                 blobs.append(blob)
                 offset += len(blob)
+                number += 1
         head = json.dumps(index).encode("ascii")
         path = os.path.join(folder, "art.pack")
         with open(path, "wb") as handle:
-            handle.write(b"MWART1\n" + struct.pack("<I", len(head)) + head + b"".join(blobs))
+            handle.write(b"MWART2\n" + struct.pack("<I", len(head)) + head + b"".join(blobs))
         return path
 
     def test_film_plays_intro_then_loops_then_outro(self):
@@ -202,12 +210,11 @@ class SplashTest(unittest.TestCase):
             canvas = splash.Canvas(800, 480, 2)
             film = splash.film(canvas, self.make_pack(folder))
             seen = []
-            for frame in range(12 * 20):
-                t = frame / 12.0 + 0.001
+            for tick in range(48 * 20):                               # looked at four times a frame
+                t = tick / 48.0 + 0.001
                 film.step(t, t >= 2.0)
                 if film.shown is not None and (not seen or seen[-1] != film.shown):
                     seen.append(film.shown)
-                    self.assertEqual(canvas.buf[0], film.shown + 1)   # that frame is on the canvas
                 if film.done:
                     break
             film.pack.close()
@@ -218,6 +225,42 @@ class SplashTest(unittest.TestCase):
             self.assertGreater(len(middle), 4)
             self.assertEqual(seen[-2:], [7, 8])                       # the outro, to its last frame
             self.assertEqual(seen[-3], 6)                             # cut where the loop came round
+            self.assertEqual(film.dropped, 0)
+            self.assertIn("0 dropped", film.summary())
+
+    def test_frames_build_on_one_another(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            canvas = splash.Canvas(800, 480, 2)
+            film = splash.film(canvas, self.make_pack(folder, clips=(6, 4, 2)))
+            row = 800 * 2
+            film.step(0.0, False)
+            self.assertEqual(set(canvas.buf), {1})                    # the first frame is whole
+            film.step(2.01 / 12, False)                               # frame 2, skipping frame 1
+            self.assertEqual(film.shown, 2)
+            self.assertEqual(canvas.buf[16 * row], 2)                 # frame 1's strip was still applied
+            self.assertEqual(canvas.buf[32 * row], 3)                 # and frame 2's on top
+            self.assertEqual(canvas.buf[0], 1)                        # the rest is untouched
+            self.assertEqual(film.dropped, 1)
+            # The loop coming round starts again from its own whole frame.
+            for frame in range(6 * 12 // 12, 40):
+                film.step(frame / 12.0 + 0.001, False)
+            self.assertEqual(film.phase, "loop")
+            film.pack.close()
+
+    def test_a_new_canvas_is_filled_from_the_clip_start(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            canvas = splash.Canvas(800, 480, 2)
+            film = splash.film(canvas, self.make_pack(folder, clips=(6, 4, 2)))
+            for frame in range(4):
+                film.step(frame / 12.0 + 0.001, False)
+            before = bytes(canvas.buf)
+            fresh = splash.Canvas(800, 480, 2)                        # the screen was replaced
+            film.retarget(fresh)
+            film.step(3 / 12.0 + 0.002, False)
+            self.assertEqual(bytes(fresh.buf), before)                # the same picture, rebuilt
+            film.pack.close()
 
     def test_film_waits_for_a_screen_it_can_play_on(self):
         import tempfile
@@ -251,13 +294,15 @@ class SplashTest(unittest.TestCase):
     def test_film_is_centred_on_a_larger_panel(self):
         import tempfile
         with tempfile.TemporaryDirectory() as folder:
-            canvas = splash.Canvas(40, 30, 2)
-            film = splash.film(canvas, self.make_pack(folder, size=(20, 10)))
+            canvas = splash.Canvas(60, 80, 2)
+            film = splash.film(canvas, self.make_pack(folder, size=(20, 40)))
+            self.addCleanup(film.pack.close)
+            canvas.dirty()                                            # a new canvas starts all dirty
             film.step(0.0, False)
-            film.step(0.01, False)
             self.assertEqual(canvas.buf[0], 0)                        # the border stays black
-            centre = (15 * 40 + 20) * 2
+            centre = (40 * 60 + 30) * 2
             self.assertEqual(canvas.buf[centre], 1)
+            self.assertEqual((canvas.lo, canvas.hi), (20, 60))        # only the film's rows changed
             film.pack.close()
 
     def test_missing_or_broken_art_means_the_drawn_sequence(self):

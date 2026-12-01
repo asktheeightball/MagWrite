@@ -161,7 +161,7 @@ class Canvas:
         if self.hi <= self.lo:
             return None
         step = self.w * self.bpp
-        band = (self.lo, bytes(self.buf[self.lo * step:self.hi * step]))
+        band = (self.lo, memoryview(self.buf)[self.lo * step:self.hi * step])
         self.lo, self.hi = self.h, 0
         return band
 
@@ -538,36 +538,46 @@ class Sequence:
 class Pack:
     """The boot clips, as made by ``tools/make_bootart.py``.
 
-    One file: every frame of the intro, the loop and the outro, already in
-    the panel's pixel format and deflated. Playing a frame is inflate and
-    copy; nothing is drawn here.
+    One file: the intro, the loop and the outro, in the panel's pixel format.
+    A frame does not hold the whole picture, only the rows that changed since
+    the frame before, deflated; the first frame of each clip holds every row.
+    So frames are applied in order, on top of one another.
     """
 
-    MAGIC = b"MWART1\n"
+    MAGIC = b"MWART2\n"
 
     def __init__(self, path):
         self.file = open(path, "rb")
-        if self.file.read(len(self.MAGIC)) != self.MAGIC:
-            raise ValueError("not a boot art pack")
-        size = struct.unpack("<I", self.file.read(4))[0]
-        index = json.loads(self.file.read(size).decode("ascii"))
-        self.start = len(self.MAGIC) + 4 + size
-        self.w, self.h, self.fps = int(index["w"]), int(index["h"]), float(index["fps"])
-        self.clips = {name: int(index["clips"][name]) for name in ("intro", "loop", "outro")}
-        self.frames = {int(bpp): table for bpp, table in index["frames"].items()}
-        total = sum(self.clips.values())
-        if self.fps <= 0 or total <= 0 or any(len(t) != total for t in self.frames.values()):
-            raise ValueError("boot art pack index is wrong")
+        try:
+            if self.file.read(len(self.MAGIC)) != self.MAGIC:
+                raise ValueError("not a boot art pack this player reads")
+            size = struct.unpack("<I", self.file.read(4))[0]
+            index = json.loads(self.file.read(size).decode("ascii"))
+            self.start = len(self.MAGIC) + 4 + size
+            self.w, self.h, self.bpp = int(index["w"]), int(index["h"]), int(index["bpp"])
+            self.fps = float(index["fps"])
+            self.clips = {name: int(index["clips"][name]) for name in ("intro", "loop", "outro")}
+            self.frames = index["frames"]
+            if self.fps <= 0 or min(self.clips.values()) <= 0 or len(self.frames) != sum(self.clips.values()):
+                raise ValueError("boot art pack index is wrong")
+        except Exception:
+            self.file.close()
+            raise
 
-    def frame(self, number, bpp):
-        """One frame's pixels, or None if the pack has none in this format."""
-        table = self.frames.get(bpp)
-        if table is None:
-            return None
-        offset, length = table[number]
+    def patch(self, number):
+        """One frame: [(first row, end row, pixels), ...], or None if damaged."""
+        offset, length, runs = self.frames[number]
         self.file.seek(self.start + offset)
-        data = zlib.decompress(self.file.read(length))
-        return data if len(data) == self.w * self.h * bpp else None
+        try:
+            data = zlib.decompress(self.file.read(length))
+        except zlib.error:
+            return None
+        row, at, parts = self.w * self.bpp, 0, []
+        for top, end in runs:
+            size = (end - top) * row
+            parts.append((top, end, data[at:at + size]))
+            at += size
+        return parts if at == len(data) else None
 
     def close(self):
         self.file.close()
@@ -582,6 +592,9 @@ class Film:
     format; the film waits, on a black panel, for the real driver, and only
     then starts. If that never comes it says so (``failed``) and the drawn
     sequence is used instead.
+
+    Which frame is due is a matter of the clock, not of how many have been
+    shown: a slow moment drops frames, it does not slow the film down.
     """
 
     PATIENCE = 12.0     # seconds to wait for a screen the pack can play on
@@ -595,12 +608,15 @@ class Film:
         self.failed = False
         self.load = 0.0
         self.facts = {}
-        self.shown = None
+        self.interval = 0.5 / pack.fps      # look twice a frame, to catch each one
+        self.shown = None       # the frame on the canvas, counted through the pack
         self.leave = None       # the loop frame count at which the outro starts
+        self.played = 0         # frames put on the canvas
+        self.dropped = 0        # frames that were due but never shown alone
 
     def fits(self):
         c = self.c
-        return c.bpp in self.pack.frames and c.w >= self.pack.w and c.h >= self.pack.h
+        return c.bpp == self.pack.bpp and c.w >= self.pack.w and c.h >= self.pack.h
 
     def retarget(self, canvas):
         self.c = canvas
@@ -622,7 +638,7 @@ class Film:
         frame = int((t - self.since) * pack.fps)
         if self.phase == "intro":
             if frame < intro:
-                return self._show(frame)
+                return self._show(0, frame)
             self.phase, self.since, frame = "loop", t, 0
         if self.phase == "loop":
             # The outro picks up from the loop's last frame, so the cut is
@@ -630,33 +646,51 @@ class Film:
             if ready and self.leave is None:
                 self.leave = (frame + loop - 1) // loop * loop
             if self.leave is None or frame < self.leave:
-                return self._show(intro + frame % loop)
+                return self._show(intro, frame % loop)
             self.phase, self.since, frame = "outro", t, 0
             self.load = 1.0
         if self.phase == "outro":
             if frame >= outro:
                 self.done = True
                 frame = outro - 1
-            self._show(intro + loop + frame)
+            self._show(intro + loop, frame)
 
-    def _show(self, number):
-        if number == self.shown:
+    def _show(self, first, frame):
+        """Bring the canvas to ``frame`` of the clip starting at ``first``."""
+        want = first + frame
+        if want == self.shown:
             return
-        data = self.pack.frame(number, self.c.bpp)
-        if data is None:
-            return
-        self.shown = number
+        # Frames build on one another. Carry on from the one showing if it is
+        # earlier in this same clip; otherwise start from the clip's first.
+        if self.shown is not None and first <= self.shown < want:
+            start = self.shown + 1
+        else:
+            start = first
+        if self.shown is not None:
+            self.dropped += want - start
         c, pack = self.c, self.pack
-        if (c.w, c.h) == (pack.w, pack.h):
-            c.buf[:] = data
-        else:                           # a larger panel: centred
-            row = pack.w * c.bpp
-            left = (c.w - pack.w) // 2 * c.bpp
-            top = (c.h - pack.h) // 2
-            for y in range(pack.h):
-                at = (top + y) * c.w * c.bpp + left
-                c.buf[at:at + row] = data[y * row:(y + 1) * row]
-        c.lo, c.hi = 0, c.h
+        row = pack.w * c.bpp
+        same = (c.w, c.h) == (pack.w, pack.h)
+        left = (c.w - pack.w) // 2 * c.bpp
+        top_edge = (c.h - pack.h) // 2
+        step = c.w * c.bpp
+        for number in range(start, want + 1):
+            parts = pack.patch(number)
+            if parts is None:
+                continue
+            for top, end, data in parts:
+                if same:
+                    c.buf[top * row:end * row] = data
+                else:                   # a larger panel: centred
+                    for y in range(end - top):
+                        at = (top_edge + top + y) * step + left
+                        c.buf[at:at + row] = data[y * row:(y + 1) * row]
+                c._mark(top_edge + top, top_edge + end)
+        self.shown = want
+        self.played += 1
+
+    def summary(self):
+        return "film: %d frames shown, %d dropped" % (self.played, self.dropped)
 
 
 def film(canvas, path=None):
@@ -1027,8 +1061,10 @@ def run():
                 said = sequence.phase
                 note("stage", said, "ready" if os.path.exists(READY) else "waiting")
             spent = time.monotonic() - start - now
-            time.sleep(max(0.01, 0.08 - spent))
+            time.sleep(max(0.004, getattr(sequence, "interval", 0.08) - spent))
         note("finished in", sequence.phase)
+        if hasattr(sequence, "summary"):
+            note(sequence.summary(), "in %.1f s" % (time.monotonic() - start))
     except SystemExit:
         note("stopped")
         raise
