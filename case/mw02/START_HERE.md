@@ -105,7 +105,7 @@ Ideas that were talked through and set aside. None of them needs anything change
 - **The rear bar is not a handle.** It is 8 mm deep and bows about 10 mm under the machine's own weight if gripped
   in the middle; a jolt would crack it. Do not carry the machine by it.
 - **Spine and hinge barrels as one part.** They were separate for colour. With the case all ivory they could be
-  merged, saving two parts and four screws.
+  merged, saving two parts.
 
 ## Rebuild after a change
 
