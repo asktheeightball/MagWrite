@@ -58,6 +58,31 @@ pauses). Nothing structural depends on the stripe, so it can be left out.
 The screws that show on the fascia are black-oxide by default. Zinc-plated or stainless screws will blend better
 with ivory.
 
+## Logo version (optional)
+
+![The two logo parts, bed face as you will see it on the finished machine](renders/options/logo_first_layer.png)
+
+Plain or with the logo is a choice between two files for two parts; nothing else changes and the parts are the same
+shape. `manufacturing/MW02_logo_parts.3mf` holds `lid_display_logo` (the heritage badge, 146 x 63 mm, on the lid's
+back) and `name_plate_logo` (the wordmark, 86 mm wide). If you print these, skip `lid_display` and `name_plate` in the
+all-plates project.
+
+- The logo is inlaid 0.6 mm deep in the face that lies on the plate, so it is in the first three layers and comes out
+  flush with the plate's texture. After layer three the print is plain ivory.
+- Colours: black from the feet's spool (slot 4) for the badge's ground and the name plate's lettering, orange (slot 2)
+  for the stripes, and the ivory of the part itself for the cream lettering. The badge was drawn for a dark ground;
+  that is why its ground is black here.
+- Left out because a 0.4 mm nozzle cannot draw them: the tagline, the registered mark, and anything under 0.45 mm
+  wide. The counter of the 0 in "MW-02" closes up at this size.
+- It is a true multi-colour print: prime tower on, six filament changes on the lid, three on the name plate, about
+  25 minutes and a few grams more than the plain parts. Figures in `manufacturing/PLATES.md`.
+- Sliced and checked by Bambu Studio's command line, including that each colour is in the first layer at the right
+  size. Nobody has looked at the layer preview: look at layers one to three before you print.
+- A dirty or cold plate shows most in a first-layer inlay. Clean the plate first.
+
+To change the artwork, its size or its place: `logos.py` (`LID_W`, `LID_C`), then `python logos.py jobs`, run
+`scripts/logo_export.json` in the CAD kernel, `python logos.py collect`, `python plates.py logo`.
+
 ## Supports
 
 Only these parts need supports, all "normal, from the build plate only"; none has to come out of a closed space.
