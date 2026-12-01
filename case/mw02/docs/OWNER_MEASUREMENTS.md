@@ -9,32 +9,32 @@ where to measure, with diagrams. Updated 2026-12-01.
 |---|---|---|---|
 | 1 | K | TH40 strap loop: how far it sticks out | 5 mm |
 | 2 | K | TH40 strap loop: where on the left edge | starts about 11 mm from the rear-left (Escape key) corner, runs about 30 mm, low on the side |
-| 3 | I | TH40 width at the widest point, without the loop, by caliper | about 260 (published 258); caliper figure wanted |
-| 4 | I | TH40 depth, front edge to rear edge, by caliper | about 100 to 101 (published 97); caliper figure wanted |
-| 5 | H | TH40: desk to the top of the tallest keycap, feet folded | open (published 35) |
-| 6 | G | TH40: desk to the top of the case edge, left side and right side | open (assumed 20) |
-| 7 | I | TH40 corner radius, roughly | open |
-| 8 | J | TH40 USB-C socket: distance from the rear-left corner to its centre, and its height above the desk | open |
-| 9 | J | TH40 mode switch: same two numbers | open |
+| 3 | I | TH40 width at the widest point, without the loop, by caliper | about 260 (owner; no caliper figure). Model will use 260.0 |
+| 4 | I | TH40 depth, front edge to rear edge, by caliper | about 100 to 101 (owner; no caliper figure). Model will use 101.0, the loose side |
+| 5 | H | TH40: desk to the top of the tallest keycap, feet folded | 38 mm (owner, 2026-12-01; published 35). Closed height grows by 3 mm |
+| 6 | G | TH40: desk to the top of the case edge, left side and right side | 31 mm, both sides (owner; was assumed 20) |
+| 7 | I | TH40 corner radius, roughly | not known; pocket corners stay square, which clears any radius |
+| 8 | J | TH40 USB-C socket: distance from the rear-left corner to its centre, and its height above the desk | USB-C and mode switch share a zone about 40 wide by 12 high, starting about 31 mm from the rear-left corner, centred about 14 mm below the top of the case edge, so about 17 mm above the desk (owner). The Pi bay is directly behind that part of the pocket wall, so no cable can be plugged in while the keyboard is docked: charge it out of the case |
+| 9 | J | TH40 mode switch: same two numbers | see 8 |
 | 10 | L | TH40 mass | open (published 500 g) |
-| 11 | A | Pi 2B board thickness | open (assumed 1.4) |
-| 12 | B | Pi 2B: tallest thing under the board, solder joints included | open (assumed under 4.5) |
-| 13 | D | Pi DISPLAY socket: which way the contacts face (look) | open (documented: toward the USB end) |
-| 14 | D | LCD DSI socket: which way the contacts face (look) | open |
-| 15 | E | LCD corner pillars: hollow and threaded? bore diameter and depth | open (assumed M2.5, bore about 2.05) |
-| 16 | C | LCD panel mass | open (assumed 150 g) |
-| 17 | F | Display cable you will use: length, thickness, stiffener length at each end | open (assumed 300 long, 0.3 thick, 15 stiffener) |
-| 18 | - | Which player goes in first: HiBy R4 or Echo Mini | open |
-| 19 | M | R4, right edge: power, previous, play, next, each from the nearest corner | open |
-| 20 | M | R4, left edge: microSD slot, volume up, volume down, each from the nearest corner | open |
-| 21 | M | R4, top edge: the lever, from the nearest corner | open |
-| 22 | M | R4, bottom edge: 4.4 mm, 3.5 mm and USB-C sockets, each from the nearest corner | open |
-| 23 | N | Your headphone plug: body length, diameter, straight or right-angle | open (right-angle assumed) |
-| 24 | N | Your USB-C plug for the player: body length, width, straight or right-angle | open (right-angle assumed) |
+| 11 | A | Pi 2B board thickness | owner: use the published figure. None is published; 1.4 kept (affects only the two small I/O panels) |
+| 12 | B | Pi 2B: tallest thing under the board, solder joints included | "10 mm total" (owner): unclear whether this is the underside or the whole board. Follow-up asked; 5 mm standoffs kept meanwhile |
+| 13 | D | Pi DISPLAY socket: which way the contacts face (look) | toward the USB end (owner, by looking); matches the documentation |
+| 14 | D | LCD DSI socket: which way the contacts face (look) | away from the board (owner, by looking) |
+| 15 | E | LCD corner pillars: hollow and threaded? bore diameter and depth | yes, hollow and threaded; the panel also carries standoffs on the Pi mounting pattern (owner). Bore size not measured |
+| 16 | C | LCD panel mass | owner: use the published figure. None is published; 150 g estimate kept |
+| 17 | F | Display cable you will use: length, thickness, stiffener length at each end | owner has a 150 mm cable, too short and poor. A 300 mm cable must be bought (route is 281 mm) |
+| 18 | - | Which player goes in first: HiBy R4 or Echo Mini | both, swapping: both inserts are needed |
+| 19 | M | R4, right edge: power, previous, play, next, each from the nearest corner | right edge: 4 buttons (owner). Positions not measured |
+| 20 | M | R4, left edge: microSD slot, volume up, volume down, each from the nearest corner | left edge: 2 buttons (owner). Positions not measured |
+| 21 | M | R4, top edge: the lever, from the nearest corner | power is at the top left (owner). Positions not measured |
+| 22 | M | R4, bottom edge: 4.4 mm, 3.5 mm and USB-C sockets, each from the nearest corner | bottom: two headphone jacks and USB-C (owner). Positions not measured |
+| 23 | N | Your headphone plug: body length, diameter, straight or right-angle | owner: use typical sizes; right-angle plugs still assumed |
+| 24 | N | Your USB-C plug for the player: body length, width, straight or right-angle | see 23 |
 | 25 | O | Echo Mini: check the scaled positions in the table below (only if you will use it) | open |
-| 26 | P | Power bank: which one; length, width, thickness, mass | open (placeholder 122 x 59 x 10.6, 150 g) |
-| 27 | P | Power bank: where the output port sits on its end face, and its type | open |
-| 28 | Q | Plugs you will really use, each as width x thickness x length: USB-A, Ethernet with boot, HDMI, micro-USB power, 3.5 mm A/V | open |
+| 26 | P | Power bank: which one; length, width, thickness, mass | to be decided |
+| 27 | P | Power bank: where the output port sits on its end face, and its type | to be decided |
+| 28 | Q | Plugs you will really use, each as width x thickness x length: USB-A, Ethernet with boot, HDMI, micro-USB power, 3.5 mm A/V | only USB-A, Ethernet and micro-USB power will be used (owner). Sizes not measured; typical sizes kept. HDMI and A/V unused |
 | 29 | Q | Keyboard receiver (and any Wi-Fi dongle): how far it stands out of the USB socket | open (assumed 6.5) |
 
 Questions 3 to 6, 8, 9, 12, 15, 17 and 23, 24 hold up the four big shells. The rest only move small reprintable parts
