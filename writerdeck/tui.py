@@ -170,6 +170,31 @@ def diary(*words):
             pass
 
 
+def ink_sequence(ink):
+    """What sets the Linux console's colours to an ink: (normal, bold, dim).
+
+    The console draws normal text in colour 7, bold in 15 and dim in 8;
+    10 and 11 are the same two again, for programs that ask for "bright".
+    Changing a colour recolours everything already on the screen.
+    """
+    normal, bold, dim = ink
+    pairs = (("7", normal), ("a", normal), ("f", bold), ("b", bold), ("8", dim))
+    return "".join("\033]P%s%s" % pair for pair in pairs)
+
+
+def paint_ink(ink, environ=None, write=None):
+    """Put an ink on the panel. Only the Linux console understands this;
+    anywhere else (a terminal window on a PC) nothing is written."""
+    import os
+    if (os.environ if environ is None else environ).get("TERM") != "linux":
+        return False
+    try:
+        (write or (lambda data: os.write(1, data)))(ink_sequence(ink).encode("ascii"))
+    except OSError:
+        return False
+    return True
+
+
 class Unveiling:
     """Watches for the boot sequence letting go of the panel.
 
@@ -217,8 +242,13 @@ def loop(curses, window, app):
     attributes = _attributes(curses)
     unveiling = Unveiling()
     first = True
+    ink = None
     while not app.exit_request:
         rows, cols = window.getmaxyx()
+        wanted = getattr(app, "ink", None)
+        if wanted and wanted != ink:
+            ink = wanted
+            paint_ink(ink)
         unveiling.check(window)
         draw(curses, window, app.render(cols, rows), attributes)
         if first:

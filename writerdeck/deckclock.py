@@ -31,9 +31,10 @@ FLOOR = datetime.date(2026, 11, 1)
 
 
 class DeckClock:
-    def __init__(self, state, now=time.time):
+    def __init__(self, state, now=time.time, boot=None):
         self.state = state
         self._now = now
+        self.boot = boot
         self.confirmed = False
         self.suspect = None
         try:
@@ -51,6 +52,11 @@ class DeckClock:
             self.suspect = "CLOCK NOT SET"
         elif last is None:
             self.suspect = "DATE NEVER CONFIRMED"
+        # The date was confirmed earlier in this same power-on, and the clock
+        # has run without a break since: it is still right. Only a new
+        # power-on, with no clock battery to carry the time across, has to ask.
+        if boot and self.suspect is None and state.get("confirmed_boot") == boot:
+            self.confirmed = True
 
     def epoch(self):
         return self._now() + self.offset
@@ -79,6 +85,8 @@ class DeckClock:
             self.offset += (target - current).total_seconds()
         self.confirmed = True
         self.suspect = None
+        if self.boot:
+            self.state["confirmed_boot"] = self.boot
         self.touch()
 
     def touch(self):

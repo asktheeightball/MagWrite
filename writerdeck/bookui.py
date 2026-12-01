@@ -945,7 +945,7 @@ class BookMode:
             return
         row = rows[self.shelf_index] if rows else None
         if name in ("esc", "q", "ctrl+o"):
-            self._enter("edit")
+            self._back()
         elif name == "n":
             self._new_book(row)
         elif name == "s":
@@ -1095,7 +1095,7 @@ class BookMode:
             self.outline_index = min(max(0, self.outline_index + step), len(rows) - 1)
             return
         if name in ("esc", "q", "ctrl+o"):
-            self._enter("edit")
+            self._back()
             return
         if not rows:
             return
@@ -1359,7 +1359,7 @@ class BookMode:
         if step and rows:
             self.darling_index = min(max(0, self.darling_index + step), len(rows) - 1)
         elif name in ("esc", "q", "ctrl+o"):
-            self._enter("edit")
+            self._back()
         elif name in ("enter", "r") and rows:
             self._restore_darling(rows[self.darling_index])
 

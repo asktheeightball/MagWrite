@@ -285,7 +285,26 @@ class DeckClockTests(unittest.TestCase):
 
     def test_corrupt_state_is_tolerated(self):
         deck = DeckClock({"offset": "x", "last_deck": "y"}, FakeClock().now)
+        self.assertFalse(deck.confirmed)
         self.assertEqual(deck.iso(), "2026-12-01")
+
+    def test_the_date_is_asked_once_a_power_on(self):
+        clock = FakeClock()
+        state = {}
+        deck = DeckClock(state, clock.now, boot="boot-one")
+        self.assertFalse(deck.confirmed)                  # a new power-on asks
+        deck.confirm()
+        # The shell is left and started again without a power cycle.
+        again = DeckClock(state, clock.now, boot="boot-one")
+        self.assertTrue(again.confirmed)
+        self.assertEqual(again.label(), again.iso())      # no question mark
+        # After a power cycle the clock cannot be trusted, and it asks.
+        later = DeckClock(state, clock.now, boot="boot-two")
+        self.assertFalse(later.confirmed)
+        # Without a boot id (a PC, the tests) nothing is ever assumed.
+        self.assertFalse(DeckClock(state, clock.now).confirmed)
+        unset = DeckClock({"confirmed_boot": "b"}, clock.now, boot="b")
+        self.assertFalse(unset.confirmed)                 # never confirmed at all
 
 
 class ExportTests(TempDirCase):

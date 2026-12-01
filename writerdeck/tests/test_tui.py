@@ -220,6 +220,15 @@ class LoopTests(TempDirCase):
         self.assertFalse(patient.check(window))           # gives up looking
         self.assertFalse(patient.waiting)
 
+    def test_ink_is_painted_only_on_the_linux_console(self):
+        ink = ("ff8c00", "ffb028", "964e00")
+        written = []
+        self.assertFalse(tui.paint_ink(ink, {"TERM": "xterm-256color"}, written.append))
+        self.assertFalse(tui.paint_ink(ink, {}, written.append))
+        self.assertEqual(written, [])
+        self.assertTrue(tui.paint_ink(ink, {"TERM": "linux"}, written.append))
+        self.assertEqual(written, [b"\x1b]P7ff8c00\x1b]Paff8c00\x1b]Pfffb028\x1b]Pbffb028\x1b]P8964e00"])
+
     def test_resize_between_frames(self):
         def shrink(window):
             window.rows, window.cols = 12, 40

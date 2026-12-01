@@ -9,6 +9,11 @@ deck() {
 
 if [ "$(tty)" = /dev/tty1 ]; then
   printf '\033[?25h'   # the boot hides the cursor; the prompt wants it back
+  # The amber. These are the console's colours, set here so the shade lives
+  # with the rest of the deck's files: normal ff8c00, bold ffb028, dim 964e00.
+  # It was ffb000 at first, which read as yellow on this panel; this is the
+  # deeper orange amber of the boot art.
+  printf '\033]P7ff8c00\033]Pfffb028\033]P8964e00\033]Paff8c00\033]Pbffb028\033]P2c86e00\033]P3aa5500'
   if [ -d /opt/writerdeck ] && [ ! -e /boot/firmware/magwrite/noshell ]; then
     clear
     if [ -d /run/magwrite ] && [ ! -e /run/magwrite/done ]; then

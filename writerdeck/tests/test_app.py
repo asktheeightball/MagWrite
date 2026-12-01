@@ -362,6 +362,57 @@ class DocumentTests(TempDirCase):
         keys(app, "esc", "ctrl+o", "k")
         self.assertEqual(app.mode, app_module.MODE_HELP)
         keys(app, "j", "j", "esc")
+        self.assertEqual(app.mode, app_module.MODE_MENU)   # back one screen
+        keys(app, "esc")
+        self.assertEqual(app.mode, app_module.MODE_EDIT)
+
+    def test_ink_is_tried_kept_and_put_back(self):
+        app = self.make_app()
+        first = app_module.INKS[0]
+        self.assertEqual((app.ink_name, app.ink), (first[0], first[1:]))
+        keys(app, "esc", "i")
+        self.assertEqual(app.mode, app_module.MODE_INK)
+        self.assertIn("INK COLOUR", screen(app)[0])
+        keys(app, "down", "down")                          # tried at once
+        self.assertEqual(app.ink, app_module.INKS[2][1:])
+        keys(app, "esc")                                   # ESC puts the old one back
+        self.assertEqual(app.ink, first[1:])
+        self.assertEqual(app.mode, app_module.MODE_MENU)
+        keys(app, "i", "down", "enter")                    # ENTER keeps it
+        self.assertEqual(app.ink_name, app_module.INKS[1][0])
+        self.assertEqual(app.mode, app_module.MODE_MENU)
+        keys(app, "esc", "ctrl+s")
+        again = self.make_app()                            # and it is still there next start
+        self.assertEqual(again.ink, app_module.INKS[1][1:])
+        again.config["ink"] = "NO SUCH INK"
+        self.assertEqual(again._use_ink("NO SUCH INK"), 0)
+        for name, normal, bold, dim in app_module.INKS:
+            for tone in (normal, bold, dim):
+                self.assertRegex(tone, "^[0-9a-f]{6}$", name)
+        letters = [item[0] for item in app.MENU] + [item[0] for item in app.BOOK_MENU]
+        self.assertEqual(letters.count("i"), 2)            # one in each menu, no clash
+
+    def test_esc_goes_back_one_screen(self):
+        app = self.make_app()
+        for letter, mode in (("d", app_module.MODE_DOCS), ("e", app_module.MODE_DOCS),
+                             ("v", app_module.MODE_DOCS), ("h", app_module.MODE_HISTORY),
+                             ("k", app_module.MODE_HELP), ("b", app_module.MODE_SHELF)):
+            keys(app, "esc", "down", "down", letter)
+            self.assertEqual(app.mode, mode, letter)
+            keys(app, "esc")
+            self.assertEqual(app.mode, app_module.MODE_MENU, letter)   # the menu it came from
+            self.assertEqual(app.menu_index, 2)                        # and where it was left
+            keys(app, "esc")
+            self.assertEqual(app.mode, app_module.MODE_EDIT, letter)
+        # Opened from the page with a chord, a list goes back to the page.
+        for chord in ("alt+d", "alt+h", "alt+k", "alt+l"):
+            keys(app, chord, "esc")
+            self.assertEqual(app.mode, app_module.MODE_EDIT, chord)
+        # Opening something from a list is not going back: the next list
+        # opened from the page still returns to the page.
+        keys(app, "esc", "d", "enter")
+        self.assertEqual(app.mode, app_module.MODE_EDIT)
+        keys(app, "alt+d", "esc")
         self.assertEqual(app.mode, app_module.MODE_EDIT)
 
     def test_history_restore_keeps_the_text_it_replaces(self):

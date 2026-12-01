@@ -54,6 +54,7 @@ MODE_MENU = "menu"
 MODE_DOCS = "docs"
 MODE_HISTORY = "history"
 MODE_HELP = "help"
+MODE_INK = "ink"
 MODE_SHELF = bookui.MODE_SHELF
 MODE_OUTLINE = bookui.MODE_OUTLINE
 MODE_DARLINGS = bookui.MODE_DARLINGS
@@ -82,7 +83,24 @@ DEFAULT_CONFIG = {
     # cleanly or the power went. ESC from there goes to the page that was
     # open. Set false to start straight on that page.
     "start_in_menu": True,
+    # The colour of the text: one of the names in INKS.
+    "ink": "AMBER",
 }
+
+# The inks: name, then normal, bold and dim text as RRGGBB. The first is the
+# default. The console has one colour and two weights, so an ink is three
+# tones of one hue; the panel's own rendering decides how each one reads,
+# which is why there is a choice and not one correct value.
+INKS = (
+    ("AMBER", "ff8c00", "ffb028", "964e00"),
+    ("AMBER, DEEPER", "ff7200", "ff9a20", "8a3e00"),
+    ("AMBER, LIGHTER", "ffa000", "ffc040", "8f5600"),
+    ("AMBER, CLASSIC", "ffb000", "ffd060", "805800"),
+    ("PAPER WHITE", "e6e2d0", "ffffff", "8a877c"),
+    ("PALE BLUE", "a8d4ff", "e2f1ff", "56708a"),
+    ("PHOSPHOR GREEN", "38f068", "a8ffbc", "1c7a36"),
+    ("NIGHT RED", "ff3a26", "ff7a66", "801c12"),
+)
 
 TYPE_CPS = 90.0         # typed-out titles and messages
 BOOT_CPS = 260.0        # typed-out boot text
@@ -161,6 +179,10 @@ class App(bookui.BookMode):
         self._mono = monotonic
         self._usb_export = usb_export or export.export_to_usb
         self.strict = strict
+        self.ink = INKS[0][1:]      # (normal, bold, dim); the display layer paints it
+        self.ink_name = INKS[0][0]
+        self.ink_index = 0
+        self.ink_before = INKS[0][0]
         self.config = dict(DEFAULT_CONFIG)
         self.state = {}
         self.clock = None
@@ -190,6 +212,7 @@ class App(bookui.BookMode):
         self.boot_lines = []
         self.boot_until = 0.0
         self.menu_index = 0
+        self.via_menu = False
         self.docs_section = storage.SECTION_DOCUMENTS
         self.docs = []
         self.docs_index = 0
@@ -219,6 +242,7 @@ class App(bookui.BookMode):
             self.config[key] = value
         if config_ok and not loaded:
             self._save_config()
+        self._use_ink(self.config["ink"])
 
         state, state_ok = self.lib.load_json("state.json")
         self.recovered = (not state_ok) or state.get("clean") is False
@@ -228,7 +252,7 @@ class App(bookui.BookMode):
         if not isinstance(state.get("ordinal"), int):
             state["ordinal"] = 0
         self.state = state
-        self.clock = DeckClock(state["clock"], self._now)
+        self.clock = DeckClock(state["clock"], self._now, boot=self._boot_id())
         self.goals = goals_module.Goals(
             state["days"], self.config["goal_mode"], self.config["goal_words"]
         )
@@ -256,6 +280,17 @@ class App(bookui.BookMode):
         else:
             self.mode = MODE_EDIT
             self._after_boot()
+
+    def _boot_id(self):
+        # What tells one power-on from the next. Only on the real deck: the
+        # tests and a PC have no say in whether the date was confirmed.
+        if self.strict:
+            return None
+        try:
+            with open("/proc/sys/kernel/random/boot_id") as handle:
+                return handle.read().strip() or None
+        except OSError:
+            return None
 
     def _openable(self, doc_id):
         try:
@@ -558,6 +593,8 @@ class App(bookui.BookMode):
             self._history_key(name)
         elif self.mode == MODE_HELP:
             self._help_key(name)
+        elif self.mode == MODE_INK:
+            self._ink_key(name)
         elif self.mode == MODE_SHELF:
             self._shelf_key(name)
         elif self.mode in (MODE_OUTLINE, MODE_DARLINGS):
@@ -736,8 +773,20 @@ class App(bookui.BookMode):
         self.message = Message(text, now, None if sticky else now + MESSAGE_SECONDS, error)
 
     def _enter(self, mode):
+        if mode == MODE_EDIT:
+            self.via_menu = False
         self.mode = mode
         self.mode_since = self._mono()
+
+    def _back(self):
+        # ESC on a list goes back one screen: to the menu if the list was
+        # opened from it, to the page if a key chord opened it from there.
+        if self.via_menu:
+            self.via_menu = False
+            self.mode = MODE_MENU
+            self.mode_since = self._mono()
+        else:
+            self._enter(MODE_EDIT)
 
     # ============================================================= commands
 
@@ -753,7 +802,36 @@ class App(bookui.BookMode):
 
     def cmd_menu(self):
         self.menu_index = 0
+        self.via_menu = False
         self._enter(MODE_MENU)
+
+    def _use_ink(self, name):
+        """Make ``name`` the colour of the text (an unknown name: the default)."""
+        names = [ink[0] for ink in INKS]
+        index = names.index(name) if name in names else 0
+        self.ink_name = names[index]
+        self.ink = INKS[index][1:]
+        return index
+
+    def cmd_ink(self):
+        self.ink_before = self.ink_name
+        self.ink_index = self._use_ink(self.ink_name)
+        self._enter(MODE_INK)
+
+    def _ink_key(self, name):
+        step = self._step(name)
+        if step:
+            # Moving tries the ink at once: the whole screen changes colour.
+            self.ink_index = min(max(0, self.ink_index + step), len(INKS) - 1)
+            self._use_ink(INKS[self.ink_index][0])
+        elif name == "enter":
+            self.config["ink"] = self.ink_name
+            self._save_config()
+            self._back()
+            self._say("INK: " + self.ink_name)
+        elif name in ("esc", "q", "ctrl+o"):
+            self._use_ink(self.ink_before)
+            self._back()
 
     def cmd_help(self):
         self.help_top = 0
@@ -998,6 +1076,7 @@ class App(bookui.BookMode):
     MENU_DECK = (
         ("t", "SET TODAY'S DATE", "cmd_date"),
         ("x", "EXPORT TO USB STICK", "cmd_export"),
+        ("i", "INK COLOUR", "cmd_ink"),
         ("k", "KEYS", "cmd_help"),
         ("q", "QUIT TO LINUX PROMPT", "cmd_quit"),
         ("p", "POWER OFF", "cmd_poweroff"),
@@ -1083,6 +1162,7 @@ class App(bookui.BookMode):
         if chosen:
             self._enter(MODE_EDIT)
             getattr(self, chosen[2])()
+            self.via_menu = self.mode not in (MODE_EDIT, MODE_MENU)
 
     def _docs_key(self, name):
         step = self._step(name)
@@ -1096,7 +1176,7 @@ class App(bookui.BookMode):
             return
         selected = self.docs[self.docs_index] if self.docs else None
         if name in ("esc", "q", "ctrl+o"):
-            self._enter(MODE_EDIT)
+            self._back()
         elif name in ("tab", "right", "left", "s"):
             order = storage.SECTIONS
             move = -1 if name == "left" else 1
@@ -1123,7 +1203,7 @@ class App(bookui.BookMode):
         if step and self.snaps:
             self.snaps_index = min(max(0, self.snaps_index + step), len(self.snaps) - 1)
         elif name in ("esc", "q", "ctrl+o"):
-            self._enter(MODE_EDIT)
+            self._back()
         elif name == "enter" and self.snaps:
             snapshot = self.snaps[self.snaps_index]
             self.confirm = Confirm(
@@ -1141,7 +1221,7 @@ class App(bookui.BookMode):
             limit = max(0, len(HELP) - max(1, self._body_rows - 3))
             self.help_top = min(max(0, self.help_top + step), limit)
         elif name in ("esc", "q", "enter", "ctrl+o"):
-            self._enter(MODE_EDIT)
+            self._back()
 
     # =============================================================== render
 
@@ -1176,6 +1256,9 @@ class App(bookui.BookMode):
             body = self._render_history(cols, body_rows)
         elif self.mode == MODE_HELP:
             body = self._render_help(cols, body_rows)
+        elif self.mode == MODE_INK:
+            body = self._list(cols, body_rows, "INK COLOUR", [ink[0] for ink in INKS], self.ink_index,
+                              "UP/DOWN to try one. ENTER keeps it. ESC puts it back.")
         elif self.mode == MODE_SHELF:
             body = self._render_shelf(cols, body_rows)
         elif self.mode == MODE_OUTLINE and self.book is not None:
