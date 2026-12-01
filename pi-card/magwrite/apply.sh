@@ -8,7 +8,7 @@ L="$D/apply.log"
 : > "$L"
 log() { echo "$(cut -d' ' -f1 /proc/uptime)s $*" >> "$L"; sync; }
 run() { log "+ $*"; timeout 20 "$@" >> "$L" 2>&1; log "  exit $?"; }
-log "apply.sh load 9 started"
+log "apply.sh load 10 started"
 RELOAD=0
 
 # put SOURCE DEST MODE [OWNER]: install a file only if it differs.
@@ -110,6 +110,13 @@ fi
 if [ -f "$D/report.sh" ]; then
   systemd-run --no-block --quiet --unit=magwrite-report --collect bash "$D/report.sh" >> "$L" 2>&1
   log "report queued (exit $?)"
+fi
+
+# 7. Reachable over a single Ethernet cable from a PC. An empty file named
+#    'nocable' beside this script leaves the network and SSH as they are.
+if [ -f "$D/cable.sh" ] && [ ! -e "$D/nocable" ]; then
+  systemd-run --no-block --quiet --unit=magwrite-cable --collect bash "$D/cable.sh" >> "$L" 2>&1
+  log "cable setup queued (exit $?)"
 fi
 
 log "apply.sh finished"

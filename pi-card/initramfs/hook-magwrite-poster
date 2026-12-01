@@ -1,0 +1,14 @@
+#!/bin/sh
+# initramfs-tools hook: put the MagWrite boot still into the early boot image.
+# Installed as /etc/initramfs-tools/hooks/magwrite-poster by tools/boot_poster.sh.
+PREREQ=""
+prereqs() { echo "$PREREQ"; }
+case "$1" in
+  prereqs) prereqs; exit 0 ;;
+esac
+. /usr/share/initramfs-tools/hook-functions
+
+# The still is raw pixels for the firmware's framebuffer: 800x480, 32-bit.
+if [ -r /etc/magwrite/poster.raw ]; then
+  copy_file data /etc/magwrite/poster.raw
+fi

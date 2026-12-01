@@ -3,3 +3,5 @@ __pycache__/
 pi-card/magwrite/bootart.pack
 *.sc.bak
 pi-card/magwrite/bootart.id
+pi-card/backup/
+pi-card/magwrite/authorized_key.pub

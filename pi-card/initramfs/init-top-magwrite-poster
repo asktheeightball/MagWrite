@@ -1,0 +1,23 @@
+#!/bin/sh
+# initramfs-tools init-top script: show the MagWrite boot still.
+# Installed as /etc/initramfs-tools/scripts/init-top/magwrite-poster.
+#
+# This runs a few seconds after power-on, before the real system starts. It
+# copies one picture to the screen and does nothing else. It must never stop
+# the boot: every step is allowed to fail, and it always exits 0.
+PREREQ=""
+prereqs() { echo "$PREREQ"; }
+case "$1" in
+  prereqs) prereqs; exit 0 ;;
+esac
+
+P=/etc/magwrite/poster.raw
+F=/sys/class/graphics/fb0
+[ -r "$P" ] || exit 0
+[ -w /dev/fb0 ] || exit 0
+# Only onto the screen it was made for.
+[ "$(cat $F/virtual_size 2>/dev/null)" = "800,480" ] || exit 0
+[ "$(cat $F/bits_per_pixel 2>/dev/null)" = "32" ] || exit 0
+[ "$(cat $F/stride 2>/dev/null)" = "3200" ] || exit 0
+cat "$P" > /dev/fb0 2>/dev/null || true
+exit 0

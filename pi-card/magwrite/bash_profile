@@ -15,6 +15,9 @@ if [ "$(tty)" = /dev/tty1 ]; then
   # deeper orange amber of the boot art.
   printf '\033]P7ff8c00\033]Pfffb028\033]P8964e00\033]Paff8c00\033]Pbffb028\033]P2c86e00\033]P3aa5500'
   if [ -d /opt/writerdeck ] && [ ! -e /boot/firmware/magwrite/noshell ]; then
+    # Linux's start-up lines must not land on the page. The boot sequence
+    # stops them when it takes the panel; this covers a boot without it.
+    sudo -n kill -s RTMIN+21 1 2>/dev/null
     clear
     if [ -d /run/magwrite ] && [ ! -e /run/magwrite/done ]; then
       # The boot sequence is still on the panel. The deck loads underneath

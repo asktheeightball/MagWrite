@@ -278,6 +278,21 @@ class SplashTest(unittest.TestCase):
             self.assertEqual((film.phase, film.shown), ("intro", 1))  # and it starts from the top
             film.pack.close()
 
+    def test_the_panel_is_left_to_linux_until_the_film_can_start(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            film = splash.film(splash.Canvas(800, 480, 4), self.make_pack(folder))
+            self.assertFalse(film.wants_panel)                        # not yet started
+            film.step(0.0, False)
+            film.step(3.0, False)
+            self.assertFalse(film.wants_panel)                        # wrong screen: Linux's text shows
+            film.retarget(splash.Canvas(800, 480, 2))
+            film.step(3.1, False)
+            self.assertTrue(film.wants_panel)                         # the real screen: ours from now on
+            film.pack.close()
+        drawn = splash.Sequence(splash.Canvas(800, 480, 4))
+        self.assertTrue(getattr(drawn, "wants_panel", True))          # the drawn sequence always does
+
     def test_film_gives_up_when_no_screen_ever_fits(self):
         import tempfile
         with tempfile.TemporaryDirectory() as folder:

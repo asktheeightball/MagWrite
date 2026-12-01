@@ -618,6 +618,13 @@ class Film:
         c = self.c
         return c.bpp == self.pack.bpp and c.w >= self.pack.w and c.h >= self.pack.h
 
+    @property
+    def wants_panel(self):
+        """False while waiting for a screen the clips can play on. Until
+        then the panel is left to Linux, whose start-up text is better to
+        look at than a black screen."""
+        return self.phase not in (None, "wait")
+
     def retarget(self, canvas):
         self.c = canvas
         self.shown = None
@@ -832,6 +839,19 @@ class Console:
             pass
         return True
 
+    def clear(self):
+        """Wipe the text off the console (it must be in text mode)."""
+        if self.fd is None and not self._open():
+            return
+        try:
+            os.write(self.fd, b"\x1b[2J\x1b[H")
+        except OSError:
+            if self._open():
+                try:
+                    os.write(self.fd, b"\x1b[2J\x1b[H")
+                except OSError:
+                    pass
+
     def bounce(self, meanwhile=None):
         """Through text mode and back. Leaving graphics mode is what makes
         the kernel put a newly arrived display driver's picture on the panel;
@@ -877,6 +897,20 @@ class Console:
 
 def _stop(signum, frame):
     raise SystemExit(0)
+
+
+def hush():
+    """Stop systemd printing its start-up lines on the console.
+
+    Those lines are welcome before the sequence has the panel and unwelcome
+    after: one printed later would land on top of the writing shell. systemd
+    takes this signal to mean "no more status output".
+    """
+    try:
+        os.kill(1, signal.SIGRTMIN + 21)
+        note("systemd status off")
+    except (AttributeError, OSError, ValueError) as error:
+        note("could not quiet systemd:", error)
 
 
 def note(*words):
@@ -1010,9 +1044,12 @@ def run():
         drawn.facts = facts(width, height)
         sequence = film(canvas) or drawn
         note("playing", type(sequence).__name__)
-        set_font()
         console = Console()
-        console.hold()
+        owned = False               # whether the sequence has taken the panel yet
+        if getattr(sequence, "wants_panel", True):
+            set_font()
+        # Otherwise Linux's start-up text is on the panel, and it keeps the
+        # size it started in: changing the font halfway through looks untidy.
         start = time.monotonic()
         repaint = checked = 0.0
         said = None
@@ -1033,7 +1070,14 @@ def run():
                     note("screen", *screen.shape)
                     # A new driver's console starts in the small default
                     # font; the shell must find the writing font in place.
-                    console.bounce(set_font)
+                    if owned:
+                        console.bounce(set_font)
+                    else:
+                        # Still in text mode, and the film is about to start.
+                        # Wipe the start-up text first, so the change of font
+                        # happens on an empty screen and is not seen.
+                        console.clear()
+                        set_font()
                     _, width, height, bpp, _ = screen.shape
                     canvas = Canvas(width, height, bpp)
                     drawn.facts["display"] = "%dX%d" % (width, height)
@@ -1049,14 +1093,22 @@ def run():
                 start = time.monotonic()
                 repaint = checked = 0.0
                 continue
-            # Take the screen back the moment anything resets it, and
-            # repaint all of it; once a second regardless.
-            if console.hold() or now - repaint > 1.0:
-                repaint = now
-                canvas.lo, canvas.hi = 0, height
-            band = canvas.dirty()
-            if band and not screen.write(*band):
-                checked = 0.0
+            if not getattr(sequence, "wants_panel", True):
+                # Not ours yet: Linux's start-up text stays on the panel.
+                canvas.dirty()
+            else:
+                if not owned:
+                    owned = True
+                    hush()
+                    note("panel taken")
+                # Take the screen back the moment anything resets it, and
+                # repaint all of it; once a second regardless.
+                if console.hold() or now - repaint > 1.0:
+                    repaint = now
+                    canvas.lo, canvas.hi = 0, height
+                band = canvas.dirty()
+                if band and not screen.write(*band):
+                    checked = 0.0
             if sequence.phase != said:
                 said = sequence.phase
                 note("stage", said, "ready" if os.path.exists(READY) else "waiting")
