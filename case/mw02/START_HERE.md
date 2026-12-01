@@ -64,6 +64,8 @@ What may be printed today, before any measurement: everything except `base_l`, `
 
 Pictures: `renders/final/` (26 views and sections, and a dimensioned drawing). CAD: `out/mw02_wp002.sc` (native,
 not in git: rebuild from `scripts/full.json`), `manufacturing/step/` (the assembly and every part as STEP),
+`manufacturing/MW02_all_plates.3mf` (ONE Bambu Studio project with all 47 parts on 11 single-colour plates for the
+AMS, already sliced; plate list in `manufacturing/PLATES.md`; not in git, `python plates.py` remakes it),
 `manufacturing/print/` (print-oriented STL), `manufacturing/sliced/` (one Bambu Studio project per part, not in git:
 `python slice.py` remakes them).
 
