@@ -21,6 +21,9 @@ Key names produced (see :func:`decode`):
 """
 
 import locale
+import os
+import select
+import struct
 
 ESC = "\x1b"
 ALT_WAIT_MS = 40      # how long a lone ESC waits to see if it is an Alt prefix
@@ -43,7 +46,96 @@ def _special_keys(curses):
         code = getattr(curses, attribute, None)
         if code is not None:
             table[code] = name
+    for number in range(1, 13):                 # the control strip's keys are F1 to F4
+        code = getattr(curses, "KEY_F%d" % number, None)
+        if code is not None:
+            table[code] = "f%d" % number
     return table
+
+
+class Dial:
+    """The jog dial on the lid: a rotary encoder Linux presents as an input
+    device that reports +1 or -1 for each click. It is not a keyboard, so the
+    terminal never hears it; it is read here and turned into the key names
+    "dial+" (clockwise) and "dial-".
+
+    Absent (no dial fitted, or not Linux), ``fd`` is None and nothing changes.
+    """
+
+    EVENT = "llHHi"         # struct input_event: time (two longs), type, code, value
+    EV_REL = 2
+
+    def __init__(self, root="/sys/class/input", dev="/dev/input"):
+        self.fd = None
+        self.size = struct.calcsize(self.EVENT)
+        self.rest = b""
+        try:
+            for entry in sorted(os.listdir(root)):
+                if not entry.startswith("event"):
+                    continue
+                try:
+                    with open(os.path.join(root, entry, "device", "name")) as handle:
+                        name = handle.read().strip().lower()
+                except OSError:
+                    continue
+                if "rotary" in name:
+                    self.fd = os.open(os.path.join(dev, entry), os.O_RDONLY | os.O_NONBLOCK)
+                    break
+        except OSError:
+            self.fd = None
+
+    def read(self):
+        """The clicks waiting, as key names, oldest first."""
+        if self.fd is None:
+            return []
+        try:
+            data = self.rest + os.read(self.fd, self.size * 64)
+        except BlockingIOError:
+            return []
+        except OSError:
+            self.fd = None      # the device went away
+            return []
+        whole = len(data) // self.size * self.size
+        self.rest = data[whole:]
+        return self.names(data[:whole])
+
+    def names(self, data):
+        found = []
+        for at in range(0, len(data), self.size):
+            _, _, kind, _, value = struct.unpack(self.EVENT, data[at:at + self.size])
+            if kind == self.EV_REL and value:
+                found.extend(["dial+" if value > 0 else "dial-"] * min(8, abs(value)))
+        return found
+
+
+class SaveLamp:
+    """The LED on the lid, if it has been wired to a pin the Pi drives
+    (CONTROLS.md): lit while every word is on the card, dark while there is
+    typing not yet written, flashing if a save has failed."""
+
+    PATH = "/sys/class/leds/magwrite-save/brightness"
+
+    def __init__(self, path=None):
+        self.path = self.PATH if path is None else path
+        self.shown = None
+        self.there = os.path.exists(self.path)
+
+    def show(self, state, beat=0):
+        if not self.there:
+            return
+        if state == "SAVED":
+            lit = True
+        elif state == "EDITED":
+            lit = False
+        else:
+            lit = beat % 2 == 0     # a failed save
+        if lit != self.shown:
+            self.shown = lit
+            try:
+                with open(self.path, "w") as handle:
+                    handle.write("1" if lit else "0")
+            except OSError:
+                self.there = False
 
 
 def decode_char(char):
@@ -65,10 +157,12 @@ def decode_char(char):
 class Keys:
     """Reads key names from a curses window."""
 
-    def __init__(self, curses, window):
+    def __init__(self, curses, window, dial=None):
         self.curses = curses
         self.window = window
         self.special = _special_keys(curses)
+        self.dial = dial
+        self.waiting = []       # dial clicks read but not yet handed out
 
     def _get(self, wait_ms):
         self.window.timeout(wait_ms)
@@ -79,6 +173,20 @@ class Keys:
 
     def read(self, wait_ms):
         """Return the next key name, or ``None`` if none came in time."""
+        if self.waiting:
+            return self.waiting.pop(0)
+        if self.dial is not None and self.dial.fd is not None:
+            # Wait on the keyboard and the dial together, so a turn of the
+            # dial is acted on at once and not at the end of the wait.
+            try:
+                ready, _, _ = select.select([0, self.dial.fd], [], [], wait_ms / 1000.0)
+            except (OSError, ValueError):
+                ready = [0]
+            if self.dial.fd in ready:
+                self.waiting.extend(self.dial.read())
+                if self.waiting:
+                    return self.waiting.pop(0)
+            wait_ms = 0 if 0 not in ready else ALT_WAIT_MS
         raw = self._get(wait_ms)
         if raw is None:
             return None
@@ -238,7 +346,9 @@ class Unveiling:
 
 def loop(curses, window, app):
     """Run until the app asks to exit. Input is always applied before drawing."""
-    keys = Keys(curses, window)
+    keys = Keys(curses, window, Dial())
+    lamp = SaveLamp()
+    beat = 0
     attributes = _attributes(curses)
     unveiling = Unveiling()
     first = True
@@ -266,6 +376,8 @@ def loop(curses, window, app):
                 break
             name = keys.read(0)
         app.tick()
+        beat += 1
+        lamp.show(getattr(app, "save_state", "SAVED"), beat)
 
 
 def run(app, curses=None):

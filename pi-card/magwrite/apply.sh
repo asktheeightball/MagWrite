@@ -8,7 +8,7 @@ L="$D/apply.log"
 : > "$L"
 log() { echo "$(cut -d' ' -f1 /proc/uptime)s $*" >> "$L"; sync; }
 run() { log "+ $*"; timeout 20 "$@" >> "$L" 2>&1; log "  exit $?"; }
-log "apply.sh load 10 started"
+log "apply.sh load 11 started"
 RELOAD=0
 
 # put SOURCE DEST MODE [OWNER]: install a file only if it differs.
@@ -102,6 +102,14 @@ else
     : > /etc/cloud/cloud-init.disabled; log "cloud-init off"
   fi
   [ -L "$WAIT" ] && run systemctl disable NetworkManager-wait-online.service
+fi
+
+# 5d. The lamp on the lid, if it has been wired to a pin (CONTROLS.md): the
+#     writing shell, which is not root, sets it.
+LAMP=/sys/class/leds/magwrite-save
+if [ -e "$LAMP/brightness" ]; then
+  echo none > "$LAMP/trigger" 2>/dev/null
+  chgrp gpio "$LAMP/brightness" && chmod 664 "$LAMP/brightness" && log "lamp ready"
 fi
 
 # 6. Report back, readable from the PC next time the card is out. It runs

@@ -55,6 +55,7 @@ MODE_DOCS = "docs"
 MODE_HISTORY = "history"
 MODE_HELP = "help"
 MODE_INK = "ink"
+STRIP_KEYS = ("f1", "f2", "f3", "f4", "dial+", "dial-")
 MODE_SHELF = bookui.MODE_SHELF
 MODE_OUTLINE = bookui.MODE_OUTLINE
 MODE_DARLINGS = bookui.MODE_DARLINGS
@@ -179,6 +180,7 @@ class App(bookui.BookMode):
         self._mono = monotonic
         self._usb_export = usb_export or export.export_to_usb
         self.strict = strict
+        self.peek = 0           # rows the dial has rolled the page away from the cursor
         self.ink = INKS[0][1:]      # (normal, bold, dim); the display layer paints it
         self.ink_name = INKS[0][0]
         self.ink_index = 0
@@ -579,6 +581,11 @@ class App(bookui.BookMode):
                 # The key that cut the start-up short is not a menu choice:
                 # the menu's letters act at once, and it was pressed blind.
                 return
+        if name in STRIP_KEYS:
+            self._strip_key(name)
+            return
+        if self.peek:
+            self.peek = 0       # any key on the keyboard returns to the cursor
         if self.confirm:
             self._confirm_key(name)
         elif self.prompt:
@@ -727,6 +734,88 @@ class App(bookui.BookMode):
             self.cmd_quit()
         if editor.revision != before:
             self._edited()
+
+    # ======================================================= control strip
+    #
+    # The lid carries a jog dial and three keys. The keys arrive as F1, F2
+    # and F3 and the dial's push as F4 (see CONTROLS.md); the dial's turning
+    # arrives as "dial+" (clockwise) and "dial-".
+    #
+    #   F1      the main menu; from the menu, back to the page
+    #   F2      the outline in a book, the document list otherwise; again to close
+    #   F3      the next ink colour
+    #   dial    on the page, rolls the text like a typewriter's platen, and
+    #           the cursor stays where it was; in a menu or list, moves the
+    #           selection
+    #   push    on the page, returns to the cursor; in a menu or list, chooses
+
+    DIAL_ROWS = 2       # rows of text for each click of the dial
+
+    def _strip_key(self, name):
+        if self.confirm:
+            return              # a yes or no is answered on the keyboard
+        turn = {"dial+": 1, "dial-": -1}.get(name, 0)
+        if self.prompt:
+            if name == "f4":
+                self._key("enter")
+            elif name == "f1":
+                self._key("esc")
+            return
+        if name == "f3":
+            self.cmd_next_ink()
+        elif self.mode == MODE_EDIT:
+            if turn:
+                if not self.peek:
+                    self._say("READING BACK - PUSH THE DIAL TO RETURN")
+                self.peek += turn * self.DIAL_ROWS
+            elif name == "f4":
+                self.peek = 0
+            elif name == "f1":
+                self.peek = 0
+                self.cmd_menu()
+            elif name == "f2":
+                self.peek = 0
+                self._strip_list()
+        elif turn:
+            self._key("down" if turn > 0 else "up")
+        elif name == "f4":
+            self._key("enter")
+        elif name == "f1":
+            if self.mode == MODE_MENU:
+                self._enter(MODE_EDIT)
+            else:
+                self._enter(MODE_EDIT)
+                self.cmd_menu()
+        elif name == "f2":
+            showing = MODE_OUTLINE if self.book is not None else MODE_DOCS
+            if self.mode == showing:
+                self._enter(MODE_EDIT)
+            else:
+                self._enter(MODE_EDIT)
+                self._strip_list()
+
+    def _strip_list(self):
+        if self.book is not None:
+            self.cmd_outline()
+        else:
+            self.cmd_documents()
+
+    def cmd_next_ink(self):
+        names = [ink[0] for ink in INKS]
+        self._use_ink(names[(names.index(self.ink_name) + 1) % len(names)])
+        self.config["ink"] = self.ink_name
+        self._save_config()
+        self._say("INK: " + self.ink_name)
+
+    def _view_top(self, lines, rows):
+        """The first row to draw: where the cursor wants it, moved by however
+        far the dial has rolled the page, and kept inside the text."""
+        if not self.peek:
+            return self.top
+        last = max(0, self.layout.total_rows(lines) - rows)
+        top = min(max(0, self.top + self.peek), max(last, self.top))
+        self.peek = top - self.top
+        return top
 
     def _edited(self):
         now = self._mono()
@@ -1320,13 +1409,16 @@ class App(bookui.BookMode):
             self.top = index - body_rows + 1
         pad = " " * margin
         body = []
-        for logical_row, start, end in self.layout.window(lines, self.top, body_rows):
+        top = self._view_top(lines, body_rows)
+        for logical_row, start, end in self.layout.window(lines, top, body_rows):
             line = lines[logical_row]
             style = BOLD if line.startswith("#") else NORMAL
             body.append([(fit(pad + display(line[start:end]), cols), style)])
         while len(body) < body_rows:
             body.append([(fit("", cols), NORMAL)])
-        return body, (index - self.top, min(cols - 1, margin + column))
+        if not top <= index < top + body_rows:
+            return body, None       # rolled away: the cursor is off the page
+        return body, (index - top, min(cols - 1, margin + column))
 
     def _render_boot(self, cols, body_rows):
         budget = int((self._mono() - self.mode_since) * BOOT_CPS)

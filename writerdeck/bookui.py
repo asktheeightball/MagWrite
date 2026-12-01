@@ -1586,7 +1586,8 @@ class BookMode:
         if self.mark is not None and editor.revision == self._mark_revision:
             marked = range(min(self.mark, editor.row), max(self.mark, editor.row) + 1)
         shown = {}       # a long paragraph fills several rows: style it once
-        for logical_row, start, end in self.layout.window(lines, self.top, text_rows):
+        top = self._view_top(lines, text_rows)
+        for logical_row, start, end in self.layout.window(lines, top, text_rows):
             line = lines[logical_row]
             block = neohtml.block_info(line, sigils)
             if line == neohtml.SCENE_BREAK or (block and block["role"] == "scene"):
@@ -1609,7 +1610,9 @@ class BookMode:
             body.append(row)
         while len(body) < body_rows:
             body.append([(fit("", cols), NORMAL)])
-        return body[:body_rows], (1 + index - self.top, min(cols - 1, cursor_column))
+        if not top <= index < top + text_rows:
+            return body[:body_rows], None   # rolled away: the cursor is off the page
+        return body[:body_rows], (1 + index - top, min(cols - 1, cursor_column))
 
     def _rows_list(self, cols, body_rows, title, rows, selected, hint):
         """A titled scrolling list whose rows carry their own style."""

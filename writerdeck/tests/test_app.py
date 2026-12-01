@@ -392,6 +392,96 @@ class DocumentTests(TempDirCase):
         letters = [item[0] for item in app.MENU] + [item[0] for item in app.BOOK_MENU]
         self.assertEqual(letters.count("i"), 2)            # one in each menu, no clash
 
+    def long_document(self):
+        app = self.make_app()
+        for number in range(60):
+            type_text(app, "line %d" % number)
+            keys(app, "enter")
+        return app
+
+    def test_the_dial_rolls_the_page_and_leaves_the_cursor(self):
+        app = self.long_document()
+        text, cursor = app.editor.text, app.editor.visual_position()
+        bottom = screen(app)
+        self.assertIsNotNone(app.render(66, 20).cursor)
+        keys(app, "dial-", "dial-", "dial-")                # roll back
+        rolled = screen(app)
+        self.assertNotEqual(rolled[:10], bottom[:10])
+        self.assertIsNone(app.render(66, 20).cursor)         # the cursor is off the page
+        self.assertEqual((app.editor.text, app.editor.visual_position()), (text, cursor))
+        keys(app, "dial+")                                   # and forward again
+        self.assertNotEqual(screen(app)[:10], rolled[:10])
+        keys(app, "f4")                                      # the push returns to the cursor
+        self.assertEqual(screen(app)[:10], bottom[:10])
+        self.assertIsNotNone(app.render(66, 20).cursor)
+
+    def test_typing_always_happens_in_sight(self):
+        app = self.long_document()
+        keys(app, *["dial-"] * 8)
+        self.assertIsNone(app.render(66, 20).cursor)
+        type_text(app, "x")                                  # any key comes back first
+        self.assertEqual(app.peek, 0)
+        self.assertIsNotNone(app.render(66, 20).cursor)
+        self.assertTrue(app.editor.text.endswith("x"))
+
+    def test_the_dial_cannot_roll_past_either_end(self):
+        app = self.long_document()
+        keys(app, *["dial-"] * 200)
+        self.assertIn("line 0", screen(app)[0])
+        keys(app, *["dial+"] * 400)                          # not past the cursor's page
+        screen(app)                                          # (the page is what holds it in)
+        self.assertEqual(app.peek, 0)
+        short = self.make_app(root=os.path.join(self.root, "other"))
+        type_text(short, "one line")
+        keys(short, "dial-", "dial-", "dial+")
+        screen(short)
+        self.assertEqual(short.peek, 0)                      # nothing to roll
+
+    def test_the_strip_keys(self):
+        app = self.make_app()
+        keys(app, "f1")
+        self.assertEqual(app.mode, app_module.MODE_MENU)
+        first = app.menu_index
+        keys(app, "dial+", "dial+", "dial-")                 # the dial moves the selection
+        self.assertEqual(app.menu_index, first + 1)
+        keys(app, "f1")                                      # the menu key again: the page
+        self.assertEqual(app.mode, app_module.MODE_EDIT)
+        keys(app, "f2")
+        self.assertEqual(app.mode, app_module.MODE_DOCS)
+        keys(app, "f2")                                      # again closes it
+        self.assertEqual(app.mode, app_module.MODE_EDIT)
+        keys(app, "f2", "f1")                                # from a list, the menu
+        self.assertEqual(app.mode, app_module.MODE_MENU)
+        keys(app, "f4")                                      # the push chooses: BOOKS is first
+        self.assertEqual(app.mode, app_module.MODE_SHELF)
+        keys(app, "f1", "f1")
+        self.assertEqual(app.mode, app_module.MODE_EDIT)
+
+    def test_the_ink_key_steps_through_the_inks_and_keeps_the_choice(self):
+        app = self.make_app()
+        names = [ink[0] for ink in app_module.INKS]
+        for expected in names[1:] + names[:2]:
+            keys(app, "f3")
+            self.assertEqual(app.ink_name, expected)
+        keys(app, "f1", "f3")                                # it works from anywhere
+        self.assertEqual(app.ink_name, names[2])
+        self.assertEqual(app.mode, app_module.MODE_MENU)
+        keys(app, "f1", "ctrl+s")
+        self.assertEqual(self.make_app().ink_name, names[2])
+
+    def test_the_strip_leaves_questions_to_the_keyboard(self):
+        app = self.make_app()
+        keys(app, "esc", "p")                                # POWER OFF? (Y/N)
+        self.assertIsNotNone(app.confirm)
+        keys(app, "f4", "dial+", "f1", "f2")
+        self.assertIsNotNone(app.confirm)                    # still asking
+        self.assertIsNone(app.exit_request)
+        keys(app, "n")
+        keys(app, "esc", "n")                                # a prompt: NEW DOCUMENT
+        type_text(app, "Made by dial")
+        keys(app, "f4")                                      # the push is Enter there
+        self.assertTrue(os.path.exists(os.path.join(self.root, "Made by dial.md")))
+
     def test_esc_goes_back_one_screen(self):
         app = self.make_app()
         for letter, mode in (("d", app_module.MODE_DOCS), ("e", app_module.MODE_DOCS),

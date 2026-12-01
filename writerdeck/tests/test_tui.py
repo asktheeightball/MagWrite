@@ -229,6 +229,61 @@ class LoopTests(TempDirCase):
         self.assertTrue(tui.paint_ink(ink, {"TERM": "linux"}, written.append))
         self.assertEqual(written, [b"\x1b]P7ff8c00\x1b]Paff8c00\x1b]Pfffb028\x1b]Pbffb028\x1b]P8964e00"])
 
+    def test_dial_clicks_become_key_names(self):
+        import struct
+        dial = tui.Dial(root="/no/such/place")
+        self.assertIsNone(dial.fd)
+        self.assertEqual(dial.read(), [])
+        def event(kind, value):
+            return struct.pack(tui.Dial.EVENT, 0, 0, kind, 0, value)
+        data = event(2, 1) + event(0, 0) + event(2, -1) + event(2, -1) + event(1, 1) + event(2, 3)
+        self.assertEqual(dial.names(data), ["dial+", "dial-", "dial-", "dial+", "dial+", "dial+"])
+
+    def test_dial_is_found_by_name_and_read(self):
+        import os
+        import struct
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            sysfs, dev = os.path.join(folder, "sys"), os.path.join(folder, "dev")
+            for entry, name in (("event0", "USB Keyboard"), ("event1", "rotary@11")):
+                os.makedirs(os.path.join(sysfs, entry, "device"))
+                with open(os.path.join(sysfs, entry, "device", "name"), "w") as handle:
+                    handle.write(name + "\n")
+            os.makedirs(dev)
+            with open(os.path.join(dev, "event1"), "wb") as handle:
+                handle.write(struct.pack(tui.Dial.EVENT, 0, 0, 2, 0, -1) * 2)
+            if not hasattr(os, "O_NONBLOCK"):
+                self.skipTest("no non-blocking files here")
+            dial = tui.Dial(root=sysfs, dev=dev)
+            self.assertIsNotNone(dial.fd)
+            self.assertEqual(dial.read(), ["dial-", "dial-"])
+            os.close(dial.fd)
+
+    def test_function_keys_have_names(self):
+        class Curses:
+            KEY_F1, KEY_F4, KEY_UP = 265, 268, 259
+        table = tui._special_keys(Curses)
+        self.assertEqual((table[265], table[268], table[259]), ("f1", "f4", "up"))
+
+    def test_the_lamp_follows_the_save_state(self):
+        import os
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "brightness")
+            self.assertFalse(tui.SaveLamp(path).there)       # not wired: nothing happens
+            tui.SaveLamp(path).show("SAVED")
+            self.assertFalse(os.path.exists(path))
+            with open(path, "w") as handle:
+                handle.write("0")
+            lamp = tui.SaveLamp(path)
+            def lit():
+                with open(path) as handle:
+                    return handle.read()
+            lamp.show("SAVED"); self.assertEqual(lit(), "1")
+            lamp.show("EDITED"); self.assertEqual(lit(), "0")
+            lamp.show("SAVE FAILED", beat=2); self.assertEqual(lit(), "1")
+            lamp.show("SAVE FAILED", beat=3); self.assertEqual(lit(), "0")
+
     def test_resize_between_frames(self):
         def shrink(window):
             window.rows, window.cols = 12, 40
