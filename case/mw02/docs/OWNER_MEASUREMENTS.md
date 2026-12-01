@@ -11,14 +11,14 @@ where to measure, with diagrams. Updated 2026-12-01.
 | 2 | K | TH40 strap loop: where on the left edge | starts about 11 mm from the rear-left (Escape key) corner, runs about 30 mm, low on the side |
 | 3 | I | TH40 width at the widest point, without the loop, by caliper | about 260 (owner; no caliper figure). Model will use 260.0 |
 | 4 | I | TH40 depth, front edge to rear edge, by caliper | about 100 to 101 (owner; no caliper figure). Model will use 101.0, the loose side |
-| 5 | H | TH40: desk to the top of the tallest keycap, feet folded | 38 mm (owner, 2026-12-01; published 35). Closed height grows by 3 mm |
+| 5 | H | TH40: desk to the top of the tallest keycap, feet folded | 41 mm (owner, 2026-12-01, corrected from 38; published 35). Closed height grows by 6 mm |
 | 6 | G | TH40: desk to the top of the case edge, left side and right side | 31 mm, both sides (owner; was assumed 20) |
 | 7 | I | TH40 corner radius, roughly | not known; pocket corners stay square, which clears any radius |
 | 8 | J | TH40 USB-C socket: distance from the rear-left corner to its centre, and its height above the desk | USB-C and mode switch share a zone about 40 wide by 12 high, starting about 31 mm from the rear-left corner, centred about 14 mm below the top of the case edge, so about 17 mm above the desk (owner). The Pi bay is directly behind that part of the pocket wall, so no cable can be plugged in while the keyboard is docked: charge it out of the case |
 | 9 | J | TH40 mode switch: same two numbers | see 8 |
 | 10 | L | TH40 mass | open (published 500 g) |
 | 11 | A | Pi 2B board thickness | owner: use the published figure. None is published; 1.4 kept (affects only the two small I/O panels) |
-| 12 | B | Pi 2B: tallest thing under the board, solder joints included | "10 mm total" (owner): unclear whether this is the underside or the whole board. Follow-up asked; 5 mm standoffs kept meanwhile |
+| 12 | B | Pi 2B: tallest thing under the board, solder joints included | 19.12 mm from the lowest solder tip to the top of the USB ports, bare board (owner, caliper, 2026-12-01). The USB stack is 16.0 above the board (official drawing) and the board is 1.4 to 1.6 thick, so about 1.5 to 1.7 mm hangs below the board. The 5 mm printed standoffs clear that with over 3 mm to spare |
 | 13 | D | Pi DISPLAY socket: which way the contacts face (look) | toward the USB end (owner, by looking); matches the documentation |
 | 14 | D | LCD DSI socket: which way the contacts face (look) | away from the board (owner, by looking) |
 | 15 | E | LCD corner pillars: hollow and threaded? bore diameter and depth | yes, hollow and threaded; the panel also carries standoffs on the Pi mounting pattern (owner). Bore size not measured |

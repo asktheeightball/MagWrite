@@ -113,6 +113,7 @@ Terms: an *FFC* is a flat flexible cable; *DSI* is the Pi's display connector; a
 |---|---|---|---|---|---|
 | Official B+ mechanical drawing, DXF (PDF twin) [manufacturer CAD] | https://pip-assets.raspberrypi.com/categories/576-raspberry-pi-model-b/documents/RP-008352-DS-1-raspberry-pi-b-plus-mechanical-drawing.dxf | Board, ports, openings | not stated in the file | Board 85.0 x 56.0, holes 58 x 49; overhangs: jack 2.50, HDMI 1.50, microSD card 2.33, USB and Ethernet 2.00; card centre 28.0 from the long edge | All values taken |
 | Raspberry Pi display documentation [maker page] | https://www.raspberrypi.com/documentation/accessories/display.html | DISPLAY socket | maker's page | Contacts face the USB / Ethernet end | Cable orientation |
+| Raspberry Pi 2B, 3B, 3B+ Snap Case, by Scott [downloaded and measured 2026-12-01] | https://makerworld.com/en/models/1773397-raspberry-pi-2b-3b-3b-snap-case | Pi 2B, 3B, 3B+ | MakerWorld Exclusive License: used as a dimensional reference only, no geometry copied | Proven: about 2.6k prints, rated 4.9 from 72 ratings, PLA. Measured from its STL (0.5 mm grid): case 91.2 x 62.2, so 3.1 mm from board edge to outer face; Ethernet opening 17.0 wide; each USB opening 15.5 wide x 15.5 high; HDMI opening 18 wide; A/V opening 7 wide; microSD opening 13 wide. Opening centres from the board edge: Ethernet 10.4, USB 29.15 and 47.15, HDMI 31.9, A/V 53.4, microSD 27.9 | Confirms our connector positions, which come from the official drawing, to within 0.2 mm (10.25, 29.0, 47.0, 32.0, 53.5, 28.0). Our Ethernet opening is the same 17.0. Our USB openings were 15.0 wide and become 15.5 to match |
 | Board dimensions guide (unofficial) [search excerpt] | https://salivity.github.io/sbc/article/raspberry-pi-model-b-board-dimensions-guide | Under-board height | third party | 2.5 to 3.0 mm below the board, under the 4.5 limit | Check at first fit |
 | Pi case with VESA mounts [search excerpt] | https://www.thingiverse.com/thing:922740 | Fit lead | unverified | Long-standing case for B+ / 2B / 3B | Lead only |
 
@@ -157,3 +158,16 @@ Terms: an *FFC* is a flat flexible cable; *DSI* is the Pi's display connector; a
 - A printable TH40 model on any site.
 - Auto-off current for any power bank, and any report of these banks running a Raspberry Pi.
 - Licence and make counts for every Printables, MakerWorld and Thingiverse model listed above.
+
+
+## MakerWorld leads found 2026-12-01, not yet downloaded
+
+Found by browsing MakerWorld signed in as the owner. Print and download counts are as the search page showed them. None of these has been opened or measured yet.
+
+| Model | URL | Useful for |
+|---|---|---|
+| Fiio SnowSky Echo Mini Case, Hard Plastic Edition, by Aizat Mazlan | https://makerworld.com/en/models/1596691-fiio-snowsky-echo-mini-case-hard-plastic-edition | Echo Mini button and socket positions (replaces the scaled figures in the measurement sheet) |
+| Snowsky Echo Mini Retro Case | https://makerworld.com/en/models/2283507-snowsky-echo-mini-retro-case | Second source for the same positions |
+| Hiby R4 - charge and listen stand, by Pela and Nen; DAC Cooling Stand: Hiby R4, by Hrki | search "hiby r4" on MakerWorld | Positions of the R4's bottom sockets. No full R4 case was found, so its side button positions still need a photo with a ruler |
+| Raspberry Pi + Waveshare 5-inch DSI connected touch display Case | search "waveshare 5inch dsi" on MakerWorld | Not needed: the display dimensions already come from Waveshare's own CAD |
+| Epomaker TH40 | none found (the search only returns TH80 parts) | The keyboard has to be measured, as it has been |
