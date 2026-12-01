@@ -1,0 +1,1449 @@
+"""The writing shell: every decision, and none of the terminal.
+
+This is the whole application as a pure state machine. It takes key *names*
+(``"a"``, ``"enter"``, ``"ctrl+s"``, ``"alt+j"``), a clock, and a directory, and
+produces a :class:`Frame` -- rows of ``(text, style)`` segments plus a cursor
+position. ``tui.py`` is the only module that touches curses and it does nothing
+but translate keys in and frames out, so everything here runs under unit tests
+on a machine with no curses and no Pi.
+
+Shape borrowed from the retired prototype (``shell.py``, ``live_session.py``,
+``persistence.py``):
+
+* one owner of "where the writer is"; modes change what is drawn and where
+  input goes and never touch the document behind them;
+* input first: a key is applied to the document before anything is drawn, and
+  nothing that draws (boot text, typed-out titles) can hold a key back;
+* autosave is driven by the document revision and two timers -- a short idle
+  pause, and a maximum age while typing continues. The constants are the old
+  ``AUTOSAVE_IDLE_SECONDS`` / ``AUTOSAVE_MAX_AGE_SECONDS`` values;
+* the loop must not die holding unsaved text: a fault in a handler becomes a
+  message on screen, not an exit.
+
+What was not ported is everything the e-paper link needed: viewports sent as
+frames, acknowledgement tracking, pacing, the four-button panel.
+
+Book mode (the bookshelf, chapters, the outline, Darlings, sprints) is the
+``BookMode`` mixin in ``bookui.py``: the same state machine, split out for
+size. While a book is open ``self.book`` is set and ``self.doc_id`` is
+``None``; the handful of places below that say ``if self.book is not None``
+are where a chapter differs from a Markdown document.
+"""
+
+import os
+import time
+import traceback
+
+from . import __version__, bookui, export, goals as goals_module, neohtml, storage, words
+from .buffer import Editor
+from .deckclock import DeckClock
+from .neolib import NeoError
+from .storage import Library, LibraryError
+from .ui import (
+    BOLD, BOLD_REVERSE, DIM, NORMAL, REVERSE, Confirm, Frame, Message, Prompt,
+    display, fit, fit_status,
+)
+from .wrap import Layout
+
+MIN_COLS = 40
+MIN_ROWS = 12
+
+MODE_BOOT = "boot"
+MODE_EDIT = "edit"
+MODE_MENU = "menu"
+MODE_DOCS = "docs"
+MODE_HISTORY = "history"
+MODE_HELP = "help"
+MODE_INK = "ink"
+MODE_SHELF = bookui.MODE_SHELF
+MODE_OUTLINE = bookui.MODE_OUTLINE
+MODE_DARLINGS = bookui.MODE_DARLINGS
+
+SAVED = "SAVED"
+EDITED = "EDITED"
+SAVE_FAILED = "SAVE FAILED"
+
+DEFAULT_CONFIG = {
+    "goal_words": 500,
+    "goal_mode": goals_module.MODE_DAILY,
+    # Seconds without a keystroke before the draft is written.
+    "autosave_idle_seconds": 1.0,
+    # The longest typed text may exist only in memory while typing continues.
+    "autosave_max_age_seconds": 2.0,
+    "snapshot_minutes": 5,
+    "history_keep": 200,
+    "effects": True,
+    "export_history": False,
+    # Book mode: -- to a dash, ... to an ellipsis, straight quotes to curly.
+    "smart_typography": True,
+    # Set true if the console font lacks curly quotes, dashes or the ellipsis:
+    # they are then drawn as plain ASCII (the files keep the real characters).
+    "ascii_display": False,
+    # Every start opens on the main menu, whether the last session ended
+    # cleanly or the power went. ESC from there goes to the page that was
+    # open. Set false to start straight on that page.
+    "start_in_menu": True,
+    # The colour of the text: one of the names in INKS.
+    "ink": "AMBER",
+}
+
+# The inks: name, then normal, bold and dim text as RRGGBB. The first is the
+# default. The console has one colour and two weights, so an ink is three
+# tones of one hue; the panel's own rendering decides how each one reads,
+# which is why there is a choice and not one correct value.
+INKS = (
+    ("AMBER", "ff8c00", "ffb028", "964e00"),
+    ("AMBER, DEEPER", "ff7200", "ff9a20", "8a3e00"),
+    ("AMBER, LIGHTER", "ffa000", "ffc040", "8f5600"),
+    ("AMBER, CLASSIC", "ffb000", "ffd060", "805800"),
+    ("PAPER WHITE", "e6e2d0", "ffffff", "8a877c"),
+    ("PALE BLUE", "a8d4ff", "e2f1ff", "56708a"),
+    ("PHOSPHOR GREEN", "38f068", "a8ffbc", "1c7a36"),
+    ("NIGHT RED", "ff3a26", "ff7a66", "801c12"),
+)
+
+TYPE_CPS = 90.0         # typed-out titles and messages
+BOOT_CPS = 260.0        # typed-out boot text
+BOOT_HOLD = 0.35        # pause on the finished boot screen
+MESSAGE_SECONDS = 4.0
+SAVE_RETRY_SECONDS = 2.0  # after a failed save, before trying again
+
+HELP = (
+    ("ESC  or  CTRL+O", "menu (everything is in it)"),
+    ("CTRL+S", "save now and keep a snapshot"),
+    ("CTRL+Z / CTRL+Y", "undo / redo"),
+    ("", ""),
+    ("ARROWS", "move"),
+    ("CTRL+B / CTRL+F", "left / right"),
+    ("CTRL+P / CTRL+N", "up / down"),
+    ("ALT+B / ALT+F", "word left / word right"),
+    ("CTRL+A / CTRL+E", "start / end of row"),
+    ("ALT+V / CTRL+V", "page up / page down"),
+    ("ALT+T / ALT+E", "top / end of document"),
+    ("", ""),
+    ("BACKSPACE", "delete left"),
+    ("CTRL+D", "delete right"),
+    ("CTRL+W", "delete word left"),
+    ("CTRL+K", "delete to end of paragraph"),
+    ("", ""),
+    ("ALT+D", "documents"),
+    ("ALT+N", "new document"),
+    ("ALT+J", "journal entry for today"),
+    ("ALT+R", "rename this document"),
+    ("ALT+H", "history of this document"),
+    ("ALT+G", "word goal"),
+    ("ALT+X", "export everything to USB stick"),
+    ("ALT+K", "this list"),
+    ("ALT+Q", "quit to the Linux prompt"),
+) + bookui.BOOK_HELP + (
+    ("", ""),
+    ("IN LISTS", "arrows or J/K, ENTER, ESC"),
+)
+
+
+def status_line(cols, name, word_count, session, done, target, goal_mode,
+                date_label, save_state):
+    """The status line at a given width: richest variant that fits."""
+    count = "%dw" % word_count
+    net = "%+d" % session
+    variants = []
+    if target > 0:
+        mark = " *" if done >= target else ""
+        ratio = "%d/%d%s" % (done, target, mark)
+        variants.append([
+            count, net + " SESSION",
+            "%s [%s] %s" % (goal_mode.upper(), goals_module.bar(done, target, 10), ratio),
+            date_label, save_state,
+        ])
+        variants.append([
+            count, net, "[%s] %s" % (goals_module.bar(done, target, 6), ratio),
+            date_label[5:], save_state,
+        ])
+        variants.append([count, net, ratio, save_state])
+        variants.append([count, ratio, save_state])
+    else:
+        variants.append([count, net + " SESSION", date_label, save_state])
+        variants.append([count, net, save_state])
+    variants.append([count, save_state])
+    variants.append([save_state])
+    return fit_status(cols, name, variants, save_state)
+
+
+class App(bookui.BookMode):
+    def __init__(self, root, now=time.time, monotonic=time.monotonic,
+                 usb_export=None, strict=False):
+        self.lib = Library(root)
+        self._now = now
+        self.clock = None
+        self._book_init(root)
+        self._mono = monotonic
+        self._usb_export = usb_export or export.export_to_usb
+        self.strict = strict
+        self.ink = INKS[0][1:]      # (normal, bold, dim); the display layer paints it
+        self.ink_name = INKS[0][0]
+        self.ink_index = 0
+        self.ink_before = INKS[0][0]
+        self.config = dict(DEFAULT_CONFIG)
+        self.state = {}
+        self.clock = None
+        self.goals = None
+        self.layout = Layout(MIN_COLS - 2)
+        self.editor = None
+        self.doc_id = None
+        self.saved_revision = 0
+        self.snapshot_revision = 0
+        self.last_snapshot_at = 0.0
+        self.last_edit_at = 0.0
+        self.first_dirty_at = None
+        self.save_error = None
+        self.retry_at = 0.0
+        self.save_seconds = 0.0
+        self.saves = 0
+        self.top = 0
+        self.mode = MODE_EDIT
+        self.mode_since = 0.0
+        self.prompt = None
+        self.confirm = None
+        self.message = None
+        self.pending = None
+        self._drawn_since_pending = False
+        self.recovered = False
+        self.recovery_notes = []
+        self.boot_lines = []
+        self.boot_until = 0.0
+        self.menu_index = 0
+        self.via_menu = False
+        self.docs_section = storage.SECTION_DOCUMENTS
+        self.docs = []
+        self.docs_index = 0
+        self.snaps = []
+        self.snaps_index = 0
+        self.help_top = 0
+        self.exit_request = None
+        self.faults = 0
+        self._body_rows = MIN_ROWS - 1
+        self._count_cache = (-1, 0)
+
+    # ================================================================ start
+
+    def start(self):
+        """Load state, recover from an unclean end, and open the last draft."""
+        self.lib.ensure()
+        loaded, config_ok = self.lib.load_json("config.json")
+        for key, default in DEFAULT_CONFIG.items():
+            value = loaded.get(key, default)
+            if isinstance(default, bool):
+                value = bool(value)
+            elif isinstance(default, (int, float)):
+                if not isinstance(value, (int, float)) or isinstance(value, bool) or value < 0:
+                    value = default
+            elif not isinstance(value, str):
+                value = default
+            self.config[key] = value
+        if config_ok and not loaded:
+            self._save_config()
+        self._use_ink(self.config["ink"])
+
+        state, state_ok = self.lib.load_json("state.json")
+        self.recovered = (not state_ok) or state.get("clean") is False
+        for key in ("clock", "days", "cursors", "opened"):
+            if not isinstance(state.get(key), dict):
+                state[key] = {}
+        if not isinstance(state.get("ordinal"), int):
+            state["ordinal"] = 0
+        self.state = state
+        self.clock = DeckClock(state["clock"], self._now, boot=self._boot_id())
+        self.goals = goals_module.Goals(
+            state["days"], self.config["goal_mode"], self.config["goal_words"]
+        )
+        if self.recovered:
+            self.recovery_notes = self.lib.recover(self.clock.stamp())
+            if not state_ok:
+                self.recovery_notes.insert(0, "SESSION STATE UNREADABLE - STARTED FRESH")
+        state["clean"] = False
+
+        # A session that ended inside a book starts inside it again.
+        if not self._book_resume():
+            doc_id = state.get("last_doc")
+            if not isinstance(doc_id, str) or not self._openable(doc_id):
+                doc_id = self._fallback_document()
+            self._open(doc_id)
+        self._save_state()
+
+        now = self._mono()
+        self.mode_since = now
+        if self.config["effects"]:
+            self.boot_lines = self._boot_text()
+            typed = sum(len(text) for text, _ in self.boot_lines)
+            self.boot_until = now + typed / BOOT_CPS + BOOT_HOLD
+            self.mode = MODE_BOOT
+        else:
+            self.mode = MODE_EDIT
+            self._after_boot()
+
+    def _boot_id(self):
+        # What tells one power-on from the next. Only on the real deck: the
+        # tests and a PC have no say in whether the date was confirmed.
+        if self.strict:
+            return None
+        try:
+            with open("/proc/sys/kernel/random/boot_id") as handle:
+                return handle.read().strip() or None
+        except OSError:
+            return None
+
+    def _openable(self, doc_id):
+        try:
+            return self.lib.exists(doc_id)
+        except LibraryError:
+            return False
+
+    def _fallback_document(self, exclude=None):
+        """The most recently opened document, else the first, else a new one."""
+        opened = self.state["opened"]
+        candidates = [
+            info.doc_id
+            for section in (storage.SECTION_DOCUMENTS, storage.SECTION_JOURNAL)
+            for info in self.lib.list(section) if info.doc_id != exclude
+        ]
+        if candidates:
+            ranked = [(opened.get(doc_id, 0), doc_id) for doc_id in candidates]
+            best = max(rank for rank, _ in ranked)
+            return sorted(doc_id for rank, doc_id in ranked if rank == best)[0]
+        return self.lib.create(self.lib.unused_name("untitled"))
+
+    def _boot_text(self):
+        count = sum(len(self.lib.list(section)) for section in storage.SECTIONS[:2])
+        lines = [
+            ("MAGWRITE WRITERDECK " + __version__, BOLD),
+            ("", NORMAL),
+            ("STORAGE ........ OK  %d DOCUMENT%s" % (count, "" if count == 1 else "S"), NORMAL),
+        ]
+        if self.recovered:
+            lines.append(("LAST SESSION ... POWER LOST", BOLD))
+            lines.append(("                DRAFT RECOVERED FROM LAST AUTOSAVE", BOLD))
+            for note in self.recovery_notes:
+                lines.append(("                " + note, BOLD))
+        else:
+            lines.append(("LAST SESSION ... CLOSED CLEANLY", NORMAL))
+        date = "DATE ........... %s  UNCONFIRMED" % self.clock.iso()
+        if self.clock.suspect:
+            date += " (%s)" % self.clock.suspect
+        lines.append((date, NORMAL))
+        if self.goals.target:
+            lines.append((
+                "GOAL ........... %d WORDS %s"
+                % (self.goals.target, self.goals.mode.upper()), NORMAL,
+            ))
+        lines.append(("", NORMAL))
+        lines.append(("> " + self._current_title(), BOLD))
+        return lines
+
+    def _current_title(self):
+        if self.book is not None:
+            return "%s: %s" % (self.book.title, self._book_heading())
+        return storage.title_of(self.doc_id)
+
+    def _history_id(self):
+        return self._book_history_id() if self.book is not None else self.doc_id
+
+    def _after_boot(self):
+        self.mode = MODE_EDIT
+        self.mode_since = self._mono()
+        if self.config["start_in_menu"]:
+            self.cmd_menu()
+        if self.recovered and not self.message:
+            note = "POWER WAS LOST - RECOVERED TO LAST AUTOSAVE"
+            if self.recovery_notes:
+                note += " - " + self.recovery_notes[0]
+            self._say(note, sticky=True)
+
+    # ============================================================ documents
+
+    @property
+    def dirty(self):
+        return self.editor is not None and self.editor.revision != self.saved_revision
+
+    @property
+    def save_state(self):
+        if self.save_error:
+            return SAVE_FAILED
+        return EDITED if self.dirty else SAVED
+
+    def word_count(self):
+        revision = (id(self.editor), self.editor.revision)
+        if self._count_cache[0] != revision:
+            if self.book is not None:
+                count = neohtml.count_lines(self.editor.lines, self.book.sigils)
+            else:
+                count = words.count_lines(self.editor.lines)
+            self._count_cache = (revision, count)
+        return self._count_cache[1]
+
+    def _open(self, doc_id, at_end=False):
+        """Make ``doc_id`` the document being edited. Raises on read failure."""
+        text = self.lib.read(doc_id)
+        self._leave_book()
+        cursor = self.state["cursors"].get(doc_id)
+        if at_end or not (isinstance(cursor, list) and len(cursor) == 2):
+            cursor = (None, None)
+        try:
+            editor = Editor(self.layout, text, cursor[0], cursor[1])
+        except (TypeError, ValueError):
+            editor = Editor(self.layout, text)
+        self.editor = editor
+        self.doc_id = doc_id
+        self.saved_revision = editor.revision
+        self.snapshot_revision = editor.revision
+        self.first_dirty_at = None
+        self.save_error = None
+        self.last_snapshot_at = self._mono()
+        self.top = 0
+        self.goals.open(doc_id, self.word_count())
+        self.state["last_doc"] = doc_id
+        self.state["ordinal"] += 1
+        self.state["opened"][doc_id] = self.state["ordinal"]
+        # History always holds the text as it stood when the document was
+        # opened; a no-op when it already matches the newest snapshot.
+        if text:
+            self._snapshot()
+
+    def _store_cursor(self):
+        if self.editor is None:
+            return
+        if self.book is not None:
+            self._book_store_cursor()
+        else:
+            self.state["cursors"][self.doc_id] = [self.editor.row, self.editor.column]
+
+    def _save_state(self):
+        self.clock.touch()
+        try:
+            self.lib.save_json("state.json", self.state)
+            return True
+        except OSError:
+            return False
+
+    def _save_config(self):
+        try:
+            self.lib.save_json("config.json", self.config)
+        except OSError:
+            pass
+
+    def save(self):
+        """Write the open document atomically. Returns False on failure."""
+        if self.editor is None:
+            return True
+        started = self._mono()
+        revision = self.editor.revision
+        try:
+            if self.book is not None:
+                self._book_save()
+            else:
+                self.lib.write(self.doc_id, self.editor.text)
+        except (OSError, LibraryError, NeoError) as error:
+            self.save_error = self._reason(error)
+            self.retry_at = started + SAVE_RETRY_SECONDS
+            return False
+        self.saved_revision = revision
+        self.first_dirty_at = None
+        self.save_error = None
+        self.saves += 1
+        self.save_seconds = self._mono() - started
+        if self.book is None:
+            self.goals.update(self.doc_id, self.word_count(), self.clock.iso())
+            self._store_cursor()
+        self._save_state()
+        return True
+
+    def _snapshot(self, label=""):
+        try:
+            # A chapter's history holds its HTML, so nothing NEO put in the
+            # file is missing from a snapshot.
+            text = self._book_text() if self.book is not None else self.editor.text
+            made = self.lib.snapshot(
+                self._history_id(), text, self.clock.stamp(), label,
+                keep=int(self.config["history_keep"]),
+            )
+        except (OSError, LibraryError, NeoError):
+            return None
+        self.snapshot_revision = self.editor.revision
+        self.last_snapshot_at = self._mono()
+        return made
+
+    def _close_current(self):
+        """Save and snapshot the open document. Returns False if save failed."""
+        if self.editor is None:
+            return True
+        if self.dirty or self.save_error or (self.book is not None and self.book.meta_dirty):
+            if not self.save():
+                return False
+        else:
+            self._store_cursor()
+        self._snapshot()
+        return True
+
+    def _switch(self, doc_id, at_end=False):
+        if doc_id == self.doc_id:
+            self._enter(MODE_EDIT)
+            return True
+        if not self._close_current():
+            self._say("SAVE FAILED (%s) - STAYING ON THIS DOCUMENT" % self.save_error, error=True)
+            return False
+        try:
+            self._open(doc_id, at_end)
+        except (OSError, LibraryError) as error:
+            self._say("CANNOT OPEN: " + storage._reason(error), error=True)
+            return False
+        self._save_state()
+        self._enter(MODE_EDIT)
+        return True
+
+    def emergency_save(self):
+        """Last-ditch save for the crash path. Returns where the text went."""
+        if self.editor is None or not self.dirty:
+            return None
+        if self.book is not None:
+            saved = self._book_emergency_save()
+            if saved:
+                return saved
+            try:
+                path = os.path.join(self.lib.root, "RESCUED-CHAPTER.html")
+                with open(path, "wb") as handle:
+                    handle.write(self._book_text().encode("utf-8", "surrogateescape"))
+                return path
+            except Exception:
+                return None
+        try:
+            self.lib.write(self.doc_id, self.editor.text)
+            return self.lib.path(self.doc_id)
+        except Exception:
+            pass
+        try:
+            path = os.path.join(self.lib.root, "RESCUED-TEXT.md")
+            with open(path, "wb") as handle:
+                handle.write(storage.encode_text(self.editor.text))
+            return path
+        except Exception:
+            return None
+
+    def shutdown(self):
+        """Clean end of session. Returns False if the draft could not be saved."""
+        if not self._close_current():
+            return False
+        self.state["clean"] = True
+        self._save_state()
+        return True
+
+    # ================================================================ input
+
+    def key(self, name):
+        """Apply one key. Never raises unless ``strict``."""
+        try:
+            self._key(name)
+        except Exception:
+            self._fault()
+
+    def tick(self):
+        """Run timers: boot, messages, pending work, autosave, snapshots."""
+        try:
+            self._tick()
+        except Exception:
+            self._fault()
+
+    def _fault(self):
+        if self.strict:
+            raise
+        self.faults += 1
+        detail = traceback.format_exc()
+        try:
+            with open(os.path.join(self.lib.state_dir, "fault.log"), "a", encoding="utf-8") as log:
+                log.write(detail + "\n")
+        except Exception:
+            pass
+        self.prompt = None
+        self.confirm = None
+        self.pending = None
+        self.mode = MODE_EDIT
+        last = detail.strip().splitlines()[-1] if detail.strip() else "UNKNOWN"
+        self.message = Message("INTERNAL FAULT: " + last, self._mono(), None, True)
+
+    def _key(self, name):
+        if name == "resize" or not name:
+            return
+        if self.message and self.message.until is None:
+            self.message = None
+        if self.mode == MODE_BOOT:
+            self._after_boot()
+            if self.config["start_in_menu"]:
+                # The key that cut the start-up short is not a menu choice:
+                # the menu's letters act at once, and it was pressed blind.
+                return
+        if self.confirm:
+            self._confirm_key(name)
+        elif self.prompt:
+            self._prompt_key(name)
+        elif self.mode == MODE_EDIT:
+            self._edit_key(name)
+        elif self.mode == MODE_MENU:
+            self._menu_key(name)
+        elif self.mode == MODE_DOCS:
+            self._docs_key(name)
+        elif self.mode == MODE_HISTORY:
+            self._history_key(name)
+        elif self.mode == MODE_HELP:
+            self._help_key(name)
+        elif self.mode == MODE_INK:
+            self._ink_key(name)
+        elif self.mode == MODE_SHELF:
+            self._shelf_key(name)
+        elif self.mode in (MODE_OUTLINE, MODE_DARLINGS):
+            if self.book is None:
+                self._enter(MODE_EDIT)
+            elif self.mode == MODE_OUTLINE:
+                self._outline_key(name)
+            else:
+                self._darlings_key(name)
+
+    def _tick(self):
+        now = self._mono()
+        if self.mode == MODE_BOOT and now >= self.boot_until:
+            self._after_boot()
+        message = self.message
+        if message and message.until is not None and now >= message.until:
+            self.message = None
+        if self.pending and self._drawn_since_pending:
+            work, self.pending = self.pending, None
+            work()
+            return
+        if self.editor is None:
+            return
+        self._sprint_tick()
+        if self.dirty and now >= self.retry_at:
+            idle = float(self.config["autosave_idle_seconds"])
+            # A save that takes long (a big file on a slow card) must not come
+            # round so often that it is all the deck does.
+            age = max(float(self.config["autosave_max_age_seconds"]),
+                      min(30.0, 25.0 * self.save_seconds))
+            first = self.first_dirty_at if self.first_dirty_at is not None else now
+            if now - self.last_edit_at >= idle or now - first >= age:
+                self.save()
+        elif self.editor.revision != self.snapshot_revision:
+            interval = 60.0 * float(self.config["snapshot_minutes"])
+            if interval > 0 and now - self.last_snapshot_at >= interval:
+                self._snapshot()
+
+    @property
+    def animating(self):
+        """True while something is being typed out and needs fast redraws."""
+        now = self._mono()
+        if self.mode == MODE_BOOT or self.pending:
+            return True
+        if self.mode != MODE_EDIT and now - self.mode_since < 0.6:
+            return True
+        return bool(self.message and now - self.message.since < 1.5)
+
+    # ---------------------------------------------------------- editing keys
+
+    def _edit_key(self, name):
+        editor = self.editor
+        before = editor.revision
+        page = max(1, self._body_rows - 1)
+        if self.book is not None and self._book_edit_key(name):
+            # (a chapter change swaps the editor: that is not an edit)
+            if self.editor is editor and editor.revision != before:
+                self._edited()
+            return
+        if len(name) == 1:
+            if name.isprintable():
+                editor.insert(name)
+        elif name == "enter":
+            editor.newline()
+        elif name == "tab":
+            editor.insert("    ")
+        elif name == "backspace":
+            editor.backspace()
+        elif name in ("delete", "ctrl+d"):
+            editor.delete()
+        elif name in ("ctrl+w", "alt+backspace"):
+            editor.delete_word_back()
+        elif name == "ctrl+k":
+            editor.kill_line()
+        elif name == "ctrl+z":
+            if not editor.undo():
+                self._say("NOTHING TO UNDO")
+        elif name in ("ctrl+y", "alt+z"):
+            if not editor.redo():
+                self._say("NOTHING TO REDO")
+        elif name in ("left", "ctrl+b"):
+            editor.move_left()
+        elif name in ("right", "ctrl+f"):
+            editor.move_right()
+        elif name in ("up", "ctrl+p"):
+            editor.move_rows(-1)
+        elif name in ("down", "ctrl+n"):
+            editor.move_rows(1)
+        elif name in ("home", "ctrl+a"):
+            editor.row_start()
+        elif name in ("end", "ctrl+e"):
+            editor.row_end()
+        elif name in ("alt+b", "ctrl+left", "alt+left"):
+            editor.word_left()
+        elif name in ("alt+f", "ctrl+right", "alt+right"):
+            editor.word_right()
+        elif name in ("pageup", "alt+v"):
+            editor.move_rows(-page)
+        elif name in ("pagedown", "ctrl+v"):
+            editor.move_rows(page)
+        elif name in ("alt+t", "ctrl+home"):
+            editor.doc_start()
+        elif name in ("alt+e", "ctrl+end"):
+            editor.doc_end()
+        elif name == "ctrl+s":
+            self.cmd_save()
+        elif name in ("esc", "ctrl+o"):
+            self.cmd_menu()
+        elif name == "alt+d":
+            self.cmd_documents()
+        elif name == "alt+l":
+            self.cmd_bookshelf()
+        elif name == "alt+o":
+            self.cmd_outline()
+        elif name == "alt+n":
+            self.cmd_new()
+        elif name == "alt+j":
+            self.cmd_journal()
+        elif name == "alt+r":
+            self.cmd_rename()
+        elif name == "alt+h":
+            self.cmd_history()
+        elif name == "alt+g":
+            self.cmd_goal()
+        elif name == "alt+x":
+            self.cmd_export()
+        elif name == "alt+k":
+            self.cmd_help()
+        elif name == "alt+q":
+            self.cmd_quit()
+        if editor.revision != before:
+            self._edited()
+
+    def _edited(self):
+        now = self._mono()
+        self.last_edit_at = now
+        if self.first_dirty_at is None:
+            self.first_dirty_at = now
+
+    # ------------------------------------------------------- prompt/confirm
+
+    def _ask(self, label, text, hint, on_submit):
+        self.prompt = Prompt(label, text, hint, on_submit)
+
+    def _prompt_key(self, name):
+        prompt = self.prompt
+        if name == "esc":
+            self.prompt = None
+        elif name == "enter":
+            try:
+                prompt.on_submit(prompt.text)
+            except (ValueError, LibraryError) as error:
+                self._say(str(error).upper() or "NOT ACCEPTED", error=True)
+                return
+            except OSError as error:
+                self._say(storage._reason(error), error=True)
+                return
+            if self.prompt is prompt:
+                self.prompt = None
+        elif name == "backspace":
+            prompt.text = prompt.text[:-1]
+        elif name in ("ctrl+u", "ctrl+w", "alt+backspace"):
+            prompt.text = ""
+        elif len(name) == 1 and name.isprintable() and len(prompt.text) < 80:
+            prompt.text += name
+
+    def _confirm_key(self, name):
+        confirm = self.confirm
+        self.confirm = None
+        if name in ("y", "Y"):
+            confirm.on_yes()
+
+    def _say(self, text, sticky=False, error=False):
+        now = self._mono()
+        sticky = sticky or error
+        self.message = Message(text, now, None if sticky else now + MESSAGE_SECONDS, error)
+
+    def _enter(self, mode):
+        if mode == MODE_EDIT:
+            self.via_menu = False
+        self.mode = mode
+        self.mode_since = self._mono()
+
+    def _back(self):
+        # ESC on a list goes back one screen: to the menu if the list was
+        # opened from it, to the page if a key chord opened it from there.
+        if self.via_menu:
+            self.via_menu = False
+            self.mode = MODE_MENU
+            self.mode_since = self._mono()
+        else:
+            self._enter(MODE_EDIT)
+
+    # ============================================================= commands
+
+    def cmd_save(self):
+        if not self.save():
+            self._say("SAVE FAILED: " + str(self.save_error), error=True)
+            return
+        made = self._snapshot("manual")
+        if made:
+            self._say("SAVED - SNAPSHOT %d KEPT" % made.sequence)
+        else:
+            self._say("SAVED - NO CHANGE SINCE LAST SNAPSHOT")
+
+    def cmd_menu(self):
+        self.menu_index = 0
+        self.via_menu = False
+        self._enter(MODE_MENU)
+
+    def _use_ink(self, name):
+        """Make ``name`` the colour of the text (an unknown name: the default)."""
+        names = [ink[0] for ink in INKS]
+        index = names.index(name) if name in names else 0
+        self.ink_name = names[index]
+        self.ink = INKS[index][1:]
+        return index
+
+    def cmd_ink(self):
+        self.ink_before = self.ink_name
+        self.ink_index = self._use_ink(self.ink_name)
+        self._enter(MODE_INK)
+
+    def _ink_key(self, name):
+        step = self._step(name)
+        if step:
+            # Moving tries the ink at once: the whole screen changes colour.
+            self.ink_index = min(max(0, self.ink_index + step), len(INKS) - 1)
+            self._use_ink(INKS[self.ink_index][0])
+        elif name == "enter":
+            self.config["ink"] = self.ink_name
+            self._save_config()
+            self._back()
+            self._say("INK: " + self.ink_name)
+        elif name in ("esc", "q", "ctrl+o"):
+            self._use_ink(self.ink_before)
+            self._back()
+
+    def cmd_help(self):
+        self.help_top = 0
+        self._enter(MODE_HELP)
+
+    def cmd_documents(self, section=None):
+        if section is None:
+            section = storage.section_of(self.doc_id) if self.doc_id else storage.SECTION_DOCUMENTS
+        self.docs_section = section
+        self._load_docs()
+        self.docs_index = 0
+        for index, info in enumerate(self.docs):
+            if info.doc_id == self.doc_id:
+                self.docs_index = index
+        self._enter(MODE_DOCS)
+
+    def _load_docs(self):
+        items = self.lib.list(self.docs_section)
+        opened = self.state["opened"]
+        if self.docs_section == storage.SECTION_JOURNAL:
+            items.sort(key=lambda info: info.doc_id, reverse=True)
+        elif self.docs_section == storage.SECTION_DOCUMENTS:
+            # Most recently opened first, by open ordinal rather than file
+            # time: the deck has no clock worth sorting by.
+            items.sort(key=lambda info: (-opened.get(info.doc_id, 0), info.doc_id.lower()))
+        self.docs = items
+        self.docs_index = min(self.docs_index, max(0, len(items) - 1))
+
+    def cmd_new(self):
+        self._ask("NEW DOCUMENT", "", "Type a name. ENTER creates it, ESC cancels.",
+                  self._create_document)
+
+    def _create_document(self, name):
+        if not self._close_current():
+            raise LibraryError("SAVE FAILED - NOT SWITCHING")
+        doc_id = self.lib.create(name)
+        self._switch(doc_id)
+
+    def cmd_journal(self):
+        """Open today's journal entry, confirming the date first if needed."""
+        if self.clock.confirmed:
+            self._open_journal()
+        else:
+            self.cmd_date(then=self._open_journal)
+
+    def cmd_date(self, then=None):
+        reason = self.clock.suspect or "THIS DECK HAS NO CLOCK BATTERY"
+        hint = "ENTER if right, else YYYY-MM-DD. (%s)" % reason
+
+        def submit(text):
+            try:
+                date = self.clock.parse(text)
+            except ValueError:
+                raise ValueError("NOT A DATE - USE YYYY-MM-DD")
+            self.clock.confirm(date)
+            self._save_state()
+            if then:
+                then()
+            else:
+                self._say("DATE SET: " + self.clock.iso())
+
+        self._ask("TODAY IS", self.clock.iso(), hint, submit)
+
+    def _open_journal(self):
+        today = self.clock.today()
+        doc_id = self.lib.journal_id(today.isoformat())
+        if not self.lib.exists(doc_id):
+            heading = "# %s %s\n\n" % (today.isoformat(), today.strftime("%A"))
+            try:
+                self.lib.write(doc_id, heading)
+            except OSError as error:
+                self._say("CANNOT CREATE ENTRY: " + storage._reason(error), error=True)
+                return
+        # Append-oriented: sitting down continues the entry where it stopped.
+        self._switch(doc_id, at_end=True)
+
+    def cmd_rename(self, doc_id=None):
+        if doc_id is None and self.book is not None:
+            self.cmd_chapter_title()
+            return
+        doc_id = doc_id or self.doc_id
+        if storage.section_of(doc_id) == storage.SECTION_JOURNAL:
+            self._say("JOURNAL ENTRIES ARE NAMED BY THEIR DATE", error=True)
+            return
+        self._ask("RENAME TO", storage.title_of(doc_id),
+                  "ENTER renames, ESC cancels.",
+                  lambda name: self._rename(doc_id, name))
+
+    def _rename(self, doc_id, name):
+        current = doc_id == self.doc_id
+        if current and (self.dirty or self.save_error) and not self.save():
+            raise LibraryError("SAVE FAILED - NOT RENAMED")
+        new_id = self.lib.rename(doc_id, name)
+        self._moved(doc_id, new_id)
+        self._say("RENAMED TO " + storage.title_of(new_id))
+
+    def _moved(self, old_id, new_id):
+        for table in (self.state["cursors"], self.state["opened"]):
+            if old_id in table:
+                table[new_id] = table.pop(old_id)
+        self.goals.rename(old_id, new_id)
+        if old_id == self.doc_id:
+            self.doc_id = new_id
+            self.state["last_doc"] = new_id
+        self._save_state()
+        if self.mode == MODE_DOCS:
+            self._load_docs()
+
+    def cmd_archive(self, doc_id=None):
+        if doc_id is None and self.book is not None:
+            self._say("BOOKS STAY ON THEIR SHELF - THE DECK DOES NOT REMOVE THEM")
+            return
+        doc_id = doc_id or self.doc_id
+        archived = storage.section_of(doc_id) == storage.SECTION_ARCHIVE
+        verb = "RESTORE" if archived else "ARCHIVE"
+        self.confirm = Confirm(
+            "%s '%s'? (Y/N)" % (verb, storage.title_of(doc_id)),
+            lambda: self._archive(doc_id),
+        )
+
+    def _archive(self, doc_id):
+        archived = storage.section_of(doc_id) == storage.SECTION_ARCHIVE
+        current = doc_id == self.doc_id
+        try:
+            if current and not self._close_current():
+                raise LibraryError("SAVE FAILED - NOT MOVED")
+            new_id = self.lib.unarchive(doc_id) if archived else self.lib.archive(doc_id)
+        except LibraryError as error:
+            self._say(str(error), error=True)
+            return
+        self._moved(doc_id, new_id)
+        if current and not archived:
+            # The writer should not be left editing a file in the archive.
+            try:
+                self._open(self._fallback_document(exclude=new_id))
+            except (OSError, LibraryError) as error:
+                self._say("CANNOT OPEN: " + storage._reason(error), error=True)
+            self._save_state()
+        if self.mode == MODE_DOCS:
+            self._load_docs()
+        self._say("%s: %s" % ("RESTORED" if archived else "ARCHIVED", storage.title_of(new_id)))
+
+    def cmd_history(self):
+        if self.dirty:
+            self.save()
+        try:
+            self.snaps = list(reversed(self.lib.snapshots(self._history_id())))
+        except LibraryError:
+            self.snaps = []
+        self.snaps_index = 0
+        self._enter(MODE_HISTORY)
+
+    def _restore(self, snapshot):
+        try:
+            text = self.lib.read_snapshot(snapshot)
+        except OSError as error:
+            self._say("CANNOT READ SNAPSHOT: " + storage._reason(error), error=True)
+            return
+        # Keep what is on screen now before replacing it, so a restore can
+        # itself be undone from history (and with CTRL+Z in this session).
+        self.save()
+        self._snapshot("restore")
+        if self.book is not None:
+            changed = not self.read_only and self._book_restore(text)
+        else:
+            changed = self.editor.replace_all(text)
+        if changed:
+            self._edited()
+        self._enter(MODE_EDIT)
+        self._say("RESTORED SNAPSHOT %d - CTRL+Z UNDOES" % snapshot.sequence)
+
+    def cmd_goal(self):
+        current = "%d %s" % (self.goals.target, self.goals.mode[0])
+
+        def submit(text):
+            try:
+                target, mode = goals_module.parse_goal(text)
+            except ValueError:
+                raise ValueError("TYPE WORDS THEN D OR S, e.g. 500 D")
+            self.goals.set(target, mode)
+            self.config["goal_words"] = self.goals.target
+            self.config["goal_mode"] = self.goals.mode
+            self._save_config()
+            if target:
+                self._say("GOAL: %d WORDS %s" % (target, self.goals.mode.upper()))
+            else:
+                self._say("GOAL OFF")
+
+        self._ask("WORD GOAL", current,
+                  "Words, then D for daily or S for session. 0 turns it off.", submit)
+
+    def cmd_export(self):
+        self._say("EXPORTING TO USB ...", sticky=True)
+        self.pending = self._export
+        self._drawn_since_pending = False
+
+    def _export(self):
+        if self.dirty and not self.save():
+            self._say("SAVE FAILED - NOT EXPORTED: " + str(self.save_error), error=True)
+            return
+        try:
+            result = self._usb_export(
+                self.lib.root, self.clock.stamp(),
+                include_history=bool(self.config["export_history"]),
+            )
+        except export.ExportError as error:
+            self._say("EXPORT FAILED: " + str(error), error=True)
+            return
+        except Exception as error:  # the device half has never been run
+            self._say("EXPORT FAILED: %s" % (str(error).upper() or error.__class__.__name__), error=True)
+            return
+        self._say(result, sticky=True)
+
+    def cmd_quit(self):
+        self._leave("shell")
+
+    def cmd_poweroff(self):
+        self.confirm = Confirm("POWER OFF THE DECK? (Y/N)", lambda: self._leave("poweroff"))
+
+    def _leave(self, request):
+        if self.shutdown():
+            self.exit_request = request
+        else:
+            self._enter(MODE_EDIT)
+            self._say(
+                "SAVE FAILED (%s) - NOT LEAVING, TEXT IS STILL IN MEMORY" % self.save_error,
+                error=True,
+            )
+
+    # ----------------------------------------------------------- list modes
+
+    # The menu is one screen in two columns: places and the deck on the left,
+    # tools for whatever is open on the right. Every item is one letter away.
+    MENU_GO = (
+        ("b", "BOOKS", "cmd_bookshelf"),
+        ("d", "DOCUMENTS", "cmd_documents"),
+        ("j", "JOURNAL: TODAY'S ENTRY", "cmd_journal"),
+        ("e", "JOURNAL: ALL ENTRIES", "cmd_journal_list"),
+        ("v", "ARCHIVE", "cmd_archive_list"),
+    )
+    MENU_NEW = (("n", "NEW DOCUMENT", "cmd_new"),)
+    MENU_DECK = (
+        ("t", "SET TODAY'S DATE", "cmd_date"),
+        ("x", "EXPORT TO USB STICK", "cmd_export"),
+        ("i", "INK COLOUR", "cmd_ink"),
+        ("k", "KEYS", "cmd_help"),
+        ("q", "QUIT TO LINUX PROMPT", "cmd_quit"),
+        ("p", "POWER OFF", "cmd_poweroff"),
+    )
+    MENU_DOC = (
+        ("r", "RENAME", "cmd_rename"),
+        ("a", "MOVE TO ARCHIVE", "cmd_archive"),
+        ("h", "HISTORY", "cmd_history"),
+        ("g", "WORD GOAL", "cmd_goal"),
+    )
+    MENU_BOOK = (
+        ("o", "OUTLINE: CHAPTERS AND SCENES", "cmd_outline"),
+        (",", "PREVIOUS CHAPTER", "cmd_previous_chapter"),
+        (".", "NEXT CHAPTER", "cmd_next_chapter"),
+        ("n", "NEW CHAPTER AFTER THIS ONE", "cmd_new_chapter"),
+        ("r", "CHAPTER TITLE", "cmd_chapter_title"),
+        ("w", "WORD GOAL FOR THE BOOK", "cmd_book_goal"),
+        ("y", "POETRY PARAGRAPH ON / OFF", "cmd_poetry"),
+        ("u", "FLUSH PARAGRAPH ON / OFF", "cmd_flush"),
+        ("c", "CUT PARAGRAPH TO DARLINGS", "cmd_darling"),
+        ("m", "MARK PARAGRAPHS TO CUT", "cmd_mark"),
+        ("a", "DARLINGS", "cmd_darlings"),
+        ("s", "WORD SPRINT", "cmd_sprint"),
+        ("h", "HISTORY OF THIS CHAPTER", "cmd_history"),
+        ("g", "DAILY / SESSION WORD GOAL", "cmd_goal"),
+    )
+    # Flat, in the order the arrows walk: down the left column, then the right.
+    MENU = MENU_GO + MENU_NEW + MENU_DECK + MENU_DOC
+    BOOK_MENU = MENU_GO + MENU_DECK + MENU_BOOK
+    MENU_ALIASES = {"l": "b"}      # L was the bookshelf's letter; it still works
+
+    def _menu_columns(self):
+        """[(heading, items)] for the left column and for the right."""
+        if self.book is not None:
+            return ([("GO TO", self.MENU_GO), ("DECK", self.MENU_DECK)],
+                    [("THIS BOOK", self.MENU_BOOK)])
+        return ([("GO TO", self.MENU_GO + self.MENU_NEW), ("DECK", self.MENU_DECK)],
+                [("THIS DOCUMENT", self.MENU_DOC)])
+
+    def cmd_journal_list(self):
+        self.cmd_documents(storage.SECTION_JOURNAL)
+
+    def cmd_archive_list(self):
+        self.cmd_documents(storage.SECTION_ARCHIVE)
+
+    def _menu(self):
+        return self.BOOK_MENU if self.book is not None else self.MENU
+
+    @staticmethod
+    def _step(name):
+        if name in ("up", "k", "ctrl+p"):
+            return -1
+        if name in ("down", "j", "ctrl+n"):
+            return 1
+        return 0
+
+    def _menu_key(self, name):
+        # J and K are menu letters here, so only the arrows and chords move.
+        step = -1 if name in ("up", "ctrl+p") else 1 if name in ("down", "ctrl+n") else 0
+        menu = self._menu()
+        if step:
+            self.menu_index = (self.menu_index + step) % len(menu)
+            return
+        if name in ("left", "right", "tab"):
+            # Across to the other column, staying near the same row.
+            left = sum(len(items) for _, items in self._menu_columns()[0])
+            if self.menu_index < left:
+                self.menu_index = min(len(menu) - 1, left + min(self.menu_index, len(menu) - left - 1))
+            else:
+                self.menu_index = min(left - 1, self.menu_index - left)
+            return
+        name = self.MENU_ALIASES.get(name.lower(), name) if len(name) == 1 else name
+        if name in ("esc", "ctrl+o"):
+            self._enter(MODE_EDIT)
+            return
+        chosen = None
+        if name == "enter":
+            chosen = menu[self.menu_index]
+        elif len(name) == 1:
+            for item in menu:
+                if item[0] == name.lower():
+                    chosen = item
+        if chosen:
+            self._enter(MODE_EDIT)
+            getattr(self, chosen[2])()
+            self.via_menu = self.mode not in (MODE_EDIT, MODE_MENU)
+
+    def _docs_key(self, name):
+        step = self._step(name)
+        page = max(1, self._body_rows - 5)
+        if name == "pageup":
+            step = -page
+        elif name == "pagedown":
+            step = page
+        if step and self.docs:
+            self.docs_index = min(max(0, self.docs_index + step), len(self.docs) - 1)
+            return
+        selected = self.docs[self.docs_index] if self.docs else None
+        if name in ("esc", "q", "ctrl+o"):
+            self._back()
+        elif name in ("tab", "right", "left", "s"):
+            order = storage.SECTIONS
+            move = -1 if name == "left" else 1
+            self.docs_section = order[(order.index(self.docs_section) + move) % len(order)]
+            self.docs_index = 0
+            self._load_docs()
+            self.mode_since = self._mono()
+        elif name == "n":
+            if self.docs_section == storage.SECTION_JOURNAL:
+                self.cmd_journal()
+            else:
+                self.cmd_new()
+        elif selected is None:
+            return
+        elif name in ("enter", "o"):
+            self._switch(selected.doc_id)
+        elif name == "r":
+            self.cmd_rename(selected.doc_id)
+        elif name == "a":
+            self.cmd_archive(selected.doc_id)
+
+    def _history_key(self, name):
+        step = self._step(name)
+        if step and self.snaps:
+            self.snaps_index = min(max(0, self.snaps_index + step), len(self.snaps) - 1)
+        elif name in ("esc", "q", "ctrl+o"):
+            self._back()
+        elif name == "enter" and self.snaps:
+            snapshot = self.snaps[self.snaps_index]
+            self.confirm = Confirm(
+                "REPLACE TEXT WITH SNAPSHOT %d? (Y/N)" % snapshot.sequence,
+                lambda: self._restore(snapshot),
+            )
+
+    def _help_key(self, name):
+        step = self._step(name)
+        if name == "pagedown" or name == " ":
+            step = max(1, self._body_rows - 3)
+        elif name == "pageup":
+            step = -max(1, self._body_rows - 3)
+        if step:
+            limit = max(0, len(HELP) - max(1, self._body_rows - 3))
+            self.help_top = min(max(0, self.help_top + step), limit)
+        elif name in ("esc", "q", "enter", "ctrl+o"):
+            self._back()
+
+    # =============================================================== render
+
+    def render(self, cols, rows):
+        """Build the frame for a ``cols`` x ``rows`` terminal. Never raises
+        unless ``strict``; a fault draws a plain frame instead."""
+        try:
+            return self._render(int(cols), int(rows))
+        except Exception:
+            self._fault()
+            width = max(1, int(cols))
+            blank = [[(fit("", width), NORMAL)] for _ in range(max(1, int(rows)))]
+            blank[0] = [(fit("DISPLAY FAULT - KEEP TYPING, TEXT IS SAVED", width), BOLD)]
+            return Frame(blank, None)
+
+    def _render(self, cols, rows):
+        self._drawn_since_pending = True
+        if cols < 20 or rows < 4:
+            body = [[(fit("SCREEN TOO SMALL", max(1, cols)), BOLD)]]
+            body += [[(fit("", max(1, cols)), NORMAL)] for _ in range(max(0, rows - 1))]
+            return Frame(body[:max(1, rows)], None)
+        body_rows = rows - 1
+        self._body_rows = body_rows
+        cursor = None
+        if self.mode == MODE_BOOT:
+            body, cursor = self._render_boot(cols, body_rows)
+        elif self.mode == MODE_MENU:
+            body = self._render_menu(cols, body_rows)
+        elif self.mode == MODE_DOCS:
+            body = self._render_docs(cols, body_rows)
+        elif self.mode == MODE_HISTORY:
+            body = self._render_history(cols, body_rows)
+        elif self.mode == MODE_HELP:
+            body = self._render_help(cols, body_rows)
+        elif self.mode == MODE_INK:
+            body = self._list(cols, body_rows, "INK COLOUR", [ink[0] for ink in INKS], self.ink_index,
+                              "UP/DOWN to try one. ENTER keeps it. ESC puts it back.")
+        elif self.mode == MODE_SHELF:
+            body = self._render_shelf(cols, body_rows)
+        elif self.mode == MODE_OUTLINE and self.book is not None:
+            body = self._render_outline(cols, body_rows)
+        elif self.mode == MODE_DARLINGS and self.book is not None:
+            body = self._render_darlings(cols, body_rows)
+        elif self.book is not None:
+            body, cursor = self._render_book_text(cols, body_rows)
+        else:
+            body, cursor = self._render_text(cols, body_rows)
+
+        now = self._mono()
+        if self.confirm:
+            bottom = [(fit(" " + self.confirm.question, cols), BOLD_REVERSE)]
+            cursor = None
+        elif self.prompt:
+            prompt = self.prompt
+            body[-1] = [(fit(" " + prompt.hint, cols), DIM)]
+            label = " %s: " % prompt.label
+            room = max(1, cols - len(label) - 1)
+            shown = display(prompt.text)[-room:]
+            bottom = [(label, BOLD), (fit(shown, cols - len(label)), NORMAL)]
+            cursor = (rows - 1, min(cols - 1, len(label) + len(shown)))
+            if self.message and self.message.error:
+                body[-1] = [(fit(" " + self.message.text, cols), BOLD)]
+        elif self.message:
+            text = self.message.text
+            if self.config["effects"]:
+                text = text[:int((now - self.message.since) * TYPE_CPS) + 1]
+            bottom = [(fit(" " + text, cols), BOLD_REVERSE)]
+        else:
+            bottom = [(self._status(cols), REVERSE)]
+        return Frame(body + [bottom], cursor)
+
+    def _status(self, cols):
+        if self.book is not None:
+            return self._book_status(cols)
+        count = self.word_count()
+        day = self.clock.iso()
+        done, target = self.goals.progress(day, self.doc_id, count)
+        return fit(status_line(
+            cols, storage.title_of(self.doc_id), count,
+            self.goals.session_words(self.doc_id, count), done, target,
+            self.goals.mode, self.clock.label(), self.save_state,
+        ), cols)
+
+    def _render_text(self, cols, body_rows):
+        margin = 2 if cols >= 60 else 1
+        width = cols - 2 * margin
+        if width != self.layout.width:
+            self.layout.set_width(width)
+            self.editor.relayout()
+        editor = self.editor
+        lines = editor.lines
+        index, column = editor.visual_position()
+        if index < self.top:
+            self.top = index
+        elif index >= self.top + body_rows:
+            self.top = index - body_rows + 1
+        pad = " " * margin
+        body = []
+        for logical_row, start, end in self.layout.window(lines, self.top, body_rows):
+            line = lines[logical_row]
+            style = BOLD if line.startswith("#") else NORMAL
+            body.append([(fit(pad + display(line[start:end]), cols), style)])
+        while len(body) < body_rows:
+            body.append([(fit("", cols), NORMAL)])
+        return body, (index - self.top, min(cols - 1, margin + column))
+
+    def _render_boot(self, cols, body_rows):
+        budget = int((self._mono() - self.mode_since) * BOOT_CPS)
+        body = []
+        cursor = (0, 1)
+        for text, style in self.boot_lines[:body_rows]:
+            if budget <= 0 and text:
+                break
+            shown = text[:budget] if text else ""
+            budget -= len(text)
+            body.append([(fit(" " + shown, cols), style)])
+            cursor = (len(body) - 1, min(cols - 1, 1 + len(shown)))
+        while len(body) < body_rows:
+            body.append([(fit("", cols), NORMAL)])
+        return body, cursor
+
+    def _title(self, text, cols):
+        if self.config["effects"]:
+            text = text[:int((self._mono() - self.mode_since) * TYPE_CPS) + 1]
+        return [(fit(" > " + text, cols), BOLD)]
+
+    def _list(self, cols, body_rows, title, items, selected, hint):
+        """A titled, scrolling, single-selection list filling the body."""
+        body = [self._title(title, cols), [(fit("", cols), NORMAL)]]
+        room = max(1, body_rows - 3)
+        top = 0
+        if selected is not None and selected >= room:
+            top = selected - room + 1
+        for index in range(top, min(len(items), top + room)):
+            style = REVERSE if index == selected else NORMAL
+            body.append([(fit("  " + items[index], cols), style)])
+        while len(body) < body_rows - 1:
+            body.append([(fit("", cols), NORMAL)])
+        body.append([(fit(" " + hint, cols), DIM)])
+        return body[:body_rows]
+
+    def _render_menu(self, cols, body_rows):
+        menu = self._menu()
+        chosen = menu[self.menu_index] if menu else None
+        wide = cols // 2
+        columns = []
+        for groups in self._menu_columns():
+            lines = []
+            for heading, items in groups:
+                if lines:
+                    lines.append(("", NORMAL))
+                lines.append((" " + heading, DIM))
+                for item in items:
+                    style = REVERSE if item is chosen else NORMAL
+                    lines.append((" %s  %s" % (item[0].upper(), item[1]), style))
+            columns.append(lines)
+        body = [self._title("MENU", cols)]
+        for row in range(max(len(lines) for lines in columns)):
+            cells = []
+            for index, lines in enumerate(columns):
+                text, style = lines[row] if row < len(lines) else ("", NORMAL)
+                cells.append((fit(text, wide if index == 0 else cols - wide), style))
+            body.append(cells)
+        while len(body) < body_rows - 1:
+            body.append([(fit("", cols), NORMAL)])
+        body = body[:max(1, body_rows - 1)]
+        body.append([(fit(" Press a letter, or arrows and ENTER. ESC back to the page.", cols), DIM)])
+        return body[:body_rows]
+
+    def _render_docs(self, cols, body_rows):
+        names = []
+        for section in storage.SECTIONS:
+            label = section.upper()
+            names.append("[%s]" % label if section == self.docs_section else label)
+        title = "  ".join(names)
+        items = []
+        room = max(1, body_rows - 3)
+        first = max(0, self.docs_index - room + 1)
+        for index, info in enumerate(self.docs):
+            mark = "*" if info.doc_id == self.doc_id else " "
+            name = info.title
+            if self.docs_section == storage.SECTION_ARCHIVE and "/" in info.doc_id[8:]:
+                name = info.doc_id[8:-3]
+            if first <= index < first + room:
+                if info.doc_id == self.doc_id:
+                    count = self.word_count()
+                else:
+                    count = self.lib.word_count(info)
+                tail = "%dw" % count
+            else:
+                tail = ""
+            width = max(4, cols - 6 - len(tail))
+            items.append("%s %s %s" % (mark, fit(display(name), width - 2), tail))
+        if not items:
+            body = self._list(cols, body_rows, title, ["(NOTHING HERE YET)"], None, "")
+        else:
+            body = self._list(cols, body_rows, title, items, self.docs_index, "")
+        verb = "A restore" if self.docs_section == storage.SECTION_ARCHIVE else "A archive"
+        hint = "ENTER open  N new  R rename  %s  TAB section  ESC back" % verb
+        if len(hint) + 1 > cols:
+            hint = "ENTER N R A TAB ESC"
+        body[-1] = [(fit(" " + hint, cols), DIM)]
+        return body
+
+    def _render_history(self, cols, body_rows):
+        items = []
+        for snap in self.snaps:
+            stamp = snap.stamp
+            when = "%s-%s-%s %s:%s" % (stamp[0:4], stamp[4:6], stamp[6:8], stamp[9:11], stamp[11:13])
+            items.append("#%-5d %s %7d bytes  %s" % (snap.sequence, when, snap.size, snap.label.upper()))
+        title = "HISTORY: " + (self._book_heading() if self.book is not None else storage.title_of(self.doc_id))
+        if not items:
+            return self._list(cols, body_rows, title, ["(NO SNAPSHOTS YET)"], None, "ESC back")
+        return self._list(cols, body_rows, title, items, self.snaps_index,
+                          "ENTER restore (current text is kept first). ESC back.")
+
+    def _render_help(self, cols, body_rows):
+        room = max(1, body_rows - 3)
+        items = []
+        for keys, what in HELP[self.help_top:self.help_top + room]:
+            items.append(("%-16s %s" % (keys, what)) if keys else "")
+        more = self.help_top + room < len(HELP)
+        hint = "DOWN / J for more. ESC back." if more else "UP / K scrolls back. ESC back."
+        return self._list(cols, body_rows, "KEYS", items, None, hint)
+

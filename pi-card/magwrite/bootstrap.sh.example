@@ -1,0 +1,41 @@
+#!/bin/bash
+# MagWrite one-time bootstrap. Started once by systemd.run= on the kernel
+# command line (the same mechanism Raspberry Pi Imager's firstrun.sh used).
+# It removes its own trigger first, so a failure cannot make it loop.
+D=/boot/firmware/magwrite
+L="$D/bootstrap.log"
+sed -i 's| systemd\.run.*||g' /boot/firmware/cmdline.txt
+sync
+echo "bootstrap started" > "$L"; sync
+
+# 1. Password for 'writer'.
+echo 'writer:<password hash goes here>' | chpasswd -e >> "$L" 2>&1
+echo "chpasswd exit $?" >> "$L"; sync
+
+# 2. The loader service: runs apply.sh at every boot, before the console login.
+cat > /etc/systemd/system/magwrite-apply.service <<'UNIT'
+[Unit]
+Description=Apply MagWrite updates from the boot partition
+After=local-fs.target
+Before=getty@tty1.service
+ConditionPathExists=/boot/firmware/magwrite/apply.sh
+
+[Service]
+Type=oneshot
+TimeoutStartSec=120
+ExecStart=/bin/bash /boot/firmware/magwrite/apply.sh
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl enable magwrite-apply.service >> "$L" 2>&1
+echo "enable exit $?" >> "$L"; sync
+
+# 3. Apply the current load now, so the next boot is already set up.
+MAGWRITE_BOOTSTRAP=1 bash "$D/apply.sh" >> "$L" 2>&1
+echo "apply exit $?" >> "$L"
+
+echo "bootstrap finished" >> "$L"
+rm -f "$D/bootstrap.sh"
+sync
+exit 0
