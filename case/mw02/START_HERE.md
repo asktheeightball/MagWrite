@@ -10,9 +10,9 @@ needs the measurements and the three test pieces below. PHYSICAL PROTOTYPE VALID
 |---|---|
 | Work package | WP-MW02-002, simplification and practical prototype readiness |
 | Branch | `mw02-wp002-simplification` |
-| Geometry revision | `e3e9a87b7f` (the hash of `scripts/full.json`; it no longer includes colours, and the geometry is byte-identical to `103129711e`) |
+| Geometry revision | `5a62868040` (the hash of the geometry commands in `scripts/full.json`; colours are not part of it) |
 | Earlier revision, recoverable | git tag `mw02-wp001-baseline` (geometry `05d2636b0e`, PR 2) |
-| Design | Option 3, shape unchanged outside: 296 x 185 x 74 mm shut. One colour, ivory, with orange accents (owner, 2026-12-01) |
+| Design | Option 3 in shape and layout, refitted to the measured keyboard: 296 x 187 x 80 mm shut (190 deep over the front clasp). It was 296 x 185 x 74 before the keyboard was measured. One colour, ivory, with orange accents (owner, 2026-12-01) |
 | Printer and material | Bambu Lab X1C, PLA throughout (Bambu PLA Basic; owner, 2026-12-01) |
 | Bought mechanical hardware | 66 M3 screws, 13 M3 hex nuts, 18 M3 heat-set inserts (11 standard, 7 short), 2 M5 x 25 screws with nyloc nuts. Nothing else |
 
@@ -23,7 +23,7 @@ needs the measurements and the three test pieces below. PHYSICAL PROTOTYPE VALID
    for it yet. Tell Claude the numbers, or put them in `registry.py` / `reg_eng.py`.
 2. **Bench-try the power bank** as soon as you have one: Pi and display on the desk, an hour at the writing screen.
    A bank that switches itself off at low current is no use, and no maker publishes that figure.
-3. **Print the three test pieces** (`manufacturing/coupons/`, 207 g, about 8 h) and run `docs/TESTS.md`
+3. **Print the three test pieces** (`manufacturing/coupons/`, 215 g, about 8 h) and run `docs/TESTS.md`
    T1 to T3: the hinge and display cable, screws in plastic, the stabilizer slide. Six of the fourteen pieces are
    production parts you keep.
 4. **Print the small fit parts** listed in `docs/TESTS.md` (I/O panels, inserts, tray, a keyboard button, the door)
@@ -71,13 +71,13 @@ not in git: rebuild from `scripts/full.json`), `manufacturing/step/` (the assemb
 
 | | |
 |---|---|
-| Print files | 47, all re-sliced for PLA; 1.16 kg of filament with supports; 36 h if each is printed alone |
+| Print files | 47, all re-sliced for PLA; 1.22 kg of filament with supports; 37 h if each is printed alone |
 | Largest parts | `lid_display` 194 x 165 x 53 mm, `base_l` and `base_r` 148 x 183 x 56 mm; all fit the 256 mm plate; `rear_bar` lies diagonally |
-| As carried: R4, keyboard, 150 g bank | 2.26 kg |
-| Lid with the R4 | 962 g; it pulls shut with 0.85 N.m when shut and rests on its stop with 0.40 N.m at 115 degrees |
+| As carried: R4, keyboard, 150 g bank | 2.33 kg |
+| Lid with the R4 | 983 g; it pulls shut with 0.89 N.m when shut and rests on its stop with 0.42 N.m at 115 degrees |
 | Hinge | M5 pivots; clicks at shut, 70, 85, 100 and 115 degrees; computed holding torque 0.85 N.m (it was 0.57 in PETG: PLA is about 50 % stiffer, bending modulus 2700 MPa used, was 1800). About 10 N at the lid's front edge opens it from shut. Expect test T1 to ask for thinner pawls (`det_t` 2.8 instead of 3.2) |
 | Stabilizer click | computed at about 12 N to pull the bar out and 25 N to push it back |
-| Stability, lid open, keyboard and bank in | tips at about 3.9 N on the lid's top edge with the bar stowed, 9.8 N with the bar out (it slides first at about 5.5 N) |
+| Stability, lid open, keyboard and bank in | tips at about 3.8 N on the lid's top edge with the bar stowed, 9.6 N with the bar out (it slides first at about 5.7 N) |
 | Display cable | 300 mm, 15-way, 1.0 mm pitch; computed smallest moving radius 7.2 mm |
 | Kernel checks on this revision | 112 interference states and samples, 112 passed; 20 minimum clearances, 20 passed (`docs/tables/CHECKS.md`) |
 | Slicing | every print file and test piece slices in Bambu Studio without a slicer warning. That shows a part can be sliced, not that it prints well; the layer previews were not looked at by a person |

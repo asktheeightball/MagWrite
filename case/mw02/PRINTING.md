@@ -16,8 +16,8 @@ Print the three test pieces first (`docs/TESTS.md`), then the small mechanism pa
 - As sliced: 0.20 mm layers (first layer 0.20, no adaptive layers), 4 walls, 25 % gyroid infill, nozzle 220 degC,
   Bambu Studio profiles "0.20mm Standard @BBL X1C" and "Bambu PLA Basic @BBL X1C". Four walls put every pilot
   hole and nut pocket in solid wall. Leave elephant's-foot compensation on.
-- Every part and test piece has been re-sliced for PLA: 47 print files, 1.16 kg of filament with supports, 36 h if
-  each is printed alone; the 14 test pieces 207 g and about 8 h. No slicer warnings.
+- Every part and test piece has been re-sliced for PLA: 47 print files, 1.22 kg of filament with supports, 37 h if
+  each is printed alone; the 14 test pieces 215 g and about 8 h. No slicer warnings.
 - `audio_door`: translucent amber PLA, 100 % infill, outer face down on a smooth plate. It is one part, frame
   and window together, and it will be translucent, not clear.
 - `door_pin`: a length of 1.75 mm PETG filament if you have any. A PLA filament pin is the kind reported to go

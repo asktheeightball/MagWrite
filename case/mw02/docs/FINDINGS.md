@@ -36,7 +36,7 @@ feet. Neither changes the geometry. Where one changes what stands for a finding,
 | M10 | Motion and regression checks incomplete | ACCEPT | The CAD checks that exist are kept and were re-run on the simplified model. The interlock check is gone with the interlock. No further checking infrastructure is added |
 | M11 | Plate fit mistaken for printability | ACCEPT | Every part is exported, oriented, checked against the X1C plate and sliced. That shows it can be sliced, not that it prints well; the first prints decide (PRINTING.md lists what to watch) |
 | M12 | Centre control panel is cosmetic | FIX (done) | Real encoder, four keys and an LED are fitted as standard and wired to the Pi with stock overlays (`ELECTRICAL.md`). What each control does is a software decision still to be made |
-| M13 | Larger and heavier than the first targets | ACCEPT | 185 mm deep and 74 mm shut. The keyboard, the R4 and the Pi set those; the shape of the industrial design is approved as it is. Its two-tone colouring was given up on 2026-12-01: the case is all ivory with orange accents |
+| M13 | Larger and heavier than the first targets | ACCEPT | 187 mm deep and 80 mm shut, after refitting to the measured keyboard (it was 185 and 74). The keyboard, the R4 and the Pi set those; the shape of the industrial design is approved as it is. Its two-tone colouring was given up on 2026-12-01: the case is all ivory with orange accents |
 | N01 | Open height not computed fully | OBSOLETE | Answered from the kernel's bounding boxes in the earlier pass; unchanged |
 | N02 | Tipping analysis support boundary uncertain | OBSOLETE | Answered in the earlier pass; the stability table is regenerated for the simplified model (`docs/tables/STABILITY.md`) |
 

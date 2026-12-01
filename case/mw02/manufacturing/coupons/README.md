@@ -1,6 +1,6 @@
 # Test coupon files
 
-Cut by the kernel from geometry revision `e3e9a87b7f` (`coupons.py`). Procedures: `docs/TESTS.md`.
+Cut by the kernel from geometry revision `5a62868040` (`coupons.py`). Procedures: `docs/TESTS.md`.
 
 `<piece>.stl` is in print orientation with its lowest corner at the origin. `step/` has the exact geometry in the assembly frame;
 `coupon_<x>.3mf` has all pieces of a coupon together, also in the assembly frame.
@@ -11,7 +11,7 @@ Hardware: 2 x M5 x 25 button + nyloc nuts (the product's own); 2 x M3 x 20 csk (
 
 | Piece | Cut from | Up on the plate | Size on the plate (mm) | Fits the plate |
 |---|---|---|---|---|
-| `cpT1_base` | base, base_plinth, base_stripe | +Z | 132 x 33 x 56 | yes |
+| `cpT1_base` | base, base_plinth, base_stripe | +Z | 132 x 33 x 62 | yes |
 | `cpT1_rail` | base_rail | +Z | 109.8 x 18 x 28 | yes |
 | `cpT1_lid` | lid_display | -Z | 140 x 53 x 29 | yes |
 | `cpT1_spine` | lid_spine | +Y | 61.8 x 16 x 18 | yes |

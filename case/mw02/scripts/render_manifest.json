@@ -1,5 +1,5 @@
 {
- "geometry_rev": "e3e9a87b7f",
+ "geometry_rev": "5a62868040",
  "views": [
   {
    "name": "01_front_three_quarter",
@@ -314,7 +314,7 @@
     "target": [
      45,
      175.0,
-     48.0
+     54.0
     ],
     "yaw": 2.2416,
     "pitch": 0.25,
@@ -331,7 +331,7 @@
     "target": [
      110,
      165.0,
-     44.0
+     50.0
     ],
     "yaw": -1.3208,
     "pitch": 0.12,

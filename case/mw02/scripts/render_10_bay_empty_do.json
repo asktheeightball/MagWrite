@@ -258,7 +258,7 @@
    "origin": [
     289.2,
     0.0,
-    42.5
+    48.5
    ],
    "name": "render_10_bay_empty_door3"
   }
@@ -346,7 +346,7 @@
    "origin": [
     0,
     175.0,
-    48.0
+    54.0
    ],
    "name": "render_10_bay_empty_lid4"
   }

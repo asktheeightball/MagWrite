@@ -82,7 +82,7 @@
    "origin": [
     0,
     175.0,
-    48.0
+    54.0
    ],
    "name": "render_09_door_open_echo_lid4_back"
   }
@@ -102,7 +102,7 @@
    "origin": [
     289.2,
     0.0,
-    42.5
+    48.5
    ],
    "name": "render_09_door_open_echo_door3_back"
   }

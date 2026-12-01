@@ -1,5 +1,5 @@
 {
- "geometry_rev": "e3e9a87b7f",
+ "geometry_rev": "5a62868040",
  "slicer": "Bambu Studio 02.09.02.62",
  "printer": "Bambu Lab X1 Carbon 0.4 nozzle",
  "process": "0.20mm Standard @BBL X1C",
@@ -119,38 +119,38 @@
     "not in manufacture.PARTS: PETG, supports from the plate only",
     "17 of the 237 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 1.7
+   "slicing_seconds": 2.3
   },
   "cpT1_base": {
    "ok": true,
-   "grams": 38.23,
-   "metres": 12.615,
-   "time": "1h24m",
-   "seconds": 5020,
-   "layers": 414,
+   "grams": 46.65,
+   "metres": 15.391,
+   "time": "1h37m",
+   "seconds": 5830,
+   "layers": 466,
    "layer_height": 0.2,
    "first_layer": 0.2,
    "supports": true,
    "warnings": [],
    "error": null,
-   "part_grams": 36.01,
-   "support_grams": 1.89,
-   "model_seconds": 4584,
-   "object_layers": 280,
-   "printed_height": 56.0,
+   "part_grams": 44.38,
+   "support_grams": 1.94,
+   "model_seconds": 5395,
+   "object_layers": 310,
+   "printed_height": 62.0,
    "support_setting": "from the plate only",
    "notes": [
     "not in manufacture.PARTS: PETG, supports from the plate only",
-    "134 of the 414 layers hold only support, at heights of their own"
+    "156 of the 466 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 2.2
+   "slicing_seconds": 2.4
   },
   "cpT1_cover_real": {
    "ok": true,
    "grams": 1.99,
    "metres": 0.657,
-   "time": "14m",
-   "seconds": 870,
+   "time": "15m",
+   "seconds": 871,
    "layers": 71,
    "layer_height": 0.2,
    "first_layer": 0.2,
@@ -159,7 +159,7 @@
    "error": null,
    "part_grams": 1.63,
    "support_grams": 0.03,
-   "model_seconds": 434,
+   "model_seconds": 436,
    "object_layers": 71,
    "printed_height": 14.2,
    "support_setting": "from the plate only",
@@ -173,7 +173,7 @@
    "grams": 2.47,
    "metres": 0.815,
    "time": "12m",
-   "seconds": 725,
+   "seconds": 726,
    "layers": 28,
    "layer_height": 0.2,
    "first_layer": 0.2,
@@ -190,14 +190,14 @@
     "not in manufacture.PARTS: PETG, supports from the plate only",
     "supports were enabled but the slicer found nothing to support"
    ],
-   "slicing_seconds": 1.0
+   "slicing_seconds": 1.1
   },
   "cpT1_lid": {
    "ok": true,
    "grams": 59.33,
-   "metres": 19.577,
-   "time": "1h49m",
-   "seconds": 6567,
+   "metres": 19.575,
+   "time": "1h50m",
+   "seconds": 6571,
    "layers": 181,
    "layer_height": 0.2,
    "first_layer": 0.2,
@@ -206,7 +206,7 @@
    "error": null,
    "part_grams": 58.17,
    "support_grams": 0.83,
-   "model_seconds": 6131,
+   "model_seconds": 6135,
    "object_layers": 145,
    "printed_height": 29.0,
    "support_setting": "from the plate only",
@@ -214,14 +214,14 @@
     "not in manufacture.PARTS: PETG, supports from the plate only",
     "36 of the 181 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 2.6
+   "slicing_seconds": 2.5
   },
   "cpT1_pawl_real": {
    "ok": true,
    "grams": 1.15,
    "metres": 0.379,
    "time": "10m",
-   "seconds": 575,
+   "seconds": 576,
    "layers": 24,
    "layer_height": 0.2,
    "first_layer": 0.2,
@@ -245,7 +245,7 @@
    "grams": 16.53,
    "metres": 5.454,
    "time": "39m",
-   "seconds": 2354,
+   "seconds": 2353,
    "layers": 146,
    "layer_height": 0.2,
    "first_layer": 0.2,
@@ -254,7 +254,7 @@
    "error": null,
    "part_grams": 16.06,
    "support_grams": 0.14,
-   "model_seconds": 1918,
+   "model_seconds": 1917,
    "object_layers": 140,
    "printed_height": 28.0,
    "support_setting": "from the plate only",
@@ -286,7 +286,7 @@
     "not in manufacture.PARTS: PETG, supports from the plate only",
     "30 of the 120 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 1.5
+   "slicing_seconds": 1.1
   },
   "cpT2_nut_block": {
    "ok": true,
@@ -326,7 +326,7 @@
    "error": null,
    "part_grams": 19.2,
    "support_grams": 0.0,
-   "model_seconds": 2132,
+   "model_seconds": 2133,
    "object_layers": 60,
    "printed_height": 12.0,
    "support_setting": "from the plate only",
@@ -362,19 +362,19 @@
   },
   "cpT3_floor": {
    "ok": true,
-   "grams": 21.25,
-   "metres": 7.012,
+   "grams": 21.06,
+   "metres": 6.949,
    "time": "45m",
-   "seconds": 2700,
+   "seconds": 2674,
    "layers": 57,
    "layer_height": 0.2,
    "first_layer": 0.2,
    "supports": true,
    "warnings": [],
    "error": null,
-   "part_grams": 18.59,
+   "part_grams": 18.4,
    "support_grams": 2.32,
-   "model_seconds": 2264,
+   "model_seconds": 2238,
    "object_layers": 40,
    "printed_height": 8.0,
    "support_setting": "from the plate only",
@@ -382,7 +382,7 @@
     "not in manufacture.PARTS: PETG, supports from the plate only",
     "17 of the 57 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 1.4
+   "slicing_seconds": 1.3
   },
   "cpT3_guide_real": {
    "ok": true,
@@ -430,7 +430,7 @@
     "not in manufacture.PARTS: PETG, supports from the plate only",
     "18 of the 49 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 1.9
+   "slicing_seconds": 1.0
   }
  }
 }

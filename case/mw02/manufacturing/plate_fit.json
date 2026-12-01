@@ -1,5 +1,5 @@
 {
- "geometry_rev": "e3e9a87b7f",
+ "geometry_rev": "5a62868040",
  "plate": [
   256.0,
   256.0,
@@ -14,32 +14,32 @@
   "base_l": {
    "size": [
     148.0,
-    183.0,
-    56.0
+    187.0,
+    62.0
    ],
    "footprint_with_brim": [
     158.0,
-    193.0
+    197.0
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 64948,
+   "triangles": 64986,
    "up": "+Z",
    "yaw": 0
   },
   "base_r": {
    "size": [
     148.0,
-    183.0,
-    56.0
+    187.0,
+    62.0
    ],
    "footprint_with_brim": [
     158.0,
-    193.0
+    197.0
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 29374,
+   "triangles": 31590,
    "up": "+Z",
    "yaw": 0
   },
@@ -55,7 +55,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 14946,
+   "triangles": 14756,
    "up": "+Z",
    "yaw": 0
   },
@@ -79,7 +79,7 @@
    "size": [
     107.4,
     64.1,
-    21.8
+    27.8
    ],
    "footprint_with_brim": [
     117.4,
@@ -87,7 +87,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 17376,
+   "triangles": 19966,
    "up": "-Z",
    "yaw": 0
   },
@@ -103,7 +103,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 3058,
+   "triangles": 2976,
    "up": "+Z",
    "yaw": 0
   },
@@ -119,39 +119,39 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 7706,
+   "triangles": 7698,
    "up": "-Z",
    "yaw": 0
   },
   "io_rear": {
    "size": [
     66.4,
-    24.1,
+    30.1,
     10.0
    ],
    "footprint_with_brim": [
     76.4,
-    34.1
+    40.1
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 634,
+   "triangles": 630,
    "up": "+Y",
    "yaw": 0
   },
   "io_side": {
    "size": [
-    24.1,
+    30.1,
     56.9,
     2.0
    ],
    "footprint_with_brim": [
-    34.1,
+    40.1,
     66.9
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 436,
+   "triangles": 510,
    "up": "+X",
    "yaw": 0
   },
@@ -223,7 +223,7 @@
    "size": [
     173.5,
     68.7,
-    24.0
+    30.0
    ],
    "footprint_with_brim": [
     183.5,
@@ -231,7 +231,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 6754,
+   "triangles": 6856,
    "up": "+Z",
    "yaw": 0
   },
@@ -375,7 +375,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 13184,
+   "triangles": 13208,
    "up": "+Z",
    "yaw": 0
   },
@@ -391,39 +391,39 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 13030,
+   "triangles": 13230,
    "up": "+Z",
    "yaw": 0
   },
   "kb_latch_l": {
    "size": [
-    20.5,
+    19.5,
     12.0,
     7.5
    ],
    "footprint_with_brim": [
-    30.5,
+    29.5,
     22.0
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 11202,
+   "triangles": 11328,
    "up": "-Z",
    "yaw": 0
   },
   "kb_latch_r": {
    "size": [
-    20.5,
+    19.5,
     12.0,
     7.5
    ],
    "footprint_with_brim": [
-    30.5,
+    29.5,
     22.0
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 10872,
+   "triangles": 11550,
    "up": "-Z",
    "yaw": 0
   },
@@ -439,7 +439,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 8664,
+   "triangles": 8696,
    "up": "+Z",
    "yaw": 0
   },
@@ -455,7 +455,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 8614,
+   "triangles": 8692,
    "up": "+Z",
    "yaw": 0
   },
@@ -471,39 +471,39 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 13264,
+   "triangles": 13282,
    "up": "+Z",
    "yaw": 0
   },
   "lid_display": {
    "size": [
     193.6,
-    165.0,
-    52.5
+    169.0,
+    58.5
    ],
    "footprint_with_brim": [
     203.6,
-    175.0
+    179.0
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 39028,
+   "triangles": 38990,
    "up": "-Z",
    "yaw": 0
   },
   "lid_audio": {
    "size": [
     115.4,
-    165.0,
-    52.5
+    169.0,
+    58.5
    ],
    "footprint_with_brim": [
     125.4,
-    175.0
+    179.0
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 45024,
+   "triangles": 46262,
    "up": "-Z",
    "yaw": 0
   },
@@ -519,7 +519,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 14788,
+   "triangles": 14796,
    "up": "+Y",
    "yaw": 0
   },
@@ -535,7 +535,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 23894,
+   "triangles": 23874,
    "up": "+X",
    "yaw": 0
   },
@@ -551,7 +551,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 21942,
+   "triangles": 21884,
    "up": "-X",
    "yaw": 0
   },
@@ -567,7 +567,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 12122,
+   "triangles": 12150,
    "up": "+X",
    "yaw": 0
   },
@@ -583,7 +583,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 12112,
+   "triangles": 12124,
    "up": "+X",
    "yaw": 0
   },
@@ -599,7 +599,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 6156,
+   "triangles": 6164,
    "up": "+Z",
    "yaw": 0
   },
@@ -615,7 +615,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 10444,
+   "triangles": 10448,
    "up": "+Z",
    "yaw": 0
   },
@@ -631,7 +631,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 5240,
+   "triangles": 5210,
    "up": "+Z",
    "yaw": 0
   },
@@ -670,16 +670,16 @@
   "front_latch": {
    "size": [
     32.0,
-    19.0,
-    1.5
+    30.0,
+    2.2
    ],
    "footprint_with_brim": [
     42.0,
-    29.0
+    40.0
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 3766,
+   "triangles": 3160,
    "up": "+Y",
    "yaw": 0
   },
@@ -695,7 +695,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 20990,
+   "triangles": 21046,
    "up": "+Z",
    "yaw": 0
   },
@@ -711,7 +711,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 2820,
+   "triangles": 2846,
    "up": "+Z",
    "yaw": 0
   },
@@ -743,7 +743,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 4574,
+   "triangles": 5140,
    "up": "-Z",
    "yaw": 0
   },
@@ -759,7 +759,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 4766,
+   "triangles": 4758,
    "up": "-Z",
    "yaw": 0
   }

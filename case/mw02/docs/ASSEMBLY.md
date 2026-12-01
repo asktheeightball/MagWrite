@@ -96,7 +96,7 @@ the measurements in `OWNER_MEASUREMENTS.md` before printing the parts that depen
    pinched; the bank lead is free.
 10. **Rear rail.** Lower `base_rail` onto the rear wall, its notches over the decks' rear tongues, cable guide up. `rail1` (M3 x
     16 countersunk) from above at the left end. Pull the rear bar out, tip the base onto its front edge, and drive `rail2`,
-    `rail3`, `rail4` (M3 x 35 countersunk) up through the ceiling of the bar's seat.
+    `rail3`, `rail4` (M3 x 40 countersunk) up through the ceiling of the bar's seat.
 11. **Detent pawls.** Drop `hinge_pawl_l` and `hinge_pawl_r` into their pockets in the rail's top, tip toward the outside of the
     machine, and drive `pawl_l`, `pawl_r` (M3 x 10 countersunk). *Check:* each tip stands above the rail and springs back when
     pressed down.

@@ -3,8 +3,10 @@
 What was audited, what was decided for each part, fastener and mechanism, and what the numbers were before and after.
 The earlier engineering revision is kept whole at the git tag `mw02-wp001-baseline` (geometry revision `05d2636b0e`).
 
-The approved Option 3 shape, proportions and component arrangement are unchanged. Width, depth, closed
-height and lid thickness are the same to the tenth of a millimetre. The colours did change, at the owner's request
+The approved Option 3 shape, proportions and component arrangement are unchanged. The simplification itself left width,
+depth, closed height and lid thickness the same to the tenth of a millimetre; the owner's measurements of the real
+keyboard then made the case 4 mm deeper and 6 mm taller (296 x 187 x 80 mm shut, was 296 x 185 x 74). Lid thickness
+and width are unchanged. The colours did change, at the owner's request
 on 2026-12-01: the case is now all ivory with orange accents, and it is printed in PLA instead of PETG.
 
 ## Before and after
@@ -20,10 +22,10 @@ on 2026-12-01: the case is now all ivory with orange accents, and it is printed 
 | Bought cable parts for the bank | 2 (USB-A lead, USB-A extension) | 1 (one short lead) | |
 | Interlocks | 1 (keyboard to stabilizer) | 0 | replaced by a rule of use |
 | Material | PETG | PLA (Bambu PLA Basic) | owner's decision, 2026-12-01. Because the material changed too, the weights and times in the next three rows are not like for like |
-| Filament, all print files, with supports | 1.13 kg (PETG) | 1.16 kg (PLA) | Bambu Studio, 0.20 mm, 4 walls, 25 % gyroid in both. Not like for like: the material changed as well as the parts |
-| Print time, every file printed alone | 44 h (PETG) | 36 h (PLA) | same settings; not like for like |
-| As carried (R4, keyboard, bank) | 2.32 kg with a 220 g placeholder bank (PETG) | 2.26 kg with a 150 g placeholder bank (PLA) | the bank placeholder changed to a real model class and the material changed, so this is not like for like either |
-| Test pieces before the enclosure | 40 pieces in 7 coupons | 14 pieces in 3 tests, 6 of them production parts that are used afterwards | 207 g, about 8 h in PLA |
+| Filament, all print files, with supports | 1.13 kg (PETG) | 1.22 kg (PLA, and the case is now 6 mm taller and 4 mm deeper for the measured keyboard) | Bambu Studio, 0.20 mm, 4 walls, 25 % gyroid in both. Not like for like: the material changed as well as the parts |
+| Print time, every file printed alone | 44 h (PETG) | 37 h (PLA) | same settings; not like for like |
+| As carried (R4, keyboard, bank) | 2.32 kg with a 220 g placeholder bank (PETG) | 2.33 kg with a 150 g placeholder bank (PLA) | the bank placeholder changed to a real model class and the material changed, so this is not like for like either |
+| Test pieces before the enclosure | 40 pieces in 7 coupons | 14 pieces in 3 tests, 6 of them production parts that are used afterwards | 215 g, about 8 h in PLA |
 | Checks asked of the owner | 40 on the coupons, 50 on the machine | 12 on the test pieces, 12 on the machine | `TESTS.md` |
 | Owner measurements asked for | 46 rows | 17 items (A to Q) | 7 dimensions now come from the makers' own CAD |
 | Documents to read | 16 | 9 | `START_HERE.md` lists them |

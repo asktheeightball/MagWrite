@@ -1,6 +1,6 @@
 # Kernel checks
 
-Generated from `evidence/checks.json` and `evidence/clearances.json`. Geometry revision `e3e9a87b7f`.
+Generated from `evidence/checks.json` and `evidence/clearances.json`. Geometry revision `5a62868040`.
 Raw replies: `evidence/raw/<script>.json`. A check passes when every overlap the kernel reports matches a named rule
 (the allow-list in `evidence.py`) and nothing was left unchecked or truncated.
 
@@ -17,11 +17,11 @@ Raw replies: `evidence/raw/<script>.json`. A check passes when every overlap the
 | `chk_sweep_audio_r4` | 12 | 12 | thread forming: 420 |
 | `chk_sweep_door_echo` | 9 | 9 | thread forming: 315 |
 | `chk_sweep_door_r4` | 9 | 9 | thread forming: 315 |
-| `chk_sweep_keyboard` | 9 | 9 | thread forming: 315 |
+| `chk_sweep_keyboard` | 10 | 10 | thread forming: 350 |
 | `chk_sweep_lid` | 24 | 24 | designed stop: 2, detent in transit: 38, thread forming: 840 |
 | `chk_sweep_slides` | 17 | 17 | detent in transit: 14, thread forming: 595 |
 
-Total: 112 interference checks, 112 passed, 0 failed.
+Total: 113 interference checks, 113 passed, 0 failed.
 
 ### Every state and sample
 
@@ -98,6 +98,7 @@ Total: 112 interference checks, 112 passed, 0 failed.
 | `chk_sweep_keyboard` | lid open, keyboard lifted 24 mm | 179 | 35 | yes |
 | `chk_sweep_keyboard` | lid open, keyboard lifted 32 mm | 179 | 35 | yes |
 | `chk_sweep_keyboard` | lid open, keyboard lifted 40 mm | 179 | 35 | yes |
+| `chk_sweep_keyboard` | lid open, keyboard lifted 48 mm | 179 | 35 | yes |
 | `chk_sweep_lid` | lid 5 | 178 | 37 | yes |
 | `chk_sweep_lid` | lid 10 | 178 | 37 | yes |
 | `chk_sweep_lid` | lid 15 | 178 | 37 | yes |

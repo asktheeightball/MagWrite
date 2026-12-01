@@ -528,7 +528,7 @@
    "origin": [
     0,
     175.0,
-    48.0
+    54.0
    ],
    "name": "envelope_lid5"
   }
@@ -620,7 +620,7 @@
    "origin": [
     0,
     175.0,
-    48.0
+    54.0
    ],
    "name": "envelope_lid5_back"
   }
@@ -950,7 +950,7 @@
    "origin": [
     0,
     175.0,
-    48.0
+    54.0
    ],
    "name": "envelope_lid11"
   }
@@ -1042,7 +1042,7 @@
    "origin": [
     0,
     175.0,
-    48.0
+    54.0
    ],
    "name": "envelope_lid11_back"
   }
@@ -1325,7 +1325,7 @@
    "origin": [
     289.2,
     0.0,
-    42.5
+    48.5
    ],
    "name": "envelope_door18"
   }
@@ -1413,7 +1413,7 @@
    "origin": [
     0,
     175.0,
-    48.0
+    54.0
    ],
    "name": "envelope_lid19"
   }
@@ -1505,7 +1505,7 @@
    "origin": [
     0,
     175.0,
-    48.0
+    54.0
    ],
    "name": "envelope_lid19_back"
   }
@@ -1525,7 +1525,7 @@
    "origin": [
     289.2,
     0.0,
-    42.5
+    48.5
    ],
    "name": "envelope_door18_back"
   }

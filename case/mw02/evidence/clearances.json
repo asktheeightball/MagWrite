@@ -1,5 +1,5 @@
 {
- "geometry_rev": "e3e9a87b7f",
+ "geometry_rev": "5a62868040",
  "rows": [
   {
    "check": "keycaps to everything on the shut lid's face (bezel, strip, dial, keys, door, LCD)",
@@ -11,9 +11,9 @@
     "PROXY_th40"
    ],
    "at": [
-    167.7,
-    42.6,
-    39.4
+    161.1,
+    59.1,
+    45.4
    ],
    "intended_contacts": [],
    "overlaps": [],
@@ -33,7 +33,7 @@
    ],
    "at": [
     180.6,
-    3.0,
+    -1.0,
     16.5
    ],
    "intended_contacts": [],
@@ -53,9 +53,9 @@
     "PROXY_th40"
    ],
    "at": [
-    273.5,
-    35.3,
-    30.6
+    274.5,
+    47.8,
+    41.6
    ],
    "intended_contacts": [],
    "overlaps": [],
@@ -74,9 +74,9 @@
     "PROXY_lcd"
    ],
    "at": [
-    133.5,
-    111.7,
-    56.4
+    21.5,
+    111.2,
+    62.4
    ],
    "intended_contacts": [],
    "overlaps": [],
@@ -95,9 +95,9 @@
     "PROXY_hiby_r4"
    ],
    "at": [
-    215.2,
-    124.5,
-    64.5
+    206.3,
+    28.5,
+    70.5
    ],
    "intended_contacts": [],
    "overlaps": [],
@@ -213,7 +213,7 @@
    "overlaps": [],
    "unchecked": 0,
    "truncated": false,
-   "pairs": 36,
+   "pairs": 41,
    "passed": true
   },
   {
@@ -227,8 +227,8 @@
    ],
    "at": [
     98.5,
-    179.2,
-    41.2
+    177.1,
+    46.3
    ],
    "intended_contacts": [],
    "overlaps": [],
@@ -249,7 +249,7 @@
    "at": [
     101.1,
     178.8,
-    42.0
+    48.0
    ],
    "intended_contacts": [
     "deck_pi / PROXY_ffc_base",
@@ -271,9 +271,9 @@
     "PROXY_echo_mini"
    ],
    "at": [
-    202.6,
+    199.5,
     104.2,
-    60.3
+    66.3
    ],
    "intended_contacts": [],
    "overlaps": [],
@@ -336,7 +336,7 @@
    "at": [
     117.1,
     151.0,
-    51.0
+    57.0
    ],
    "intended_contacts": [],
    "overlaps": [],
@@ -357,7 +357,7 @@
    "at": [
     117.1,
     155.7,
-    62.6
+    68.6
    ],
    "intended_contacts": [],
    "overlaps": [],
@@ -376,9 +376,9 @@
     "PROXY_ffc_flex_060"
    ],
    "at": [
-    117.1,
+    101.1,
     165.7,
-    70.3
+    76.3
    ],
    "intended_contacts": [],
    "overlaps": [],
@@ -397,9 +397,9 @@
     "PROXY_ffc_flex_090"
    ],
    "at": [
-    101.1,
+    107.6,
     171.0,
-    58.0
+    64.0
    ],
    "intended_contacts": [],
    "overlaps": [],
@@ -420,7 +420,7 @@
    "at": [
     117.1,
     187.9,
-    68.5
+    74.5
    ],
    "intended_contacts": [],
    "overlaps": [],

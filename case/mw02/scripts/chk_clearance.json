@@ -1981,7 +1981,7 @@
    "origin": [
     0,
     175.0,
-    48.0
+    54.0
    ],
    "name": "clearance_lid34"
   }
@@ -2085,7 +2085,7 @@
    "origin": [
     0,
     175.0,
-    48.0
+    54.0
    ],
    "name": "clearance_lid34_back"
   }
@@ -2394,7 +2394,7 @@
    "origin": [
     0,
     175.0,
-    48.0
+    54.0
    ],
    "name": "clearance_lid39"
   }
@@ -2498,7 +2498,7 @@
    "origin": [
     0,
     175.0,
-    48.0
+    54.0
    ],
    "name": "clearance_lid39_back"
   }
@@ -2807,7 +2807,7 @@
    "origin": [
     0,
     175.0,
-    48.0
+    54.0
    ],
    "name": "clearance_lid44"
   }
@@ -2911,7 +2911,7 @@
    "origin": [
     0,
     175.0,
-    48.0
+    54.0
    ],
    "name": "clearance_lid44_back"
   }
@@ -3220,7 +3220,7 @@
    "origin": [
     0,
     175.0,
-    48.0
+    54.0
    ],
    "name": "clearance_lid49"
   }
@@ -3324,7 +3324,7 @@
    "origin": [
     0,
     175.0,
-    48.0
+    54.0
    ],
    "name": "clearance_lid49_back"
   }
