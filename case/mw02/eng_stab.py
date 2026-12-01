@@ -97,7 +97,7 @@ def guide(nm):
         fid = f"gib_{nm}{k+1}"
         if typ == "P":
             ec.joint_p(fid, [x, y, GIB_Z0], "+Z", [b], "base", -GIB_Z0, 10.0, step="stabilizer",
-                       note="rail guide to the base, from below into solid plastic", extra=0.5)      # the pilot stays inside the 6 mm graphite layer
+                       note="rail guide to the base, from below into solid plastic", extra=0.5)      # the pilot stays inside the bottom 6 mm layer
         else:
             ec.joint_n(fid, [x, y, g.FLOOR], "-Z", ["base"], b, g.FLOOR, 6.0, along="+Y", step="stabilizer",
                        note="rail guide to the base through the 3 mm floor; hex nut in a pocket in the guide's top face")
@@ -159,7 +159,7 @@ def foot(nm):
     ec.NEW[b] = make
     ec.COL[b] = ec.SOFT
     ec.joint_p(f"foot_{nm}", [x, 12.0, -FH + 2.0], "+Z", [b], "base", FH - 2.0, 8.0, head="btn", step="feet",
-               note="printed foot (TPU if the owner has it, otherwise PETG); screw head sunk 0.35 mm below the sole")
+               note="printed foot (TPU if the owner has it, otherwise PLA); screw head sunk 0.35 mm below the sole")
 
 
 def build():

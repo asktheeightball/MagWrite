@@ -1,6 +1,6 @@
 # Test coupon files
 
-Cut by the kernel from geometry revision `103129711e` (`coupons.py`). Procedures: `docs/TESTS.md`.
+Cut by the kernel from geometry revision `e3e9a87b7f` (`coupons.py`). Procedures: `docs/TESTS.md`.
 
 `<piece>.stl` is in print orientation with its lowest corner at the origin. `step/` has the exact geometry in the assembly frame;
 `coupon_<x>.3mf` has all pieces of a coupon together, also in the assembly frame.

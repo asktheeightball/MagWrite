@@ -10,10 +10,10 @@ needs the measurements and the three test pieces below. PHYSICAL PROTOTYPE VALID
 |---|---|
 | Work package | WP-MW02-002, simplification and practical prototype readiness |
 | Branch | `mw02-wp002-simplification` |
-| Geometry revision | `103129711e` (the hash of `scripts/full.json`) |
+| Geometry revision | `e3e9a87b7f` (the hash of `scripts/full.json`; it no longer includes colours, and the geometry is byte-identical to `103129711e`) |
 | Earlier revision, recoverable | git tag `mw02-wp001-baseline` (geometry `05d2636b0e`, PR 2) |
-| Design | Option 3, unchanged outside: 296 x 185 x 74 mm shut |
-| Printer and material | Bambu Lab X1C, PETG |
+| Design | Option 3, shape unchanged outside: 296 x 185 x 74 mm shut. One colour, ivory, with orange accents (owner, 2026-12-01) |
+| Printer and material | Bambu Lab X1C, PLA throughout (Bambu PLA Basic; owner, 2026-12-01) |
 | Bought mechanical hardware | 66 M3 screws, 13 M3 hex nuts, 18 M3 heat-set inserts (11 standard, 7 short), 2 M5 x 25 screws with nyloc nuts. Nothing else |
 
 ## What to do next, in order
@@ -23,7 +23,7 @@ needs the measurements and the three test pieces below. PHYSICAL PROTOTYPE VALID
    for it yet. Tell Claude the numbers, or put them in `registry.py` / `reg_eng.py`.
 2. **Bench-try the power bank** as soon as you have one: Pi and display on the desk, an hour at the writing screen.
    A bank that switches itself off at low current is no use, and no maker publishes that figure.
-3. **Print the three test pieces** (`manufacturing/coupons/`, 199 g, about 10 h) and run `docs/TESTS.md`
+3. **Print the three test pieces** (`manufacturing/coupons/`, 207 g, about 8 h) and run `docs/TESTS.md`
    T1 to T3: the hinge and display cable, screws in plastic, the stabilizer slide. Six of the fourteen pieces are
    production parts you keep.
 4. **Print the small fit parts** listed in `docs/TESTS.md` (I/O panels, inserts, tray, a keyboard button, the door)
@@ -43,6 +43,10 @@ What may be printed today, before any measurement: everything except `base_l`, `
   (computed: about 0.4 N at the top of the lid). There is no interlock now.
 - A shutter stays open while a cable is in one of its sockets.
 - Shut down before drawing the bank tray.
+- The case is PLA, which softens at about 55 to 60 degC. Do not leave the machine in a parked car or in direct sun.
+  Normal Pi heat is not expected to reach that; the one-hour temperature check in `docs/TESTS.md` stays.
+- PLA is more brittle than PETG. Drive every screw by hand, and treat the thin features with care (the list in
+  `PRINTING.md`).
 
 ## Documents
 
@@ -67,19 +71,23 @@ not in git: rebuild from `scripts/full.json`), `manufacturing/step/` (the assemb
 
 | | |
 |---|---|
-| Print files | 47; 1.12 kg of filament with supports; 41 h if each is printed alone |
+| Print files | 47, all re-sliced for PLA; 1.16 kg of filament with supports; 36 h if each is printed alone |
 | Largest parts | `lid_display` 194 x 165 x 53 mm, `base_l` and `base_r` 148 x 183 x 56 mm; all fit the 256 mm plate; `rear_bar` lies diagonally |
-| As carried: R4, keyboard, 150 g bank | 2.22 kg |
-| Lid with the R4 | 941 g; it pulls shut with 0.83 N.m when shut and rests on its stop with 0.39 N.m at 115 degrees |
-| Hinge | M5 pivots; clicks at shut, 70, 85, 100 and 115 degrees; computed holding torque 0.57 N.m (0.34 to 1.37 across the plausible range of friction and stiffness) |
-| Stability, lid open, keyboard and bank in | tips at about 3.9 N on the lid's top edge with the bar stowed, 9.7 N with the bar out (it slides first at 5.5 N) |
+| As carried: R4, keyboard, 150 g bank | 2.26 kg |
+| Lid with the R4 | 962 g; it pulls shut with 0.85 N.m when shut and rests on its stop with 0.40 N.m at 115 degrees |
+| Hinge | M5 pivots; clicks at shut, 70, 85, 100 and 115 degrees; computed holding torque 0.85 N.m (it was 0.57 in PETG: PLA is about 50 % stiffer, bending modulus 2700 MPa used, was 1800). About 10 N at the lid's front edge opens it from shut. Expect test T1 to ask for thinner pawls (`det_t` 2.8 instead of 3.2) |
+| Stabilizer click | computed at about 12 N to pull the bar out and 25 N to push it back |
+| Stability, lid open, keyboard and bank in | tips at about 3.9 N on the lid's top edge with the bar stowed, 9.8 N with the bar out (it slides first at about 5.5 N) |
 | Display cable | 300 mm, 15-way, 1.0 mm pitch; computed smallest moving radius 7.2 mm |
 | Kernel checks on this revision | 112 interference states and samples, 112 passed; 20 minimum clearances, 20 passed (`docs/tables/CHECKS.md`) |
 | Slicing | every print file and test piece slices in Bambu Studio without a slicer warning. That shows a part can be sliced, not that it prints well; the layer previews were not looked at by a person |
 
 ## What is not known yet
 
-- Whether the printed pawls hold the lid as computed (T1).
+- Whether the printed pawls hold the lid as computed (T1). In PLA they are computed stiffer than wanted, so a
+  thinner pawl is the likely outcome.
+- Whether the key strip's webs survive in PLA. They see 1.4 % strain per press and are the part most likely to
+  crack; if they do, the strip is split back into separate keys.
 - Whether the display cable is happy over many openings (T1, then the machine).
 - The keyboard's border height, strap loop and socket positions; the R4's control positions; the bank (measurements).
 - How well screws hold in your filament at the drawn pilot size, and which insert hole size suits it (T2).

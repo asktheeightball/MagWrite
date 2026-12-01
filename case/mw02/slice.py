@@ -64,7 +64,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 EXE = os.environ.get("BAMBU_STUDIO") or r"C:\Program Files\Bambu Studio\bambu-studio.exe"
 PRINTER = "Bambu Lab X1 Carbon 0.4 nozzle"
 PROCESS = "0.20mm Standard @BBL X1C"
-FILAMENTS = ("Bambu PETG Basic @BBL X1C", "Generic PETG")      # first one that exists
+FILAMENTS = ("Bambu PLA Basic @BBL X1C", "Generic PLA", "Bambu PETG Basic @BBL X1C")      # first one that exists; the owner prints in PLA (2026-12-01)
 BED_TYPE = "Textured PEI Plate"
 TIMEOUT = 900
 

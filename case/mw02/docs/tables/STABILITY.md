@@ -1,155 +1,155 @@
 # Stability
 
-Generated from `validation.json`, geometry revision `103129711e`. Masses: slicer filament weight, part only, for 47 print files (0.20 mm layers, 4 walls, 25 % gyroid, PETG); no printed part is on the density estimate.
+Generated from `validation.json`, geometry revision `e3e9a87b7f`. Masses: slicer filament weight, part only, for 47 print files (0.20 mm layers, 4 walls, 25 % gyroid, PLA); no printed part is on the density estimate.
 
 Margins are the distance from the centre of gravity to each edge of the support polygon (two front feet, rear bar). Forces are what
 it takes at the lid's top edge to start tipping; 'slides at' is where the feet let go first (friction 0.25).
 
 | Configuration | Mass g | Rear | Front | Left | Right | Push back at lid top N | at screen centre N | Push sideways N | Press down N | Slides at N |
 |---|---|---|---|---|---|---|---|---|---|---|
-| r4, keyboard in, bank registry, lid 0, bar stowed | 2222 | 91.7 | 86.3 | 151.6 | 136.6 | - | - | - | - | - |
-| r4, keyboard in, bank registry, lid 85, bar stowed | 2222 | 55 | 123 | 150.7 | 135.8 | 5.23 | 7.97 | 12.92 | - | 5.45 |
-| r4, keyboard in, bank registry, lid 100, bar stowed | 2222 | 45.1 | 132.9 | 150.5 | 135.6 | 4.44 | 6.5 | 13.33 | 22.85 | 5.45 |
-| r4, keyboard in, bank registry, lid 115, bar stowed | 2222 | 35.8 | 142.2 | 150.3 | 135.3 | 3.85 | 5.37 | 14.55 | 9.19 | 5.45 |
-| r4, keyboard in, bank registry, lid 0, bar out | 2222 | 145.9 | 87.1 | 152 | 137.1 | - | - | - | - | - |
-| r4, keyboard in, bank registry, lid 85, bar out | 2222 | 109.2 | 123.8 | 151.4 | 136.4 | 10.39 | 15.83 | 12.98 | - | 5.45 |
-| r4, keyboard in, bank registry, lid 100, bar out | 2222 | 99.4 | 133.6 | 151.2 | 136.3 | 9.77 | 14.31 | 13.4 | - | 5.45 |
-| r4, keyboard in, bank registry, lid 115, bar out | 2222 | 90.1 | 142.9 | 151 | 136.1 | 9.69 | 13.48 | 14.64 | 65.47 | 5.45 |
-| r4, keyboard in, bank light, lid 0, bar stowed | 2182 | 92.5 | 85.5 | 151 | 137.2 | - | - | - | - | - |
-| r4, keyboard in, bank light, lid 85, bar stowed | 2182 | 55.2 | 122.8 | 150.2 | 136.3 | 5.16 | 7.85 | 12.74 | - | 5.35 |
-| r4, keyboard in, bank light, lid 100, bar stowed | 2182 | 45.1 | 132.9 | 149.9 | 136.1 | 4.36 | 6.38 | 13.15 | 22.43 | 5.35 |
-| r4, keyboard in, bank light, lid 115, bar stowed | 2182 | 35.7 | 142.3 | 149.7 | 135.9 | 3.77 | 5.24 | 14.35 | 8.98 | 5.35 |
-| r4, keyboard in, bank light, lid 0, bar out | 2182 | 146.7 | 86.3 | 151.5 | 137.7 | - | - | - | - | - |
-| r4, keyboard in, bank light, lid 85, bar out | 2182 | 109.4 | 123.6 | 150.8 | 137 | 10.22 | 15.57 | 12.8 | - | 5.35 |
-| r4, keyboard in, bank light, lid 100, bar out | 2182 | 99.3 | 133.7 | 150.6 | 136.8 | 9.59 | 14.05 | 13.21 | - | 5.35 |
-| r4, keyboard in, bank light, lid 115, bar out | 2182 | 89.9 | 143.1 | 150.5 | 136.7 | 9.49 | 13.21 | 14.43 | 64.16 | 5.35 |
-| r4, keyboard in, bank none, lid 0, bar stowed | 2072 | 95 | 83 | 149.4 | 138.9 | - | - | - | - | - |
-| r4, keyboard in, bank none, lid 85, bar stowed | 2072 | 55.7 | 122.3 | 148.5 | 138 | 4.94 | 7.53 | 12.24 | - | 5.08 |
-| r4, keyboard in, bank none, lid 100, bar stowed | 2072 | 45.1 | 132.9 | 148.3 | 137.8 | 4.14 | 6.06 | 12.63 | 21.3 | 5.08 |
-| r4, keyboard in, bank none, lid 115, bar stowed | 2072 | 35.2 | 142.8 | 148 | 137.5 | 3.53 | 4.91 | 13.79 | 8.41 | 5.08 |
-| r4, keyboard in, bank none, lid 0, bar out | 2072 | 149.2 | 83.8 | 149.9 | 139.4 | - | - | - | - | - |
-| r4, keyboard in, bank none, lid 85, bar out | 2072 | 109.9 | 123.1 | 149.2 | 138.7 | 9.75 | 14.85 | 12.3 | - | 5.08 |
-| r4, keyboard in, bank none, lid 100, bar out | 2072 | 99.3 | 133.7 | 149 | 138.5 | 9.1 | 13.33 | 12.7 | - | 5.08 |
-| r4, keyboard in, bank none, lid 115, bar out | 2072 | 89.3 | 143.7 | 148.8 | 138.3 | 8.96 | 12.47 | 13.87 | 60.55 | 5.08 |
-| r4, keyboard out, bank registry, lid 0, bar stowed | 1722 | 80.4 | 97.6 | 153.5 | 134.2 | - | - | - | - | - |
-| r4, keyboard out, bank registry, lid 85, bar stowed | 1722 | 33.1 | 144.9 | 152.4 | 133.1 | 2.44 | 3.72 | 9.81 | - | 4.22 |
-| r4, keyboard out, bank registry, lid 100, bar stowed | 1722 | 20.4 | 157.6 | 152.1 | 132.8 | 1.55 | 2.27 | 10.12 | 7.99 | 4.22 |
-| r4, keyboard out, bank registry, lid 115, bar stowed | 1722 | 8.4 | 169.6 | 151.8 | 132.5 | 0.7 | 0.97 | 11.05 | 1.66 | 4.22 |
-| r4, keyboard out, bank registry, lid 0, bar out | 1722 | 134.4 | 98.6 | 154 | 134.7 | - | - | - | - | - |
-| r4, keyboard out, bank registry, lid 85, bar out | 1722 | 87.1 | 145.9 | 153.1 | 133.9 | 6.42 | 9.78 | 9.87 | - | 4.22 |
-| r4, keyboard out, bank registry, lid 100, bar out | 1722 | 74.3 | 158.7 | 152.9 | 133.7 | 5.67 | 8.3 | 10.19 | - | 4.22 |
-| r4, keyboard out, bank registry, lid 115, bar out | 1722 | 62.4 | 170.6 | 152.7 | 133.5 | 5.2 | 7.23 | 11.12 | 35.13 | 4.22 |
-| r4, keyboard out, bank light, lid 0, bar stowed | 1682 | 81.2 | 96.8 | 152.8 | 134.9 | - | - | - | - | - |
-| r4, keyboard out, bank light, lid 85, bar stowed | 1682 | 32.8 | 145.2 | 151.7 | 133.8 | 2.36 | 3.6 | 9.63 | - | 4.13 |
-| r4, keyboard out, bank light, lid 100, bar stowed | 1682 | 19.8 | 158.2 | 151.4 | 133.5 | 1.47 | 2.15 | 9.94 | 7.57 | 4.13 |
-| r4, keyboard out, bank light, lid 115, bar stowed | 1682 | 7.5 | 170.5 | 151.1 | 133.2 | 0.61 | 0.85 | 10.84 | 1.45 | 4.13 |
-| r4, keyboard out, bank light, lid 0, bar out | 1682 | 135.2 | 97.8 | 153.3 | 135.4 | - | - | - | - | - |
-| r4, keyboard out, bank light, lid 85, bar out | 1682 | 86.8 | 146.2 | 152.5 | 134.6 | 6.25 | 9.52 | 9.69 | - | 4.13 |
-| r4, keyboard out, bank light, lid 100, bar out | 1682 | 73.7 | 159.3 | 152.2 | 134.3 | 5.49 | 8.04 | 10 | - | 4.13 |
-| r4, keyboard out, bank light, lid 115, bar out | 1682 | 61.5 | 171.5 | 152 | 134.1 | 5 | 6.96 | 10.92 | 33.82 | 4.13 |
-| r4, keyboard out, bank none, lid 0, bar stowed | 1572 | 83.7 | 94.3 | 150.8 | 137 | - | - | - | - | - |
-| r4, keyboard out, bank none, lid 85, bar stowed | 1572 | 31.9 | 146.1 | 149.6 | 135.8 | 2.15 | 3.27 | 9.14 | - | 3.86 |
-| r4, keyboard out, bank none, lid 100, bar stowed | 1572 | 18 | 160 | 149.3 | 135.5 | 1.25 | 1.83 | 9.43 | 6.43 | 3.86 |
-| r4, keyboard out, bank none, lid 115, bar stowed | 1572 | 4.8 | 173.2 | 149 | 135.2 | 0.37 | 0.51 | 10.28 | 0.88 | 3.86 |
-| r4, keyboard out, bank none, lid 0, bar out | 1572 | 137.6 | 95.4 | 151.3 | 137.5 | - | - | - | - | - |
-| r4, keyboard out, bank none, lid 85, bar out | 1572 | 85.8 | 147.2 | 150.4 | 136.6 | 5.78 | 8.8 | 9.19 | - | 3.86 |
-| r4, keyboard out, bank none, lid 100, bar out | 1572 | 71.9 | 161.1 | 150.2 | 136.3 | 5 | 7.32 | 9.49 | - | 3.86 |
-| r4, keyboard out, bank none, lid 115, bar out | 1572 | 58.7 | 174.3 | 149.9 | 136.1 | 4.47 | 6.22 | 10.36 | 30.21 | 3.86 |
-| echo, keyboard in, bank registry, lid 0, bar stowed | 2072 | 91 | 87 | 145.3 | 142.8 | - | - | - | - | - |
-| echo, keyboard in, bank registry, lid 85, bar stowed | 2072 | 58.4 | 119.6 | 144.6 | 142.1 | 5.18 | 7.9 | 12.6 | - | 5.08 |
-| echo, keyboard in, bank registry, lid 100, bar stowed | 2072 | 49.6 | 128.4 | 144.4 | 141.9 | 4.55 | 6.66 | 13.01 | 23.41 | 5.08 |
-| echo, keyboard in, bank registry, lid 115, bar stowed | 2072 | 41.2 | 136.8 | 144.2 | 141.7 | 4.14 | 5.76 | 14.21 | 9.87 | 5.08 |
-| echo, keyboard in, bank registry, lid 0, bar out | 2072 | 145.2 | 87.8 | 145.8 | 143.3 | - | - | - | - | - |
-| echo, keyboard in, bank registry, lid 85, bar out | 2072 | 112.6 | 120.4 | 145.2 | 142.7 | 9.99 | 15.22 | 12.66 | - | 5.08 |
-| echo, keyboard in, bank registry, lid 100, bar out | 2072 | 103.8 | 129.2 | 145.1 | 142.6 | 9.51 | 13.93 | 13.07 | - | 5.08 |
-| echo, keyboard in, bank registry, lid 115, bar out | 2072 | 95.4 | 137.6 | 144.9 | 142.4 | 9.57 | 13.32 | 14.28 | 64.67 | 5.08 |
-| echo, keyboard in, bank light, lid 0, bar stowed | 2032 | 91.9 | 86.1 | 144.6 | 143.6 | - | - | - | - | - |
-| echo, keyboard in, bank light, lid 85, bar stowed | 2032 | 58.7 | 119.3 | 143.9 | 142.8 | 5.11 | 7.78 | 12.42 | - | 4.98 |
-| echo, keyboard in, bank light, lid 100, bar stowed | 2032 | 49.7 | 128.3 | 143.7 | 142.6 | 4.47 | 6.54 | 12.82 | 22.99 | 4.98 |
-| echo, keyboard in, bank light, lid 115, bar stowed | 2032 | 41.2 | 136.8 | 143.5 | 142.4 | 4.05 | 5.63 | 14 | 9.66 | 4.98 |
-| echo, keyboard in, bank light, lid 0, bar out | 2032 | 146.1 | 86.9 | 145.1 | 144 | - | - | - | - | - |
-| echo, keyboard in, bank light, lid 85, bar out | 2032 | 112.8 | 120.2 | 144.5 | 143.4 | 9.82 | 14.96 | 12.48 | - | 4.98 |
-| echo, keyboard in, bank light, lid 100, bar out | 2032 | 103.8 | 129.2 | 144.3 | 143.3 | 9.34 | 13.67 | 12.89 | - | 4.98 |
-| echo, keyboard in, bank light, lid 115, bar out | 2032 | 95.3 | 137.7 | 144.2 | 143.1 | 9.37 | 13.05 | 14.08 | 63.36 | 4.98 |
-| echo, keyboard in, bank none, lid 0, bar stowed | 1922 | 94.6 | 83.4 | 142.6 | 145.8 | - | - | - | - | - |
-| echo, keyboard in, bank none, lid 85, bar stowed | 1922 | 59.5 | 118.5 | 141.7 | 145 | 4.89 | 7.45 | 11.66 | - | 4.71 |
-| echo, keyboard in, bank none, lid 100, bar stowed | 1922 | 49.9 | 128.1 | 141.5 | 144.8 | 4.25 | 6.22 | 12.04 | 21.86 | 4.71 |
-| echo, keyboard in, bank none, lid 115, bar stowed | 1922 | 40.9 | 137.1 | 141.3 | 144.5 | 3.81 | 5.3 | 13.14 | 9.08 | 4.71 |
-| echo, keyboard in, bank none, lid 0, bar out | 1922 | 148.7 | 84.3 | 143 | 146.2 | - | - | - | - | - |
-| echo, keyboard in, bank none, lid 85, bar out | 1922 | 113.6 | 119.4 | 142.4 | 145.6 | 9.34 | 14.24 | 11.71 | - | 4.71 |
-| echo, keyboard in, bank none, lid 100, bar out | 1922 | 104 | 129 | 142.2 | 145.4 | 8.85 | 12.96 | 12.1 | - | 4.71 |
-| echo, keyboard in, bank none, lid 115, bar out | 1922 | 95 | 138 | 142 | 145.3 | 8.84 | 12.3 | 13.21 | 59.75 | 4.71 |
-| echo, keyboard out, bank registry, lid 0, bar stowed | 1572 | 78.5 | 99.5 | 145.4 | 142.1 | - | - | - | - | - |
-| echo, keyboard out, bank registry, lid 85, bar stowed | 1572 | 35.5 | 142.5 | 144.4 | 141.1 | 2.39 | 3.64 | 9.5 | - | 3.86 |
-| echo, keyboard out, bank registry, lid 100, bar stowed | 1572 | 23.9 | 154.1 | 144.2 | 140.9 | 1.66 | 2.43 | 9.8 | 8.54 | 3.86 |
-| echo, keyboard out, bank registry, lid 115, bar stowed | 1572 | 12.9 | 165.1 | 143.9 | 140.6 | 0.98 | 1.36 | 10.7 | 2.33 | 3.86 |
-| echo, keyboard out, bank registry, lid 0, bar out | 1572 | 132.4 | 100.6 | 146 | 142.7 | - | - | - | - | - |
-| echo, keyboard out, bank registry, lid 85, bar out | 1572 | 89.4 | 143.6 | 145.2 | 141.9 | 6.02 | 9.17 | 9.55 | - | 3.86 |
-| echo, keyboard out, bank registry, lid 100, bar out | 1572 | 77.8 | 155.2 | 145 | 141.7 | 5.41 | 7.92 | 9.86 | - | 3.86 |
-| echo, keyboard out, bank registry, lid 115, bar out | 1572 | 66.8 | 166.2 | 144.8 | 141.5 | 5.08 | 7.07 | 10.77 | 34.34 | 3.86 |
-| echo, keyboard out, bank light, lid 0, bar stowed | 1532 | 79.3 | 98.7 | 144.5 | 143.1 | - | - | - | - | - |
-| echo, keyboard out, bank light, lid 85, bar stowed | 1532 | 35.3 | 142.7 | 143.5 | 142.1 | 2.31 | 3.52 | 9.32 | - | 3.76 |
-| echo, keyboard out, bank light, lid 100, bar stowed | 1532 | 23.3 | 154.7 | 143.2 | 141.8 | 1.58 | 2.31 | 9.61 | 8.13 | 3.76 |
-| echo, keyboard out, bank light, lid 115, bar stowed | 1532 | 12 | 166 | 142.9 | 141.5 | 0.89 | 1.24 | 10.49 | 2.13 | 3.76 |
-| echo, keyboard out, bank light, lid 0, bar out | 1532 | 133.2 | 99.8 | 145 | 143.6 | - | - | - | - | - |
-| echo, keyboard out, bank light, lid 85, bar out | 1532 | 89.1 | 143.9 | 144.3 | 142.9 | 5.85 | 8.91 | 9.37 | - | 3.76 |
-| echo, keyboard out, bank light, lid 100, bar out | 1532 | 77.2 | 155.8 | 144 | 142.6 | 5.23 | 7.66 | 9.67 | - | 3.76 |
-| echo, keyboard out, bank light, lid 115, bar out | 1532 | 65.9 | 167.1 | 143.8 | 142.4 | 4.89 | 6.8 | 10.56 | 33.02 | 3.76 |
-| echo, keyboard out, bank none, lid 0, bar stowed | 1422 | 81.9 | 96.1 | 141.7 | 146.1 | - | - | - | - | - |
-| echo, keyboard out, bank none, lid 85, bar stowed | 1422 | 34.5 | 143.5 | 140.6 | 145 | 2.1 | 3.2 | 8.56 | - | 3.49 |
-| echo, keyboard out, bank none, lid 100, bar stowed | 1422 | 21.6 | 156.4 | 140.3 | 144.7 | 1.36 | 1.99 | 8.83 | 6.99 | 3.49 |
-| echo, keyboard out, bank none, lid 115, bar stowed | 1422 | 9.4 | 168.6 | 140 | 144.4 | 0.65 | 0.9 | 9.63 | 1.55 | 3.49 |
-| echo, keyboard out, bank none, lid 0, bar out | 1422 | 135.7 | 97.3 | 142.2 | 146.6 | - | - | - | - | - |
-| echo, keyboard out, bank none, lid 85, bar out | 1422 | 88.3 | 144.7 | 141.3 | 145.7 | 5.37 | 8.19 | 8.61 | - | 3.49 |
-| echo, keyboard out, bank none, lid 100, bar out | 1422 | 75.4 | 157.6 | 141.1 | 145.5 | 4.74 | 6.95 | 8.88 | - | 3.49 |
-| echo, keyboard out, bank none, lid 115, bar out | 1422 | 63.2 | 169.8 | 140.9 | 145.3 | 4.35 | 6.06 | 9.7 | 29.41 | 3.49 |
-| no player, keyboard in, bank registry, lid 0, bar stowed | 1971 | 89.8 | 88.2 | 140.7 | 147.4 | - | - | - | - | - |
-| no player, keyboard in, bank registry, lid 85, bar stowed | 1971 | 60.8 | 117.2 | 140 | 146.8 | 5.13 | 7.82 | 11.82 | - | 4.83 |
-| no player, keyboard in, bank registry, lid 100, bar stowed | 1971 | 53 | 125 | 139.8 | 146.6 | 4.62 | 6.76 | 12.2 | 23.78 | 4.83 |
-| no player, keyboard in, bank registry, lid 115, bar stowed | 1971 | 45.5 | 132.5 | 139.7 | 146.4 | 4.34 | 6.04 | 13.32 | 10.36 | 4.83 |
-| no player, keyboard in, bank registry, lid 0, bar out | 1971 | 143.9 | 89.1 | 141.2 | 147.9 | - | - | - | - | - |
-| no player, keyboard in, bank registry, lid 85, bar out | 1971 | 115 | 118 | 140.6 | 147.4 | 9.7 | 14.78 | 11.87 | - | 4.83 |
-| no player, keyboard in, bank registry, lid 100, bar out | 1971 | 107.1 | 125.9 | 140.5 | 147.2 | 9.34 | 13.68 | 12.26 | - | 4.83 |
-| no player, keyboard in, bank registry, lid 115, bar out | 1971 | 99.6 | 133.4 | 140.4 | 147.1 | 9.5 | 13.23 | 13.39 | 64.25 | 4.83 |
-| no player, keyboard in, bank light, lid 0, bar stowed | 1931 | 90.7 | 87.3 | 139.9 | 148.3 | - | - | - | - | - |
-| no player, keyboard in, bank light, lid 85, bar stowed | 1931 | 61.2 | 116.8 | 139.2 | 147.6 | 5.06 | 7.7 | 11.51 | - | 4.74 |
-| no player, keyboard in, bank light, lid 100, bar stowed | 1931 | 53.1 | 124.9 | 139 | 147.4 | 4.54 | 6.65 | 11.88 | 23.36 | 4.74 |
-| no player, keyboard in, bank light, lid 115, bar stowed | 1931 | 45.5 | 132.5 | 138.8 | 147.3 | 4.25 | 5.92 | 12.97 | 10.15 | 4.74 |
-| no player, keyboard in, bank light, lid 0, bar out | 1931 | 144.8 | 88.2 | 140.3 | 148.8 | - | - | - | - | - |
-| no player, keyboard in, bank light, lid 85, bar out | 1931 | 115.3 | 117.7 | 139.8 | 148.2 | 9.53 | 14.52 | 11.56 | - | 4.74 |
-| no player, keyboard in, bank light, lid 100, bar out | 1931 | 107.2 | 125.8 | 139.6 | 148.1 | 9.16 | 13.42 | 11.93 | - | 4.74 |
-| no player, keyboard in, bank light, lid 115, bar out | 1931 | 99.6 | 133.4 | 139.5 | 148 | 9.31 | 12.96 | 13.04 | 62.93 | 4.74 |
-| no player, keyboard in, bank none, lid 0, bar stowed | 1821 | 93.5 | 84.5 | 137.4 | 150.9 | - | - | - | - | - |
-| no player, keyboard in, bank none, lid 85, bar stowed | 1821 | 62.1 | 115.9 | 136.6 | 150.2 | 4.84 | 7.38 | 10.65 | - | 4.47 |
-| no player, keyboard in, bank none, lid 100, bar stowed | 1821 | 53.6 | 124.4 | 136.4 | 150 | 4.32 | 6.32 | 11 | 22.23 | 4.47 |
-| no player, keyboard in, bank none, lid 115, bar stowed | 1821 | 45.5 | 132.5 | 136.2 | 149.8 | 4.01 | 5.58 | 12.01 | 9.57 | 4.47 |
-| no player, keyboard in, bank none, lid 0, bar out | 1821 | 147.5 | 85.5 | 137.8 | 151.4 | - | - | - | - | - |
-| no player, keyboard in, bank none, lid 85, bar out | 1821 | 116.2 | 116.8 | 137.3 | 150.8 | 9.06 | 13.8 | 10.7 | - | 4.47 |
-| no player, keyboard in, bank none, lid 100, bar out | 1821 | 107.6 | 125.4 | 137.1 | 150.7 | 8.67 | 12.7 | 11.05 | - | 4.47 |
-| no player, keyboard in, bank none, lid 115, bar out | 1821 | 99.6 | 133.4 | 137 | 150.5 | 8.78 | 12.21 | 12.07 | 59.32 | 4.47 |
-| no player, keyboard out, bank registry, lid 0, bar stowed | 1471 | 76 | 102 | 139.2 | 148.3 | - | - | - | - | - |
-| no player, keyboard out, bank registry, lid 85, bar stowed | 1471 | 37.2 | 140.8 | 138.3 | 147.3 | 2.34 | 3.57 | 8.71 | - | 3.61 |
-| no player, keyboard out, bank registry, lid 100, bar stowed | 1471 | 26.6 | 151.4 | 138.1 | 147.1 | 1.73 | 2.54 | 8.99 | 8.92 | 3.61 |
-| no player, keyboard out, bank registry, lid 115, bar stowed | 1471 | 16.6 | 161.4 | 137.8 | 146.9 | 1.18 | 1.65 | 9.81 | 2.83 | 3.61 |
-| no player, keyboard out, bank registry, lid 0, bar out | 1471 | 129.8 | 103.2 | 139.8 | 148.8 | - | - | - | - | - |
-| no player, keyboard out, bank registry, lid 85, bar out | 1471 | 91 | 142 | 139.1 | 148.1 | 5.73 | 8.73 | 8.76 | - | 3.61 |
-| no player, keyboard out, bank registry, lid 100, bar out | 1471 | 80.4 | 152.6 | 138.9 | 147.9 | 5.24 | 7.67 | 9.04 | - | 3.61 |
-| no player, keyboard out, bank registry, lid 115, bar out | 1471 | 70.5 | 162.5 | 138.7 | 147.7 | 5.02 | 6.98 | 9.88 | 33.91 | 3.61 |
-| no player, keyboard out, bank light, lid 0, bar stowed | 1431 | 76.9 | 101.1 | 138.1 | 149.5 | - | - | - | - | - |
-| no player, keyboard out, bank light, lid 85, bar stowed | 1431 | 36.9 | 141.1 | 137.1 | 148.5 | 2.26 | 3.45 | 8.4 | - | 3.51 |
-| no player, keyboard out, bank light, lid 100, bar stowed | 1431 | 26.1 | 151.9 | 136.9 | 148.3 | 1.65 | 2.42 | 8.67 | 8.5 | 3.51 |
-| no player, keyboard out, bank light, lid 115, bar stowed | 1431 | 15.8 | 162.2 | 136.6 | 148 | 1.1 | 1.53 | 9.46 | 2.62 | 3.51 |
-| no player, keyboard out, bank light, lid 0, bar out | 1431 | 130.6 | 102.4 | 138.6 | 150 | - | - | - | - | - |
-| no player, keyboard out, bank light, lid 85, bar out | 1431 | 90.7 | 142.3 | 137.9 | 149.3 | 5.56 | 8.47 | 8.45 | - | 3.51 |
-| no player, keyboard out, bank light, lid 100, bar out | 1431 | 79.9 | 153.1 | 137.7 | 149.1 | 5.06 | 7.41 | 8.72 | - | 3.51 |
-| no player, keyboard out, bank light, lid 115, bar out | 1431 | 69.6 | 163.4 | 137.5 | 148.9 | 4.82 | 6.71 | 9.52 | 32.6 | 3.51 |
-| no player, keyboard out, bank none, lid 0, bar stowed | 1321 | 79.5 | 98.5 | 134.5 | 153.2 | - | - | - | - | - |
-| no player, keyboard out, bank none, lid 85, bar stowed | 1321 | 36.2 | 141.8 | 133.5 | 152.2 | 2.05 | 3.12 | 7.55 | - | 3.24 |
-| no player, keyboard out, bank none, lid 100, bar stowed | 1321 | 24.5 | 153.5 | 133.2 | 151.9 | 1.43 | 2.1 | 7.79 | 7.36 | 3.24 |
-| no player, keyboard out, bank none, lid 115, bar stowed | 1321 | 13.4 | 164.6 | 132.9 | 151.6 | 0.85 | 1.19 | 8.5 | 2.04 | 3.24 |
-| no player, keyboard out, bank none, lid 0, bar out | 1321 | 133.2 | 99.8 | 135 | 153.7 | - | - | - | - | - |
-| no player, keyboard out, bank none, lid 85, bar out | 1321 | 89.9 | 143.1 | 134.2 | 152.9 | 5.09 | 7.75 | 7.59 | - | 3.24 |
-| no player, keyboard out, bank none, lid 100, bar out | 1321 | 78.2 | 154.8 | 134 | 152.7 | 4.57 | 6.69 | 7.83 | - | 3.24 |
-| no player, keyboard out, bank none, lid 115, bar out | 1321 | 67.1 | 165.9 | 133.8 | 152.5 | 4.29 | 5.97 | 8.56 | 28.98 | 3.24 |
+| r4, keyboard in, bank registry, lid 0, bar stowed | 2263 | 91.5 | 86.5 | 151.5 | 136.7 | - | - | - | - | - |
+| r4, keyboard in, bank registry, lid 85, bar stowed | 2263 | 54.7 | 123.3 | 150.6 | 135.8 | 5.3 | 8.08 | 13.16 | - | 5.55 |
+| r4, keyboard in, bank registry, lid 100, bar stowed | 2263 | 44.8 | 133.2 | 150.4 | 135.6 | 4.49 | 6.57 | 13.58 | 23.11 | 5.55 |
+| r4, keyboard in, bank registry, lid 115, bar stowed | 2263 | 35.5 | 142.5 | 150.2 | 135.4 | 3.89 | 5.41 | 14.83 | 9.28 | 5.55 |
+| r4, keyboard in, bank registry, lid 0, bar out | 2263 | 145.7 | 87.3 | 152 | 137.1 | - | - | - | - | - |
+| r4, keyboard in, bank registry, lid 85, bar out | 2263 | 108.9 | 124.1 | 151.3 | 136.5 | 10.55 | 16.08 | 13.23 | - | 5.55 |
+| r4, keyboard in, bank registry, lid 100, bar out | 2263 | 99 | 134 | 151.1 | 136.3 | 9.92 | 14.52 | 13.65 | - | 5.55 |
+| r4, keyboard in, bank registry, lid 115, bar out | 2263 | 89.7 | 143.3 | 151 | 136.2 | 9.83 | 13.68 | 14.91 | 66.42 | 5.55 |
+| r4, keyboard in, bank light, lid 0, bar stowed | 2223 | 92.3 | 85.7 | 151 | 137.3 | - | - | - | - | - |
+| r4, keyboard in, bank light, lid 85, bar stowed | 2223 | 54.9 | 123.1 | 150.1 | 136.4 | 5.22 | 7.96 | 12.98 | - | 5.45 |
+| r4, keyboard in, bank light, lid 100, bar stowed | 2223 | 44.8 | 133.2 | 149.9 | 136.2 | 4.41 | 6.46 | 13.4 | 22.69 | 5.45 |
+| r4, keyboard in, bank light, lid 115, bar stowed | 2223 | 35.3 | 142.7 | 149.6 | 135.9 | 3.8 | 5.29 | 14.62 | 9.07 | 5.45 |
+| r4, keyboard in, bank light, lid 0, bar out | 2223 | 146.5 | 86.5 | 151.4 | 137.7 | - | - | - | - | - |
+| r4, keyboard in, bank light, lid 85, bar out | 2223 | 109.1 | 123.9 | 150.8 | 137.1 | 10.38 | 15.82 | 13.04 | - | 5.45 |
+| r4, keyboard in, bank light, lid 100, bar out | 2223 | 99 | 134 | 150.6 | 136.9 | 9.74 | 14.26 | 13.47 | - | 5.45 |
+| r4, keyboard in, bank light, lid 115, bar out | 2223 | 89.5 | 143.5 | 150.4 | 136.7 | 9.63 | 13.41 | 14.71 | 65.11 | 5.45 |
+| r4, keyboard in, bank none, lid 0, bar stowed | 2113 | 94.7 | 83.3 | 149.4 | 138.9 | - | - | - | - | - |
+| r4, keyboard in, bank none, lid 85, bar stowed | 2113 | 55.4 | 122.6 | 148.5 | 138 | 5.01 | 7.63 | 12.49 | - | 5.18 |
+| r4, keyboard in, bank none, lid 100, bar stowed | 2113 | 44.8 | 133.2 | 148.2 | 137.8 | 4.19 | 6.13 | 12.88 | 21.56 | 5.18 |
+| r4, keyboard in, bank none, lid 115, bar stowed | 2113 | 34.8 | 143.2 | 148 | 137.5 | 3.56 | 4.95 | 14.07 | 8.49 | 5.18 |
+| r4, keyboard in, bank none, lid 0, bar out | 2113 | 148.9 | 84.1 | 149.8 | 139.4 | - | - | - | - | - |
+| r4, keyboard in, bank none, lid 85, bar out | 2113 | 109.5 | 123.5 | 149.1 | 138.7 | 9.91 | 15.1 | 12.55 | - | 5.18 |
+| r4, keyboard in, bank none, lid 100, bar out | 2113 | 98.9 | 134.1 | 149 | 138.5 | 9.25 | 13.55 | 12.95 | - | 5.18 |
+| r4, keyboard in, bank none, lid 115, bar out | 2113 | 89 | 144 | 148.8 | 138.3 | 9.1 | 12.66 | 14.15 | 61.49 | 5.18 |
+| r4, keyboard out, bank registry, lid 0, bar stowed | 1763 | 80.4 | 97.6 | 153.3 | 134.3 | - | - | - | - | - |
+| r4, keyboard out, bank registry, lid 85, bar stowed | 1763 | 33.2 | 144.8 | 152.2 | 133.2 | 2.51 | 3.82 | 10.06 | - | 4.32 |
+| r4, keyboard out, bank registry, lid 100, bar stowed | 1763 | 20.5 | 157.5 | 151.9 | 132.9 | 1.6 | 2.35 | 10.37 | 8.25 | 4.32 |
+| r4, keyboard out, bank registry, lid 115, bar stowed | 1763 | 8.6 | 169.4 | 151.7 | 132.7 | 0.73 | 1.02 | 11.32 | 1.75 | 4.32 |
+| r4, keyboard out, bank registry, lid 0, bar out | 1763 | 134.4 | 98.6 | 153.9 | 134.8 | - | - | - | - | - |
+| r4, keyboard out, bank registry, lid 85, bar out | 1763 | 87.2 | 145.8 | 153 | 134 | 6.58 | 10.03 | 10.12 | - | 4.32 |
+| r4, keyboard out, bank registry, lid 100, bar out | 1763 | 74.5 | 158.5 | 152.8 | 133.8 | 5.81 | 8.51 | 10.44 | - | 4.32 |
+| r4, keyboard out, bank registry, lid 115, bar out | 1763 | 62.6 | 170.4 | 152.6 | 133.6 | 5.34 | 7.43 | 11.4 | 36.08 | 4.32 |
+| r4, keyboard out, bank light, lid 0, bar stowed | 1723 | 81.2 | 96.8 | 152.7 | 135 | - | - | - | - | - |
+| r4, keyboard out, bank light, lid 85, bar stowed | 1723 | 33 | 145 | 151.6 | 133.9 | 2.43 | 3.7 | 9.88 | - | 4.23 |
+| r4, keyboard out, bank light, lid 100, bar stowed | 1723 | 20 | 158 | 151.3 | 133.6 | 1.52 | 2.23 | 10.19 | 7.83 | 4.23 |
+| r4, keyboard out, bank light, lid 115, bar stowed | 1723 | 7.7 | 170.3 | 151 | 133.3 | 0.64 | 0.9 | 11.12 | 1.54 | 4.23 |
+| r4, keyboard out, bank light, lid 0, bar out | 1723 | 135.2 | 97.8 | 153.2 | 135.5 | - | - | - | - | - |
+| r4, keyboard out, bank light, lid 85, bar out | 1723 | 86.9 | 146.1 | 152.4 | 134.7 | 6.41 | 9.77 | 9.93 | - | 4.23 |
+| r4, keyboard out, bank light, lid 100, bar out | 1723 | 73.9 | 159.1 | 152.1 | 134.4 | 5.64 | 8.25 | 10.25 | - | 4.23 |
+| r4, keyboard out, bank light, lid 115, bar out | 1723 | 61.7 | 171.3 | 151.9 | 134.2 | 5.14 | 7.16 | 11.19 | 34.77 | 4.23 |
+| r4, keyboard out, bank none, lid 0, bar stowed | 1613 | 83.6 | 94.4 | 150.8 | 137.1 | - | - | - | - | - |
+| r4, keyboard out, bank none, lid 85, bar stowed | 1613 | 32.1 | 145.9 | 149.6 | 135.9 | 2.22 | 3.38 | 9.38 | - | 3.96 |
+| r4, keyboard out, bank none, lid 100, bar stowed | 1613 | 18.2 | 159.8 | 149.2 | 135.5 | 1.3 | 1.9 | 9.68 | 6.69 | 3.96 |
+| r4, keyboard out, bank none, lid 115, bar stowed | 1613 | 5.2 | 172.8 | 148.9 | 135.2 | 0.4 | 0.56 | 10.56 | 0.96 | 3.96 |
+| r4, keyboard out, bank none, lid 0, bar out | 1613 | 137.5 | 95.5 | 151.3 | 137.6 | - | - | - | - | - |
+| r4, keyboard out, bank none, lid 85, bar out | 1613 | 86 | 147 | 150.4 | 136.6 | 5.94 | 9.05 | 9.44 | - | 3.96 |
+| r4, keyboard out, bank none, lid 100, bar out | 1613 | 72.1 | 160.9 | 150.1 | 136.4 | 5.15 | 7.54 | 9.74 | - | 3.96 |
+| r4, keyboard out, bank none, lid 115, bar out | 1613 | 59 | 174 | 149.9 | 136.2 | 4.61 | 6.42 | 10.63 | 31.16 | 3.96 |
+| echo, keyboard in, bank registry, lid 0, bar stowed | 2114 | 90.8 | 87.2 | 145.4 | 142.7 | - | - | - | - | - |
+| echo, keyboard in, bank registry, lid 85, bar stowed | 2114 | 58 | 120 | 144.7 | 142 | 5.25 | 8 | 12.85 | - | 5.19 |
+| echo, keyboard in, bank registry, lid 100, bar stowed | 2114 | 49.1 | 128.9 | 144.5 | 141.8 | 4.6 | 6.73 | 13.26 | 23.66 | 5.19 |
+| echo, keyboard in, bank registry, lid 115, bar stowed | 2114 | 40.7 | 137.3 | 144.3 | 141.6 | 4.17 | 5.8 | 14.48 | 9.94 | 5.19 |
+| echo, keyboard in, bank registry, lid 0, bar out | 2114 | 145 | 88 | 145.9 | 143.2 | - | - | - | - | - |
+| echo, keyboard in, bank registry, lid 85, bar out | 2114 | 112.2 | 120.8 | 145.3 | 142.6 | 10.15 | 15.47 | 12.91 | - | 5.19 |
+| echo, keyboard in, bank registry, lid 100, bar out | 2114 | 103.3 | 129.7 | 145.2 | 142.4 | 9.66 | 14.15 | 13.33 | - | 5.19 |
+| echo, keyboard in, bank registry, lid 115, bar out | 2114 | 94.9 | 138.1 | 145 | 142.3 | 9.71 | 13.51 | 14.56 | 65.62 | 5.19 |
+| echo, keyboard in, bank light, lid 0, bar stowed | 2074 | 91.7 | 86.3 | 144.8 | 143.5 | - | - | - | - | - |
+| echo, keyboard in, bank light, lid 85, bar stowed | 2074 | 58.3 | 119.7 | 144 | 142.7 | 5.18 | 7.88 | 12.67 | - | 5.09 |
+| echo, keyboard in, bank light, lid 100, bar stowed | 2074 | 49.2 | 128.8 | 143.8 | 142.5 | 4.52 | 6.61 | 13.08 | 23.25 | 5.09 |
+| echo, keyboard in, bank light, lid 115, bar stowed | 2074 | 40.7 | 137.3 | 143.6 | 142.3 | 4.08 | 5.68 | 14.28 | 9.73 | 5.09 |
+| echo, keyboard in, bank light, lid 0, bar out | 2074 | 145.8 | 87.2 | 145.2 | 143.9 | - | - | - | - | - |
+| echo, keyboard in, bank light, lid 85, bar out | 2074 | 112.4 | 120.6 | 144.6 | 143.3 | 9.98 | 15.21 | 12.73 | - | 5.09 |
+| echo, keyboard in, bank light, lid 100, bar out | 2074 | 103.3 | 129.7 | 144.5 | 143.2 | 9.49 | 13.89 | 13.14 | - | 5.09 |
+| echo, keyboard in, bank light, lid 115, bar out | 2074 | 94.8 | 138.2 | 144.3 | 143 | 9.51 | 13.24 | 14.35 | 64.31 | 5.09 |
+| echo, keyboard in, bank none, lid 0, bar stowed | 1964 | 94.3 | 83.7 | 142.7 | 145.6 | - | - | - | - | - |
+| echo, keyboard in, bank none, lid 85, bar stowed | 1964 | 59 | 119 | 141.9 | 144.8 | 4.96 | 7.56 | 11.93 | - | 4.82 |
+| echo, keyboard in, bank none, lid 100, bar stowed | 1964 | 49.4 | 128.6 | 141.7 | 144.6 | 4.3 | 6.29 | 12.31 | 22.11 | 4.82 |
+| echo, keyboard in, bank none, lid 115, bar stowed | 1964 | 40.4 | 137.6 | 141.5 | 144.4 | 3.84 | 5.34 | 13.44 | 9.16 | 4.82 |
+| echo, keyboard in, bank none, lid 0, bar out | 1964 | 148.4 | 84.6 | 143.2 | 146.1 | - | - | - | - | - |
+| echo, keyboard in, bank none, lid 85, bar out | 1964 | 113.1 | 119.9 | 142.5 | 145.4 | 9.51 | 14.49 | 11.98 | - | 4.82 |
+| echo, keyboard in, bank none, lid 100, bar out | 1964 | 103.5 | 129.5 | 142.4 | 145.3 | 9 | 13.17 | 12.37 | - | 4.82 |
+| echo, keyboard in, bank none, lid 115, bar out | 1964 | 94.5 | 138.5 | 142.2 | 145.1 | 8.98 | 12.5 | 13.52 | 60.7 | 4.82 |
+| echo, keyboard out, bank registry, lid 0, bar stowed | 1614 | 78.6 | 99.4 | 145.6 | 142 | - | - | - | - | - |
+| echo, keyboard out, bank registry, lid 85, bar stowed | 1614 | 35.6 | 142.4 | 144.6 | 141 | 2.46 | 3.75 | 9.74 | - | 3.96 |
+| echo, keyboard out, bank registry, lid 100, bar stowed | 1614 | 23.9 | 154.1 | 144.3 | 140.7 | 1.71 | 2.5 | 10.05 | 8.8 | 3.96 |
+| echo, keyboard out, bank registry, lid 115, bar stowed | 1614 | 12.9 | 165.1 | 144 | 140.5 | 1.01 | 1.41 | 10.97 | 2.41 | 3.96 |
+| echo, keyboard out, bank registry, lid 0, bar out | 1614 | 132.4 | 100.6 | 146.1 | 142.5 | - | - | - | - | - |
+| echo, keyboard out, bank registry, lid 85, bar out | 1614 | 89.5 | 143.5 | 145.3 | 141.8 | 6.18 | 9.42 | 9.8 | - | 3.96 |
+| echo, keyboard out, bank registry, lid 100, bar out | 1614 | 77.8 | 155.2 | 145.1 | 141.6 | 5.56 | 8.14 | 10.11 | - | 3.96 |
+| echo, keyboard out, bank registry, lid 115, bar out | 1614 | 66.8 | 166.2 | 144.9 | 141.4 | 5.22 | 7.27 | 11.04 | 35.28 | 3.96 |
+| echo, keyboard out, bank light, lid 0, bar stowed | 1574 | 79.4 | 98.6 | 144.7 | 143 | - | - | - | - | - |
+| echo, keyboard out, bank light, lid 85, bar stowed | 1574 | 35.4 | 142.6 | 143.6 | 141.9 | 2.38 | 3.63 | 9.56 | - | 3.86 |
+| echo, keyboard out, bank light, lid 100, bar stowed | 1574 | 23.4 | 154.6 | 143.4 | 141.7 | 1.63 | 2.39 | 9.87 | 8.39 | 3.86 |
+| echo, keyboard out, bank light, lid 115, bar stowed | 1574 | 12.1 | 165.9 | 143.1 | 141.4 | 0.92 | 1.28 | 10.77 | 2.2 | 3.86 |
+| echo, keyboard out, bank light, lid 0, bar out | 1574 | 133.3 | 99.7 | 145.2 | 143.5 | - | - | - | - | - |
+| echo, keyboard out, bank light, lid 85, bar out | 1574 | 89.2 | 143.8 | 144.4 | 142.7 | 6.01 | 9.16 | 9.62 | - | 3.86 |
+| echo, keyboard out, bank light, lid 100, bar out | 1574 | 77.2 | 155.8 | 144.2 | 142.5 | 5.38 | 7.88 | 9.93 | - | 3.86 |
+| echo, keyboard out, bank light, lid 115, bar out | 1574 | 66 | 167 | 144 | 142.3 | 5.03 | 6.99 | 10.84 | 33.97 | 3.86 |
+| echo, keyboard out, bank none, lid 0, bar stowed | 1464 | 81.9 | 96.1 | 141.9 | 145.8 | - | - | - | - | - |
+| echo, keyboard out, bank none, lid 85, bar stowed | 1464 | 34.6 | 143.4 | 140.8 | 144.7 | 2.17 | 3.3 | 8.83 | - | 3.59 |
+| echo, keyboard out, bank none, lid 100, bar stowed | 1464 | 21.7 | 156.3 | 140.5 | 144.4 | 1.41 | 2.06 | 9.1 | 7.25 | 3.59 |
+| echo, keyboard out, bank none, lid 115, bar stowed | 1464 | 9.6 | 168.4 | 140.2 | 144.1 | 0.68 | 0.95 | 9.94 | 1.63 | 3.59 |
+| echo, keyboard out, bank none, lid 0, bar out | 1464 | 135.7 | 97.3 | 142.4 | 146.3 | - | - | - | - | - |
+| echo, keyboard out, bank none, lid 85, bar out | 1464 | 88.4 | 144.6 | 141.6 | 145.5 | 5.54 | 8.44 | 8.88 | - | 3.59 |
+| echo, keyboard out, bank none, lid 100, bar out | 1464 | 75.5 | 157.5 | 141.4 | 145.3 | 4.89 | 7.16 | 9.16 | - | 3.59 |
+| echo, keyboard out, bank none, lid 115, bar out | 1464 | 63.4 | 169.6 | 141.2 | 145 | 4.49 | 6.25 | 10 | 30.36 | 3.59 |
+| no player, keyboard in, bank registry, lid 0, bar stowed | 2011 | 89.6 | 88.4 | 140.8 | 147.3 | - | - | - | - | - |
+| no player, keyboard in, bank registry, lid 85, bar stowed | 2011 | 60.4 | 117.6 | 140.1 | 146.6 | 5.2 | 7.93 | 12.06 | - | 4.93 |
+| no player, keyboard in, bank registry, lid 100, bar stowed | 2011 | 52.5 | 125.5 | 139.9 | 146.4 | 4.67 | 6.84 | 12.45 | 24.04 | 4.93 |
+| no player, keyboard in, bank registry, lid 115, bar stowed | 2011 | 45 | 133 | 139.8 | 146.3 | 4.38 | 6.09 | 13.6 | 10.44 | 4.93 |
+| no player, keyboard in, bank registry, lid 0, bar out | 2011 | 143.7 | 89.3 | 141.3 | 147.8 | - | - | - | - | - |
+| no player, keyboard in, bank registry, lid 85, bar out | 2011 | 114.5 | 118.5 | 140.8 | 147.3 | 9.86 | 15.02 | 12.12 | - | 4.93 |
+| no player, keyboard in, bank registry, lid 100, bar out | 2011 | 106.6 | 126.4 | 140.6 | 147.1 | 9.49 | 13.89 | 12.51 | - | 4.93 |
+| no player, keyboard in, bank registry, lid 115, bar out | 2011 | 99.1 | 133.9 | 140.5 | 147 | 9.64 | 13.42 | 13.67 | 65.19 | 4.93 |
+| no player, keyboard in, bank light, lid 0, bar stowed | 1971 | 90.5 | 87.5 | 140 | 148.2 | - | - | - | - | - |
+| no player, keyboard in, bank light, lid 85, bar stowed | 1971 | 60.7 | 117.3 | 139.3 | 147.5 | 5.12 | 7.81 | 11.75 | - | 4.83 |
+| no player, keyboard in, bank light, lid 100, bar stowed | 1971 | 52.6 | 125.4 | 139.1 | 147.3 | 4.59 | 6.72 | 12.13 | 23.63 | 4.83 |
+| no player, keyboard in, bank light, lid 115, bar stowed | 1971 | 45 | 133 | 138.9 | 147.1 | 4.29 | 5.97 | 13.25 | 10.23 | 4.83 |
+| no player, keyboard in, bank light, lid 0, bar out | 1971 | 144.6 | 88.4 | 140.4 | 148.6 | - | - | - | - | - |
+| no player, keyboard in, bank light, lid 85, bar out | 1971 | 114.8 | 118.2 | 139.9 | 148.1 | 9.69 | 14.76 | 11.81 | - | 4.83 |
+| no player, keyboard in, bank light, lid 100, bar out | 1971 | 106.7 | 126.3 | 139.8 | 148 | 9.31 | 13.63 | 12.19 | - | 4.83 |
+| no player, keyboard in, bank light, lid 115, bar out | 1971 | 99.1 | 133.9 | 139.6 | 147.8 | 9.45 | 13.15 | 13.32 | 63.88 | 4.83 |
+| no player, keyboard in, bank none, lid 0, bar stowed | 1861 | 93.2 | 84.8 | 137.6 | 150.7 | - | - | - | - | - |
+| no player, keyboard in, bank none, lid 85, bar stowed | 1861 | 61.6 | 116.4 | 136.8 | 150 | 4.91 | 7.48 | 10.9 | - | 4.56 |
+| no player, keyboard in, bank none, lid 100, bar stowed | 1861 | 53 | 125 | 136.6 | 149.8 | 4.37 | 6.4 | 11.25 | 22.49 | 4.56 |
+| no player, keyboard in, bank none, lid 115, bar stowed | 1861 | 45 | 133 | 136.4 | 149.6 | 4.05 | 5.64 | 12.29 | 9.66 | 4.56 |
+| no player, keyboard in, bank none, lid 0, bar out | 1861 | 147.2 | 85.8 | 138 | 151.2 | - | - | - | - | - |
+| no player, keyboard in, bank none, lid 85, bar out | 1861 | 115.7 | 117.3 | 137.4 | 150.6 | 9.22 | 14.04 | 10.95 | - | 4.56 |
+| no player, keyboard in, bank none, lid 100, bar out | 1861 | 107.1 | 125.9 | 137.3 | 150.5 | 8.82 | 12.91 | 11.31 | - | 4.56 |
+| no player, keyboard in, bank none, lid 115, bar out | 1861 | 99 | 134 | 137.1 | 150.3 | 8.92 | 12.41 | 12.35 | 60.26 | 4.56 |
+| no player, keyboard out, bank registry, lid 0, bar stowed | 1511 | 76.1 | 101.9 | 139.4 | 148.1 | - | - | - | - | - |
+| no player, keyboard out, bank registry, lid 85, bar stowed | 1511 | 37.2 | 140.8 | 138.5 | 147.2 | 2.41 | 3.67 | 8.96 | - | 3.71 |
+| no player, keyboard out, bank registry, lid 100, bar stowed | 1511 | 26.7 | 151.3 | 138.3 | 146.9 | 1.78 | 2.61 | 9.25 | 9.18 | 3.71 |
+| no player, keyboard out, bank registry, lid 115, bar stowed | 1511 | 16.7 | 161.3 | 138 | 146.7 | 1.22 | 1.7 | 10.09 | 2.91 | 3.71 |
+| no player, keyboard out, bank registry, lid 0, bar out | 1511 | 129.9 | 103.1 | 140 | 148.6 | - | - | - | - | - |
+| no player, keyboard out, bank registry, lid 85, bar out | 1511 | 91 | 142 | 139.3 | 147.9 | 5.89 | 8.97 | 9.01 | - | 3.71 |
+| no player, keyboard out, bank registry, lid 100, bar out | 1511 | 80.5 | 152.5 | 139.1 | 147.7 | 5.38 | 7.88 | 9.3 | - | 3.71 |
+| no player, keyboard out, bank registry, lid 115, bar out | 1511 | 70.5 | 162.5 | 138.9 | 147.5 | 5.16 | 7.18 | 10.16 | 34.85 | 3.71 |
+| no player, keyboard out, bank light, lid 0, bar stowed | 1471 | 77 | 101 | 138.3 | 149.2 | - | - | - | - | - |
+| no player, keyboard out, bank light, lid 85, bar stowed | 1471 | 37 | 141 | 137.4 | 148.3 | 2.33 | 3.55 | 8.65 | - | 3.61 |
+| no player, keyboard out, bank light, lid 100, bar stowed | 1471 | 26.2 | 151.8 | 137.1 | 148 | 1.7 | 2.49 | 8.93 | 8.77 | 3.61 |
+| no player, keyboard out, bank light, lid 115, bar stowed | 1471 | 15.9 | 162.1 | 136.9 | 147.8 | 1.13 | 1.58 | 9.74 | 2.7 | 3.61 |
+| no player, keyboard out, bank light, lid 0, bar out | 1471 | 130.7 | 102.3 | 138.8 | 149.8 | - | - | - | - | - |
+| no player, keyboard out, bank light, lid 85, bar out | 1471 | 90.8 | 142.2 | 138.1 | 149.1 | 5.72 | 8.71 | 8.7 | - | 3.61 |
+| no player, keyboard out, bank light, lid 100, bar out | 1471 | 79.9 | 153.1 | 137.9 | 148.9 | 5.2 | 7.62 | 8.98 | - | 3.61 |
+| no player, keyboard out, bank light, lid 115, bar out | 1471 | 69.7 | 163.3 | 137.7 | 148.7 | 4.96 | 6.91 | 9.81 | 33.54 | 3.61 |
+| no player, keyboard out, bank none, lid 0, bar stowed | 1361 | 79.5 | 98.5 | 134.8 | 152.8 | - | - | - | - | - |
+| no player, keyboard out, bank none, lid 85, bar stowed | 1361 | 36.3 | 141.7 | 133.8 | 151.8 | 2.12 | 3.23 | 7.8 | - | 3.34 |
+| no player, keyboard out, bank none, lid 100, bar stowed | 1361 | 24.6 | 153.4 | 133.5 | 151.5 | 1.48 | 2.17 | 8.04 | 7.63 | 3.34 |
+| no player, keyboard out, bank none, lid 115, bar stowed | 1361 | 13.5 | 164.5 | 133.3 | 151.3 | 0.89 | 1.24 | 8.78 | 2.13 | 3.34 |
+| no player, keyboard out, bank none, lid 0, bar out | 1361 | 133.2 | 99.8 | 135.3 | 153.3 | - | - | - | - | - |
+| no player, keyboard out, bank none, lid 85, bar out | 1361 | 90 | 143 | 134.6 | 152.6 | 5.25 | 7.99 | 7.84 | - | 3.34 |
+| no player, keyboard out, bank none, lid 100, bar out | 1361 | 78.3 | 154.7 | 134.4 | 152.4 | 4.72 | 6.9 | 8.09 | - | 3.34 |
+| no player, keyboard out, bank none, lid 115, bar out | 1361 | 67.2 | 165.8 | 134.2 | 152.2 | 4.43 | 6.16 | 8.84 | 29.93 | 3.34 |
 
 Rows with the keyboard out and the bar stowed CAN occur (there is no interlock): pull the bar out before the keyboard comes out.

@@ -90,7 +90,9 @@ def build_cmds(only=None):
 
 
 def geometry_rev(cmds):
-    return hashlib.sha1(json.dumps(cmds, sort_keys=True).encode()).hexdigest()[:10]
+    """Hash of the commands that make geometry. Colours (appearance.assign) are left out: repainting is not a new revision."""
+    geo = [c for c in cmds if c["command"] != "appearance.assign"]
+    return hashlib.sha1(json.dumps(geo, sort_keys=True).encode()).hexdigest()[:10]
 
 
 def check_unknown_targets():

@@ -22896,16 +22896,7 @@
     "lid_audio",
     "bank_carrier",
     "lid_spine",
-    "name_plate"
-   ],
-   "color": "#e4d9bd",
-   "opacity": 1.0
-  }
- },
- {
-  "command": "appearance.assign",
-  "params": {
-   "bodies": [
+    "name_plate",
     "base_plinth",
     "base_rail",
     "deck_pi",
@@ -22929,6 +22920,8 @@
     "track_side",
     "door_bezel",
     "front_latch",
+    "hinge_barrel_l",
+    "hinge_barrel_r",
     "hinge_pawl_l",
     "hinge_pawl_r",
     "ffc_cover",
@@ -22938,7 +22931,7 @@
     "HW_door_pin",
     "key_strip"
    ],
-   "color": "#2f2f33",
+   "color": "#e4d9bd",
    "opacity": 1.0
   }
  },
@@ -22950,17 +22943,6 @@
     "foot_r"
    ],
    "color": "#1c1c1e",
-   "opacity": 1.0
-  }
- },
- {
-  "command": "appearance.assign",
-  "params": {
-   "bodies": [
-    "hinge_barrel_l",
-    "hinge_barrel_r"
-   ],
-   "color": "#b3ad9c",
    "opacity": 1.0
   }
  },

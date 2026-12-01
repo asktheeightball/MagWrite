@@ -85,7 +85,7 @@ def main():
     vx0 = g.LCD_CX - V["va_w"] / 2
     rect(lx + vx0, Vy(gy0 + V["va_off_top"]), V["va_w"], V["va_h"], "va")
     text(lx + g.LCD_CX, Vy(g.LCD_CY), "LCD visible area 109.0 x 65.8")
-    text(lx + g.LCD_CX, Vy(gy0) - 3, "glass 120.7 x 77.2, graphite bezel 140 x 124", "dt")
+    text(lx + g.LCD_CX, Vy(gy0) - 3, "glass 120.7 x 77.2, bezel 140 x 124", "dt")
     rect(lx + g.XS, Vy(g.FY0), g.DOOR_GAP_X - g.XS, g.FY1 - g.FY0, "sh")
     text(lx + g.SX, Vy(g.FY0) - 3, "strip", "dt")
     S.append(f'<circle cx="{lx+g.SX}" cy="{Vy(g.DIAL_Y)}" r="{V["knob_d"]/2}" class="p"/>')

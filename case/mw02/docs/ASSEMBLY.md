@@ -10,12 +10,13 @@ There are 68 screws and one filament pin. Names in `code` are the ids in `tables
 position and direction; `BOM.csv` has the quantities to buy. Three joint types:
 
 - **P**: an M3 screw cuts its own thread in a printed 2.7 mm pilot hole. Drive each P screw once into its bare part, back it
-  out, then assemble. Stop when the head seats. Do not power-drive.
+  out, then assemble. Stop when the head seats. Do not power-drive: the parts are PLA, which is more brittle than
+  PETG, so every screw in this build is driven by hand.
 - **N**: an M3 screw runs into a steel hex nut that sits in a printed pocket or slot.
 - **I**: an M3 screw runs into a brass heat-set insert. Used on the 18 joints that are opened in service: LCD bezel
   (`bezel1` to `bezel4`), name plate (`plate1`, `plate2`), cable guide cover (`ffccover1`, `ffccover2`), door bezel
   (`dbezel1`, `dbezel2`), control board (`board1`, `board2`), hinge pawls (`pawl_l`, `pawl_r`) and the four shutter track
-  plates (`trk_*`). Set every insert before assembly starts: soldering iron at about 250 degC with an insert tip, melt the
+  plates (`trk_*`). Set every insert before assembly starts: soldering iron at about 220 degC (the parts are PLA) with an insert tip, melt the
   insert in until it is nearly flush, then press it flush with something flat and let it cool. The hole is 4.0 mm. Eleven are
   the 5.7 mm long type; seven are the 3.0 mm short type (cable guide cover, `plate2`, track plates), where the plastic behind
   is thin. `docs/tables/FASTENERS.md` says which is which.
@@ -38,7 +39,7 @@ the measurements in `OWNER_MEASUREMENTS.md` before printing the parts that depen
 | Nut pockets | keel (6), rail guides (1 left, 3 right), SD hatch boss (1), hinge towers (2 x M5) | each nut goes in with a push; trim the first-layer flare if not |
 | Pin bores | `audio_door`, the three knuckles on `lid_audio` | 2.0 mm bit through by hand; 1.75 mm filament must slide freely |
 | Sliding fits | rails in slots and guides, shutters, bank tray, turn buttons on their bosses | each moves under its own weight or with a light push |
-| Thin features | pawls, LCD pegs, turn-button spigots, cable guide blades | whole, no stringing (list in `PRINTING.md`) |
+| Thin features | pawls, LCD pegs, turn-button spigots, cable guide blades, door latch arms, key strip webs, insert and tray tabs | whole, no stringing, no cracks (list in `PRINTING.md`). PLA is brittle: handle them with care |
 
 ## Base
 
@@ -146,14 +147,14 @@ the measurements in `OWNER_MEASUREMENTS.md` before printing the parts that depen
 
 21. **Control strip** (wire the board first; see `ELECTRICAL.md`). Board onto its two posts with `board1`, `board2` (M3 x 8
     button head); encoder on `dial_carrier`, carrier onto its posts with `dial1`, `dial2` (M3 x 8 countersunk); auxiliary cable
-    across behind where the panel will sit and into the breakout. Lay `key_strip` (the three graphite keys in one piece) and the orange `button4` on the
-    switches. The strip plate is now the right-hand end of the one-piece fascia `lcd_bezel`, which goes on at step 23;
+    across behind where the panel will sit and into the breakout. Lay `key_strip` (the three ivory keys in one piece) and the orange `button4` on the
+    switches. Do not flex the strip: its thin webs are the part most likely to crack in PLA. The strip plate is now the right-hand end of the one-piece fascia `lcd_bezel`, which goes on at step 23;
     until then the keys only rest in place, so keep the lid leaning back. Press `knob` onto the shaft, flat to flat; ream its bore with a 6 mm
     drill in the fingers if it is too tight.
 22. **Display.** No screws hold the panel. Plug the display cable into it and fold the cable as creased (one 45 degree fold) so
     it lies flat behind the panel. Lower the panel from the front onto the four posts on the lid's back wall: the 1.9 mm peg on
     each post enters the threaded hole of one corner pillar. Hold it there until the bezel is on; tipping the machine back so
-    the open lid lies on a stack of books makes this easier. *Risk:* the pegs are thin. Lower the panel square onto all four; do
+    the open lid lies on a stack of books makes this easier. *Risk:* the pegs are thin and PLA is brittle. Lower the panel square onto all four; do
     not lever it.
 23. **Fascia.** `lcd_bezel` (LCD bezel and control strip in one piece) over the panel and the keys, the dial through its
     hole, with `bezel1` to `bezel4` (M3 x 8 countersunk, into inserts) and `strip1`, `strip2` (M3 x 8 countersunk, self-tapping).
@@ -173,8 +174,9 @@ the measurements in `OWNER_MEASUREMENTS.md` before printing the parts that depen
 ## Audio compartment
 
 26. **Door and latch.** Seat `door_latch` in its pockets in the lid, nose toward the door. Offer `audio_door` (one amber part,
-    frame and window together) up to the lid's three knuckles and push a 145 mm length of 1.75 mm PETG filament (`door_pin`)
-    through all five knuckles from the lid's front edge. Bend the last 3 mm over into the recess (warm it first, or just kink
+    frame and window together) up to the lid's three knuckles and push a 145 mm length of 1.75 mm filament (`door_pin`)
+    through all five knuckles from the lid's front edge. Use PETG filament for the pin if you have any: a PLA filament
+    pin is the kind reported to go brittle. Bend the last 3 mm over into the recess (warm it first, or just kink
     it).
 27. **Door bezel.** Rails into their two sockets, stile over the latch, `dbezel1`, `dbezel2` (M3 x 10 countersunk). The bezel is
     what traps the latch. *Check:* the door opens to 90 degrees; the latch snaps over the door's edge and lets go when the
@@ -205,6 +207,8 @@ the measurements in `OWNER_MEASUREMENTS.md` before printing the parts that depen
 
 Rule of use: pull the rear bar out before opening the lid on a desk, and always before lifting the keyboard out. Nothing
 enforces this. With the keyboard and the bank both out and the bar stowed, the open machine tips backward at a touch.
+
+Second rule of use: PLA softens at about 55 to 60 degC. Do not leave the machine in a parked car or in direct sun.
 
 ## Service
 

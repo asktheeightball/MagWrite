@@ -765,7 +765,9 @@ LID = (["lid_display", "lid_audio", "lid_spine", "hinge_barrel_l", "hinge_barrel
         "hinge_ear_l", "hinge_ear_r", "door_bezel"])
 DEFAULT_OFF = {"insert_echo", "PROXY_echo_mini"}
 
-IVORY, CHAR, ORANGE, AMBER, METAL = "#e4d9bd", "#2f2f33", "#d2601a", "#c8741c", "#b3ad9c"
+# Owner, 2026-12-01: no graphite, and after seeing a grey trim: all ivory ("think 80s PC"). CHAR and METAL keep their names
+# in the code and now hold the shell colour, so shell and trim are one colour; orange accents and the amber door remain.
+IVORY, CHAR, ORANGE, AMBER, METAL = "#e4d9bd", "#e4d9bd", "#d2601a", "#c8741c", "#e4d9bd"
 COLOURS = {
     "base": IVORY, "lid_display": IVORY, "lid_audio": IVORY, "bank_carrier": IVORY, "lid_spine": IVORY,
     "name_plate": IVORY,

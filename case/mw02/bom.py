@@ -81,7 +81,7 @@ def rows():
            ("X05", "Auxiliary cable: 15-way 1.0 mm FFC, 250 mm", 1, "same-side contacts; the route is 188 mm", "", "required", "controls"),
            ("X06", "15-way 1.0 mm FFC to 2.54 mm breakout board", 2, "about 21 x 32 mm", "one in the strip cavity, one under the name plate", "required", "controls"),
            ("X07", "Hook-up wire, 10 lengths of about 120 mm", 1, "26 to 30 AWG", "breakout to the Pi's header", "required", "controls"),
-           ("F01", "Printer filament, 1.75 mm, 145 mm length", 1, "PETG", "the audio door's hinge pin: cut from the spool", "from stock", "audio")]
+           ("F01", "Printer filament, 1.75 mm, 145 mm length", 1, "PETG if you have any (a PLA pin goes brittle), else PLA", "the audio door's hinge pin: cut from the spool", "from stock", "audio")]
     for i, d, q, spec, comp, status, step in buy:
         add(id=i, group="buy", description=d, qty=q, specification=spec, compatibility=comp, status=status, assembly_step=step)
 
@@ -99,7 +99,7 @@ def rows():
     def colour_of(pid, colour, g):
         if pid in man.SPLIT:                        # one part, three colours by height: split by the kernel's volumes
             tot = vol["base"] + vol["base_plinth"] + vol["base_stripe"]
-            for c, b in (("graphite", "base_plinth"), ("orange", "base_stripe"), ("ivory", "base")):
+            for c, b in (("ivory", "base_plinth"), ("orange", "base_stripe"), ("ivory", "base")):
                 by_colour[c] = by_colour.get(c, 0.0) + g * vol[b] / tot
         else:
             by_colour[colour] = by_colour.get(colour, 0.0) + g
@@ -113,7 +113,7 @@ def rows():
             status = (f"about {estimate:.0f} g (estimate; not sliced on this revision)" if estimate is not None else "not sliced on this revision")
             if estimate is not None:
                 colour_of(pid, colour, estimate)
-        mat = "TPU 95A or PETG" if pid.startswith("foot") else "PETG, translucent" if pid == "audio_door" else "PETG"
+        mat = "TPU 95A or PLA" if pid.startswith("foot") else "PLA, translucent" if pid == "audio_door" else "PLA"
         add(id="PR_" + pid, group="printed (optional)" if optional else "printed", description=pid.replace("_", " "), qty=1,
             specification=f"prints with model {up} up" + (f", turned {yaw} deg on the plate" if yaw else "") + f"; supports: {sup}",
             material=f"{mat}, {colour}", supplier_or_reference=f"manufacturing/print/{pid}.stl", compatibility=note, status=status, assembly_step="see ASSEMBLY.md")
@@ -126,9 +126,9 @@ def rows():
         printed(pid, up, yaw, colour, sup, note, None, optional=True)
     spare = 2 * (sliced.get("hinge_pawl_l", {}).get("grams") or 1.2)
     for c, g in sorted(n_main.items(), key=lambda kv: -kv[1]):
-        add(id="FIL_" + c.split()[-1], group="buy", description=f"PETG filament, {c}", qty=1,
-            specification=f"{g:.0f} g in the parts and their supports" + (f", plus about {spare:.0f} g for two spare pawls" if c == "graphite" else ""),
-            material="PETG (TPU 95A for the two feet if available)" if c == "black" else "PETG", supplier_or_reference="same maker for all colours (PRINTING.md)",
+        add(id="FIL_" + c.split()[-1], group="buy", description=f"PLA filament, {c}", qty=1,
+            specification=f"{g:.0f} g in the parts and their supports" + (f", plus about {spare:.0f} g for two spare pawls" if c == "ivory" else ""),
+            material="PLA (TPU 95A for the two feet if available)" if c == "black" else "PLA", supplier_or_reference="same maker for all colours (PRINTING.md)",
             compatibility="allow for the three test pieces (manufacturing/coupons) and failed prints on top", status="from stock or to buy", assembly_step="printing")
     return out
 

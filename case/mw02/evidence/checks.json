@@ -1,5 +1,5 @@
 {
- "geometry_rev": "103129711e",
+ "geometry_rev": "e3e9a87b7f",
  "stale_checks": [],
  "rows": [
   {
@@ -15,7 +15,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_cable_flex",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "cable at lid 30",
@@ -31,7 +31,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_cable_flex",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "cable at lid 60",
@@ -47,7 +47,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_cable_flex",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "cable at lid 90",
@@ -63,7 +63,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_cable_flex",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "cable at lid 115",
@@ -78,7 +78,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_cable_flex",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "all four keys pressed 0.3 mm (0.1 free play + 0.2 of switch travel)",
@@ -94,7 +94,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_keys",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "closed",
@@ -109,7 +109,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static1",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "closed, Echo Mini",
@@ -124,7 +124,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static1",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "closed, no player",
@@ -139,7 +139,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static1",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "closed, shutters open, cables in",
@@ -154,7 +154,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static1",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "closed, bar out",
@@ -169,7 +169,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static1",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "open 115, bar out",
@@ -184,7 +184,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static2",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "open 115, bar stowed",
@@ -199,7 +199,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static2",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "open 115, bar out, door open, R4",
@@ -214,7 +214,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static2",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "open 115, bar out, door open, Echo Mini",
@@ -229,7 +229,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static2",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "open 115, bar out, door open, bay empty",
@@ -244,7 +244,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static2",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "open 115, bar out, latches open, keyboard out",
@@ -259,7 +259,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static3",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "open 115, bar out, cartridge out",
@@ -274,7 +274,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static3",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "open 115, bar out, shutters open, cables in",
@@ -289,7 +289,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static3",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "open 60, bar out",
@@ -305,7 +305,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static3",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "echo: door open 90",
@@ -320,7 +320,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "echo: player lifted 6 mm out of its insert",
@@ -335,7 +335,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "echo: player lifted 12 mm out of its insert",
@@ -350,7 +350,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "echo: player lifted 18 mm out of its insert",
@@ -365,7 +365,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "echo: player lifted 24 mm out of its insert",
@@ -380,7 +380,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "echo: player lifted 30 mm out of its insert",
@@ -395,7 +395,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "echo: insert tipped 3 deg about its lugs (tab pressed)",
@@ -410,7 +410,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "echo: insert tipped 6 deg about its lugs (tab pressed)",
@@ -425,7 +425,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "echo: insert tipped 9 deg about its lugs (tab pressed)",
@@ -440,7 +440,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "echo: insert tipped 12 deg about its lugs (tab pressed)",
@@ -455,7 +455,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "echo: insert drawn 3 mm off its lugs",
@@ -470,7 +470,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "echo: insert lifted 40 mm clear",
@@ -485,7 +485,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "r4: door open 90",
@@ -500,7 +500,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "r4: player lifted 6 mm out of its insert",
@@ -515,7 +515,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "r4: player lifted 12 mm out of its insert",
@@ -530,7 +530,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "r4: player lifted 18 mm out of its insert",
@@ -545,7 +545,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "r4: player lifted 24 mm out of its insert",
@@ -560,7 +560,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "r4: player lifted 30 mm out of its insert",
@@ -575,7 +575,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "r4: insert tipped 3 deg about its lugs (tab pressed)",
@@ -590,7 +590,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "r4: insert tipped 6 deg about its lugs (tab pressed)",
@@ -605,7 +605,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "r4: insert tipped 9 deg about its lugs (tab pressed)",
@@ -620,7 +620,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "r4: insert tipped 12 deg about its lugs (tab pressed)",
@@ -635,7 +635,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "r4: insert drawn 3 mm off its lugs",
@@ -650,7 +650,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "r4: insert lifted 40 mm clear",
@@ -665,7 +665,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 10, echo",
@@ -680,7 +680,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 20, echo",
@@ -695,7 +695,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 30, echo",
@@ -710,7 +710,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 40, echo",
@@ -725,7 +725,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 50, echo",
@@ -740,7 +740,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 60, echo",
@@ -755,7 +755,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 70, echo",
@@ -770,7 +770,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 80, echo",
@@ -785,7 +785,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 90, echo",
@@ -800,7 +800,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 10, r4",
@@ -815,7 +815,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 20, r4",
@@ -830,7 +830,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 30, r4",
@@ -845,7 +845,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 40, r4",
@@ -860,7 +860,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 50, r4",
@@ -875,7 +875,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 60, r4",
@@ -890,7 +890,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 70, r4",
@@ -905,7 +905,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 80, r4",
@@ -920,7 +920,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "door 90, r4",
@@ -935,7 +935,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid open, bar out, latches 15 deg",
@@ -950,7 +950,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid open, bar out, latches 30 deg",
@@ -965,7 +965,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid open, bar out, latches 45 deg",
@@ -980,7 +980,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid open, bar out, latches 60 deg",
@@ -995,7 +995,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid open, keyboard lifted 8 mm",
@@ -1010,7 +1010,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid open, keyboard lifted 16 mm",
@@ -1025,7 +1025,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid open, keyboard lifted 24 mm",
@@ -1040,7 +1040,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid open, keyboard lifted 32 mm",
@@ -1055,7 +1055,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid open, keyboard lifted 40 mm",
@@ -1070,7 +1070,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 5",
@@ -1086,7 +1086,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 10",
@@ -1102,7 +1102,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 15",
@@ -1118,7 +1118,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 20",
@@ -1134,7 +1134,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 25",
@@ -1150,7 +1150,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 30",
@@ -1166,7 +1166,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 35",
@@ -1182,7 +1182,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 40",
@@ -1198,7 +1198,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 45",
@@ -1214,7 +1214,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 50",
@@ -1230,7 +1230,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 55",
@@ -1246,7 +1246,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 60",
@@ -1262,7 +1262,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 65",
@@ -1278,7 +1278,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 70",
@@ -1293,7 +1293,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 75",
@@ -1309,7 +1309,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 80",
@@ -1325,7 +1325,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 85",
@@ -1340,7 +1340,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 90",
@@ -1356,7 +1356,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 95",
@@ -1372,7 +1372,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 100",
@@ -1387,7 +1387,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 105",
@@ -1403,7 +1403,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 110",
@@ -1419,7 +1419,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 115",
@@ -1434,7 +1434,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "lid 116 (1 deg past the stop: the stop rib, and the pawls 1 deg out of their notch, must be the only overlaps)",
@@ -1450,7 +1450,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "bar 11 mm",
@@ -1466,7 +1466,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "bar 22 mm",
@@ -1482,7 +1482,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "bar 33 mm",
@@ -1498,7 +1498,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "bar 44 mm",
@@ -1514,7 +1514,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "bar 55 mm",
@@ -1529,7 +1529,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "shutters 25 % open",
@@ -1545,7 +1545,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "shutters 50 % open",
@@ -1561,7 +1561,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "shutters 75 % open",
@@ -1577,7 +1577,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "shutters 100 % open",
@@ -1592,7 +1592,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "cartridge 25 mm out",
@@ -1607,7 +1607,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "cartridge 50 mm out",
@@ -1622,7 +1622,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "cartridge 75 mm out",
@@ -1637,7 +1637,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "cartridge 100 mm out",
@@ -1652,7 +1652,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "cartridge 125 mm out",
@@ -1667,7 +1667,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "cartridge 150 mm out",
@@ -1682,7 +1682,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "cartridge 175 mm out",
@@ -1697,7 +1697,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   },
   {
    "state": "cartridge 200 mm out",
@@ -1712,7 +1712,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "103129711e"
+   "geometry_rev": "e3e9a87b7f"
   }
  ]
 }

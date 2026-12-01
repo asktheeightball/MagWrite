@@ -11,30 +11,52 @@ Print the three test pieces first (`docs/TESTS.md`), then the small mechanism pa
 
 - Bambu Lab X1C, 0.4 mm nozzle, textured PEI plate. Every part fits the plate with a 5 mm brim allowance;
   `rear_bar` (284 mm) lies diagonally.
-- PETG throughout, one maker for all colours so the colour changes inside the base bond. Not PLA: the pawls, the
-  rails and the latch arms are loaded and PLA creeps. Dry the filament; wet PETG strings and weakens thin parts.
-- As sliced: 0.20 mm layers (first layer 0.20, no adaptive layers), 4 walls, 25 % gyroid infill, Bambu Studio
-  profiles "0.20mm Standard @BBL X1C" and "Bambu PETG Basic @BBL X1C". Four walls put every pilot hole and nut
-  pocket in solid wall. Leave elephant's-foot compensation on.
-- `audio_door`: translucent amber PETG, 100 % infill, outer face down on a smooth plate. It is one part, frame
+- PLA throughout (owner's decision, 2026-12-01; the design was drawn for PETG before that). Bambu PLA Basic, one
+  maker for both colours so the colour changes inside the base bond.
+- As sliced: 0.20 mm layers (first layer 0.20, no adaptive layers), 4 walls, 25 % gyroid infill, nozzle 220 degC,
+  Bambu Studio profiles "0.20mm Standard @BBL X1C" and "Bambu PLA Basic @BBL X1C". Four walls put every pilot
+  hole and nut pocket in solid wall. Leave elephant's-foot compensation on.
+- Every part and test piece has been re-sliced for PLA: 47 print files, 1.16 kg of filament with supports, 36 h if
+  each is printed alone; the 14 test pieces 207 g and about 8 h. No slicer warnings.
+- `audio_door`: translucent amber PLA, 100 % infill, outer face down on a smooth plate. It is one part, frame
   and window together, and it will be translucent, not clear.
-- `foot_l`, `foot_r`: TPU 95A if you have it, otherwise PETG. PETG feet slide more easily on a desk.
+- `door_pin`: a length of 1.75 mm PETG filament if you have any. A PLA filament pin is the kind reported to go
+  brittle.
+- `foot_l`, `foot_r`: TPU if you have it, otherwise PLA. Hard feet slide more easily on a desk.
 - `hinge_pawl_l`, `hinge_pawl_r`: wear parts. Print two spares.
+
+## What PLA changes
+
+- **Stiffer.** PLA is about 50 % stiffer than PETG (bending modulus 2700 MPa used, was 1800). The computed hinge
+  holding torque is 0.85 N.m (was 0.57), and it takes about 10 N at the lid's front edge to open the lid from
+  shut. Expect test T1 to ask for thinner pawls (`det_t` 2.8 instead of 3.2). The stabilizer click is computed at
+  about 12 N to pull out and 25 N to push back.
+- **More brittle.** The key strip's webs (1.4 % strain per press) are the part most likely to crack; if they do,
+  the strip is split back into separate keys. The thin features in the table below need care: the 1.9 mm LCD pegs,
+  the keyboard button boss with its 0.85 mm wall, the door latch arms, the insert and tray tabs. Drive every
+  screw by hand.
+- **Softens with heat.** PLA softens at about 55 to 60 degC. Do not leave the machine in a parked car or in direct
+  sun. Normal Pi heat is not expected to reach that; the one-hour temperature check in `docs/TESTS.md` stays.
+- **Heat-set inserts** go in at about 220 degC in PLA.
 
 ## Colours
 
 | Colour | Parts |
 |---|---|
-| Ivory (shell) | `lid_display`, `lid_audio`, `lid_spine`, `name_plate`, `bank_carrier`, the base above 8 mm |
-| Graphite (trim and mechanism) | the base below 6 mm and everything not listed in another row |
-| Orange (accents) | the base from 6 to 8 mm, `kb_latch_l`, `kb_latch_r`, `button4`, `door_latch`, `bank_pull`, `accent_bar` |
+| Ivory (shell, trim and mechanism) | everything not listed in another row, including the hinge barrels, the fascia, the key strip and the whole base except its stripe |
+| Orange (accents) | the base from 6 to 8 mm (a 2 mm pinstripe), the power key `button4`, the two keyboard buttons `kb_latch_l` and `kb_latch_r`, `door_latch`, the tray pull `bank_pull`, the rear bar inlay `accent_bar` |
 | Translucent amber | `audio_door` |
-| Black | `foot_l`, `foot_r` |
+| Black | `foot_l`, `foot_r` (TPU) |
 
-Each base half is one part in three colours by height: graphite from 0 to 6 mm, orange from 6 to 8 mm, ivory
-above. With 0.20 mm layers those are whole layers: change filament after layer 30 and after layer 40 (in Bambu
-Studio, drag the layer slider and "change filament"; without an AMS, two pauses). Nothing structural depends on
-the stripe, so it can be left out.
+There is no graphite any more (owner's decision, 2026-12-01): shell and trim are one colour, ivory.
+
+Each base half is one ivory part with a single orange stripe from 6 to 8 mm height: two colour changes by layer
+height instead of three colours. With 0.20 mm layers those are whole layers: change to orange after layer 30 and
+back to ivory after layer 40 (in Bambu Studio, drag the layer slider and "change filament"; without an AMS, two
+pauses). Nothing structural depends on the stripe, so it can be left out.
+
+The screws that show on the fascia are black-oxide by default. Zinc-plated or stainless screws will blend better
+with ivory.
 
 ## Supports
 
@@ -58,7 +80,9 @@ Orientation, colour, size on the plate, sliced weight and time for every part: `
 |---|---|---|---|
 | LCD locating pegs | `lid_display` | four, 1.9 mm across, 2 mm tall, on 7 mm posts | all four present and round; they carry the panel's weight |
 | Turn-button boss spigot | `base_l`, `base_r` | 4.4 mm across with a 2.7 mm pilot: 0.85 mm of wall | not split; the M3 x 16 screw goes in by hand |
-| Pawl finger | `hinge_pawl_l`, `hinge_pawl_r` | 3.2 thick, 8 wide, 18 long | flat, clean tip, no stringing. Thickness sets the detent force |
+| Pawl finger | `hinge_pawl_l`, `hinge_pawl_r` | 3.2 thick, 8 wide, 18 long | flat, clean tip, no stringing. Thickness sets the detent force; in PLA expect T1 to ask for 2.8 |
+| Key strip webs | `key_strip` | two layers thick, between the three keys | not cracked after printing or after pressing each key. 1.4 % strain per press; the part most likely to crack in PLA |
+| Insert and tray tabs | `insert_r4`, `insert_echo`, `bank_carrier` | sprung tabs | whole; flex them gently the first time |
 | Door latch flexure arms | `door_latch` | two, 1.0 x 2.5 mm, 32 mm long | whole and straight after the support comes off |
 | Cable guide blades | `base_rail` | 1.6 mm walls either side of a 1.6 mm slot | slot open full length, lips smooth; break the edges with a knife |
 | Floor skin over the rail slots | `base_l`, `base_r` | 1.0 mm, bridged about 18 mm, 2 mm above the plate | no sag into the slot; the rail must slide |
@@ -75,7 +99,7 @@ Orientation, colour, size on the plate, sliced weight and time for every part: `
 | `manufacturing/step/` | STEP per part, and the whole assembly |
 | `manufacturing/sliced/` | Bambu Studio `.3mf` projects, one per part, with the settings above |
 | `manufacturing/coupons/` | the three test pieces (T1, T2, T3) |
-| `manufacturing/base_colour_layers/` | each base half as three separate colour layers, for a multi-part project |
+| `manufacturing/base_colour_layers/` | each base half split at the stripe heights (below, stripe, above), for a multi-part project. Below and above are both ivory now |
 
 Assembly: `docs/ASSEMBLY.md`. Measurements to take before printing the parts that depend on them:
 `docs/OWNER_MEASUREMENTS.md`.

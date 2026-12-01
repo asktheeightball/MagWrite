@@ -1,6 +1,6 @@
 # Fasteners
 
-Generated from `scripts/meta.json`, geometry revision `103129711e`. 69 entries.
+Generated from `scripts/meta.json`, geometry revision `e3e9a87b7f`. 69 entries.
 
 | Type | Meaning |
 |---|---|
@@ -37,7 +37,7 @@ Position is the point on the face the head sits against (mm, model frame); axis 
 | `gib_l5` | P | M3 x 10 | csk | rail_guide_l | base | 5.4 | 6.3, 41, -4.6 | +Z | stabilizer | rail guide to the base, from below into solid plastic |
 | `bar_l1` | P | M3 x 8 | csk | rear_bar | rail_l | 5 | 14.5, 179, 4.8 | -Z | stabilizer | bar to rail, from the top of the bar's boss (reached with the bar pulled out) |
 | `bar_l2` | P | M3 x 8 | csk | rear_bar | rail_l | 5 | 21.5, 179, 4.8 | -Z | stabilizer | bar to rail, from the top of the bar's boss (reached with the bar pulled out) |
-| `foot_l` | P | M3 x 8 | btn | foot_l | base | 5 | 9, 12, -3 | +Z | feet | printed foot (TPU if the owner has it, otherwise PETG); screw head sunk 0.35 mm below the sole |
+| `foot_l` | P | M3 x 8 | btn | foot_l | base | 5 | 9, 12, -3 | +Z | feet | printed foot (TPU if the owner has it, otherwise PLA); screw head sunk 0.35 mm below the sole |
 | `gib_r1` | P | M3 x 10 | csk | rail_guide_r | base | 5.4 | 289.7, 100.5, -4.6 | +Z | stabilizer | rail guide to the base, from below into solid plastic |
 | `gib_r2` | N | M3 x 6 | csk | base | rail_guide_r | 2.4 | 289.7, 170, 3 | -Z | stabilizer | rail guide to the base through the 3 mm floor; hex nut in a pocket in the guide's top face |
 | `gib_r3` | N | M3 x 6 | csk | base | rail_guide_r | 2.4 | 266.5, 116, 3 | -Z | stabilizer | rail guide to the base through the 3 mm floor; hex nut in a pocket in the guide's top face |
@@ -45,7 +45,7 @@ Position is the point on the face the head sits against (mm, model frame); axis 
 | `gib_r5` | P | M3 x 10 | csk | rail_guide_r | base | 5.4 | 289.7, 41, -4.6 | +Z | stabilizer | rail guide to the base, from below into solid plastic |
 | `bar_r1` | P | M3 x 8 | csk | rear_bar | rail_r | 5 | 274.5, 179, 4.8 | -Z | stabilizer | bar to rail, from the top of the bar's boss (reached with the bar pulled out) |
 | `bar_r2` | P | M3 x 8 | csk | rear_bar | rail_r | 5 | 281.5, 179, 4.8 | -Z | stabilizer | bar to rail, from the top of the bar's boss (reached with the bar pulled out) |
-| `foot_r` | P | M3 x 8 | btn | foot_r | base | 5 | 287, 12, -3 | +Z | feet | printed foot (TPU if the owner has it, otherwise PETG); screw head sunk 0.35 mm below the sole |
+| `foot_r` | P | M3 x 8 | btn | foot_r | base | 5 | 287, 12, -3 | +Z | feet | printed foot (TPU if the owner has it, otherwise PLA); screw head sunk 0.35 mm below the sole |
 | `keel1` | N | M3 x 6 | csk | base | base_keel | 2.4 | 142, 15, 3 | -Z | base | keel to one base half; head flush in the pocket or bay floor, hex nut in a pocket in the keel's top face |
 | `keel2` | N | M3 x 6 | csk | base | base_keel | 2.4 | 154, 15, 3 | -Z | base | keel to one base half; head flush in the pocket or bay floor, hex nut in a pocket in the keel's top face |
 | `keel3` | N | M3 x 6 | csk | base | base_keel | 2.4 | 142, 95, 3 | -Z | base | keel to one base half; head flush in the pocket or bay floor, hex nut in a pocket in the keel's top face |
@@ -60,17 +60,17 @@ Position is the point on the face the head sits against (mm, model frame); axis 
 | `plate2` | I | M3 x 10 | csk | name_plate | deck_bank | 3 | 187, 122, 38 | -Z | cables | name plate to a boss on deck_bank, from above; the last part on before the lid is closed |
 | `lidseam1` | P | M3 x 20 | csk | lid_audio | lid_display | 6.5 | 188.1, 17, 44.5 | +Z | lid | lid halves; head under the door bezel's latch stile |
 | `lidseam2` | P | M3 x 20 | csk | lid_audio | lid_display | 6.5 | 188.1, 136, 44.5 | +Z | lid | lid halves; head under the door bezel's latch stile |
-| `bezel1` | I | M3 x 8 | csk | lcd_bezel | lid_display | 5.5 | 20, 9.5, 40.5 | +Z | lid | LCD bezel to the lid, visible graphite screw |
-| `bezel2` | I | M3 x 8 | csk | lcd_bezel | lid_display | 5.5 | 132, 9.5, 40.5 | +Z | lid | LCD bezel to the lid, visible graphite screw |
-| `bezel3` | I | M3 x 8 | csk | lcd_bezel | lid_display | 5.5 | 20, 143.5, 40.5 | +Z | lid | LCD bezel to the lid, visible graphite screw |
-| `bezel4` | I | M3 x 8 | csk | lcd_bezel | lid_display | 5.5 | 132, 143.5, 40.5 | +Z | lid | LCD bezel to the lid, visible graphite screw |
+| `bezel1` | I | M3 x 8 | csk | lcd_bezel | lid_display | 5.5 | 20, 9.5, 40.5 | +Z | lid | LCD bezel to the lid, visible screw |
+| `bezel2` | I | M3 x 8 | csk | lcd_bezel | lid_display | 5.5 | 132, 9.5, 40.5 | +Z | lid | LCD bezel to the lid, visible screw |
+| `bezel3` | I | M3 x 8 | csk | lcd_bezel | lid_display | 5.5 | 20, 143.5, 40.5 | +Z | lid | LCD bezel to the lid, visible screw |
+| `bezel4` | I | M3 x 8 | csk | lcd_bezel | lid_display | 5.5 | 132, 143.5, 40.5 | +Z | lid | LCD bezel to the lid, visible screw |
 | `clasp1` | N | M3 x 6 | btn | front_latch, lid_display | HW_nut_clasp1 | 2.4 | 138, 0, 27.5 | +Y | clamshell | clasp to the lid skirt; nut held from inside the skirt |
 | `clasp2` | N | M3 x 6 | btn | front_latch, lid_display | HW_nut_clasp2 | 2.4 | 158, 0, 27.5 | +Y | clamshell | clasp to the lid skirt; nut held from inside the skirt |
 | `door_pin` | F | 1.75 mm filament x 144.3 | bent end | lid_audio, audio_door | HW_door_pin | 0 | 289.2, 0.5, 42.5 | +Y | audio | door hinge pin: a length of printer filament pushed in from the lid's front edge; its end is bent over into a recess |
 | `dbezel1` | I | M3 x 10 | csk | door_bezel | lid_audio | 5.7 | 188.5, 11.5, 40.5 | +Z | audio | door bezel stile to the lid |
 | `dbezel2` | I | M3 x 10 | csk | door_bezel | lid_audio | 5.7 | 188.5, 141.5, 40.5 | +Z | audio | door bezel stile to the lid |
-| `strip1` | P | M3 x 8 | csk | lcd_bezel | lid_display | 5.5 | 155.65, 8.8, 40.5 | +Z | controls | strip end of the fascia to the lid, visible graphite screw |
-| `strip2` | P | M3 x 8 | csk | lcd_bezel | lid_display | 5.5 | 175.65, 144.2, 40.5 | +Z | controls | strip end of the fascia to the lid, visible graphite screw |
+| `strip1` | P | M3 x 8 | csk | lcd_bezel | lid_display | 5.5 | 155.65, 8.8, 40.5 | +Z | controls | strip end of the fascia to the lid, visible screw |
+| `strip2` | P | M3 x 8 | csk | lcd_bezel | lid_display | 5.5 | 175.65, 144.2, 40.5 | +Z | controls | strip end of the fascia to the lid, visible screw |
 | `dial1` | P | M3 x 8 | csk | dial_carrier | lid_display | 5.9 | 165.65, 40.5, 52.9 | +Z | controls | dial carrier to a post on the lid's back wall |
 | `dial2` | P | M3 x 8 | csk | dial_carrier | lid_display | 5.9 | 165.65, 63.5, 52.9 | +Z | controls | dial carrier to a post on the lid's back wall |
 | `board1` | I | M3 x 8 | btn | - | lid_display | 5.7 | 158.65, 73, 49.1 | +Z | controls | control board to a post on the lid's back wall (hole in the perfboard) |

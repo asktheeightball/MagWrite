@@ -131,7 +131,7 @@ def lcd_bezel_screws():
     z = g.ZC + 0.5
     for i, (x, y) in enumerate(((20.0, 9.5), (132.0, 9.5), (20.0, 143.5), (132.0, 143.5))):
         ec.joint_i(f"bezel{i+1}", [x, y, z], "+Z", ["lcd_bezel"], "lid_display", 2.5, 8.0, lid=True, step="lid",
-                   note="LCD bezel to the lid, visible graphite screw")
+                   note="LCD bezel to the lid, visible screw")
 
 
 def clasp():

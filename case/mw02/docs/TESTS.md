@@ -36,6 +36,10 @@ Tape or screw a 300 mm stick (a steel rule will do) along the lid slice, pointin
 If the lid lets go too easily: reprint the pawl thicker (`det_t` in `reg_eng.py`, 3.2 now; try 3.6). If it is too
 stiff to open: thinner (2.8). The pawl is a ten minute print and is the only thing that changes.
 
+Expect "too stiff". The case is now PLA, which is about 50 % stiffer than the PETG the pawl was sized for (bending
+modulus 2700 MPa used, was 1800). The computed holding torque is 0.85 N.m (was 0.57), which is about 10 N at the
+lid's front edge to open it from shut. The likely result of T1 is `det_t` 2.8 instead of 3.2.
+
 ### T2: screws and nuts (2 small blocks)
 
 ![Test T2 pieces on the print bed; orange pieces are production parts](../renders/final/tests_T2.png)
@@ -61,7 +65,7 @@ rail guide.
 | Check | How | Pass |
 |---|---|---|
 | Slides | Screw the guide under the floor strip with the rail in it | The rail moves with one finger over its whole 55 mm, after normal clean-up of the edges |
-| Clicks and stops | Pull to the end, push back | A click at stowed and at deployed; a hard stop at deployed; it takes a deliberate push to send it back in |
+| Clicks and stops | Pull to the end, push back | A click at stowed and at deployed; a hard stop at deployed; it takes a deliberate push to send it back in. Computed for PLA: about 12 N to pull out and 25 N to push back |
 | Carries | Clamp the floor strip upside down at the table edge with the rail deployed, screw on the bar slice, and hang 1.2 kg (a bag of rice) from the bar slice | The bar end drops less than 4 mm and comes back; nothing cracks or whitens |
 
 If the slide binds: the clearances are `rail_side_clr` (0.3) and `rail_z_clr` (0.2) in `reg_eng.py`.
@@ -76,7 +80,10 @@ Each is a small production part that tells you something about your own hardware
 | `insert_r4`, `insert_echo` | The players | Fit, and where the notches for buttons and sockets must move (OWNER_MEASUREMENTS items M and O) |
 | `bank_carrier` | The bank you choose and its cable | The bank fits between the ribs with the cable beside it and room to plug in |
 | `kb_latch_l` | The keyboard on a desk, button held at pocket-floor height plus 3 mm | The arm passes over the case border (item G) |
-| `audio_door` | Daylight | Whether translucent amber PETG is clear enough for you. If not, nothing else changes: only this part |
+| `audio_door` | Daylight | Whether translucent amber PLA is clear enough for you. If not, nothing else changes: only this part |
+
+`key_strip` is also worth printing early. Its webs see 1.4 % strain per press and are the part most likely to crack
+in PLA. If they do, the strip is split back into separate keys.
 
 ## On the assembled prototype
 
@@ -87,7 +94,7 @@ Do these once the machine is together. They are the tests that need the whole ma
 | 1 | Stands, bar stowed | Lid open on its stop, keyboard and bank in, on a desk. Push the top of the lid back with one finger | It resists a light push. Computed: it tips at roughly 4 N (400 g of push) | Use it with the bar out; that is the intended way |
 | 2 | Stands, bar out | Same with the bar pulled out | It slides on the desk before it tips | TPU feet; check the bar clicked fully out |
 | 3 | Keyboard out | Bar out, lift the keyboard out, type on the touchscreen | Stays put | Do not use it this way with the bar stowed: it will go over backward |
-| 4 | Lid holds | Park the lid in each notch and tap the desk | Stays in every notch; does not fall shut from 70 degrees | Thicker pawls |
+| 4 | Lid holds | Park the lid in each notch and tap the desk | Stays in every notch; does not fall shut from 70 degrees; opens from shut with one hand | Thicker pawls if it falls, thinner if it is too stiff (the likelier case in PLA) |
 | 5 | Lid cable | Open and shut 50 times with the display running | Picture never flickers | Re-tape the cable with a little more slack |
 | 6 | Keyboard | Turn both buttons, lift out by the finger recesses, put back | No tools, no wrestling; held when the machine is tilted 45 degrees forward | Reprint the buttons to the measured border height |
 | 7 | Audio door | Open, change the player, shut; shake gently, lid upright | Latch clicks; door stays shut with the R4 in | Latch is a 15 minute reprint |
@@ -96,6 +103,9 @@ Do these once the machine is together. They are the tests that need the whole ma
 | 10 | SD card | Undo the hatch screw, change the card | Card reachable with a fingernail | - |
 | 11 | Power | Run from the bank for an hour, idle at the writing screen | No brown-out, the bank does not switch itself off | Another bank; this one decides the purchase, so try it on the bench before you build |
 | 12 | Heat | One hour of normal use, then `vcgencmd measure_temp` | Under 70 degC | Open the lid a notch further; check the floor slots are clear |
+
+Row 12 reads the Pi's chip, not the plastic. The case is PLA, which softens at about 55 to 60 degC. Normal Pi heat is
+not expected to bring the case to that, but a parked car or direct sun will: do not leave the machine there.
 
 Row 11 does not need the case: put the Pi and display on the bench with the candidate bank as soon as you have it.
 

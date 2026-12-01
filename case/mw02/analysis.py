@@ -67,7 +67,7 @@ def load():
                 p["mass_source"] = "slicer filament weight"
             hit += 1
         left = sorted({r["logical_part"] for r in rows if r["category"] == "printed" and "slicer" not in r["mass_source"]})
-        basis = (f"slicer filament weight, part only, for {hit} print files (0.20 mm layers, 4 walls, 25 % gyroid, PETG)"
+        basis = (f"slicer filament weight, part only, for {hit} print files (0.20 mm layers, 4 walls, 25 % gyroid, PLA)"
                  + (f"; volume x rho_print for {', '.join(left)}" if left else "; no printed part is on the density estimate"))
     return meta, rows, basis
 
@@ -283,7 +283,7 @@ def run():
                            one_rail_takes_all=dict(stress_MPa=round(2 * mom / s_full, 2), deflection_mm=round(2 * defl, 2),
                                                    note="diagonal tip: if the deflection exceeds the foot gap the base's rear corner touches the desk first"))
     out["stabilizer"] = dict(section_I_mm4=round(i_full, 1), section_S_mm3=round(s_full, 1), cantilever_mm=round(a, 1), engaged_mm=round(e, 1),
-                             material="printed PETG", E_MPa=V["print_E"], cases=rail,
+                             material="printed PLA", E_MPa=V["print_E"], cases=rail,
                              note="Load case: machine on the point of tipping backward, all its weight on the deployed bar. Transient, not sustained.")
 
     # ---- stability

@@ -36,12 +36,12 @@ PLATE = (256.0, 256.0, 250.0)          # Bambu Lab X1C, usable (docs/research/HA
 EXCLUDE = (18.0, 28.0)                 # front-left corner the slicer keeps clear
 BRIM = 5.0
 
-IVORY, GRAPHITE, ORANGE, AMBER, BLACK = "ivory", "graphite", "orange", "translucent amber", "black"
+IVORY, GRAPHITE, ORANGE, AMBER, BLACK = "ivory", "ivory", "orange", "translucent amber", "black"      # GRAPHITE keeps its name; the trim is ivory like the shell now
 S_NONE, S_PLATE = "none", "from the plate only"
 # id: (bodies, model direction that points up on the plate, yaw on the plate, colour, supports, quantity note)
 PARTS = {
-    "base_l": (["base", "base_plinth", "base_stripe"], "+Z", 0, "graphite 0-6, orange 6-8, ivory above", S_PLATE, "left half, cut at X = %g" % g.XS),
-    "base_r": (["base", "base_plinth", "base_stripe"], "+Z", 0, "graphite 0-6, orange 6-8, ivory above", S_PLATE, "right half"),
+    "base_l": (["base", "base_plinth", "base_stripe"], "+Z", 0, "ivory, with an orange stripe from 6 to 8 mm", S_PLATE, "left half, cut at X = %g" % g.XS),
+    "base_r": (["base", "base_plinth", "base_stripe"], "+Z", 0, "ivory, with an orange stripe from 6 to 8 mm", S_PLATE, "right half"),
     "base_rail": (["base_rail"], "+Z", 0, GRAPHITE, S_NONE, "cable guide and pawl pockets face up"),
     "base_keel": (["base_keel"], "+Z", 0, GRAPHITE, S_NONE, ""),
     "deck_pi": (["deck_pi"], "-Z", 0, GRAPHITE, S_NONE, "top face on the plate; posts and bosses stand up"),
@@ -62,8 +62,8 @@ PARTS = {
     "rail_r": (["rail_r"], "-Z", 0, GRAPHITE, S_NONE, "flange on the plate"),
     "rail_guide_l": (["rail_guide_l"], "+Z", 0, GRAPHITE, S_NONE, "one U-shaped guide per rail; detent finger flexes in the plane of the layers"),
     "rail_guide_r": (["rail_guide_r"], "+Z", 0, GRAPHITE, S_NONE, ""),
-    "foot_l": (["foot_l"], "+Z", 0, BLACK, S_NONE, "TPU if available, otherwise PETG"),
-    "foot_r": (["foot_r"], "+Z", 0, BLACK, S_NONE, "TPU if available, otherwise PETG"),
+    "foot_l": (["foot_l"], "+Z", 0, BLACK, S_NONE, "TPU if available, otherwise PLA"),
+    "foot_r": (["foot_r"], "+Z", 0, BLACK, S_NONE, "TPU if available, otherwise PLA"),
     "kb_latch_l": (["kb_latch_l"], "-Z", 0, ORANGE, S_NONE, "turn button: hub top and arm on the plate"),
     "kb_latch_r": (["kb_latch_r"], "-Z", 0, ORANGE, S_NONE, ""),
     "hinge_pawl_l": (["hinge_pawl_l"], "+Z", 0, GRAPHITE, S_NONE, "wear part: print two spares"),

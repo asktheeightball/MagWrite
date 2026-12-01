@@ -1,6 +1,6 @@
 {
- "geometry_rev": "103129711e",
- "features": 1241,
+ "geometry_rev": "e3e9a87b7f",
+ "features": 1239,
  "open_angle": 115.0,
  "bodies": [
   "base",
@@ -975,7 +975,7 @@
    "into": "base",
    "engage": 5.0,
    "step": "feet",
-   "note": "printed foot (TPU if the owner has it, otherwise PETG); screw head sunk 0.35 mm below the sole"
+   "note": "printed foot (TPU if the owner has it, otherwise PLA); screw head sunk 0.35 mm below the sole"
   },
   {
    "id": "gib_r1",
@@ -1143,7 +1143,7 @@
    "into": "base",
    "engage": 5.0,
    "step": "feet",
-   "note": "printed foot (TPU if the owner has it, otherwise PETG); screw head sunk 0.35 mm below the sole"
+   "note": "printed foot (TPU if the owner has it, otherwise PLA); screw head sunk 0.35 mm below the sole"
   },
   {
    "id": "keel1",
@@ -1458,7 +1458,7 @@
    "into": "lid_display",
    "engage": 5.5,
    "step": "lid",
-   "note": "LCD bezel to the lid, visible graphite screw"
+   "note": "LCD bezel to the lid, visible screw"
   },
   {
    "id": "bezel2",
@@ -1479,7 +1479,7 @@
    "into": "lid_display",
    "engage": 5.5,
    "step": "lid",
-   "note": "LCD bezel to the lid, visible graphite screw"
+   "note": "LCD bezel to the lid, visible screw"
   },
   {
    "id": "bezel3",
@@ -1500,7 +1500,7 @@
    "into": "lid_display",
    "engage": 5.5,
    "step": "lid",
-   "note": "LCD bezel to the lid, visible graphite screw"
+   "note": "LCD bezel to the lid, visible screw"
   },
   {
    "id": "bezel4",
@@ -1521,7 +1521,7 @@
    "into": "lid_display",
    "engage": 5.5,
    "step": "lid",
-   "note": "LCD bezel to the lid, visible graphite screw"
+   "note": "LCD bezel to the lid, visible screw"
   },
   {
    "id": "clasp1",
@@ -1650,7 +1650,7 @@
    "into": "lid_display",
    "engage": 5.5,
    "step": "controls",
-   "note": "strip end of the fascia to the lid, visible graphite screw"
+   "note": "strip end of the fascia to the lid, visible screw"
   },
   {
    "id": "strip2",
@@ -1671,7 +1671,7 @@
    "into": "lid_display",
    "engage": 5.5,
    "step": "controls",
-   "note": "strip end of the fascia to the lid, visible graphite screw"
+   "note": "strip end of the fascia to the lid, visible screw"
   },
   {
    "id": "dial1",

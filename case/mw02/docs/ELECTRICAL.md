@@ -166,7 +166,7 @@ F3 above). What they do is up to the writing software. No media, battery or stat
 - **Grounding.** There is no metal structure to bond, and no exposed metal that is not already part of a bought
   device. Signal ground is the Pi's: the DSI cable carries the panel's ground, the AUX cable carries two ground
   conductors (1 and 10), the bank's ground arrives through the bank lead. No second ground path is added, so
-  there is no loop to manage. Printed PETG holds static charge: touch the Pi's USB shells before handling the
+  there is no loop to manage. Printed plastic (the case is PLA) holds static charge: touch the Pi's USB shells before handling the
   ribbon cables.
 - **Protection.** None is added. The Pi 2B's own input polyfuse and the bank's or supply's own protection are
   what there is. The case contains no cell and no charging circuit of its own.

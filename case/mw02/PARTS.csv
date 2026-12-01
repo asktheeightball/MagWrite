@@ -1,193 +1,193 @@
 body,logical_part,category,assembly,configuration,qty,geometry_rev,volume_mm3,cx,cy,cz,min_x,min_y,min_z,max_x,max_y,max_z,mass_g,mass_source,closed
-base_plinth,base_plinth,printed,base,all,1,103129711e,163809.94,148.379,87.991,1.973,0.0,0.0,-0.0,296.0,183.0,6.0,114.67,volume x rho_print (ESTIMATE),True
-base_stripe,base_stripe,printed,base,all,1,103129711e,89.11,102.0,149.397,6.877,97.0,145.0,6.0,107.0,154.0,7.5,0.06,volume x rho_print (ESTIMATE),True
-base_stripe (2),base_stripe,printed,base,all,1,103129711e,12746.72,164.377,76.711,7.0,-0.0,0.0,6.0,296.0,183.0,8.0,8.92,volume x rho_print (ESTIMATE),True
-base_stripe (3),base_stripe,printed,base,all,1,103129711e,9.0,98.5,166.25,7.0,97.0,165.5,6.0,100.0,167.0,8.0,0.01,volume x rho_print (ESTIMATE),True
-base_stripe (4),base_stripe,printed,base,all,1,103129711e,56.55,96.0,159.0,7.0,93.0,156.0,6.0,99.0,162.0,8.0,0.04,volume x rho_print (ESTIMATE),True
-base_stripe (5),base_stripe,printed,base,all,1,103129711e,56.55,38.0,159.0,7.0,35.0,156.0,6.0,41.0,162.0,8.0,0.04,volume x rho_print (ESTIMATE),True
-base_stripe (6),base_stripe,printed,base,all,1,103129711e,56.55,96.0,110.0,7.0,93.0,107.0,6.0,99.0,113.0,8.0,0.04,volume x rho_print (ESTIMATE),True
-base_stripe (7),base_stripe,printed,base,all,1,103129711e,56.55,38.0,110.0,7.0,35.0,107.0,6.0,41.0,113.0,8.0,0.04,volume x rho_print (ESTIMATE),True
-base_stripe (8),base_stripe,printed,base,all,1,103129711e,69.6,53.75,171.6,7.0,52.25,165.8,6.0,55.25,177.4,8.0,0.05,volume x rho_print (ESTIMATE),True
-base_stripe (1),base_stripe,printed,base,all,1,103129711e,1404.8,18.268,172.956,7.0,0.0,162.0,6.0,37.0,183.0,8.0,0.98,volume x rho_print (ESTIMATE),True
-base,base,printed,base,all,1,103129711e,181103.15,145.407,104.558,23.216,0.0,0.0,8.0,296.0,183.0,56.0,126.77,volume x rho_print (ESTIMATE),True
-base_rail,base_rail,printed,base,all,1,103129711e,41579.04,148.896,174.825,33.57,25.8,166.2,28.0,270.2,183.0,53.64,29.11,volume x rho_print (ESTIMATE),True
-deck_pi,deck_pi,printed,base,all,1,103129711e,14274.21,69.844,135.85,27.643,14.3,103.5,8.2,121.7,167.6,30.0,9.99,volume x rho_print (ESTIMATE),True
-deck_bank,deck_bank,printed,base,all,1,103129711e,26274.04,206.91,135.458,28.785,122.3,103.5,27.5,292.7,167.6,33.0,18.39,volume x rho_print (ESTIMATE),True
-io_rear,io_rear,printed,base,all,1,103129711e,2315.08,67.937,164.935,17.369,33.3,163.5,3.2,99.7,173.5,27.3,1.62,volume x rho_print (ESTIMATE),True
-io_side,io_side,printed,base,all,1,103129711e,1229.58,13.0,135.121,13.106,12.0,105.8,3.2,14.0,162.7,27.3,0.86,volume x rho_print (ESTIMATE),True
-shutter_rear,shutter_rear,printed,base,all,1,103129711e,2957.6,66.532,179.843,16.005,36.0,178.8,4.3,98.0,183.4,27.7,2.07,volume x rho_print (ESTIMATE),True
-shutter_side,shutter_side,printed,base,all,1,103129711e,2723.6,3.153,134.955,15.995,-0.4,106.0,4.3,4.2,163.0,27.7,1.91,volume x rho_print (ESTIMATE),True
-bank_carrier,bank_carrier,printed,base,all,1,103129711e,37988.77,214.512,140.455,9.821,122.5,106.0,3.2,296.0,174.7,27.2,26.59,volume x rho_print (ESTIMATE),True
-bank_pull,bank_pull,printed,base,all,1,103129711e,320.0,295.5,141.0,15.0,295.0,125.0,10.0,296.0,157.0,20.0,0.22,volume x rho_print (ESTIMATE),True
-sd_hatch,sd_hatch,printed,base,all,1,103129711e,1580.77,104.617,135.495,1.728,94.3,124.3,-2.0,115.7,153.0,8.2,1.11,volume x rho_print (ESTIMATE),True
-name_plate,name_plate,printed,base,all,1,103129711e,17640.46,146.47,137.155,35.239,92.0,112.0,30.0,204.0,166.0,38.0,12.35,volume x rho_print (ESTIMATE),True
-lid_display,lid_display,printed,lid,all,1,103129711e,336537.58,90.451,87.197,56.757,-0.0,0.0,16.5,193.6,165.0,69.0,235.58,volume x rho_print (ESTIMATE),True
-lid_audio,lid_audio,printed,lid,all,1,103129711e,184786.95,235.7,80.029,56.15,180.6,0.0,16.5,296.0,165.0,69.0,129.35,volume x rho_print (ESTIMATE),True
-lid_spine,lid_spine,printed,lid,all,1,103129711e,36342.63,154.448,173.29,48.184,70.2,165.0,40.0,225.8,183.0,59.05,25.44,volume x rho_print (ESTIMATE),True
-hinge_barrel_l,hinge_barrel_l,printed,lid,all,1,103129711e,10857.0,48.186,173.04,48.058,26.0,165.0,40.0,70.0,183.0,58.97,7.6,volume x rho_print (ESTIMATE),True
-hinge_barrel_r,hinge_barrel_r,printed,lid,all,1,103129711e,11456.23,247.658,173.29,48.487,226.0,165.0,40.0,270.0,183.0,59.05,8.02,volume x rho_print (ESTIMATE),True
-lcd_bezel,lcd_bezel,printed,lid,all,1,103129711e,37462.61,99.182,76.704,41.752,6.0,5.3,40.5,183.2,147.7,43.0,26.22,volume x rho_print (ESTIMATE),True
-accent_bar,accent_bar,printed,base,all,1,103129711e,75.0,148.0,182.5,-1.25,133.0,182.0,-2.5,163.0,183.0,0.0,0.05,volume x rho_print (ESTIMATE),True
-track_rear,track_rear,printed,base,all,1,103129711e,4852.7,109.826,181.998,16.406,27.2,181.0,2.8,168.8,183.0,27.8,3.4,volume x rho_print (ESTIMATE),True
-track_side,track_side,printed,base,all,1,103129711e,4845.1,1.002,92.595,16.59,-0.0,39.7,2.8,2.0,171.8,30.8,3.39,volume x rho_print (ESTIMATE),True
-hinge_ear_l,hinge_ear_l,printed,lid,all,1,103129711e,2133.19,12.0,166.934,48.826,9.2,150.3,40.2,14.8,182.8,56.0,1.49,volume x rho_print (ESTIMATE),True
-hinge_ear_r,hinge_ear_r,printed,lid,all,1,103129711e,2133.19,284.0,166.934,48.826,281.2,150.3,40.2,286.8,182.8,56.0,1.49,volume x rho_print (ESTIMATE),True
-hinge_pawl_l,hinge_pawl_l,printed,base,all,1,103129711e,774.15,65.45,175.0,37.399,50.3,171.0,35.8,82.0,179.0,40.5,0.54,volume x rho_print (ESTIMATE),True
-hinge_pawl_r,hinge_pawl_r,printed,base,all,1,103129711e,774.15,230.55,175.0,37.399,214.0,171.0,35.8,245.7,179.0,40.5,0.54,volume x rho_print (ESTIMATE),True
-ffc_cover,ffc_cover,printed,base,all,1,103129711e,1550.94,109.1,171.81,38.337,92.1,166.2,34.8,126.1,177.48,49.08,1.09,volume x rho_print (ESTIMATE),True
-rear_bar,rear_bar,printed,base,all,1,103129711e,14950.24,148.0,179.05,-1.382,6.0,175.0,-5.0,290.0,183.0,4.8,10.47,volume x rho_print (ESTIMATE),True
-rail_guide_l,rail_guide_l,printed,base,all,1,103129711e,10525.17,17.392,105.384,-2.298,2.35,38.0,-4.6,33.65,174.5,0.0,7.37,volume x rho_print (ESTIMATE),True
-rail_l,rail_l,printed,base,all,1,103129711e,11734.55,18.037,111.971,-1.102,9.15,45.0,-4.4,26.85,181.0,1.8,8.21,volume x rho_print (ESTIMATE),True
-foot_l,foot_l,printed,base,all,1,103129711e,674.03,9.0,12.0,-2.388,2.0,5.0,-5.0,16.0,19.0,0.0,0.47,volume x rho_print (ESTIMATE),True
-rail_guide_r,rail_guide_r,printed,base,all,1,103129711e,10404.07,278.613,104.632,-2.322,262.35,38.0,-4.6,293.65,174.5,0.0,7.28,volume x rho_print (ESTIMATE),True
-rail_r,rail_r,printed,base,all,1,103129711e,11734.55,277.963,111.971,-1.102,269.15,45.0,-4.4,286.85,181.0,1.8,8.21,volume x rho_print (ESTIMATE),True
-foot_r,foot_r,printed,base,all,1,103129711e,674.03,287.0,12.0,-2.388,280.0,5.0,-5.0,294.0,19.0,0.0,0.47,volume x rho_print (ESTIMATE),True
-base_keel,base_keel,printed,base,all,1,103129711e,14539.14,148.0,89.892,-2.307,138.0,8.0,-4.6,158.0,172.0,1.4,10.18,volume x rho_print (ESTIMATE),True
-front_latch,front_latch,printed,lid,all,1,103129711e,839.4,148.0,0.75,20.613,132.0,0.0,11.0,164.0,1.5,30.0,0.59,volume x rho_print (ESTIMATE),True
-audio_door,audio_door,printed,lid,all,1,103129711e,32041.71,241.739,76.502,41.911,194.0,8.0,40.5,291.4,145.0,45.5,40.69,volume x PETG 1.27 (printed solid),True
-door_bezel,door_bezel,printed,lid,all,1,103129711e,6563.4,204.398,76.86,42.507,183.4,5.3,40.5,291.5,147.7,44.5,4.59,volume x rho_print (ESTIMATE),True
-door_latch,door_latch,printed,lid,all,1,103129711e,1500.61,190.23,75.0,43.98,187.0,25.0,40.2,195.6,125.0,47.2,1.05,volume x rho_print (ESTIMATE),True
-insert_r4,insert_r4,printed,lid,player:r4,1,103129711e,23220.11,240.149,82.127,58.59,197.8,8.5,45.5,283.2,145.8,65.3,16.25,volume x rho_print (ESTIMATE),True
-insert_echo,insert_echo,printed,lid,player:echo,1,103129711e,49031.6,239.324,59.743,54.601,197.8,8.5,45.5,283.2,145.8,65.3,34.32,volume x rho_print (ESTIMATE),True
-knob,knob,printed,lid,all,1,103129711e,2318.4,165.678,52.129,42.434,154.15,40.5,39.4,177.15,63.5,45.4,1.62,volume x rho_print (ESTIMATE),True
-dial_carrier,dial_carrier,printed,lid,all,1,103129711e,1384.87,165.65,52.0,53.912,153.65,36.0,52.9,177.65,68.0,54.9,0.97,volume x rho_print (ESTIMATE),True
-key_strip,key_strip,printed,lid,all,1,103129711e,2060.76,165.65,94.0,41.767,156.45,75.5,39.4,174.85,112.5,44.0,1.44,volume x rho_print (ESTIMATE),True
-button4,button4,printed,lid,all,1,103129711e,682.92,165.65,124.0,41.755,156.45,119.5,39.4,174.85,128.5,44.0,0.48,volume x rho_print (ESTIMATE),True
-kb_latch_l,kb_latch_l,printed,base,all,1,103129711e,804.61,10.591,37.0,27.053,2.0,31.0,23.1,22.5,43.0,30.6,0.56,volume x rho_print (ESTIMATE),True
-kb_latch_r,kb_latch_r,printed,base,all,1,103129711e,804.61,285.409,37.0,27.053,273.5,31.0,23.1,294.0,43.0,30.6,0.56,volume x rho_print (ESTIMATE),True
-PROXY_th40,PROXY_th40,proxy,base,all,1,103129711e,834270.0,148.0,52.5,20.001,19.0,4.0,3.0,277.0,101.0,38.0,500.0,registry kb_mass,True
-PROXY_pi2b,PROXY_pi2b,proxy,base,all,1,103129711e,23171.49,41.128,134.489,13.785,12.5,106.5,8.0,99.5,165.0,25.4,45.0,registry pi_mass,True
-PROXY_microsd,PROXY_microsd,proxy,base,all,1,103129711e,165.0,94.33,134.5,7.3,86.83,129.0,6.8,101.83,140.0,7.8,0.3,typical,True
-PROXY_hiby_r4,PROXY_hiby_r4,proxy,lid,player:r4,1,103129711e,163756.08,240.5,76.5,55.05,206.35,11.7,45.8,274.65,141.3,64.3,231.0,registry r4_mass,True
-PROXY_nano_receiver,PROXY_nano_receiver,proxy,base,all,1,103129711e,455.0,9.25,133.5,21.4,6.0,126.5,18.9,12.5,140.5,23.9,2.0,typical,True
-PROXY_ra_microusb,PROXY_ra_microusb,proxy,base,all,1,103129711e,913.9,89.9,170.25,10.7,83.4,165.5,7.0,96.4,175.0,14.4,8.0,"plug and 150 mm lead, typical",True
-HW_hinge_scr_l,HW_hinge_scr_l,hardware,base,all,1,103129711e,685.8,11.556,175.0,48.0,0.25,170.25,43.25,28.0,179.75,52.75,5.38,volume x steel 7.85,True
-HW_hinge_nut_l,HW_hinge_nut_l,hardware,base,all,1,103129711e,269.83,22.8,175.0,48.0,20.3,171.0,43.4,25.3,179.0,52.6,1.3,"DIN 985 M5 nyloc nut, handbook",True
-HW_scr_ear_l1,HW_scr_ear_l1,hardware,lid,all,1,103129711e,153.9,9.245,154.5,50.0,0.2,151.5,47.0,20.0,157.5,53.0,1.21,volume x steel 7.85,True
-HW_scr_ear_l2,HW_scr_ear_l2,hardware,lid,all,1,103129711e,153.9,9.245,161.5,50.0,0.2,158.5,47.0,20.0,164.5,53.0,1.21,volume x steel 7.85,True
-HW_hinge_scr_r,HW_hinge_scr_r,hardware,base,all,1,103129711e,685.8,284.444,175.0,48.0,268.0,170.25,43.25,295.75,179.75,52.75,5.38,volume x steel 7.85,True
-HW_hinge_nut_r,HW_hinge_nut_r,hardware,base,all,1,103129711e,269.83,273.2,175.0,48.0,270.7,171.0,43.4,275.7,179.0,52.6,1.3,"DIN 985 M5 nyloc nut, handbook",True
-HW_scr_ear_r1,HW_scr_ear_r1,hardware,lid,all,1,103129711e,153.9,286.755,154.5,50.0,276.0,151.5,47.0,295.8,157.5,53.0,1.21,volume x steel 7.85,True
-HW_scr_ear_r2,HW_scr_ear_r2,hardware,lid,all,1,103129711e,153.9,286.755,161.5,50.0,276.0,158.5,47.0,295.8,164.5,53.0,1.21,volume x steel 7.85,True
-HW_scr_sp1,HW_scr_sp1,hardware,lid,all,1,103129711e,181.36,34.0,160.372,50.0,31.15,151.35,47.15,36.85,172.7,52.85,1.42,volume x steel 7.85,True
-HW_scr_sp2,HW_scr_sp2,hardware,lid,all,1,103129711e,181.36,62.0,160.372,50.0,59.15,151.35,47.15,64.85,172.7,52.85,1.42,volume x steel 7.85,True
-HW_scr_sp3,HW_scr_sp3,hardware,lid,all,1,103129711e,181.36,130.0,160.372,50.0,127.15,151.35,47.15,132.85,172.7,52.85,1.42,volume x steel 7.85,True
-HW_scr_sp4,HW_scr_sp4,hardware,lid,all,1,103129711e,181.36,165.65,160.372,50.0,162.8,151.35,47.15,168.5,172.7,52.85,1.42,volume x steel 7.85,True
-HW_scr_sp5,HW_scr_sp5,hardware,lid,all,1,103129711e,96.53,212.0,163.811,50.0,209.15,160.35,47.15,214.85,169.7,52.85,0.76,volume x steel 7.85,True
-HW_scr_sp6,HW_scr_sp6,hardware,lid,all,1,103129711e,96.53,240.0,163.811,50.0,237.15,160.35,47.15,242.85,169.7,52.85,0.76,volume x steel 7.85,True
-HW_scr_sp7,HW_scr_sp7,hardware,lid,all,1,103129711e,96.53,262.0,163.811,50.0,259.15,160.35,47.15,264.85,169.7,52.85,0.76,volume x steel 7.85,True
-HW_ins_pawl_l,HW_ins_pawl_l,hardware,base,all,1,103129711e,31.34,76.0,175.0,32.9,74.0,173.0,30.05,78.0,177.0,35.75,0.25,volume x steel 7.85,True
-HW_scr_pawl_l,HW_scr_pawl_l,hardware,base,all,1,103129711e,83.21,76.0,175.0,34.644,73.0,172.0,29.0,79.0,178.0,38.8,0.65,volume x steel 7.85,True
-HW_ins_pawl_r,HW_ins_pawl_r,hardware,base,all,1,103129711e,31.34,220.0,175.0,32.9,218.0,173.0,30.05,222.0,177.0,35.75,0.25,volume x steel 7.85,True
-HW_scr_pawl_r,HW_scr_pawl_r,hardware,base,all,1,103129711e,83.21,220.0,175.0,34.644,217.0,172.0,29.0,223.0,178.0,38.8,0.65,volume x steel 7.85,True
-HW_ins_ffccover1,HW_ins_ffccover1,hardware,base,all,1,103129711e,16.49,96.1,170.7,33.25,94.1,168.7,31.75,98.1,172.7,34.75,0.13,volume x steel 7.85,True
-HW_scr_ffccover1,HW_scr_ffccover1,hardware,base,all,1,103129711e,83.21,96.1,170.7,34.644,93.1,167.7,29.0,99.1,173.7,38.8,0.65,volume x steel 7.85,True
-HW_ins_ffccover2,HW_ins_ffccover2,hardware,base,all,1,103129711e,16.49,122.1,170.7,33.25,120.1,168.7,31.75,124.1,172.7,34.75,0.13,volume x steel 7.85,True
-HW_scr_ffccover2,HW_scr_ffccover2,hardware,base,all,1,103129711e,83.21,122.1,170.7,34.644,119.1,167.7,29.0,125.1,173.7,38.8,0.65,volume x steel 7.85,True
-PROXY_ffc_flex_000,PROXY_ffc_flex_000,proxy,base,lid_angle:000,1,103129711e,213.06,109.1,162.332,51.843,101.1,151.38,50.29,117.1,173.11,53.05,0.0,flexing cable span at one lid angle: its mass is in the fixed runs,True
-PROXY_ffc_flex_030,PROXY_ffc_flex_030,proxy,base,lid_angle:030,1,103129711e,214.72,109.1,165.999,58.042,101.1,155.79,50.73,117.1,174.0,62.42,0.0,flexing cable span at one lid angle: its mass is in the fixed runs,True
-PROXY_ffc_flex_060,PROXY_ffc_flex_060,proxy,base,lid_angle:060,1,103129711e,214.7,109.1,171.925,61.315,101.1,165.37,50.95,117.1,174.66,70.03,0.0,flexing cable span at one lid angle: its mass is in the fixed runs,True
-PROXY_ffc_flex_090,PROXY_ffc_flex_090,proxy,base,lid_angle:090,1,103129711e,214.72,109.1,173.582,61.359,101.1,171.46,50.65,117.1,177.56,71.74,0.0,flexing cable span at one lid angle: its mass is in the fixed runs,True
-PROXY_ffc_flex_115,PROXY_ffc_flex_115,proxy,base,lid_angle:115,1,103129711e,213.06,109.1,179.555,60.43,101.1,173.92,51.17,117.1,187.33,68.63,0.0,flexing cable span at one lid angle: its mass is in the fixed runs,True
-PROXY_ffc_base,PROXY_ffc_base,proxy,base,all,1,103129711e,882.23,108.266,151.745,32.375,96.3,126.5,15.0,124.5,178.58,49.03,2.0,"both cables' base-side runs, typical for 15-way FFC",True
-PROXY_aux_breakout_base,PROXY_aux_breakout_base,proxy,base,all,1,103129711e,1360.2,139.776,141.0,31.28,126.5,130.5,30.05,158.5,151.5,34.15,3.0,typical,True
-PROXY_ffc_lid,PROXY_ffc_lid,proxy,lid,all,1,103129711e,3735.07,100.962,114.336,56.743,30.6,68.5,50.42,117.1,151.0,60.6,1.5,"display cable in the lid, typical",True
-HW_scr_gib_l1,HW_scr_gib_l1,hardware,base,all,1,103129711e,83.21,6.3,100.5,-0.244,3.3,97.5,-4.4,9.3,103.5,5.4,0.65,volume x steel 7.85,True
-HW_scr_gib_l2,HW_scr_gib_l2,hardware,base,all,1,103129711e,83.21,6.3,170.0,-0.244,3.3,167.0,-4.4,9.3,173.0,5.4,0.65,volume x steel 7.85,True
-HW_nut_gib_l3,HW_nut_gib_l3,hardware,base,all,1,103129711e,66.86,29.5,116.0,-1.3,26.75,112.83,-2.5,32.25,119.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
-HW_scr_gib_l3,HW_scr_gib_l3,hardware,base,all,1,103129711e,54.94,29.5,116.0,0.52,26.5,113.0,-3.0,32.5,119.0,2.8,0.43,volume x steel 7.85,True
-HW_scr_gib_l4,HW_scr_gib_l4,hardware,base,all,1,103129711e,83.21,29.5,170.0,-0.244,26.5,167.0,-4.4,32.5,173.0,5.4,0.65,volume x steel 7.85,True
-HW_scr_gib_l5,HW_scr_gib_l5,hardware,base,all,1,103129711e,83.21,6.3,41.0,-0.244,3.3,38.0,-4.4,9.3,44.0,5.4,0.65,volume x steel 7.85,True
-HW_scr_bar_l1,HW_scr_bar_l1,hardware,base,all,1,103129711e,69.08,14.5,179.0,1.395,11.5,176.0,-3.2,17.5,182.0,4.6,0.54,volume x steel 7.85,True
-HW_scr_bar_l2,HW_scr_bar_l2,hardware,base,all,1,103129711e,69.08,21.5,179.0,1.395,18.5,176.0,-3.2,24.5,182.0,4.6,0.54,volume x steel 7.85,True
-HW_scr_foot_l,HW_scr_foot_l,hardware,base,all,1,103129711e,96.53,9.0,12.0,-1.189,6.15,9.15,-4.65,11.85,14.85,4.7,0.76,volume x steel 7.85,True
-HW_scr_gib_r1,HW_scr_gib_r1,hardware,base,all,1,103129711e,83.21,289.7,100.5,-0.244,286.7,97.5,-4.4,292.7,103.5,5.4,0.65,volume x steel 7.85,True
-HW_nut_gib_r2,HW_nut_gib_r2,hardware,base,all,1,103129711e,66.86,289.7,170.0,-1.3,286.95,166.82,-2.5,292.45,173.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
-HW_scr_gib_r2,HW_scr_gib_r2,hardware,base,all,1,103129711e,54.94,289.7,170.0,0.52,286.7,167.0,-3.0,292.7,173.0,2.8,0.43,volume x steel 7.85,True
-HW_nut_gib_r3,HW_nut_gib_r3,hardware,base,all,1,103129711e,66.86,266.5,116.0,-1.3,263.75,112.83,-2.5,269.25,119.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
-HW_scr_gib_r3,HW_scr_gib_r3,hardware,base,all,1,103129711e,54.94,266.5,116.0,0.52,263.5,113.0,-3.0,269.5,119.0,2.8,0.43,volume x steel 7.85,True
-HW_nut_gib_r4,HW_nut_gib_r4,hardware,base,all,1,103129711e,66.86,266.5,170.0,-1.3,263.75,166.82,-2.5,269.25,173.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
-HW_scr_gib_r4,HW_scr_gib_r4,hardware,base,all,1,103129711e,54.94,266.5,170.0,0.52,263.5,167.0,-3.0,269.5,173.0,2.8,0.43,volume x steel 7.85,True
-HW_scr_gib_r5,HW_scr_gib_r5,hardware,base,all,1,103129711e,83.21,289.7,41.0,-0.244,286.7,38.0,-4.4,292.7,44.0,5.4,0.65,volume x steel 7.85,True
-HW_scr_bar_r1,HW_scr_bar_r1,hardware,base,all,1,103129711e,69.08,274.5,179.0,1.395,271.5,176.0,-3.2,277.5,182.0,4.6,0.54,volume x steel 7.85,True
-HW_scr_bar_r2,HW_scr_bar_r2,hardware,base,all,1,103129711e,69.08,281.5,179.0,1.395,278.5,176.0,-3.2,284.5,182.0,4.6,0.54,volume x steel 7.85,True
-HW_scr_foot_r,HW_scr_foot_r,hardware,base,all,1,103129711e,96.53,287.0,12.0,-1.189,284.15,9.15,-4.65,289.85,14.85,4.7,0.76,volume x steel 7.85,True
-HW_nut_keel1,HW_nut_keel1,hardware,base,all,1,103129711e,66.86,142.0,15.0,-1.3,139.25,11.82,-2.5,144.75,18.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
-HW_scr_keel1,HW_scr_keel1,hardware,base,all,1,103129711e,54.94,142.0,15.0,0.52,139.0,12.0,-3.0,145.0,18.0,2.8,0.43,volume x steel 7.85,True
-HW_nut_keel2,HW_nut_keel2,hardware,base,all,1,103129711e,66.86,154.0,15.0,-1.3,151.25,11.82,-2.5,156.75,18.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
-HW_scr_keel2,HW_scr_keel2,hardware,base,all,1,103129711e,54.94,154.0,15.0,0.52,151.0,12.0,-3.0,157.0,18.0,2.8,0.43,volume x steel 7.85,True
-HW_nut_keel3,HW_nut_keel3,hardware,base,all,1,103129711e,66.86,142.0,95.0,-1.3,139.25,91.83,-2.5,144.75,98.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
-HW_scr_keel3,HW_scr_keel3,hardware,base,all,1,103129711e,54.94,142.0,95.0,0.52,139.0,92.0,-3.0,145.0,98.0,2.8,0.43,volume x steel 7.85,True
-HW_nut_keel4,HW_nut_keel4,hardware,base,all,1,103129711e,66.86,154.0,95.0,-1.3,151.25,91.83,-2.5,156.75,98.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
-HW_scr_keel4,HW_scr_keel4,hardware,base,all,1,103129711e,54.94,154.0,95.0,0.52,151.0,92.0,-3.0,157.0,98.0,2.8,0.43,volume x steel 7.85,True
-HW_nut_keel5,HW_nut_keel5,hardware,base,all,1,103129711e,66.86,142.0,165.0,-1.3,139.25,161.82,-2.5,144.75,168.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
-HW_scr_keel5,HW_scr_keel5,hardware,base,all,1,103129711e,54.94,142.0,165.0,0.52,139.0,162.0,-3.0,145.0,168.0,2.8,0.43,volume x steel 7.85,True
-HW_nut_keel6,HW_nut_keel6,hardware,base,all,1,103129711e,66.86,154.0,165.0,-1.3,151.25,161.82,-2.5,156.75,168.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
-HW_scr_keel6,HW_scr_keel6,hardware,base,all,1,103129711e,54.94,154.0,165.0,0.52,151.0,162.0,-3.0,157.0,168.0,2.8,0.43,volume x steel 7.85,True
-HW_scr_rail2,HW_scr_rail2,hardware,base,all,1,103129711e,259.93,174.0,178.6,18.691,171.0,175.6,2.2,177.0,181.6,37.0,2.04,volume x steel 7.85,True
-HW_scr_rail3,HW_scr_rail3,hardware,base,all,1,103129711e,259.93,204.0,178.6,18.691,201.0,175.6,2.2,207.0,181.6,37.0,2.04,volume x steel 7.85,True
-HW_scr_rail4,HW_scr_rail4,hardware,base,all,1,103129711e,259.93,262.0,178.6,18.691,259.0,175.6,2.2,265.0,181.6,37.0,2.04,volume x steel 7.85,True
-HW_scr_rail1,HW_scr_rail1,hardware,base,all,1,103129711e,125.62,31.5,178.6,31.726,28.5,175.6,23.0,34.5,181.6,38.8,0.99,volume x steel 7.85,True
-HW_ins_plate1,HW_ins_plate1,hardware,base,all,1,103129711e,31.34,96.5,156.0,27.1,94.5,154.0,24.25,98.5,158.0,29.95,0.25,volume x steel 7.85,True
-HW_scr_plate1,HW_scr_plate1,hardware,base,all,1,103129711e,125.62,96.5,156.0,30.726,93.5,153.0,22.0,99.5,159.0,37.8,0.99,volume x steel 7.85,True
-HW_ins_plate2,HW_ins_plate2,hardware,base,all,1,103129711e,16.49,187.0,122.0,31.45,185.0,120.0,29.95,189.0,124.0,32.95,0.13,volume x steel 7.85,True
-HW_scr_plate2,HW_scr_plate2,hardware,base,all,1,103129711e,83.21,187.0,122.0,33.644,184.0,119.0,28.0,190.0,125.0,37.8,0.65,volume x steel 7.85,True
-HW_scr_lidseam1,HW_scr_lidseam1,hardware,lid,all,1,103129711e,153.9,188.1,17.0,53.745,185.1,14.0,44.7,191.1,20.0,64.5,1.21,volume x steel 7.85,True
-HW_scr_lidseam2,HW_scr_lidseam2,hardware,lid,all,1,103129711e,153.9,188.1,136.0,53.745,185.1,133.0,44.7,191.1,139.0,64.5,1.21,volume x steel 7.85,True
-HW_ins_bezel1,HW_ins_bezel1,hardware,lid,all,1,103129711e,31.34,20.0,9.5,45.9,18.0,7.5,43.05,22.0,11.5,48.75,0.25,volume x steel 7.85,True
-HW_scr_bezel1,HW_scr_bezel1,hardware,lid,all,1,103129711e,69.08,20.0,9.5,43.905,17.0,6.5,40.7,23.0,12.5,48.5,0.54,volume x steel 7.85,True
-HW_ins_bezel2,HW_ins_bezel2,hardware,lid,all,1,103129711e,31.34,132.0,9.5,45.9,130.0,7.5,43.05,134.0,11.5,48.75,0.25,volume x steel 7.85,True
-HW_scr_bezel2,HW_scr_bezel2,hardware,lid,all,1,103129711e,69.08,132.0,9.5,43.905,129.0,6.5,40.7,135.0,12.5,48.5,0.54,volume x steel 7.85,True
-HW_ins_bezel3,HW_ins_bezel3,hardware,lid,all,1,103129711e,31.34,20.0,143.5,45.9,18.0,141.5,43.05,22.0,145.5,48.75,0.25,volume x steel 7.85,True
-HW_scr_bezel3,HW_scr_bezel3,hardware,lid,all,1,103129711e,69.08,20.0,143.5,43.905,17.0,140.5,40.7,23.0,146.5,48.5,0.54,volume x steel 7.85,True
-HW_ins_bezel4,HW_ins_bezel4,hardware,lid,all,1,103129711e,31.34,132.0,143.5,45.9,130.0,141.5,43.05,134.0,145.5,48.75,0.25,volume x steel 7.85,True
-HW_scr_bezel4,HW_scr_bezel4,hardware,lid,all,1,103129711e,69.08,132.0,143.5,43.905,129.0,140.5,40.7,135.0,146.5,48.5,0.54,volume x steel 7.85,True
-HW_scr_clasp1,HW_scr_clasp1,hardware,lid,all,1,103129711e,82.39,138.0,0.972,27.5,135.15,-1.65,24.65,140.85,5.7,30.35,0.65,volume x steel 7.85,True
-HW_nut_clasp1,HW_nut_clasp1,hardware,lid,all,1,103129711e,50.89,138.0,4.2,27.5,135.0,3.0,24.5,141.0,5.4,30.5,0.4,volume x steel 7.85,True
-HW_scr_clasp2,HW_scr_clasp2,hardware,lid,all,1,103129711e,82.39,158.0,0.972,27.5,155.15,-1.65,24.65,160.85,5.7,30.35,0.65,volume x steel 7.85,True
-HW_nut_clasp2,HW_nut_clasp2,hardware,lid,all,1,103129711e,50.89,158.0,4.2,27.5,155.0,3.0,24.5,161.0,5.4,30.5,0.4,volume x steel 7.85,True
-HW_door_pin,HW_door_pin,hardware,lid,all,1,103129711e,347.08,289.2,72.65,42.5,288.32,0.5,41.62,290.07,144.8,43.38,0.44,volume x petg 1.27,True
-HW_ins_dbezel1,HW_ins_dbezel1,hardware,lid,all,1,103129711e,31.34,188.5,11.5,47.4,186.5,9.5,44.55,190.5,13.5,50.25,0.25,volume x steel 7.85,True
-HW_scr_dbezel1,HW_scr_dbezel1,hardware,lid,all,1,103129711e,83.21,188.5,11.5,44.856,185.5,8.5,40.7,191.5,14.5,50.5,0.65,volume x steel 7.85,True
-HW_ins_dbezel2,HW_ins_dbezel2,hardware,lid,all,1,103129711e,31.34,188.5,141.5,47.4,186.5,139.5,44.55,190.5,143.5,50.25,0.25,volume x steel 7.85,True
-HW_scr_dbezel2,HW_scr_dbezel2,hardware,lid,all,1,103129711e,83.21,188.5,141.5,44.856,185.5,138.5,40.7,191.5,144.5,50.5,0.65,volume x steel 7.85,True
-PROXY_echo_mini,PROXY_echo_mini,proxy,lid,player:echo,1,103129711e,63220.0,239.5,76.5,53.05,199.5,49.25,45.8,279.5,103.75,60.3,55.0,registry echo_mass,True
-PROXY_lcd,PROXY_lcd,proxy,lid,all,1,103129711e,80720.45,76.724,76.5,47.768,16.5,37.9,43.3,137.5,115.1,57.8,150.0,registry lcd_mass,True
-HW_scr_strip1,HW_scr_strip1,hardware,lid,all,1,103129711e,69.08,155.65,8.8,43.905,152.65,5.8,40.7,158.65,11.8,48.5,0.54,volume x steel 7.85,True
-HW_scr_strip2,HW_scr_strip2,hardware,lid,all,1,103129711e,69.08,175.65,144.2,43.905,172.65,141.2,40.7,178.65,147.2,48.5,0.54,volume x steel 7.85,True
-PROXY_encoder,PROXY_encoder,proxy,lid,all,1,103129711e,1452.58,165.594,52.0,54.857,159.65,46.0,39.9,171.65,58.0,61.4,4.0,typical,True
-HW_scr_dial1,HW_scr_dial1,hardware,lid,all,1,103129711e,69.08,165.65,40.5,56.305,162.65,37.5,53.1,168.65,43.5,60.9,0.54,volume x steel 7.85,True
-HW_scr_dial2,HW_scr_dial2,hardware,lid,all,1,103129711e,69.08,165.65,63.5,56.305,162.65,60.5,53.1,168.65,66.5,60.9,0.54,volume x steel 7.85,True
-PROXY_tact1,PROXY_tact1,proxy,lid,all,1,103129711e,148.35,165.65,80.0,47.005,162.65,77.0,44.1,168.65,83.0,49.1,0.25,typical,True
-PROXY_tact2,PROXY_tact2,proxy,lid,all,1,103129711e,148.35,165.65,94.0,47.005,162.65,91.0,44.1,168.65,97.0,49.1,0.25,typical,True
-PROXY_tact3,PROXY_tact3,proxy,lid,all,1,103129711e,148.35,165.65,108.0,47.005,162.65,105.0,44.1,168.65,111.0,49.1,0.25,typical,True
-PROXY_tact4,PROXY_tact4,proxy,lid,all,1,103129711e,148.35,165.65,124.0,47.005,162.65,121.0,44.1,168.65,127.0,49.1,0.25,typical,True
-PROXY_ctrl_board,PROXY_ctrl_board,proxy,lid,all,1,103129711e,2733.94,165.65,101.169,49.9,154.65,62.0,49.1,176.65,140.4,50.7,5.0,"perfboard, estimated",True
-PROXY_led,PROXY_led,proxy,lid,all,1,103129711e,40.29,165.65,136.0,46.25,164.15,134.5,43.4,167.15,137.5,49.1,0.2,typical,True
-HW_ins_board1,HW_ins_board1,hardware,lid,all,1,103129711e,31.34,158.65,73.0,53.7,156.65,71.0,50.85,160.65,75.0,56.55,0.25,volume x steel 7.85,True
-HW_scr_board1,HW_scr_board1,hardware,lid,all,1,103129711e,96.53,158.65,73.0,50.911,155.8,70.15,47.45,161.5,75.85,56.8,0.76,volume x steel 7.85,True
-HW_ins_board2,HW_ins_board2,hardware,lid,all,1,103129711e,31.34,172.65,136.0,53.7,170.65,134.0,50.85,174.65,138.0,56.55,0.25,volume x steel 7.85,True
-HW_scr_board2,HW_scr_board2,hardware,lid,all,1,103129711e,96.53,172.65,136.0,50.911,169.8,133.15,47.45,175.5,138.85,56.8,0.76,volume x steel 7.85,True
-PROXY_ffc_aux_lid,PROXY_ffc_aux_lid,proxy,lid,all,1,103129711e,341.04,124.228,123.5,60.818,101.1,115.5,60.6,156.15,131.5,61.2,1.0,"auxiliary cable in the lid, typical",True
-PROXY_aux_breakout_lid,PROXY_aux_breakout_lid,proxy,lid,all,1,103129711e,3400.0,165.65,113.0,53.4,155.65,96.0,50.9,175.65,130.0,55.9,3.0,typical,True
-HW_scr_kbbtn_l,HW_scr_kbbtn_l,hardware,base,all,1,103129711e,153.08,8.0,37.0,25.336,5.15,34.15,15.1,10.85,39.85,32.45,1.2,volume x steel 7.85,True
-HW_scr_kbbtn_r,HW_scr_kbbtn_r,hardware,base,all,1,103129711e,153.08,288.0,37.0,25.336,285.15,34.15,15.1,290.85,39.85,32.45,1.2,volume x steel 7.85,True
-HW_ins_trk_rl1,HW_ins_trk_rl1,hardware,base,all,1,103129711e,16.49,31.2,179.45,15.5,29.2,177.95,13.5,33.2,180.95,17.5,0.13,volume x steel 7.85,True
-HW_scr_trk_rl1,HW_scr_trk_rl1,hardware,base,all,1,103129711e,54.94,31.2,180.52,15.5,28.2,177.0,12.5,34.2,182.8,18.5,0.43,volume x steel 7.85,True
-HW_ins_trk_rr1,HW_ins_trk_rr1,hardware,base,all,1,103129711e,16.49,164.8,179.45,15.5,162.8,177.95,13.5,166.8,180.95,17.5,0.13,volume x steel 7.85,True
-HW_scr_trk_rr1,HW_scr_trk_rr1,hardware,base,all,1,103129711e,54.94,164.8,180.52,15.5,161.8,177.0,12.5,167.8,182.8,18.5,0.43,volume x steel 7.85,True
-HW_ins_trk_sf1,HW_ins_trk_sf1,hardware,base,all,1,103129711e,16.49,3.55,43.7,15.5,2.05,41.7,13.5,5.05,45.7,17.5,0.13,volume x steel 7.85,True
-HW_scr_trk_sf1,HW_scr_trk_sf1,hardware,base,all,1,103129711e,54.94,2.48,43.7,15.5,0.2,40.7,12.5,6.0,46.7,18.5,0.43,volume x steel 7.85,True
-HW_ins_trk_sr1,HW_ins_trk_sr1,hardware,base,all,1,103129711e,16.49,3.55,167.8,15.5,2.05,165.8,13.5,5.05,169.8,17.5,0.13,volume x steel 7.85,True
-HW_scr_trk_sr1,HW_scr_trk_sr1,hardware,base,all,1,103129711e,54.94,2.48,167.8,15.5,0.2,164.8,12.5,6.0,170.8,18.5,0.43,volume x steel 7.85,True
-HW_nut_sdhatch,HW_nut_sdhatch,hardware,base,all,1,103129711e,66.86,102.0,149.0,5.4,99.25,145.82,4.2,104.75,152.17,6.6,0.38,"DIN 934 M3 nut, handbook",True
-HW_scr_sdhatch,HW_scr_sdhatch,hardware,base,all,1,103129711e,83.21,102.0,149.0,2.356,99.0,146.0,-1.8,105.0,152.0,8.0,0.65,volume x steel 7.85,True
-PROXY_plug_usb1a,PROXY_plug_usb1a,proxy,base,cables:connected,1,103129711e,3769.6,-4.0,133.5,14.0,-19.5,125.5,10.2,11.5,141.5,17.8,0.0,plug of a cable that is not part of the machine,True
-PROXY_plug_usb2a,PROXY_plug_usb2a,proxy,base,cables:connected,1,103129711e,3769.6,-4.0,115.5,14.0,-19.5,107.5,10.2,11.5,123.5,17.8,0.0,plug of a cable that is not part of the machine,True
-PROXY_plug_usb2b,PROXY_plug_usb2b,proxy,base,cables:connected,1,103129711e,3769.6,-4.0,115.5,21.8,-19.5,107.5,18.0,11.5,123.5,25.6,0.0,plug of a cable that is not part of the machine,True
-PROXY_plug_eth,PROXY_plug_eth,proxy,base,cables:connected,1,103129711e,7098.0,-8.0,152.25,16.15,-27.5,145.25,9.65,11.5,159.25,22.65,0.0,plug of a cable that is not part of the machine,True
-PROXY_plug_hdmi,PROXY_plug_hdmi,proxy,base,cables:connected,1,103129711e,9471.0,67.5,185.0,12.65,57.0,164.5,7.15,78.0,205.5,18.15,0.0,plug of a cable that is not part of the machine,True
-PROXY_plug_musb_ext,PROXY_plug_musb_ext,proxy,base,cables:connected,1,103129711e,2268.75,88.9,177.75,10.8,83.4,164.0,7.05,94.4,191.5,14.55,0.0,plug of a cable that is not part of the machine,True
-PROXY_plug_av,PROXY_plug_av,proxy,base,cables:connected,1,103129711e,2389.5,46.0,180.25,12.4,41.5,165.5,7.9,50.5,195.0,16.9,0.0,plug of a cable that is not part of the machine,True
-PROXY_power_bank,PROXY_power_bank,proxy,base,all,1,103129711e,76298.8,186.1,137.6,10.5,125.1,108.1,5.2,247.1,167.1,15.8,150.0,registry bank_mass,True
-PROXY_bank_lead,PROXY_bank_lead,proxy,base,all,1,103129711e,5189.6,230.572,155.008,11.567,120.0,131.6,6.5,273.1,172.6,14.5,15.0,"short USB lead, typical",True
+base_plinth,base_plinth,printed,base,all,1,e3e9a87b7f,163809.94,148.379,87.991,1.973,0.0,0.0,-0.0,296.0,183.0,6.0,114.67,volume x rho_print (ESTIMATE),True
+base_stripe,base_stripe,printed,base,all,1,e3e9a87b7f,89.11,102.0,149.397,6.877,97.0,145.0,6.0,107.0,154.0,7.5,0.06,volume x rho_print (ESTIMATE),True
+base_stripe (2),base_stripe,printed,base,all,1,e3e9a87b7f,12746.72,164.377,76.711,7.0,-0.0,0.0,6.0,296.0,183.0,8.0,8.92,volume x rho_print (ESTIMATE),True
+base_stripe (3),base_stripe,printed,base,all,1,e3e9a87b7f,9.0,98.5,166.25,7.0,97.0,165.5,6.0,100.0,167.0,8.0,0.01,volume x rho_print (ESTIMATE),True
+base_stripe (4),base_stripe,printed,base,all,1,e3e9a87b7f,56.55,96.0,159.0,7.0,93.0,156.0,6.0,99.0,162.0,8.0,0.04,volume x rho_print (ESTIMATE),True
+base_stripe (5),base_stripe,printed,base,all,1,e3e9a87b7f,56.55,38.0,159.0,7.0,35.0,156.0,6.0,41.0,162.0,8.0,0.04,volume x rho_print (ESTIMATE),True
+base_stripe (6),base_stripe,printed,base,all,1,e3e9a87b7f,56.55,96.0,110.0,7.0,93.0,107.0,6.0,99.0,113.0,8.0,0.04,volume x rho_print (ESTIMATE),True
+base_stripe (7),base_stripe,printed,base,all,1,e3e9a87b7f,56.55,38.0,110.0,7.0,35.0,107.0,6.0,41.0,113.0,8.0,0.04,volume x rho_print (ESTIMATE),True
+base_stripe (8),base_stripe,printed,base,all,1,e3e9a87b7f,69.6,53.75,171.6,7.0,52.25,165.8,6.0,55.25,177.4,8.0,0.05,volume x rho_print (ESTIMATE),True
+base_stripe (1),base_stripe,printed,base,all,1,e3e9a87b7f,1404.8,18.268,172.956,7.0,0.0,162.0,6.0,37.0,183.0,8.0,0.98,volume x rho_print (ESTIMATE),True
+base,base,printed,base,all,1,e3e9a87b7f,181103.15,145.407,104.558,23.216,0.0,0.0,8.0,296.0,183.0,56.0,126.77,volume x rho_print (ESTIMATE),True
+base_rail,base_rail,printed,base,all,1,e3e9a87b7f,41579.04,148.896,174.825,33.57,25.8,166.2,28.0,270.2,183.0,53.64,29.11,volume x rho_print (ESTIMATE),True
+deck_pi,deck_pi,printed,base,all,1,e3e9a87b7f,14274.21,69.844,135.85,27.643,14.3,103.5,8.2,121.7,167.6,30.0,9.99,volume x rho_print (ESTIMATE),True
+deck_bank,deck_bank,printed,base,all,1,e3e9a87b7f,26274.04,206.91,135.458,28.785,122.3,103.5,27.5,292.7,167.6,33.0,18.39,volume x rho_print (ESTIMATE),True
+io_rear,io_rear,printed,base,all,1,e3e9a87b7f,2315.08,67.937,164.935,17.369,33.3,163.5,3.2,99.7,173.5,27.3,1.62,volume x rho_print (ESTIMATE),True
+io_side,io_side,printed,base,all,1,e3e9a87b7f,1229.58,13.0,135.121,13.106,12.0,105.8,3.2,14.0,162.7,27.3,0.86,volume x rho_print (ESTIMATE),True
+shutter_rear,shutter_rear,printed,base,all,1,e3e9a87b7f,2957.6,66.532,179.843,16.005,36.0,178.8,4.3,98.0,183.4,27.7,2.07,volume x rho_print (ESTIMATE),True
+shutter_side,shutter_side,printed,base,all,1,e3e9a87b7f,2723.6,3.153,134.955,15.995,-0.4,106.0,4.3,4.2,163.0,27.7,1.91,volume x rho_print (ESTIMATE),True
+bank_carrier,bank_carrier,printed,base,all,1,e3e9a87b7f,37988.77,214.512,140.455,9.821,122.5,106.0,3.2,296.0,174.7,27.2,26.59,volume x rho_print (ESTIMATE),True
+bank_pull,bank_pull,printed,base,all,1,e3e9a87b7f,320.0,295.5,141.0,15.0,295.0,125.0,10.0,296.0,157.0,20.0,0.22,volume x rho_print (ESTIMATE),True
+sd_hatch,sd_hatch,printed,base,all,1,e3e9a87b7f,1580.77,104.617,135.495,1.728,94.3,124.3,-2.0,115.7,153.0,8.2,1.11,volume x rho_print (ESTIMATE),True
+name_plate,name_plate,printed,base,all,1,e3e9a87b7f,17640.46,146.47,137.155,35.239,92.0,112.0,30.0,204.0,166.0,38.0,12.35,volume x rho_print (ESTIMATE),True
+lid_display,lid_display,printed,lid,all,1,e3e9a87b7f,336537.58,90.451,87.197,56.757,-0.0,0.0,16.5,193.6,165.0,69.0,235.58,volume x rho_print (ESTIMATE),True
+lid_audio,lid_audio,printed,lid,all,1,e3e9a87b7f,184786.95,235.7,80.029,56.15,180.6,0.0,16.5,296.0,165.0,69.0,129.35,volume x rho_print (ESTIMATE),True
+lid_spine,lid_spine,printed,lid,all,1,e3e9a87b7f,36342.63,154.448,173.29,48.184,70.2,165.0,40.0,225.8,183.0,59.05,25.44,volume x rho_print (ESTIMATE),True
+hinge_barrel_l,hinge_barrel_l,printed,lid,all,1,e3e9a87b7f,10857.0,48.186,173.04,48.058,26.0,165.0,40.0,70.0,183.0,58.97,7.6,volume x rho_print (ESTIMATE),True
+hinge_barrel_r,hinge_barrel_r,printed,lid,all,1,e3e9a87b7f,11456.23,247.658,173.29,48.487,226.0,165.0,40.0,270.0,183.0,59.05,8.02,volume x rho_print (ESTIMATE),True
+lcd_bezel,lcd_bezel,printed,lid,all,1,e3e9a87b7f,37462.61,99.182,76.704,41.752,6.0,5.3,40.5,183.2,147.7,43.0,26.22,volume x rho_print (ESTIMATE),True
+accent_bar,accent_bar,printed,base,all,1,e3e9a87b7f,75.0,148.0,182.5,-1.25,133.0,182.0,-2.5,163.0,183.0,0.0,0.05,volume x rho_print (ESTIMATE),True
+track_rear,track_rear,printed,base,all,1,e3e9a87b7f,4852.7,109.826,181.998,16.406,27.2,181.0,2.8,168.8,183.0,27.8,3.4,volume x rho_print (ESTIMATE),True
+track_side,track_side,printed,base,all,1,e3e9a87b7f,4845.1,1.002,92.595,16.59,-0.0,39.7,2.8,2.0,171.8,30.8,3.39,volume x rho_print (ESTIMATE),True
+hinge_ear_l,hinge_ear_l,printed,lid,all,1,e3e9a87b7f,2133.19,12.0,166.934,48.826,9.2,150.3,40.2,14.8,182.8,56.0,1.49,volume x rho_print (ESTIMATE),True
+hinge_ear_r,hinge_ear_r,printed,lid,all,1,e3e9a87b7f,2133.19,284.0,166.934,48.826,281.2,150.3,40.2,286.8,182.8,56.0,1.49,volume x rho_print (ESTIMATE),True
+hinge_pawl_l,hinge_pawl_l,printed,base,all,1,e3e9a87b7f,774.15,65.45,175.0,37.399,50.3,171.0,35.8,82.0,179.0,40.5,0.54,volume x rho_print (ESTIMATE),True
+hinge_pawl_r,hinge_pawl_r,printed,base,all,1,e3e9a87b7f,774.15,230.55,175.0,37.399,214.0,171.0,35.8,245.7,179.0,40.5,0.54,volume x rho_print (ESTIMATE),True
+ffc_cover,ffc_cover,printed,base,all,1,e3e9a87b7f,1550.94,109.1,171.81,38.337,92.1,166.2,34.8,126.1,177.48,49.08,1.09,volume x rho_print (ESTIMATE),True
+rear_bar,rear_bar,printed,base,all,1,e3e9a87b7f,14950.24,148.0,179.05,-1.382,6.0,175.0,-5.0,290.0,183.0,4.8,10.47,volume x rho_print (ESTIMATE),True
+rail_guide_l,rail_guide_l,printed,base,all,1,e3e9a87b7f,10525.17,17.392,105.384,-2.298,2.35,38.0,-4.6,33.65,174.5,0.0,7.37,volume x rho_print (ESTIMATE),True
+rail_l,rail_l,printed,base,all,1,e3e9a87b7f,11734.55,18.037,111.971,-1.102,9.15,45.0,-4.4,26.85,181.0,1.8,8.21,volume x rho_print (ESTIMATE),True
+foot_l,foot_l,printed,base,all,1,e3e9a87b7f,674.03,9.0,12.0,-2.388,2.0,5.0,-5.0,16.0,19.0,0.0,0.47,volume x rho_print (ESTIMATE),True
+rail_guide_r,rail_guide_r,printed,base,all,1,e3e9a87b7f,10404.07,278.613,104.632,-2.322,262.35,38.0,-4.6,293.65,174.5,0.0,7.28,volume x rho_print (ESTIMATE),True
+rail_r,rail_r,printed,base,all,1,e3e9a87b7f,11734.55,277.963,111.971,-1.102,269.15,45.0,-4.4,286.85,181.0,1.8,8.21,volume x rho_print (ESTIMATE),True
+foot_r,foot_r,printed,base,all,1,e3e9a87b7f,674.03,287.0,12.0,-2.388,280.0,5.0,-5.0,294.0,19.0,0.0,0.47,volume x rho_print (ESTIMATE),True
+base_keel,base_keel,printed,base,all,1,e3e9a87b7f,14539.14,148.0,89.892,-2.307,138.0,8.0,-4.6,158.0,172.0,1.4,10.18,volume x rho_print (ESTIMATE),True
+front_latch,front_latch,printed,lid,all,1,e3e9a87b7f,839.4,148.0,0.75,20.613,132.0,0.0,11.0,164.0,1.5,30.0,0.59,volume x rho_print (ESTIMATE),True
+audio_door,audio_door,printed,lid,all,1,e3e9a87b7f,32041.71,241.739,76.502,41.911,194.0,8.0,40.5,291.4,145.0,45.5,40.69,volume x PETG 1.27 (printed solid),True
+door_bezel,door_bezel,printed,lid,all,1,e3e9a87b7f,6563.4,204.398,76.86,42.507,183.4,5.3,40.5,291.5,147.7,44.5,4.59,volume x rho_print (ESTIMATE),True
+door_latch,door_latch,printed,lid,all,1,e3e9a87b7f,1500.61,190.23,75.0,43.98,187.0,25.0,40.2,195.6,125.0,47.2,1.05,volume x rho_print (ESTIMATE),True
+insert_r4,insert_r4,printed,lid,player:r4,1,e3e9a87b7f,23220.11,240.149,82.127,58.59,197.8,8.5,45.5,283.2,145.8,65.3,16.25,volume x rho_print (ESTIMATE),True
+insert_echo,insert_echo,printed,lid,player:echo,1,e3e9a87b7f,49031.6,239.324,59.743,54.601,197.8,8.5,45.5,283.2,145.8,65.3,34.32,volume x rho_print (ESTIMATE),True
+knob,knob,printed,lid,all,1,e3e9a87b7f,2318.4,165.678,52.129,42.434,154.15,40.5,39.4,177.15,63.5,45.4,1.62,volume x rho_print (ESTIMATE),True
+dial_carrier,dial_carrier,printed,lid,all,1,e3e9a87b7f,1384.87,165.65,52.0,53.912,153.65,36.0,52.9,177.65,68.0,54.9,0.97,volume x rho_print (ESTIMATE),True
+key_strip,key_strip,printed,lid,all,1,e3e9a87b7f,2060.76,165.65,94.0,41.767,156.45,75.5,39.4,174.85,112.5,44.0,1.44,volume x rho_print (ESTIMATE),True
+button4,button4,printed,lid,all,1,e3e9a87b7f,682.92,165.65,124.0,41.755,156.45,119.5,39.4,174.85,128.5,44.0,0.48,volume x rho_print (ESTIMATE),True
+kb_latch_l,kb_latch_l,printed,base,all,1,e3e9a87b7f,804.61,10.591,37.0,27.053,2.0,31.0,23.1,22.5,43.0,30.6,0.56,volume x rho_print (ESTIMATE),True
+kb_latch_r,kb_latch_r,printed,base,all,1,e3e9a87b7f,804.61,285.409,37.0,27.053,273.5,31.0,23.1,294.0,43.0,30.6,0.56,volume x rho_print (ESTIMATE),True
+PROXY_th40,PROXY_th40,proxy,base,all,1,e3e9a87b7f,834270.0,148.0,52.5,20.001,19.0,4.0,3.0,277.0,101.0,38.0,500.0,registry kb_mass,True
+PROXY_pi2b,PROXY_pi2b,proxy,base,all,1,e3e9a87b7f,23171.49,41.128,134.489,13.785,12.5,106.5,8.0,99.5,165.0,25.4,45.0,registry pi_mass,True
+PROXY_microsd,PROXY_microsd,proxy,base,all,1,e3e9a87b7f,165.0,94.33,134.5,7.3,86.83,129.0,6.8,101.83,140.0,7.8,0.3,typical,True
+PROXY_hiby_r4,PROXY_hiby_r4,proxy,lid,player:r4,1,e3e9a87b7f,163756.08,240.5,76.5,55.05,206.35,11.7,45.8,274.65,141.3,64.3,231.0,registry r4_mass,True
+PROXY_nano_receiver,PROXY_nano_receiver,proxy,base,all,1,e3e9a87b7f,455.0,9.25,133.5,21.4,6.0,126.5,18.9,12.5,140.5,23.9,2.0,typical,True
+PROXY_ra_microusb,PROXY_ra_microusb,proxy,base,all,1,e3e9a87b7f,913.9,89.9,170.25,10.7,83.4,165.5,7.0,96.4,175.0,14.4,8.0,"plug and 150 mm lead, typical",True
+HW_hinge_scr_l,HW_hinge_scr_l,hardware,base,all,1,e3e9a87b7f,685.8,11.556,175.0,48.0,0.25,170.25,43.25,28.0,179.75,52.75,5.38,volume x steel 7.85,True
+HW_hinge_nut_l,HW_hinge_nut_l,hardware,base,all,1,e3e9a87b7f,269.83,22.8,175.0,48.0,20.3,171.0,43.4,25.3,179.0,52.6,1.3,"DIN 985 M5 nyloc nut, handbook",True
+HW_scr_ear_l1,HW_scr_ear_l1,hardware,lid,all,1,e3e9a87b7f,153.9,9.245,154.5,50.0,0.2,151.5,47.0,20.0,157.5,53.0,1.21,volume x steel 7.85,True
+HW_scr_ear_l2,HW_scr_ear_l2,hardware,lid,all,1,e3e9a87b7f,153.9,9.245,161.5,50.0,0.2,158.5,47.0,20.0,164.5,53.0,1.21,volume x steel 7.85,True
+HW_hinge_scr_r,HW_hinge_scr_r,hardware,base,all,1,e3e9a87b7f,685.8,284.444,175.0,48.0,268.0,170.25,43.25,295.75,179.75,52.75,5.38,volume x steel 7.85,True
+HW_hinge_nut_r,HW_hinge_nut_r,hardware,base,all,1,e3e9a87b7f,269.83,273.2,175.0,48.0,270.7,171.0,43.4,275.7,179.0,52.6,1.3,"DIN 985 M5 nyloc nut, handbook",True
+HW_scr_ear_r1,HW_scr_ear_r1,hardware,lid,all,1,e3e9a87b7f,153.9,286.755,154.5,50.0,276.0,151.5,47.0,295.8,157.5,53.0,1.21,volume x steel 7.85,True
+HW_scr_ear_r2,HW_scr_ear_r2,hardware,lid,all,1,e3e9a87b7f,153.9,286.755,161.5,50.0,276.0,158.5,47.0,295.8,164.5,53.0,1.21,volume x steel 7.85,True
+HW_scr_sp1,HW_scr_sp1,hardware,lid,all,1,e3e9a87b7f,181.36,34.0,160.372,50.0,31.15,151.35,47.15,36.85,172.7,52.85,1.42,volume x steel 7.85,True
+HW_scr_sp2,HW_scr_sp2,hardware,lid,all,1,e3e9a87b7f,181.36,62.0,160.372,50.0,59.15,151.35,47.15,64.85,172.7,52.85,1.42,volume x steel 7.85,True
+HW_scr_sp3,HW_scr_sp3,hardware,lid,all,1,e3e9a87b7f,181.36,130.0,160.372,50.0,127.15,151.35,47.15,132.85,172.7,52.85,1.42,volume x steel 7.85,True
+HW_scr_sp4,HW_scr_sp4,hardware,lid,all,1,e3e9a87b7f,181.36,165.65,160.372,50.0,162.8,151.35,47.15,168.5,172.7,52.85,1.42,volume x steel 7.85,True
+HW_scr_sp5,HW_scr_sp5,hardware,lid,all,1,e3e9a87b7f,96.53,212.0,163.811,50.0,209.15,160.35,47.15,214.85,169.7,52.85,0.76,volume x steel 7.85,True
+HW_scr_sp6,HW_scr_sp6,hardware,lid,all,1,e3e9a87b7f,96.53,240.0,163.811,50.0,237.15,160.35,47.15,242.85,169.7,52.85,0.76,volume x steel 7.85,True
+HW_scr_sp7,HW_scr_sp7,hardware,lid,all,1,e3e9a87b7f,96.53,262.0,163.811,50.0,259.15,160.35,47.15,264.85,169.7,52.85,0.76,volume x steel 7.85,True
+HW_ins_pawl_l,HW_ins_pawl_l,hardware,base,all,1,e3e9a87b7f,31.34,76.0,175.0,32.9,74.0,173.0,30.05,78.0,177.0,35.75,0.25,volume x steel 7.85,True
+HW_scr_pawl_l,HW_scr_pawl_l,hardware,base,all,1,e3e9a87b7f,83.21,76.0,175.0,34.644,73.0,172.0,29.0,79.0,178.0,38.8,0.65,volume x steel 7.85,True
+HW_ins_pawl_r,HW_ins_pawl_r,hardware,base,all,1,e3e9a87b7f,31.34,220.0,175.0,32.9,218.0,173.0,30.05,222.0,177.0,35.75,0.25,volume x steel 7.85,True
+HW_scr_pawl_r,HW_scr_pawl_r,hardware,base,all,1,e3e9a87b7f,83.21,220.0,175.0,34.644,217.0,172.0,29.0,223.0,178.0,38.8,0.65,volume x steel 7.85,True
+HW_ins_ffccover1,HW_ins_ffccover1,hardware,base,all,1,e3e9a87b7f,16.49,96.1,170.7,33.25,94.1,168.7,31.75,98.1,172.7,34.75,0.13,volume x steel 7.85,True
+HW_scr_ffccover1,HW_scr_ffccover1,hardware,base,all,1,e3e9a87b7f,83.21,96.1,170.7,34.644,93.1,167.7,29.0,99.1,173.7,38.8,0.65,volume x steel 7.85,True
+HW_ins_ffccover2,HW_ins_ffccover2,hardware,base,all,1,e3e9a87b7f,16.49,122.1,170.7,33.25,120.1,168.7,31.75,124.1,172.7,34.75,0.13,volume x steel 7.85,True
+HW_scr_ffccover2,HW_scr_ffccover2,hardware,base,all,1,e3e9a87b7f,83.21,122.1,170.7,34.644,119.1,167.7,29.0,125.1,173.7,38.8,0.65,volume x steel 7.85,True
+PROXY_ffc_flex_000,PROXY_ffc_flex_000,proxy,base,lid_angle:000,1,e3e9a87b7f,213.06,109.1,162.332,51.843,101.1,151.38,50.29,117.1,173.11,53.05,0.0,flexing cable span at one lid angle: its mass is in the fixed runs,True
+PROXY_ffc_flex_030,PROXY_ffc_flex_030,proxy,base,lid_angle:030,1,e3e9a87b7f,214.72,109.1,165.999,58.042,101.1,155.79,50.73,117.1,174.0,62.42,0.0,flexing cable span at one lid angle: its mass is in the fixed runs,True
+PROXY_ffc_flex_060,PROXY_ffc_flex_060,proxy,base,lid_angle:060,1,e3e9a87b7f,214.7,109.1,171.925,61.315,101.1,165.37,50.95,117.1,174.66,70.03,0.0,flexing cable span at one lid angle: its mass is in the fixed runs,True
+PROXY_ffc_flex_090,PROXY_ffc_flex_090,proxy,base,lid_angle:090,1,e3e9a87b7f,214.72,109.1,173.582,61.359,101.1,171.46,50.65,117.1,177.56,71.74,0.0,flexing cable span at one lid angle: its mass is in the fixed runs,True
+PROXY_ffc_flex_115,PROXY_ffc_flex_115,proxy,base,lid_angle:115,1,e3e9a87b7f,213.06,109.1,179.555,60.43,101.1,173.92,51.17,117.1,187.33,68.63,0.0,flexing cable span at one lid angle: its mass is in the fixed runs,True
+PROXY_ffc_base,PROXY_ffc_base,proxy,base,all,1,e3e9a87b7f,882.23,108.266,151.745,32.375,96.3,126.5,15.0,124.5,178.58,49.03,2.0,"both cables' base-side runs, typical for 15-way FFC",True
+PROXY_aux_breakout_base,PROXY_aux_breakout_base,proxy,base,all,1,e3e9a87b7f,1360.2,139.776,141.0,31.28,126.5,130.5,30.05,158.5,151.5,34.15,3.0,typical,True
+PROXY_ffc_lid,PROXY_ffc_lid,proxy,lid,all,1,e3e9a87b7f,3735.07,100.962,114.336,56.743,30.6,68.5,50.42,117.1,151.0,60.6,1.5,"display cable in the lid, typical",True
+HW_scr_gib_l1,HW_scr_gib_l1,hardware,base,all,1,e3e9a87b7f,83.21,6.3,100.5,-0.244,3.3,97.5,-4.4,9.3,103.5,5.4,0.65,volume x steel 7.85,True
+HW_scr_gib_l2,HW_scr_gib_l2,hardware,base,all,1,e3e9a87b7f,83.21,6.3,170.0,-0.244,3.3,167.0,-4.4,9.3,173.0,5.4,0.65,volume x steel 7.85,True
+HW_nut_gib_l3,HW_nut_gib_l3,hardware,base,all,1,e3e9a87b7f,66.86,29.5,116.0,-1.3,26.75,112.83,-2.5,32.25,119.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
+HW_scr_gib_l3,HW_scr_gib_l3,hardware,base,all,1,e3e9a87b7f,54.94,29.5,116.0,0.52,26.5,113.0,-3.0,32.5,119.0,2.8,0.43,volume x steel 7.85,True
+HW_scr_gib_l4,HW_scr_gib_l4,hardware,base,all,1,e3e9a87b7f,83.21,29.5,170.0,-0.244,26.5,167.0,-4.4,32.5,173.0,5.4,0.65,volume x steel 7.85,True
+HW_scr_gib_l5,HW_scr_gib_l5,hardware,base,all,1,e3e9a87b7f,83.21,6.3,41.0,-0.244,3.3,38.0,-4.4,9.3,44.0,5.4,0.65,volume x steel 7.85,True
+HW_scr_bar_l1,HW_scr_bar_l1,hardware,base,all,1,e3e9a87b7f,69.08,14.5,179.0,1.395,11.5,176.0,-3.2,17.5,182.0,4.6,0.54,volume x steel 7.85,True
+HW_scr_bar_l2,HW_scr_bar_l2,hardware,base,all,1,e3e9a87b7f,69.08,21.5,179.0,1.395,18.5,176.0,-3.2,24.5,182.0,4.6,0.54,volume x steel 7.85,True
+HW_scr_foot_l,HW_scr_foot_l,hardware,base,all,1,e3e9a87b7f,96.53,9.0,12.0,-1.189,6.15,9.15,-4.65,11.85,14.85,4.7,0.76,volume x steel 7.85,True
+HW_scr_gib_r1,HW_scr_gib_r1,hardware,base,all,1,e3e9a87b7f,83.21,289.7,100.5,-0.244,286.7,97.5,-4.4,292.7,103.5,5.4,0.65,volume x steel 7.85,True
+HW_nut_gib_r2,HW_nut_gib_r2,hardware,base,all,1,e3e9a87b7f,66.86,289.7,170.0,-1.3,286.95,166.82,-2.5,292.45,173.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
+HW_scr_gib_r2,HW_scr_gib_r2,hardware,base,all,1,e3e9a87b7f,54.94,289.7,170.0,0.52,286.7,167.0,-3.0,292.7,173.0,2.8,0.43,volume x steel 7.85,True
+HW_nut_gib_r3,HW_nut_gib_r3,hardware,base,all,1,e3e9a87b7f,66.86,266.5,116.0,-1.3,263.75,112.83,-2.5,269.25,119.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
+HW_scr_gib_r3,HW_scr_gib_r3,hardware,base,all,1,e3e9a87b7f,54.94,266.5,116.0,0.52,263.5,113.0,-3.0,269.5,119.0,2.8,0.43,volume x steel 7.85,True
+HW_nut_gib_r4,HW_nut_gib_r4,hardware,base,all,1,e3e9a87b7f,66.86,266.5,170.0,-1.3,263.75,166.82,-2.5,269.25,173.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
+HW_scr_gib_r4,HW_scr_gib_r4,hardware,base,all,1,e3e9a87b7f,54.94,266.5,170.0,0.52,263.5,167.0,-3.0,269.5,173.0,2.8,0.43,volume x steel 7.85,True
+HW_scr_gib_r5,HW_scr_gib_r5,hardware,base,all,1,e3e9a87b7f,83.21,289.7,41.0,-0.244,286.7,38.0,-4.4,292.7,44.0,5.4,0.65,volume x steel 7.85,True
+HW_scr_bar_r1,HW_scr_bar_r1,hardware,base,all,1,e3e9a87b7f,69.08,274.5,179.0,1.395,271.5,176.0,-3.2,277.5,182.0,4.6,0.54,volume x steel 7.85,True
+HW_scr_bar_r2,HW_scr_bar_r2,hardware,base,all,1,e3e9a87b7f,69.08,281.5,179.0,1.395,278.5,176.0,-3.2,284.5,182.0,4.6,0.54,volume x steel 7.85,True
+HW_scr_foot_r,HW_scr_foot_r,hardware,base,all,1,e3e9a87b7f,96.53,287.0,12.0,-1.189,284.15,9.15,-4.65,289.85,14.85,4.7,0.76,volume x steel 7.85,True
+HW_nut_keel1,HW_nut_keel1,hardware,base,all,1,e3e9a87b7f,66.86,142.0,15.0,-1.3,139.25,11.82,-2.5,144.75,18.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
+HW_scr_keel1,HW_scr_keel1,hardware,base,all,1,e3e9a87b7f,54.94,142.0,15.0,0.52,139.0,12.0,-3.0,145.0,18.0,2.8,0.43,volume x steel 7.85,True
+HW_nut_keel2,HW_nut_keel2,hardware,base,all,1,e3e9a87b7f,66.86,154.0,15.0,-1.3,151.25,11.82,-2.5,156.75,18.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
+HW_scr_keel2,HW_scr_keel2,hardware,base,all,1,e3e9a87b7f,54.94,154.0,15.0,0.52,151.0,12.0,-3.0,157.0,18.0,2.8,0.43,volume x steel 7.85,True
+HW_nut_keel3,HW_nut_keel3,hardware,base,all,1,e3e9a87b7f,66.86,142.0,95.0,-1.3,139.25,91.83,-2.5,144.75,98.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
+HW_scr_keel3,HW_scr_keel3,hardware,base,all,1,e3e9a87b7f,54.94,142.0,95.0,0.52,139.0,92.0,-3.0,145.0,98.0,2.8,0.43,volume x steel 7.85,True
+HW_nut_keel4,HW_nut_keel4,hardware,base,all,1,e3e9a87b7f,66.86,154.0,95.0,-1.3,151.25,91.83,-2.5,156.75,98.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
+HW_scr_keel4,HW_scr_keel4,hardware,base,all,1,e3e9a87b7f,54.94,154.0,95.0,0.52,151.0,92.0,-3.0,157.0,98.0,2.8,0.43,volume x steel 7.85,True
+HW_nut_keel5,HW_nut_keel5,hardware,base,all,1,e3e9a87b7f,66.86,142.0,165.0,-1.3,139.25,161.82,-2.5,144.75,168.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
+HW_scr_keel5,HW_scr_keel5,hardware,base,all,1,e3e9a87b7f,54.94,142.0,165.0,0.52,139.0,162.0,-3.0,145.0,168.0,2.8,0.43,volume x steel 7.85,True
+HW_nut_keel6,HW_nut_keel6,hardware,base,all,1,e3e9a87b7f,66.86,154.0,165.0,-1.3,151.25,161.82,-2.5,156.75,168.17,-0.1,0.38,"DIN 934 M3 nut, handbook",True
+HW_scr_keel6,HW_scr_keel6,hardware,base,all,1,e3e9a87b7f,54.94,154.0,165.0,0.52,151.0,162.0,-3.0,157.0,168.0,2.8,0.43,volume x steel 7.85,True
+HW_scr_rail2,HW_scr_rail2,hardware,base,all,1,e3e9a87b7f,259.93,174.0,178.6,18.691,171.0,175.6,2.2,177.0,181.6,37.0,2.04,volume x steel 7.85,True
+HW_scr_rail3,HW_scr_rail3,hardware,base,all,1,e3e9a87b7f,259.93,204.0,178.6,18.691,201.0,175.6,2.2,207.0,181.6,37.0,2.04,volume x steel 7.85,True
+HW_scr_rail4,HW_scr_rail4,hardware,base,all,1,e3e9a87b7f,259.93,262.0,178.6,18.691,259.0,175.6,2.2,265.0,181.6,37.0,2.04,volume x steel 7.85,True
+HW_scr_rail1,HW_scr_rail1,hardware,base,all,1,e3e9a87b7f,125.62,31.5,178.6,31.726,28.5,175.6,23.0,34.5,181.6,38.8,0.99,volume x steel 7.85,True
+HW_ins_plate1,HW_ins_plate1,hardware,base,all,1,e3e9a87b7f,31.34,96.5,156.0,27.1,94.5,154.0,24.25,98.5,158.0,29.95,0.25,volume x steel 7.85,True
+HW_scr_plate1,HW_scr_plate1,hardware,base,all,1,e3e9a87b7f,125.62,96.5,156.0,30.726,93.5,153.0,22.0,99.5,159.0,37.8,0.99,volume x steel 7.85,True
+HW_ins_plate2,HW_ins_plate2,hardware,base,all,1,e3e9a87b7f,16.49,187.0,122.0,31.45,185.0,120.0,29.95,189.0,124.0,32.95,0.13,volume x steel 7.85,True
+HW_scr_plate2,HW_scr_plate2,hardware,base,all,1,e3e9a87b7f,83.21,187.0,122.0,33.644,184.0,119.0,28.0,190.0,125.0,37.8,0.65,volume x steel 7.85,True
+HW_scr_lidseam1,HW_scr_lidseam1,hardware,lid,all,1,e3e9a87b7f,153.9,188.1,17.0,53.745,185.1,14.0,44.7,191.1,20.0,64.5,1.21,volume x steel 7.85,True
+HW_scr_lidseam2,HW_scr_lidseam2,hardware,lid,all,1,e3e9a87b7f,153.9,188.1,136.0,53.745,185.1,133.0,44.7,191.1,139.0,64.5,1.21,volume x steel 7.85,True
+HW_ins_bezel1,HW_ins_bezel1,hardware,lid,all,1,e3e9a87b7f,31.34,20.0,9.5,45.9,18.0,7.5,43.05,22.0,11.5,48.75,0.25,volume x steel 7.85,True
+HW_scr_bezel1,HW_scr_bezel1,hardware,lid,all,1,e3e9a87b7f,69.08,20.0,9.5,43.905,17.0,6.5,40.7,23.0,12.5,48.5,0.54,volume x steel 7.85,True
+HW_ins_bezel2,HW_ins_bezel2,hardware,lid,all,1,e3e9a87b7f,31.34,132.0,9.5,45.9,130.0,7.5,43.05,134.0,11.5,48.75,0.25,volume x steel 7.85,True
+HW_scr_bezel2,HW_scr_bezel2,hardware,lid,all,1,e3e9a87b7f,69.08,132.0,9.5,43.905,129.0,6.5,40.7,135.0,12.5,48.5,0.54,volume x steel 7.85,True
+HW_ins_bezel3,HW_ins_bezel3,hardware,lid,all,1,e3e9a87b7f,31.34,20.0,143.5,45.9,18.0,141.5,43.05,22.0,145.5,48.75,0.25,volume x steel 7.85,True
+HW_scr_bezel3,HW_scr_bezel3,hardware,lid,all,1,e3e9a87b7f,69.08,20.0,143.5,43.905,17.0,140.5,40.7,23.0,146.5,48.5,0.54,volume x steel 7.85,True
+HW_ins_bezel4,HW_ins_bezel4,hardware,lid,all,1,e3e9a87b7f,31.34,132.0,143.5,45.9,130.0,141.5,43.05,134.0,145.5,48.75,0.25,volume x steel 7.85,True
+HW_scr_bezel4,HW_scr_bezel4,hardware,lid,all,1,e3e9a87b7f,69.08,132.0,143.5,43.905,129.0,140.5,40.7,135.0,146.5,48.5,0.54,volume x steel 7.85,True
+HW_scr_clasp1,HW_scr_clasp1,hardware,lid,all,1,e3e9a87b7f,82.39,138.0,0.972,27.5,135.15,-1.65,24.65,140.85,5.7,30.35,0.65,volume x steel 7.85,True
+HW_nut_clasp1,HW_nut_clasp1,hardware,lid,all,1,e3e9a87b7f,50.89,138.0,4.2,27.5,135.0,3.0,24.5,141.0,5.4,30.5,0.4,volume x steel 7.85,True
+HW_scr_clasp2,HW_scr_clasp2,hardware,lid,all,1,e3e9a87b7f,82.39,158.0,0.972,27.5,155.15,-1.65,24.65,160.85,5.7,30.35,0.65,volume x steel 7.85,True
+HW_nut_clasp2,HW_nut_clasp2,hardware,lid,all,1,e3e9a87b7f,50.89,158.0,4.2,27.5,155.0,3.0,24.5,161.0,5.4,30.5,0.4,volume x steel 7.85,True
+HW_door_pin,HW_door_pin,hardware,lid,all,1,e3e9a87b7f,347.08,289.2,72.65,42.5,288.32,0.5,41.62,290.07,144.8,43.38,0.44,volume x petg 1.27,True
+HW_ins_dbezel1,HW_ins_dbezel1,hardware,lid,all,1,e3e9a87b7f,31.34,188.5,11.5,47.4,186.5,9.5,44.55,190.5,13.5,50.25,0.25,volume x steel 7.85,True
+HW_scr_dbezel1,HW_scr_dbezel1,hardware,lid,all,1,e3e9a87b7f,83.21,188.5,11.5,44.856,185.5,8.5,40.7,191.5,14.5,50.5,0.65,volume x steel 7.85,True
+HW_ins_dbezel2,HW_ins_dbezel2,hardware,lid,all,1,e3e9a87b7f,31.34,188.5,141.5,47.4,186.5,139.5,44.55,190.5,143.5,50.25,0.25,volume x steel 7.85,True
+HW_scr_dbezel2,HW_scr_dbezel2,hardware,lid,all,1,e3e9a87b7f,83.21,188.5,141.5,44.856,185.5,138.5,40.7,191.5,144.5,50.5,0.65,volume x steel 7.85,True
+PROXY_echo_mini,PROXY_echo_mini,proxy,lid,player:echo,1,e3e9a87b7f,63220.0,239.5,76.5,53.05,199.5,49.25,45.8,279.5,103.75,60.3,55.0,registry echo_mass,True
+PROXY_lcd,PROXY_lcd,proxy,lid,all,1,e3e9a87b7f,80720.45,76.724,76.5,47.768,16.5,37.9,43.3,137.5,115.1,57.8,150.0,registry lcd_mass,True
+HW_scr_strip1,HW_scr_strip1,hardware,lid,all,1,e3e9a87b7f,69.08,155.65,8.8,43.905,152.65,5.8,40.7,158.65,11.8,48.5,0.54,volume x steel 7.85,True
+HW_scr_strip2,HW_scr_strip2,hardware,lid,all,1,e3e9a87b7f,69.08,175.65,144.2,43.905,172.65,141.2,40.7,178.65,147.2,48.5,0.54,volume x steel 7.85,True
+PROXY_encoder,PROXY_encoder,proxy,lid,all,1,e3e9a87b7f,1452.58,165.594,52.0,54.857,159.65,46.0,39.9,171.65,58.0,61.4,4.0,typical,True
+HW_scr_dial1,HW_scr_dial1,hardware,lid,all,1,e3e9a87b7f,69.08,165.65,40.5,56.305,162.65,37.5,53.1,168.65,43.5,60.9,0.54,volume x steel 7.85,True
+HW_scr_dial2,HW_scr_dial2,hardware,lid,all,1,e3e9a87b7f,69.08,165.65,63.5,56.305,162.65,60.5,53.1,168.65,66.5,60.9,0.54,volume x steel 7.85,True
+PROXY_tact1,PROXY_tact1,proxy,lid,all,1,e3e9a87b7f,148.35,165.65,80.0,47.005,162.65,77.0,44.1,168.65,83.0,49.1,0.25,typical,True
+PROXY_tact2,PROXY_tact2,proxy,lid,all,1,e3e9a87b7f,148.35,165.65,94.0,47.005,162.65,91.0,44.1,168.65,97.0,49.1,0.25,typical,True
+PROXY_tact3,PROXY_tact3,proxy,lid,all,1,e3e9a87b7f,148.35,165.65,108.0,47.005,162.65,105.0,44.1,168.65,111.0,49.1,0.25,typical,True
+PROXY_tact4,PROXY_tact4,proxy,lid,all,1,e3e9a87b7f,148.35,165.65,124.0,47.005,162.65,121.0,44.1,168.65,127.0,49.1,0.25,typical,True
+PROXY_ctrl_board,PROXY_ctrl_board,proxy,lid,all,1,e3e9a87b7f,2733.94,165.65,101.169,49.9,154.65,62.0,49.1,176.65,140.4,50.7,5.0,"perfboard, estimated",True
+PROXY_led,PROXY_led,proxy,lid,all,1,e3e9a87b7f,40.29,165.65,136.0,46.25,164.15,134.5,43.4,167.15,137.5,49.1,0.2,typical,True
+HW_ins_board1,HW_ins_board1,hardware,lid,all,1,e3e9a87b7f,31.34,158.65,73.0,53.7,156.65,71.0,50.85,160.65,75.0,56.55,0.25,volume x steel 7.85,True
+HW_scr_board1,HW_scr_board1,hardware,lid,all,1,e3e9a87b7f,96.53,158.65,73.0,50.911,155.8,70.15,47.45,161.5,75.85,56.8,0.76,volume x steel 7.85,True
+HW_ins_board2,HW_ins_board2,hardware,lid,all,1,e3e9a87b7f,31.34,172.65,136.0,53.7,170.65,134.0,50.85,174.65,138.0,56.55,0.25,volume x steel 7.85,True
+HW_scr_board2,HW_scr_board2,hardware,lid,all,1,e3e9a87b7f,96.53,172.65,136.0,50.911,169.8,133.15,47.45,175.5,138.85,56.8,0.76,volume x steel 7.85,True
+PROXY_ffc_aux_lid,PROXY_ffc_aux_lid,proxy,lid,all,1,e3e9a87b7f,341.04,124.228,123.5,60.818,101.1,115.5,60.6,156.15,131.5,61.2,1.0,"auxiliary cable in the lid, typical",True
+PROXY_aux_breakout_lid,PROXY_aux_breakout_lid,proxy,lid,all,1,e3e9a87b7f,3400.0,165.65,113.0,53.4,155.65,96.0,50.9,175.65,130.0,55.9,3.0,typical,True
+HW_scr_kbbtn_l,HW_scr_kbbtn_l,hardware,base,all,1,e3e9a87b7f,153.08,8.0,37.0,25.336,5.15,34.15,15.1,10.85,39.85,32.45,1.2,volume x steel 7.85,True
+HW_scr_kbbtn_r,HW_scr_kbbtn_r,hardware,base,all,1,e3e9a87b7f,153.08,288.0,37.0,25.336,285.15,34.15,15.1,290.85,39.85,32.45,1.2,volume x steel 7.85,True
+HW_ins_trk_rl1,HW_ins_trk_rl1,hardware,base,all,1,e3e9a87b7f,16.49,31.2,179.45,15.5,29.2,177.95,13.5,33.2,180.95,17.5,0.13,volume x steel 7.85,True
+HW_scr_trk_rl1,HW_scr_trk_rl1,hardware,base,all,1,e3e9a87b7f,54.94,31.2,180.52,15.5,28.2,177.0,12.5,34.2,182.8,18.5,0.43,volume x steel 7.85,True
+HW_ins_trk_rr1,HW_ins_trk_rr1,hardware,base,all,1,e3e9a87b7f,16.49,164.8,179.45,15.5,162.8,177.95,13.5,166.8,180.95,17.5,0.13,volume x steel 7.85,True
+HW_scr_trk_rr1,HW_scr_trk_rr1,hardware,base,all,1,e3e9a87b7f,54.94,164.8,180.52,15.5,161.8,177.0,12.5,167.8,182.8,18.5,0.43,volume x steel 7.85,True
+HW_ins_trk_sf1,HW_ins_trk_sf1,hardware,base,all,1,e3e9a87b7f,16.49,3.55,43.7,15.5,2.05,41.7,13.5,5.05,45.7,17.5,0.13,volume x steel 7.85,True
+HW_scr_trk_sf1,HW_scr_trk_sf1,hardware,base,all,1,e3e9a87b7f,54.94,2.48,43.7,15.5,0.2,40.7,12.5,6.0,46.7,18.5,0.43,volume x steel 7.85,True
+HW_ins_trk_sr1,HW_ins_trk_sr1,hardware,base,all,1,e3e9a87b7f,16.49,3.55,167.8,15.5,2.05,165.8,13.5,5.05,169.8,17.5,0.13,volume x steel 7.85,True
+HW_scr_trk_sr1,HW_scr_trk_sr1,hardware,base,all,1,e3e9a87b7f,54.94,2.48,167.8,15.5,0.2,164.8,12.5,6.0,170.8,18.5,0.43,volume x steel 7.85,True
+HW_nut_sdhatch,HW_nut_sdhatch,hardware,base,all,1,e3e9a87b7f,66.86,102.0,149.0,5.4,99.25,145.82,4.2,104.75,152.17,6.6,0.38,"DIN 934 M3 nut, handbook",True
+HW_scr_sdhatch,HW_scr_sdhatch,hardware,base,all,1,e3e9a87b7f,83.21,102.0,149.0,2.356,99.0,146.0,-1.8,105.0,152.0,8.0,0.65,volume x steel 7.85,True
+PROXY_plug_usb1a,PROXY_plug_usb1a,proxy,base,cables:connected,1,e3e9a87b7f,3769.6,-4.0,133.5,14.0,-19.5,125.5,10.2,11.5,141.5,17.8,0.0,plug of a cable that is not part of the machine,True
+PROXY_plug_usb2a,PROXY_plug_usb2a,proxy,base,cables:connected,1,e3e9a87b7f,3769.6,-4.0,115.5,14.0,-19.5,107.5,10.2,11.5,123.5,17.8,0.0,plug of a cable that is not part of the machine,True
+PROXY_plug_usb2b,PROXY_plug_usb2b,proxy,base,cables:connected,1,e3e9a87b7f,3769.6,-4.0,115.5,21.8,-19.5,107.5,18.0,11.5,123.5,25.6,0.0,plug of a cable that is not part of the machine,True
+PROXY_plug_eth,PROXY_plug_eth,proxy,base,cables:connected,1,e3e9a87b7f,7098.0,-8.0,152.25,16.15,-27.5,145.25,9.65,11.5,159.25,22.65,0.0,plug of a cable that is not part of the machine,True
+PROXY_plug_hdmi,PROXY_plug_hdmi,proxy,base,cables:connected,1,e3e9a87b7f,9471.0,67.5,185.0,12.65,57.0,164.5,7.15,78.0,205.5,18.15,0.0,plug of a cable that is not part of the machine,True
+PROXY_plug_musb_ext,PROXY_plug_musb_ext,proxy,base,cables:connected,1,e3e9a87b7f,2268.75,88.9,177.75,10.8,83.4,164.0,7.05,94.4,191.5,14.55,0.0,plug of a cable that is not part of the machine,True
+PROXY_plug_av,PROXY_plug_av,proxy,base,cables:connected,1,e3e9a87b7f,2389.5,46.0,180.25,12.4,41.5,165.5,7.9,50.5,195.0,16.9,0.0,plug of a cable that is not part of the machine,True
+PROXY_power_bank,PROXY_power_bank,proxy,base,all,1,e3e9a87b7f,76298.8,186.1,137.6,10.5,125.1,108.1,5.2,247.1,167.1,15.8,150.0,registry bank_mass,True
+PROXY_bank_lead,PROXY_bank_lead,proxy,base,all,1,e3e9a87b7f,5189.6,230.572,155.008,11.567,120.0,131.6,6.5,273.1,172.6,14.5,15.0,"short USB lead, typical",True

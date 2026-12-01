@@ -23,7 +23,7 @@ AUX_Y = (115.5, 131.5)              # the auxiliary cable's lane where it crosse
 
 
 def plate():
-    """The control strip is the right-hand end of the one graphite fascia (body lcd_bezel): LCD bezel and strip in one part."""
+    """The control strip is the right-hand end of the one fascia (body lcd_bezel): LCD bezel and strip in one part."""
     b = "lcd_bezel"
     ec.join(b, g.add(b, g.XS - 0.15 - 0.5, g.DOOR_GAP_X - 0.1, g.FY0 + 0.3, g.FY1 - 0.3, ZF, ZPB, "fascia_strip_end"))
     for i in range(4):
@@ -34,7 +34,7 @@ def plate():
     ec.cut(b, g.cut(b, SX - 3, SX + 3, LED_Y - 0.8, LED_Y + 0.8, ZF - E, ZPB + E, "strip_led_window"))
     for i, (dx, y) in enumerate(((-10.0, 8.8), (10.0, 144.2))):          # two, on a diagonal
         ec.joint_p(f"strip{i+1}", [SX + dx, y, ZF], "+Z", [b], "lid_display", 2.5, 8.0, lid=True, step="controls",
-                   note="strip end of the fascia to the lid, visible graphite screw")
+                   note="strip end of the fascia to the lid, visible screw")
 
 
 def dial():
@@ -74,7 +74,7 @@ def dial():
     ec.cut("lid_display", ec.box("lid_display", SX - 7, SX + 7, g.DIAL_Y - 8, g.DIAL_Y + 8, g.ZB - E, g.ZB + 1.5, "enc_pin_relief"))
 
 
-WEB_W, WEB_T = 3.0, 0.4             # webs that join the three graphite keys: two layers thick, on the print bed
+WEB_W, WEB_T = 3.0, 0.4             # webs that join the three plain keys: two layers thick, on the print bed
 
 
 def web_numbers(travel=0.3):
