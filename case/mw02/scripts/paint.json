@@ -10,6 +10,76 @@
   }
  },
  {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "base_stripe (2)"
+   ],
+   "color": "#d2601a",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "base_stripe (3)"
+   ],
+   "color": "#d2601a",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "base_stripe (4)"
+   ],
+   "color": "#d2601a",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "base_stripe (5)"
+   ],
+   "color": "#d2601a",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "base_stripe (6)"
+   ],
+   "color": "#d2601a",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "base_stripe (7)"
+   ],
+   "color": "#d2601a",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "base_stripe (8)"
+   ],
+   "color": "#d2601a",
+   "opacity": 1.0
+  }
+ },
+ {
   "command": "browser.visibility",
   "params": {
    "visible": false,

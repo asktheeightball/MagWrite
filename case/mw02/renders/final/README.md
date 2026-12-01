@@ -1,6 +1,6 @@
 # Current renders and drawing
 
-Geometry revision `05d2636b0e`. Screenshots of the kernel's model through the SolidCraft MCP server; states and cameras
+Geometry revision `5b56da4464`. Screenshots of the kernel's model through the SolidCraft MCP server; states and cameras
 come from `renders.py` (`scripts/render_manifest.json`). Colours are the model's body colours, not a material render.
 Stand-ins for bought parts are plain boxes at true size. Screws and nuts are drawn as plain cylinders and blocks.
 

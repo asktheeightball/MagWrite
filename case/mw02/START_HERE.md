@@ -1,97 +1,108 @@
-# MagWrite MW-02 case: engineering release candidate
+# MagWrite MW-02 case: start here
 
-**Disposition: ENGINEERING COMPLETE - PHYSICAL VALIDATION REQUIRED.**
-The CAD, the analysis, the manufacturing files and the documents are complete and agree with each other on one
-geometry revision. Nothing has been measured on the real hardware, printed, assembled or powered. The coupons
-may be printed now. The enclosure may not, until the owner's measurements and the coupon tests are in.
+**Status: CAD PROTOTYPE READY - OWNER MEASUREMENTS / CRITICAL TESTS REQUIRED**
+
+The design is simplified, built in CAD, checked for fit and interference, exported and sliced. Nothing has been
+measured on the real hardware, printed, assembled or powered. The next status, READY FOR FIRST PROTOTYPE PRINT,
+needs the measurements and the three test pieces below. PHYSICAL PROTOTYPE VALIDATED needs the machine built.
 
 | | |
 |---|---|
-| Work package | WP-MW02-001, integrated engineering completion |
-| Design baseline | Option 3, commit `45b134a` on branch `mw02-option3-case` |
-| This work | branch `mw02-engineering-completion` (not merged) |
-| Geometry revision | `05d2636b0e` (the hash of `scripts/full.json`; every piece of evidence carries it) |
-| Owner rule | almost entirely 3D printed; the only bought mechanical hardware is M3 and M5 screws and nuts (DECISIONS E00) |
+| Work package | WP-MW02-002, simplification and practical prototype readiness |
+| Branch | `mw02-wp002-simplification` |
+| Geometry revision | `5b56da4464` (the hash of `scripts/full.json`) |
+| Earlier revision, recoverable | git tag `mw02-wp001-baseline` (geometry `05d2636b0e`, PR 2) |
+| Design | Option 3, unchanged outside: 296 x 185 x 74 mm shut |
+| Printer and material | Bambu Lab X1C, PETG |
+| Bought mechanical hardware | 66 M3 screws, 13 M3 hex nuts, 2 M5 x 25 screws with nyloc nuts. Nothing else |
 
-## Read in this order
-1. `docs/RELEASE_GATES.md`: what passes, on what evidence, and what is still open.
-2. `docs/KNOWN_LIMITATIONS.md`: what it does not do.
-3. `docs/FINDINGS_CLOSURE.md`: the review's 21 findings, one by one.
-4. `docs/OWNER_MEASUREMENTS.md`, `docs/COUPONS.md`, `docs/OWNER_TEST_PLAN.md`: what the owner does next, in that order.
-5. `docs/ENGINEERING_REVIEW.md` and `docs/DECISIONS.md`: how it works and why.
-6. `PRINTING.md`, `docs/ASSEMBLY.md`, `docs/SERVICE.md`, `docs/ELECTRICAL.md`, `BOM.csv`.
-7. `docs/REQUIREMENTS_TRACEABILITY.md`: every requirement of the work package and the brief.
+## What to do next, in order
+
+1. **Measure** (an evening with a caliper and a kitchen scale): `docs/OWNER_MEASUREMENTS.md`, items A to Q, each
+   with a diagram. Item K matters most: the TH40's strap loop is moulded on, and the keyboard pocket has no relief
+   for it yet. Tell Claude the numbers, or put them in `registry.py` / `reg_eng.py`.
+2. **Bench-try the power bank** as soon as you have one: Pi and display on the desk, an hour at the writing screen.
+   A bank that switches itself off at low current is no use, and no maker publishes that figure.
+3. **Print the three test pieces** (`manufacturing/coupons/`, 176 g, about 9 h) and run `docs/TESTS.md`
+   T1 to T3: the hinge and display cable, screws in plastic, the stabilizer slide. Seven of the fifteen pieces are
+   production parts you keep.
+4. **Print the small fit parts** listed in `docs/TESTS.md` (I/O panels, inserts, tray, a keyboard button, the door)
+   and try them against the real hardware.
+5. **Rebuild** with the measured numbers and any change from the tests (the list at the foot of this file), then
+   print the four large shells and everything else: `PRINTING.md`, `docs/tables/PRINT_TABLE.md`.
+6. **Assemble**: `docs/ASSEMBLY.md`, with `BOM.csv` for the screws.
+7. **Try the machine**: the twelve checks at the end of `docs/TESTS.md`.
+
+What may be printed today, before any measurement: everything except `base_l`, `base_r`, `lid_display` and
+`lid_audio`.
+
+## Rules of use that come with the design
+
+- Pull the rear bar out before opening the lid on a desk, and always before lifting the keyboard out. With the
+  keyboard and the bank both out, the lid open and the bar stowed, the machine goes over backward at a touch
+  (computed: about 0.4 N at the top of the lid). There is no interlock now.
+- A shutter stays open while a cable is in one of its sockets.
+- Shut down before drawing the bank tray.
+
+## Documents
+
+| Read | For |
+|---|---|
+| `docs/OWNER_MEASUREMENTS.md` | what to measure, with diagrams |
+| `docs/TESTS.md` | the three test pieces and the twelve checks on the machine |
+| `PRINTING.md`, `docs/tables/PRINT_TABLE.md` | settings, orientation, supports, weight and time per part |
+| `docs/ASSEMBLY.md` | illustrated assembly and service |
+| `BOM.csv` | every screw and nut by size and count, purchases, printed parts |
+| `docs/SIMPLIFICATION.md` | what was removed, merged, simplified and kept, with before and after numbers |
+| `docs/FINDINGS.md` | what became of each finding of the earlier review |
+| `docs/REFERENCES.md` | reference designs and maker drawings used |
+| `docs/ELECTRICAL.md` | power and the control strip wiring |
+
+Pictures: `renders/final/` (26 views and sections, and a dimensioned drawing). CAD: `out/mw02_wp002.sc` (native,
+not in git: rebuild from `scripts/full.json`), `manufacturing/step/` (the assembly and every part as STEP),
+`manufacturing/print/` (print-oriented STL), `manufacturing/sliced/` (one Bambu Studio project per part, not in git:
+`python slice.py` remakes them).
 
 ## The numbers
-<!-- gen:numbers -->
+
 | | |
 |---|---|
-| Shut | 296.4 x 185.0 x 74.0 mm on its feet |
-| Open on its stop (115 degrees) | 296.4 x 265.5 x 227.2 mm |
-| As carried: R4, keyboard, 220 g bank | 2.32 kg (printed parts 1.03 kg; slicer filament weight, part only, for 59 print files (0.20 mm layers, 4 walls, 25 % gyroid, PETG); no printed part is on the density estimate) |
-| Lid with the R4 | 951 g; gravity torque 0.84 N.m when shut, 0.39 N.m on the stop |
-| Hinge | M5 pivots; detents at shut, 70, 85, 100, 115 degrees; computed holding torque 0.57 N.m |
-| Stabilizer | printed T rails, 55 mm travel; 7.6 MPa and 3.7 mm at full weight transfer |
-| Display cable | 300 mm; flexing span's smallest radius 7.2 mm (computed) |
-| Bodies in the model | 205: 61 printed bodies in 59 print files, 109 screws and nuts, 35 stand-ins for bought parts |
-| Fasteners | 81 M3 screws (62 cutting their own thread, 19 into M3 hex nuts), 2 M5 x 25 with nyloc nuts, the LCD's own 4 M2.5 screws, 1 filament pin |
-| Kernel checks on this revision | 114 interference checks, 114 passed; 20 clearance checks, 20 passed (`docs/tables/CHECKS.md`) |
-| Sliced with Bambu Studio | 59 of 59 print files slice (Bambu Studio 02.09.02.62, 0.20mm Standard @BBL X1C, Bambu PETG Basic @BBL X1C); 1.13 kg of filament with supports, 44 h of printing in all; 0 with a slicer warning (`docs/tables/PRINT_TABLE.md`) |
-<!-- /gen:numbers -->
+| Print files | 51; 1.12 kg of filament with supports; 42 h if each is printed alone |
+| Largest parts | `lid_display` 194 x 165 x 53 mm, `base_l` and `base_r` 148 x 183 x 56 mm; all fit the 256 mm plate; `rear_bar` lies diagonally |
+| As carried: R4, keyboard, 150 g bank | 2.22 kg |
+| Lid with the R4 | 941 g; it pulls shut with 0.83 N.m when shut and rests on its stop with 0.39 N.m at 115 degrees |
+| Hinge | M5 pivots; clicks at shut, 70, 85, 100 and 115 degrees; computed holding torque 0.57 N.m (0.34 to 1.37 across the plausible range of friction and stiffness) |
+| Stability, lid open, keyboard and bank in | tips at about 3.9 N on the lid's top edge with the bar stowed, 9.7 N with the bar out (it slides first at 5.5 N) |
+| Display cable | 300 mm, 15-way, 1.0 mm pitch; computed smallest moving radius 7.2 mm |
+| Kernel checks on this revision | 112 interference states and samples, 112 passed; 20 minimum clearances, 20 passed (`docs/tables/CHECKS.md`) |
+| Slicing | every print file and test piece slices in Bambu Studio without a slicer warning. That shows a part can be sliced, not that it prints well; the layer previews were not looked at by a person |
 
-## What is the authority
-| For | Authority | Generated from it |
-|---|---|---|
-| Every dimension | `registry.py`, `reg_eng.py` | `REGISTRY_TABLE.md`, `docs/OWNER_MEASUREMENTS.md` |
-| Geometry | `generate.py` (Option 3 bodies) and `eng_*.py` (mechanisms), merged by `assembly.py` | `scripts/full.json`, `scripts/meta.json` |
-| Volumes, centroids, boxes | the kernel's `measure` of that build | `PARTS.csv` |
-| Mass, hinge, stability, envelope | `analysis.py` | `validation.json`, `DERIVED.json`, `docs/tables/` |
-| Interference and clearances | the kernel, through `states.py` and `evidence.py` | `evidence/raw/`, `evidence/checks.json`, `evidence/clearances.json` |
-| Print files | the kernel's exports, through `manufacture.py`, `coupons.py`, `slice.py` | `manufacturing/` |
-| Fasteners and BOM | the fastener table built by the `eng_*.py` modules | `docs/tables/FASTENERS.md`, `BOM.csv` |
+## What is not known yet
 
-Superseded and removed: `analyze.py`, `mcp_scripts.py`, `check_scripts.py` (the Option 3 pipeline with its
-hand-typed measurement table). Kept as history only: `REVIEW.md` (the Option 3 log), `renders/option3/`,
-`out/mw02_option3_board.sc`, `options/` (Options 1 and 2, frozen), `handoff/` (the package sent for review).
-Current pictures are in `renders/final/` and nowhere else.
+- Whether the printed pawls hold the lid as computed (T1).
+- Whether the display cable is happy over many openings (T1, then the machine).
+- The keyboard's border height, strap loop and socket positions; the R4's control positions; the bank (measurements).
+- How well screws hold in your filament at the drawn pilot size (T2).
+- Anything about heat or power: nothing has been powered.
 
-## Rebuild and re-validate
-The CAD kernel is SolidCraft, driven through its MCP server (not its command line). Python 3 for everything else.
+## Rebuild after a change
+
+The CAD kernel is SolidCraft, driven through its MCP server. Change a number in `registry.py` or `reg_eng.py`, then:
 
 ```
-python assembly.py            # scripts/full.json and scripts/meta.json; prints the geometry revision
-#  through the MCP server: new_design, then batch {path: full.json}; save the reply; measure {}; save the reply
+python assembly.py                  # scripts/full.json, scripts/meta.json; prints the geometry revision
+#   in the kernel: new design, run scripts/full.json, measure
 python evidence.py ingest <build reply> build_full
-python evidence.py ingest <measure reply> measure_closed
-python parts.py               # PARTS.csv from the kernel's measure
-python states.py              # scripts/chk_*.json for this build's body names
-#  through the MCP server: batch each chk_*.json; save each reply
-python evidence.py ingest <reply> <chk name>        # once per check script
-python evidence.py report     # evidence/checks.json and evidence/clearances.json; prints every failure
-python analysis.py            # validation.json
-python manufacture.py jobs    # scripts/export_*.json;  python coupons.py  writes scripts/coupon_*.json
-#  through the MCP server: batch each export_*.json and coupon_*.json (the ones that cut end in a deliberate
-#  failure so the cut is rolled back; the exported files stay)
+python parts.py ; python states.py  # body table; check scripts for this build
+#   in the kernel: run each scripts/chk_*.json
+python evidence.py ingest <reply> <chk name> ; python evidence.py report
+python manufacture.py jobs ; python coupons.py
+#   in the kernel: run scripts/export_*.json and scripts/coupon_T*.json
 python manufacture.py collect ; python manufacture.py orient ; python coupons.py collect
-python slice.py               # Bambu Studio on every file in manufacturing/print (parts and the two optional parts)
-python slice.py --src manufacturing/coupons     # and on every coupon piece
-python analysis.py            # again: it now takes the printed masses from the slicer
-python renders.py             # scripts/render_*.json, then screenshots through the MCP server
-python bom.py ; python docs_gen.py ; python drawings.py
+python slice.py --src manufacturing/coupons --out manufacturing/coupons/sliced
+python slice.py
+python analysis.py ; python bom.py ; python docs_gen.py
+python renders.py                   # then the screenshots in the kernel
 ```
 
-Every script refuses input from another geometry revision. To change a dimension: edit the registry, run the
-list above from the top.
-
-## Entering an owner measurement
-Change the row's value in `registry.py` or `reg_eng.py`, change its class from `EST` to `MEAS` (or `TST` for a
-coupon result), rebuild as above. `docs/OWNER_MEASUREMENTS.md` says which part each number blocks.
-
-## Rules of use that follow from the design
-- Pull the rear bar out whenever the lid is open on a desk (KNOWN_LIMITATIONS 1).
-- The keyboard comes out only with the bar out; that is intended.
-- A shutter stays open while a cable is in one of its sockets.
-- Shut down with the orange key or from the keyboard before drawing the cartridge.
-
-## Deliverable manifest
-See `docs/MANIFEST.md` (generated: every file of the package with its purpose).
+Claude can run the whole list; ask for "rebuild MW-02 with these measurements".

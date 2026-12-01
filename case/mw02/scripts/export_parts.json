@@ -2,7 +2,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_rail.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\base_rail.stl",
    "bodies": [
     "base_rail"
    ]
@@ -11,7 +11,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_rail.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\base_rail.step",
    "bodies": [
     "base_rail"
    ]
@@ -20,7 +20,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_keel.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\base_keel.stl",
    "bodies": [
     "base_keel"
    ]
@@ -29,7 +29,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_keel.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\base_keel.step",
    "bodies": [
     "base_keel"
    ]
@@ -38,7 +38,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\deck_pi.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\deck_pi.stl",
    "bodies": [
     "deck_pi"
    ]
@@ -47,7 +47,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\deck_pi.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\deck_pi.step",
    "bodies": [
     "deck_pi"
    ]
@@ -56,7 +56,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\deck_bank.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\deck_bank.stl",
    "bodies": [
     "deck_bank"
    ]
@@ -65,7 +65,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\deck_bank.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\deck_bank.step",
    "bodies": [
     "deck_bank"
    ]
@@ -74,7 +74,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\name_plate.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\name_plate.stl",
    "bodies": [
     "name_plate"
    ]
@@ -83,7 +83,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\name_plate.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\name_plate.step",
    "bodies": [
     "name_plate"
    ]
@@ -92,7 +92,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\io_rear.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\io_rear.stl",
    "bodies": [
     "io_rear"
    ]
@@ -101,7 +101,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\io_rear.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\io_rear.step",
    "bodies": [
     "io_rear"
    ]
@@ -110,7 +110,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\io_side.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\io_side.stl",
    "bodies": [
     "io_side"
    ]
@@ -119,7 +119,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\io_side.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\io_side.step",
    "bodies": [
     "io_side"
    ]
@@ -128,7 +128,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\track_rear.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\track_rear.stl",
    "bodies": [
     "track_rear"
    ]
@@ -137,7 +137,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\track_rear.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\track_rear.step",
    "bodies": [
     "track_rear"
    ]
@@ -146,7 +146,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\track_side.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\track_side.stl",
    "bodies": [
     "track_side"
    ]
@@ -155,7 +155,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\track_side.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\track_side.step",
    "bodies": [
     "track_side"
    ]
@@ -164,7 +164,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\shutter_rear.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\shutter_rear.stl",
    "bodies": [
     "shutter_rear"
    ]
@@ -173,7 +173,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\shutter_rear.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\shutter_rear.step",
    "bodies": [
     "shutter_rear"
    ]
@@ -182,7 +182,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\shutter_side.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\shutter_side.stl",
    "bodies": [
     "shutter_side"
    ]
@@ -191,7 +191,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\shutter_side.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\shutter_side.step",
    "bodies": [
     "shutter_side"
    ]
@@ -200,7 +200,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\bank_carrier.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\bank_carrier.stl",
    "bodies": [
     "bank_carrier"
    ]
@@ -209,7 +209,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\bank_carrier.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\bank_carrier.step",
    "bodies": [
     "bank_carrier"
    ]
@@ -218,7 +218,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\bank_pull.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\bank_pull.stl",
    "bodies": [
     "bank_pull"
    ]
@@ -227,7 +227,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\bank_pull.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\bank_pull.step",
    "bodies": [
     "bank_pull"
    ]
@@ -236,7 +236,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\sd_hatch.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\sd_hatch.stl",
    "bodies": [
     "sd_hatch"
    ]
@@ -245,7 +245,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\sd_hatch.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\sd_hatch.step",
    "bodies": [
     "sd_hatch"
    ]
@@ -254,25 +254,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\usb_dock.stl",
-   "bodies": [
-    "usb_dock"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\usb_dock.step",
-   "bodies": [
-    "usb_dock"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\rear_bar.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\rear_bar.stl",
    "bodies": [
     "rear_bar"
    ]
@@ -281,7 +263,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\rear_bar.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\rear_bar.step",
    "bodies": [
     "rear_bar"
    ]
@@ -290,7 +272,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\accent_bar.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\accent_bar.stl",
    "bodies": [
     "accent_bar"
    ]
@@ -299,7 +281,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\accent_bar.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\accent_bar.step",
    "bodies": [
     "accent_bar"
    ]
@@ -308,7 +290,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\rail_l.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\rail_l.stl",
    "bodies": [
     "rail_l"
    ]
@@ -317,7 +299,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\rail_l.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\rail_l.step",
    "bodies": [
     "rail_l"
    ]
@@ -326,7 +308,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\rail_r.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\rail_r.stl",
    "bodies": [
     "rail_r"
    ]
@@ -335,7 +317,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\rail_r.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\rail_r.step",
    "bodies": [
     "rail_r"
    ]
@@ -344,79 +326,43 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\rail_gib_lo.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\rail_guide_l.stl",
    "bodies": [
-    "rail_gib_lo"
+    "rail_guide_l"
    ]
   }
  },
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\rail_gib_lo.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\rail_guide_l.step",
    "bodies": [
-    "rail_gib_lo"
+    "rail_guide_l"
    ]
   }
  },
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\rail_gib_li.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\rail_guide_r.stl",
    "bodies": [
-    "rail_gib_li"
+    "rail_guide_r"
    ]
   }
  },
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\rail_gib_li.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\rail_guide_r.step",
    "bodies": [
-    "rail_gib_li"
+    "rail_guide_r"
    ]
   }
  },
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\rail_gib_ro.stl",
-   "bodies": [
-    "rail_gib_ro"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\rail_gib_ro.step",
-   "bodies": [
-    "rail_gib_ro"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\rail_gib_ri.stl",
-   "bodies": [
-    "rail_gib_ri"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\rail_gib_ri.step",
-   "bodies": [
-    "rail_gib_ri"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\foot_l.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\foot_l.stl",
    "bodies": [
     "foot_l"
    ]
@@ -425,7 +371,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\foot_l.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\foot_l.step",
    "bodies": [
     "foot_l"
    ]
@@ -434,7 +380,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\foot_r.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\foot_r.stl",
    "bodies": [
     "foot_r"
    ]
@@ -443,7 +389,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\foot_r.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\foot_r.step",
    "bodies": [
     "foot_r"
    ]
@@ -452,7 +398,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\kb_latch_l.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\kb_latch_l.stl",
    "bodies": [
     "kb_latch_l"
    ]
@@ -461,7 +407,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\kb_latch_l.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\kb_latch_l.step",
    "bodies": [
     "kb_latch_l"
    ]
@@ -470,7 +416,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\kb_latch_r.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\kb_latch_r.stl",
    "bodies": [
     "kb_latch_r"
    ]
@@ -479,7 +425,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\kb_latch_r.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\kb_latch_r.step",
    "bodies": [
     "kb_latch_r"
    ]
@@ -488,43 +434,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\kb_block_l.stl",
-   "bodies": [
-    "kb_block_l"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\kb_block_l.step",
-   "bodies": [
-    "kb_block_l"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\kb_block_r.stl",
-   "bodies": [
-    "kb_block_r"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\kb_block_r.step",
-   "bodies": [
-    "kb_block_r"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\hinge_pawl_l.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\hinge_pawl_l.stl",
    "bodies": [
     "hinge_pawl_l"
    ]
@@ -533,7 +443,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\hinge_pawl_l.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\hinge_pawl_l.step",
    "bodies": [
     "hinge_pawl_l"
    ]
@@ -542,7 +452,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\hinge_pawl_r.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\hinge_pawl_r.stl",
    "bodies": [
     "hinge_pawl_r"
    ]
@@ -551,7 +461,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\hinge_pawl_r.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\hinge_pawl_r.step",
    "bodies": [
     "hinge_pawl_r"
    ]
@@ -560,7 +470,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\ffc_cover.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\ffc_cover.stl",
    "bodies": [
     "ffc_cover"
    ]
@@ -569,7 +479,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\ffc_cover.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\ffc_cover.step",
    "bodies": [
     "ffc_cover"
    ]
@@ -578,7 +488,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\lid_display.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\lid_display.stl",
    "bodies": [
     "lid_display"
    ]
@@ -587,7 +497,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\lid_display.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\lid_display.step",
    "bodies": [
     "lid_display"
    ]
@@ -596,7 +506,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\lid_audio.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\lid_audio.stl",
    "bodies": [
     "lid_audio"
    ]
@@ -605,7 +515,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\lid_audio.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\lid_audio.step",
    "bodies": [
     "lid_audio"
    ]
@@ -614,7 +524,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\lid_spine.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\lid_spine.stl",
    "bodies": [
     "lid_spine"
    ]
@@ -623,7 +533,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\lid_spine.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\lid_spine.step",
    "bodies": [
     "lid_spine"
    ]
@@ -632,7 +542,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\hinge_barrel_l.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\hinge_barrel_l.stl",
    "bodies": [
     "hinge_barrel_l"
    ]
@@ -641,7 +551,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\hinge_barrel_l.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\hinge_barrel_l.step",
    "bodies": [
     "hinge_barrel_l"
    ]
@@ -650,7 +560,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\hinge_barrel_r.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\hinge_barrel_r.stl",
    "bodies": [
     "hinge_barrel_r"
    ]
@@ -659,7 +569,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\hinge_barrel_r.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\hinge_barrel_r.step",
    "bodies": [
     "hinge_barrel_r"
    ]
@@ -668,7 +578,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\hinge_ear_l.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\hinge_ear_l.stl",
    "bodies": [
     "hinge_ear_l"
    ]
@@ -677,7 +587,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\hinge_ear_l.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\hinge_ear_l.step",
    "bodies": [
     "hinge_ear_l"
    ]
@@ -686,7 +596,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\hinge_ear_r.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\hinge_ear_r.stl",
    "bodies": [
     "hinge_ear_r"
    ]
@@ -695,7 +605,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\hinge_ear_r.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\hinge_ear_r.step",
    "bodies": [
     "hinge_ear_r"
    ]
@@ -704,7 +614,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\ffc_clamp.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\ffc_clamp.stl",
    "bodies": [
     "ffc_clamp"
    ]
@@ -713,7 +623,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\ffc_clamp.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\ffc_clamp.step",
    "bodies": [
     "ffc_clamp"
    ]
@@ -722,7 +632,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\lcd_bezel.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\lcd_bezel.stl",
    "bodies": [
     "lcd_bezel"
    ]
@@ -731,7 +641,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\lcd_bezel.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\lcd_bezel.step",
    "bodies": [
     "lcd_bezel"
    ]
@@ -740,7 +650,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\strip_plate.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\strip_plate.stl",
    "bodies": [
     "strip_plate"
    ]
@@ -749,7 +659,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\strip_plate.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\strip_plate.step",
    "bodies": [
     "strip_plate"
    ]
@@ -758,43 +668,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\lcd_bar_l.stl",
-   "bodies": [
-    "lcd_bar_l"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\lcd_bar_l.step",
-   "bodies": [
-    "lcd_bar_l"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\lcd_bar_r.stl",
-   "bodies": [
-    "lcd_bar_r"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\lcd_bar_r.step",
-   "bodies": [
-    "lcd_bar_r"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\knob.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\knob.stl",
    "bodies": [
     "knob"
    ]
@@ -803,7 +677,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\knob.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\knob.step",
    "bodies": [
     "knob"
    ]
@@ -812,7 +686,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\dial_carrier.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\dial_carrier.stl",
    "bodies": [
     "dial_carrier"
    ]
@@ -821,7 +695,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\dial_carrier.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\dial_carrier.step",
    "bodies": [
     "dial_carrier"
    ]
@@ -830,7 +704,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\button1.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\button1.stl",
    "bodies": [
     "button1"
    ]
@@ -839,7 +713,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\button1.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\button1.step",
    "bodies": [
     "button1"
    ]
@@ -848,7 +722,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\button2.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\button2.stl",
    "bodies": [
     "button2"
    ]
@@ -857,7 +731,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\button2.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\button2.step",
    "bodies": [
     "button2"
    ]
@@ -866,7 +740,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\button3.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\button3.stl",
    "bodies": [
     "button3"
    ]
@@ -875,7 +749,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\button3.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\button3.step",
    "bodies": [
     "button3"
    ]
@@ -884,7 +758,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\button4.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\button4.stl",
    "bodies": [
     "button4"
    ]
@@ -893,7 +767,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\button4.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\button4.step",
    "bodies": [
     "button4"
    ]
@@ -902,7 +776,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\front_latch.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\front_latch.stl",
    "bodies": [
     "front_latch"
    ]
@@ -911,7 +785,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\front_latch.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\front_latch.step",
    "bodies": [
     "front_latch"
    ]
@@ -920,7 +794,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\audio_door.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\audio_door.stl",
    "bodies": [
     "audio_door"
    ]
@@ -929,7 +803,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\audio_door.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\audio_door.step",
    "bodies": [
     "audio_door"
    ]
@@ -938,25 +812,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\door_window.stl",
-   "bodies": [
-    "door_window"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\door_window.step",
-   "bodies": [
-    "door_window"
-   ]
-  }
- },
- {
-  "command": "export",
-  "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\door_bezel.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\door_bezel.stl",
    "bodies": [
     "door_bezel"
    ]
@@ -965,7 +821,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\door_bezel.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\door_bezel.step",
    "bodies": [
     "door_bezel"
    ]
@@ -974,7 +830,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\door_latch.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\door_latch.stl",
    "bodies": [
     "door_latch"
    ]
@@ -983,7 +839,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\door_latch.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\door_latch.step",
    "bodies": [
     "door_latch"
    ]
@@ -992,7 +848,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\insert_r4.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\insert_r4.stl",
    "bodies": [
     "insert_r4"
    ]
@@ -1001,7 +857,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\insert_r4.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\insert_r4.step",
    "bodies": [
     "insert_r4"
    ]
@@ -1010,7 +866,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\insert_echo.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\insert_echo.stl",
    "bodies": [
     "insert_echo"
    ]
@@ -1019,7 +875,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\insert_echo.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\insert_echo.step",
    "bodies": [
     "insert_echo"
    ]
@@ -1028,12 +884,19 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\MW02_assembly.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\MW02_assembly.step",
    "bodies": [
     "base_plinth",
     "base_stripe",
     "base",
     "base_stripe (1)",
+    "base_stripe (2)",
+    "base_stripe (3)",
+    "base_stripe (4)",
+    "base_stripe (5)",
+    "base_stripe (6)",
+    "base_stripe (7)",
+    "base_stripe (8)",
     "base_rail",
     "deck_pi",
     "deck_bank",
@@ -1061,24 +924,19 @@
     "ffc_cover",
     "ffc_clamp",
     "rear_bar",
-    "rail_gib_lo",
-    "rail_gib_li",
+    "rail_guide_l",
     "rail_l",
     "foot_l",
-    "rail_gib_ro",
-    "rail_gib_ri",
+    "rail_guide_r",
     "rail_r",
     "foot_r",
     "base_keel",
     "front_latch",
     "audio_door",
-    "door_window",
     "door_bezel",
     "door_latch",
     "insert_r4",
     "insert_echo",
-    "lcd_bar_l",
-    "lcd_bar_r",
     "strip_plate",
     "knob",
     "dial_carrier",
@@ -1087,10 +945,7 @@
     "button3",
     "button4",
     "kb_latch_l",
-    "kb_block_l",
     "kb_latch_r",
-    "kb_block_r",
-    "usb_dock",
     "PROXY_th40",
     "PROXY_pi2b",
     "PROXY_microsd",
@@ -1125,6 +980,7 @@
     "HW_nut_gib_l3",
     "HW_scr_gib_l3",
     "HW_scr_gib_l4",
+    "HW_scr_gib_l5",
     "HW_scr_bar_l1",
     "HW_scr_bar_l2",
     "HW_scr_foot_l",
@@ -1135,6 +991,7 @@
     "HW_scr_gib_r3",
     "HW_nut_gib_r4",
     "HW_scr_gib_r4",
+    "HW_scr_gib_r5",
     "HW_scr_bar_r1",
     "HW_scr_bar_r2",
     "HW_scr_foot_r",
@@ -1150,22 +1007,12 @@
     "HW_scr_keel5",
     "HW_nut_keel6",
     "HW_scr_keel6",
-    "HW_nut_keel7",
-    "HW_scr_keel7",
-    "HW_nut_keel8",
-    "HW_scr_keel8",
-    "HW_nut_keel9",
-    "HW_scr_keel9",
-    "HW_nut_keel10",
-    "HW_scr_keel10",
     "HW_scr_rail2",
     "HW_scr_rail3",
     "HW_scr_rail4",
     "HW_scr_rail1",
     "HW_scr_plate1",
     "HW_scr_plate2",
-    "HW_scr_plate3",
-    "HW_scr_plate4",
     "HW_scr_lidseam1",
     "HW_scr_lidseam2",
     "HW_scr_bezel1",
@@ -1181,18 +1028,8 @@
     "HW_scr_dbezel2",
     "PROXY_echo_mini",
     "PROXY_lcd",
-    "HW_scr_lcd_l1",
-    "HW_scr_lcd_l2",
-    "HW_scr_lcdlid_l1",
-    "HW_scr_lcdlid_l2",
-    "HW_scr_lcd_r1",
-    "HW_scr_lcd_r2",
-    "HW_scr_lcdlid_r1",
-    "HW_scr_lcdlid_r2",
     "HW_scr_strip1",
     "HW_scr_strip2",
-    "HW_scr_strip3",
-    "HW_scr_strip4",
     "PROXY_encoder",
     "HW_scr_dial1",
     "HW_scr_dial2",
@@ -1206,18 +1043,12 @@
     "HW_scr_board2",
     "PROXY_ffc_aux_lid",
     "PROXY_aux_breakout_lid",
-    "HW_scr_kblatch_l",
-    "HW_nut_kblatch_l",
-    "HW_scr_kblatch_r",
-    "HW_nut_kblatch_r",
+    "HW_scr_kbbtn_l",
+    "HW_scr_kbbtn_r",
     "HW_scr_trk_rl1",
-    "HW_scr_trk_rl2",
     "HW_scr_trk_rr1",
-    "HW_scr_trk_rr2",
     "HW_scr_trk_sf1",
-    "HW_scr_trk_sf2",
     "HW_scr_trk_sr1",
-    "HW_scr_trk_sr2",
     "HW_nut_sdhatch",
     "HW_scr_sdhatch",
     "PROXY_plug_usb1a",
@@ -1227,22 +1058,27 @@
     "PROXY_plug_hdmi",
     "PROXY_plug_musb_ext",
     "PROXY_plug_av",
-    "HW_scr_usbdock",
-    "PROXY_usb_a_fixed",
-    "PROXY_usb_a_socket",
-    "PROXY_power_bank"
+    "PROXY_power_bank",
+    "PROXY_bank_lead"
    ]
   }
  },
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\MW02_printed_parts.3mf",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\MW02_printed_parts.3mf",
    "bodies": [
     "base_plinth",
     "base_stripe",
     "base",
     "base_stripe (1)",
+    "base_stripe (2)",
+    "base_stripe (3)",
+    "base_stripe (4)",
+    "base_stripe (5)",
+    "base_stripe (6)",
+    "base_stripe (7)",
+    "base_stripe (8)",
     "base_rail",
     "deck_pi",
     "deck_bank",
@@ -1270,23 +1106,18 @@
     "ffc_cover",
     "ffc_clamp",
     "rear_bar",
-    "rail_gib_lo",
-    "rail_gib_li",
+    "rail_guide_l",
     "rail_l",
     "foot_l",
-    "rail_gib_ro",
-    "rail_gib_ri",
+    "rail_guide_r",
     "rail_r",
     "foot_r",
     "base_keel",
     "front_latch",
     "audio_door",
-    "door_window",
     "door_bezel",
     "door_latch",
     "insert_r4",
-    "lcd_bar_l",
-    "lcd_bar_r",
     "strip_plate",
     "knob",
     "dial_carrier",
@@ -1295,22 +1126,26 @@
     "button3",
     "button4",
     "kb_latch_l",
-    "kb_block_l",
-    "kb_latch_r",
-    "kb_block_r",
-    "usb_dock"
+    "kb_latch_r"
    ]
   }
  },
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\MW02_assembly.glb",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\MW02_assembly.glb",
    "bodies": [
     "base_plinth",
     "base_stripe",
     "base",
     "base_stripe (1)",
+    "base_stripe (2)",
+    "base_stripe (3)",
+    "base_stripe (4)",
+    "base_stripe (5)",
+    "base_stripe (6)",
+    "base_stripe (7)",
+    "base_stripe (8)",
     "base_rail",
     "deck_pi",
     "deck_bank",
@@ -1338,24 +1173,19 @@
     "ffc_cover",
     "ffc_clamp",
     "rear_bar",
-    "rail_gib_lo",
-    "rail_gib_li",
+    "rail_guide_l",
     "rail_l",
     "foot_l",
-    "rail_gib_ro",
-    "rail_gib_ri",
+    "rail_guide_r",
     "rail_r",
     "foot_r",
     "base_keel",
     "front_latch",
     "audio_door",
-    "door_window",
     "door_bezel",
     "door_latch",
     "insert_r4",
     "insert_echo",
-    "lcd_bar_l",
-    "lcd_bar_r",
     "strip_plate",
     "knob",
     "dial_carrier",
@@ -1364,10 +1194,7 @@
     "button3",
     "button4",
     "kb_latch_l",
-    "kb_block_l",
     "kb_latch_r",
-    "kb_block_r",
-    "usb_dock",
     "PROXY_th40",
     "PROXY_pi2b",
     "PROXY_microsd",
@@ -1402,6 +1229,7 @@
     "HW_nut_gib_l3",
     "HW_scr_gib_l3",
     "HW_scr_gib_l4",
+    "HW_scr_gib_l5",
     "HW_scr_bar_l1",
     "HW_scr_bar_l2",
     "HW_scr_foot_l",
@@ -1412,6 +1240,7 @@
     "HW_scr_gib_r3",
     "HW_nut_gib_r4",
     "HW_scr_gib_r4",
+    "HW_scr_gib_r5",
     "HW_scr_bar_r1",
     "HW_scr_bar_r2",
     "HW_scr_foot_r",
@@ -1427,22 +1256,12 @@
     "HW_scr_keel5",
     "HW_nut_keel6",
     "HW_scr_keel6",
-    "HW_nut_keel7",
-    "HW_scr_keel7",
-    "HW_nut_keel8",
-    "HW_scr_keel8",
-    "HW_nut_keel9",
-    "HW_scr_keel9",
-    "HW_nut_keel10",
-    "HW_scr_keel10",
     "HW_scr_rail2",
     "HW_scr_rail3",
     "HW_scr_rail4",
     "HW_scr_rail1",
     "HW_scr_plate1",
     "HW_scr_plate2",
-    "HW_scr_plate3",
-    "HW_scr_plate4",
     "HW_scr_lidseam1",
     "HW_scr_lidseam2",
     "HW_scr_bezel1",
@@ -1458,18 +1277,8 @@
     "HW_scr_dbezel2",
     "PROXY_echo_mini",
     "PROXY_lcd",
-    "HW_scr_lcd_l1",
-    "HW_scr_lcd_l2",
-    "HW_scr_lcdlid_l1",
-    "HW_scr_lcdlid_l2",
-    "HW_scr_lcd_r1",
-    "HW_scr_lcd_r2",
-    "HW_scr_lcdlid_r1",
-    "HW_scr_lcdlid_r2",
     "HW_scr_strip1",
     "HW_scr_strip2",
-    "HW_scr_strip3",
-    "HW_scr_strip4",
     "PROXY_encoder",
     "HW_scr_dial1",
     "HW_scr_dial2",
@@ -1483,18 +1292,12 @@
     "HW_scr_board2",
     "PROXY_ffc_aux_lid",
     "PROXY_aux_breakout_lid",
-    "HW_scr_kblatch_l",
-    "HW_nut_kblatch_l",
-    "HW_scr_kblatch_r",
-    "HW_nut_kblatch_r",
+    "HW_scr_kbbtn_l",
+    "HW_scr_kbbtn_r",
     "HW_scr_trk_rl1",
-    "HW_scr_trk_rl2",
     "HW_scr_trk_rr1",
-    "HW_scr_trk_rr2",
     "HW_scr_trk_sf1",
-    "HW_scr_trk_sf2",
     "HW_scr_trk_sr1",
-    "HW_scr_trk_sr2",
     "HW_nut_sdhatch",
     "HW_scr_sdhatch",
     "PROXY_plug_usb1a",
@@ -1504,10 +1307,8 @@
     "PROXY_plug_hdmi",
     "PROXY_plug_musb_ext",
     "PROXY_plug_av",
-    "HW_scr_usbdock",
-    "PROXY_usb_a_fixed",
-    "PROXY_usb_a_socket",
-    "PROXY_power_bank"
+    "PROXY_power_bank",
+    "PROXY_bank_lead"
    ]
   }
  }

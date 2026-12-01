@@ -3203,6 +3203,42 @@
  {
   "command": "solid.box",
   "params": {
+   "length": 5.5,
+   "width": 8.6,
+   "height": 16.0,
+   "corner": [
+    95.5,
+    167.0,
+    6.0
+   ],
+   "name": "pigtail_notch_tall_stripe",
+   "operation": "cut",
+   "targets": [
+    "base_stripe"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 5.5,
+   "width": 8.6,
+   "height": 16.0,
+   "corner": [
+    95.5,
+    167.0,
+    6.0
+   ],
+   "name": "pigtail_notch_tall_u",
+   "operation": "cut",
+   "targets": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
    "length": 244.4,
    "width": 16.8,
    "height": 11.0,
@@ -5347,6 +5383,24 @@
     8.0
    ],
    "name": "carrier_cable_notch_wide",
+   "operation": "cut",
+   "targets": [
+    "bank_carrier"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 3.0,
+   "width": 22.6,
+   "height": 11.5,
+   "corner": [
+    122.0,
+    150.5,
+    17.0
+   ],
+   "name": "carrier_cable_notch_open_top",
    "operation": "cut",
    "targets": [
     "bank_carrier"

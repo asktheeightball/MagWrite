@@ -14,7 +14,7 @@
    "targets": [
     "base",
     "base_plinth",
-    "base_stripe"
+    "base_stripe (2)"
    ],
    "name": "export_cut_base_r"
   }
@@ -22,40 +22,40 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_r.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\base_r.stl",
    "bodies": [
     "base",
     "base_plinth",
-    "base_stripe"
+    "base_stripe (2)"
    ]
   }
  },
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_r.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\base_r.step",
    "bodies": [
     "base",
     "base_plinth",
-    "base_stripe"
+    "base_stripe (2)"
    ]
   }
  },
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_r.3mf",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\base_r.3mf",
    "bodies": [
     "base",
     "base_plinth",
-    "base_stripe"
+    "base_stripe (2)"
    ]
   }
  },
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_r__base.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\base_r__base.stl",
    "bodies": [
     "base"
    ]
@@ -64,7 +64,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_r__base_plinth.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\base_r__base_plinth.stl",
    "bodies": [
     "base_plinth"
    ]
@@ -73,9 +73,9 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-76124-264be544\\export_05d2636b0e\\base_r__base_stripe.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\export_5b56da4464\\base_r__base_stripe_2.stl",
    "bodies": [
-    "base_stripe"
+    "base_stripe (2)"
    ]
   }
  },

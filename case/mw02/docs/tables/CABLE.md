@@ -5,9 +5,9 @@ Generated from `eng_cable.py` and `eng_cable_geom.py`. All lengths in mm, along 
 | | Display cable | Auxiliary cable |
 |---|---|---|
 | Cable to buy (15-way, 1.0 mm pitch FFC) | 300 | 250 |
-| Route, socket to socket | 283 | 203 |
+| Route, socket to socket | 281 | 188 |
 | Base side, socket or breakout to base_rail's front face | 58.1 | 43.4 |
-| Lid side, clamp to socket or breakout | 162.5 | 98.1 |
+| Lid side, clamp to socket or breakout | 161.1 | 82.6 |
 | MARK: from the stiffener edge at the base end | 120 | 106 |
 
 The mark goes level with the mouth of the clamp seat, where the seat opens into the display cavity (assembly step 20).

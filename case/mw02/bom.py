@@ -5,16 +5,19 @@
 
 Three groups, as the work package asks: hardware the owner already has, things to buy, printed parts.
 Owner rule (2026-11-30): the only mechanical hardware bought is M3 to M6 screws and nuts. Everything else on the
-'buy' list is electrical (cables, the optional control electronics) or the power bank itself.
+'buy' list is electrical (cables, the control strip electronics) or the power bank itself.
 """
 import csv
 import json
 import os
 
+import assembly  # noqa: F401  (fills the module tables)
+import eng_power
 import manufacture as man
 from registry import V
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+MAXB = eng_power.MAX_BANK
 FIELDS = ["id", "group", "description", "qty", "specification", "material", "supplier_or_reference", "compatibility", "status", "assembly_step"]
 STD = {"csk": "ISO 10642 (DIN 7991) hex socket countersunk", "btn": "ISO 7380 hex socket button head"}
 
@@ -30,8 +33,7 @@ def rows():
 
     # ---- existing hardware
     own = [("E01", "Raspberry Pi 2 Model B", 1, "85 x 56 mm board; 40-pin header; DSI socket at the microSD end", "base bay, connectors native", "pi"),
-           ("E02", "Waveshare 5inch DSI LCD, board Rev 2.2", 1, "800 x 480; PCB 121 x 76; four corner pillars on 113 x 68, M2.5", "its four M2.5 screws are used (E03)", "lcd"),
-           ("E03", "M2.5 screws supplied with the LCD", 4, "M2.5 x 5 to 6, into the LCD's own pillars", "if the kit's screws are longer than 6 mm, add a washer or shorten", "lcd"),
+           ("E02", "Waveshare 5inch DSI LCD, board Rev 2.2", 1, "800 x 480; PCB 121 x 76; four corner pillars on 113 x 68, M2.5", "stands on four printed posts; its M2.5 screws are not used", "lcd"),
            ("E04", "Epomaker TH40 keyboard, unmodified", 1, "258 x 97 x 35 mm nominal", "pocket and latch height provisional until measured", "keyboard"),
            ("E05", "TH40 2.4 GHz receiver", 1, "nano USB-A receiver", "sits in a native USB port behind the DATA shutter", "io"),
            ("E06", "HiBy R4", 1, "129.6 x 68.3 x 18.5 mm, 231 g", "insert_r4", "audio"),
@@ -65,18 +67,18 @@ def rows():
     # ---- other purchases: electrical, not mechanical
     buy = [("C01", "Display cable: 15-way 1.0 mm FFC, about 300 mm", 1, "same-side contacts predicted; sold as a Raspberry Pi camera / display cable 30 cm",
             "the panel's own 50 and 160 mm cables are too short; confirm contact side by dry fit", "required", "cables"),
-           ("C02", "Internal power lead: USB-A plug to right-angle micro-USB plug, about 150 mm", 1, "5 V, 2 A rated", "USB-A end sits in the printed dock", "required", "power"),
-           ("C03", "Short USB-A extension (socket to plug), 10 to 15 cm", 1, "5 V, 2 A rated", "socket end clips into the cartridge; not needed if the bank mates the dock directly", "required unless direct-mate", "power"),
-           ("P01", "USB power bank", 1, "USB-A out, 5 V at 1.5 A or more; no low-current auto-off; at most %(l)s x %(w)s x %(t)s mm" % dict(l="125.9", w="64.5", t="21.4"),
-            "not chosen; see OWNER_MEASUREMENTS.md", "to choose", "power"),
+           ("C02", "Bank lead: the bank's output plug (USB-A or USB-C, to suit the bank) to a right-angle micro-USB plug, 200 to 250 mm", 1, "5 V, 2 A rated; thin and flexible",
+            "plugged by hand at the bank's outer end; runs along the tray's rear wall to the Pi's power socket", "required", "power"),
+           ("P01", "USB power bank", 1, "5 V at 1.5 A or more; must not switch off at the Pi's idle current; at most %(l)s x %(w)s x %(t)s mm with the lead beside it" % MAXB,
+            "not chosen; placeholder is the Nitecore NB10000 class (122 x 59 x 10.6). See OWNER_MEASUREMENTS.md item P and TESTS.md row 11", "to choose", "power"),
            ("X01", "EC11 rotary encoder with push switch, 15 mm D-shaft (half shaft)", 1, "12 x 12 mm body, M7 bushing; shaft 6 mm with a flat, 4.5 across",
-            "optional. The dial's bore is keyed for the D-shaft: a knurled shaft does not fit. Without it, print optional_dial_pin", "optional", "controls"),
-           ("X02", "6 x 6 mm tact switch, 5.0 mm high", 4, "through-hole", "optional", "optional", "controls"),
-           ("X03", "3 mm LED and 1 kOhm resistor", 1, "any colour", "optional", "optional", "controls"),
-           ("X04", "Perfboard about 22 x 78 mm", 1, "1.6 mm, two 3.2 mm holes", "optional", "optional", "controls"),
-           ("X05", "Auxiliary cable: 15-way 1.0 mm FFC, 250 mm", 1, "same-side contacts; the route is 203 mm", "optional; only with the control electronics", "optional", "controls"),
-           ("X06", "15-way 1.0 mm FFC to 2.54 mm breakout board", 2, "about 21 x 32 mm", "optional; one in the strip cavity, one under the name plate", "optional", "controls"),
-           ("X07", "Hook-up wire, 10 lengths of about 120 mm", 1, "26 to 30 AWG", "optional; breakout to the Pi's header", "optional", "controls"),
+            "the dial's bore is keyed for the D-shaft: a knurled shaft does not fit", "required", "controls"),
+           ("X02", "6 x 6 mm tact switch, 5.0 mm high", 4, "through-hole", "", "required", "controls"),
+           ("X03", "3 mm LED and 1 kOhm resistor", 1, "any colour", "", "required", "controls"),
+           ("X04", "Perfboard about 22 x 78 mm", 1, "1.6 mm, two 3.2 mm holes", "", "required", "controls"),
+           ("X05", "Auxiliary cable: 15-way 1.0 mm FFC, 250 mm", 1, "same-side contacts; the route is 188 mm", "", "required", "controls"),
+           ("X06", "15-way 1.0 mm FFC to 2.54 mm breakout board", 2, "about 21 x 32 mm", "one in the strip cavity, one under the name plate", "required", "controls"),
+           ("X07", "Hook-up wire, 10 lengths of about 120 mm", 1, "26 to 30 AWG", "breakout to the Pi's header", "required", "controls"),
            ("F01", "Printer filament, 1.75 mm, 145 mm length", 1, "PETG", "the audio door's hinge pin: cut from the spool", "from stock", "audio")]
     for i, d, q, spec, comp, status, step in buy:
         add(id=i, group="buy", description=d, qty=q, specification=spec, compatibility=comp, status=status, assembly_step=step)
@@ -124,8 +126,8 @@ def rows():
     for c, g in sorted(n_main.items(), key=lambda kv: -kv[1]):
         add(id="FIL_" + c.split()[-1], group="buy", description=f"PETG filament, {c}", qty=1,
             specification=f"{g:.0f} g in the parts and their supports" + (f", plus about {spare:.0f} g for two spare pawls" if c == "graphite" else ""),
-            material="PETG (TPU 95A for the two feet if available)" if c == "black" else "PETG", supplier_or_reference="same maker for all colours (PRINTING.md section 2)",
-            compatibility="allow for the coupons (manufacturing/coupons) and failed prints on top", status="from stock or to buy", assembly_step="printing")
+            material="PETG (TPU 95A for the two feet if available)" if c == "black" else "PETG", supplier_or_reference="same maker for all colours (PRINTING.md)",
+            compatibility="allow for the three test pieces (manufacturing/coupons) and failed prints on top", status="from stock or to buy", assembly_step="printing")
     return out
 
 

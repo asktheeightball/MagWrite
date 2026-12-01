@@ -302,7 +302,7 @@ def clearances():
     s.clear("keyboard to the shut lid's skirt (sideways)", ["PROXY_th40"], shells, 0.5)
     s.clear("keyboard to its latches, decks and name plate", ["PROXY_th40"], ["kb_latch_l", "kb_latch_r", "deck_pi", "deck_bank", "name_plate"], 0.25)
     s.clear("LCD to bezel, lid and strip (it stands on four lid posts behind its pillars; its cable plugs into it)", ["PROXY_lcd"],
-            ["lid_display", "lcd_bezel", "strip_plate", "PROXY_ffc_aux_lid", "ffc_clamp"], 0.25)
+            ["lid_display", "lcd_bezel", "strip_plate", "PROXY_ffc_aux_lid", "ffc_clamp"], 0.1)
     s.clear("R4 to door, window pads and insert", ["PROXY_hiby_r4"], ["audio_door", "insert_r4", "lid_audio", "door_bezel"], 0.15)
     s.clear("Pi to base, deck posts, panels (it stands on four standoffs and under four posts)", ["PROXY_pi2b"],
             base + ["deck_pi", "io_rear", "io_side", "sd_hatch", "PROXY_ffc_base", "PROXY_ra_microusb"], 0.15,

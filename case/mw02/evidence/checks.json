@@ -1,13 +1,13 @@
 {
- "geometry_rev": "05d2636b0e",
+ "geometry_rev": "5b56da4464",
  "stale_checks": [],
  "rows": [
   {
    "state": "cable at lid 0",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -15,14 +15,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_cable_flex",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "cable at lid 30",
-   "checked": 192,
-   "reported": 64,
+   "checked": 165,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -31,14 +31,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_cable_flex",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "cable at lid 60",
-   "checked": 192,
-   "reported": 64,
+   "checked": 165,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -47,14 +47,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_cable_flex",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "cable at lid 90",
-   "checked": 192,
-   "reported": 64,
+   "checked": 165,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -63,14 +63,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_cable_flex",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "cable at lid 115",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -78,45 +78,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_cable_flex",
-   "geometry_rev": "05d2636b0e"
-  },
-  {
-   "state": "bar stowed, latches 2 deg short of the block: free",
-   "checked": 192,
-   "reported": 62,
-   "by_rule": {
-    "thread forming": 62
-   },
-   "unexplained": [],
-   "unchecked": [],
-   "truncated": false,
-   "budget_exceeded": false,
-   "passed": true,
-   "check": "chk_interlock",
-   "geometry_rev": "05d2636b0e"
-  },
-  {
-   "state": "bar stowed, latches 2 deg past the block: must hit the rail",
-   "checked": 192,
-   "reported": 64,
-   "by_rule": {
-    "thread forming": 62,
-    "interlock demonstration": 2
-   },
-   "unexplained": [],
-   "unchecked": [],
-   "truncated": false,
-   "budget_exceeded": false,
-   "passed": true,
-   "check": "chk_interlock",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "all four keys pressed 0.3 mm (0.1 free play + 0.2 of switch travel)",
-   "checked": 192,
-   "reported": 66,
+   "checked": 165,
+   "reported": 57,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "switch travel": 4
    },
    "unexplained": [],
@@ -125,14 +94,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_keys",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "closed",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -140,14 +109,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static1",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "closed, Echo Mini",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -155,14 +124,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static1",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "closed, no player",
-   "checked": 190,
-   "reported": 62,
+   "checked": 163,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -170,14 +139,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static1",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "closed, shutters open, cables in",
-   "checked": 198,
-   "reported": 62,
+   "checked": 171,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -185,14 +154,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static1",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "closed, bar out",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -200,14 +169,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static1",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "open 115, bar out",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -215,14 +184,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static2",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "open 115, bar stowed",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -230,14 +199,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static2",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "open 115, bar out, door open, R4",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -245,14 +214,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static2",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "open 115, bar out, door open, Echo Mini",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -260,14 +229,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static2",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "open 115, bar out, door open, bay empty",
-   "checked": 190,
-   "reported": 62,
+   "checked": 163,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -275,14 +244,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static2",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "open 115, bar out, latches open, keyboard out",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -290,14 +259,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static3",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "open 115, bar out, cartridge out",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -305,14 +274,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static3",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "open 115, bar out, shutters open, cables in",
-   "checked": 198,
-   "reported": 62,
+   "checked": 171,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -320,14 +289,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static3",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "open 60, bar out",
-   "checked": 192,
-   "reported": 64,
+   "checked": 165,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -336,14 +305,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static3",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "echo: door open 90",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -351,14 +320,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "echo: player lifted 6 mm out of its insert",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -366,14 +335,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "echo: player lifted 12 mm out of its insert",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -381,14 +350,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "echo: player lifted 18 mm out of its insert",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -396,14 +365,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "echo: player lifted 24 mm out of its insert",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -411,14 +380,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "echo: player lifted 30 mm out of its insert",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -426,14 +395,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "echo: insert tipped 3 deg about its lugs (tab pressed)",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -441,14 +410,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "echo: insert tipped 6 deg about its lugs (tab pressed)",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -456,14 +425,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "echo: insert tipped 9 deg about its lugs (tab pressed)",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -471,14 +440,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "echo: insert tipped 12 deg about its lugs (tab pressed)",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -486,14 +455,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "echo: insert drawn 3 mm off its lugs",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -501,14 +470,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "echo: insert lifted 40 mm clear",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -516,14 +485,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "r4: door open 90",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -531,14 +500,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "r4: player lifted 6 mm out of its insert",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -546,14 +515,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "r4: player lifted 12 mm out of its insert",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -561,14 +530,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "r4: player lifted 18 mm out of its insert",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -576,14 +545,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "r4: player lifted 24 mm out of its insert",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -591,14 +560,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "r4: player lifted 30 mm out of its insert",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -606,14 +575,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "r4: insert tipped 3 deg about its lugs (tab pressed)",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -621,14 +590,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "r4: insert tipped 6 deg about its lugs (tab pressed)",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -636,14 +605,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "r4: insert tipped 9 deg about its lugs (tab pressed)",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -651,14 +620,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "r4: insert tipped 12 deg about its lugs (tab pressed)",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -666,14 +635,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "r4: insert drawn 3 mm off its lugs",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -681,14 +650,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "r4: insert lifted 40 mm clear",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -696,14 +665,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_audio_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 10, echo",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -711,14 +680,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 20, echo",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -726,14 +695,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 30, echo",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -741,14 +710,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 40, echo",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -756,14 +725,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 50, echo",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -771,14 +740,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 60, echo",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -786,14 +755,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 70, echo",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -801,14 +770,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 80, echo",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -816,14 +785,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 90, echo",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -831,14 +800,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_echo",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 10, r4",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -846,14 +815,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 20, r4",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -861,14 +830,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 30, r4",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -876,14 +845,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 40, r4",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -891,14 +860,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 50, r4",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -906,14 +875,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 60, r4",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -921,14 +890,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 70, r4",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -936,14 +905,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 80, r4",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -951,14 +920,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "door 90, r4",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -966,14 +935,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_door_r4",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid open, bar out, latches 15 deg",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -981,14 +950,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid open, bar out, latches 30 deg",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -996,14 +965,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid open, bar out, latches 45 deg",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1011,14 +980,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid open, bar out, latches 60 deg",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1026,14 +995,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid open, keyboard lifted 8 mm",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1041,14 +1010,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid open, keyboard lifted 16 mm",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1056,14 +1025,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid open, keyboard lifted 24 mm",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1071,14 +1040,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid open, keyboard lifted 32 mm",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1086,14 +1055,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid open, keyboard lifted 40 mm",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1101,14 +1070,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_keyboard",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 5",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1117,14 +1086,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 10",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1133,14 +1102,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 15",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1149,14 +1118,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 20",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1165,14 +1134,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 25",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1181,14 +1150,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 30",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1197,14 +1166,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 35",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1213,14 +1182,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 40",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1229,14 +1198,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 45",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1245,14 +1214,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 50",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1261,14 +1230,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 55",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1277,14 +1246,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 60",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1293,14 +1262,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 65",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1309,14 +1278,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 70",
-   "checked": 191,
-   "reported": 62,
+   "checked": 164,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1324,14 +1293,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 75",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1340,14 +1309,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 80",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1356,14 +1325,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 85",
-   "checked": 191,
-   "reported": 62,
+   "checked": 164,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1371,14 +1340,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 90",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1387,14 +1356,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 95",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1403,14 +1372,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 100",
-   "checked": 191,
-   "reported": 62,
+   "checked": 164,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1418,14 +1387,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 105",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1434,14 +1403,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 110",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1450,14 +1419,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 115",
-   "checked": 191,
-   "reported": 62,
+   "checked": 164,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1465,14 +1434,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "lid 116 (1 deg past the stop: the stop rib, and the pawls 1 deg out of their notch, must be the only overlaps)",
-   "checked": 191,
-   "reported": 64,
+   "checked": 164,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "designed stop": 2
    },
    "unexplained": [],
@@ -1481,14 +1450,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "bar 11 mm",
-   "checked": 192,
-   "reported": 64,
+   "checked": 165,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1497,14 +1466,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "bar 22 mm",
-   "checked": 192,
-   "reported": 64,
+   "checked": 165,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1513,14 +1482,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "bar 33 mm",
-   "checked": 192,
-   "reported": 64,
+   "checked": 165,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1529,14 +1498,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "bar 44 mm",
-   "checked": 192,
-   "reported": 64,
+   "checked": 165,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1545,14 +1514,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "bar 55 mm",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1560,14 +1529,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "shutters 25 % open",
-   "checked": 192,
-   "reported": 64,
+   "checked": 165,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1576,14 +1545,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "shutters 50 % open",
-   "checked": 192,
-   "reported": 64,
+   "checked": 165,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1592,14 +1561,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "shutters 75 % open",
-   "checked": 192,
-   "reported": 64,
+   "checked": 165,
+   "reported": 55,
    "by_rule": {
-    "thread forming": 62,
+    "thread forming": 53,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1608,14 +1577,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "shutters 100 % open",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1623,14 +1592,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "cartridge 25 mm out",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1638,14 +1607,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "cartridge 50 mm out",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1653,14 +1622,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "cartridge 75 mm out",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1668,14 +1637,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "cartridge 100 mm out",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1683,14 +1652,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "cartridge 125 mm out",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1698,14 +1667,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "cartridge 150 mm out",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1713,14 +1682,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "cartridge 175 mm out",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1728,14 +1697,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   },
   {
    "state": "cartridge 200 mm out",
-   "checked": 192,
-   "reported": 62,
+   "checked": 165,
+   "reported": 53,
    "by_rule": {
-    "thread forming": 62
+    "thread forming": 53
    },
    "unexplained": [],
    "unchecked": [],
@@ -1743,7 +1712,7 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_slides",
-   "geometry_rev": "05d2636b0e"
+   "geometry_rev": "5b56da4464"
   }
  ]
 }

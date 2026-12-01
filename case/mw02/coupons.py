@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Physical test coupons A to H: slices of the REAL parts, cut from the built assembly by the kernel.
+"""Physical test pieces T1 to T3: slices of the REAL parts, cut from the built assembly by the kernel.
 
   python coupons.py     writes scripts/coupon_<x>.json for the SolidCraft MCP server, and scripts/coupon_manifest.json
 
@@ -68,87 +68,52 @@ def shutter_variant(suffix, shave):
 
 
 def coupons(bodies):
+    """Three tests, the smallest set that answers what cannot be answered on paper (docs/TESTS.md).
+    Pieces named *_real are production parts printed whole: they go into the machine afterwards."""
     out = {}
-    # ---------------------------------------------------------------- A: main hinge, right side (it carries a full stop rib)
-    xr = 208.0
-    parts = [("cpA_base", ["base", "base_plinth", "base_stripe"], (xr, W, 150, g.D, 20, 60), "+Z"),
-             ("cpA_rail", ["base_rail"], (xr, W, 0, 300, 0, 100), "+Z"),
-             ("cpA_lid", ["lid_audio"], (xr, W, 60, 166, 39, 70), "-Z"),
-             ("cpA_barrel", ["hinge_barrel_r"], None, "-X"), ("cpA_ear", ["hinge_ear_r"], None, "+X"), ("cpA_pawl", ["hinge_pawl_r"], None, "+Z")]
-    out["A"] = dict(title="Main hinge: pivot, detent pawl, stop rib, tower and ear fixings (right side)", parts=parts, extra=[],
-                    hardware="1 x M5 x 25 button + nyloc nut; 2 x M3 x 20 csk (ear); 2 x M3 x 8 button (barrel); 1 x M3 x 16 csk (rail, from below); 1 x M3 x 10 csk (pawl)")
-    # ---------------------------------------------------------------- B: cable transition, with a pivot jig
-    xa, xb = 86.0, 132.0
-    jig = []
-    for i, (x0, x1) in enumerate(((xa - 3.6, xa + E), (xb - E, xb + 3.6))):                 # base cheeks, joined to the rail slice
-        jig.append(C("solid.box", length=x1 - x0, width=18.0, height=AZ + 8.0 - 28.0, corner=[x0, AY - 9.0, 28.0], operation="join", targets=["base_rail"],
-                     name=f"cpB_base_cheek{i+1}"))
-    for i, (x0, x1) in enumerate(((xa - 8.0, xa - 4.0), (xb + 4.0, xb + 8.0))):             # lid cheeks, joined to the lid heel slice
-        jig.append(C("solid.box", length=x1 - x0, width=AY + 8.0 - 150.0, height=16.0, corner=[x0, 150.0, g.ZC], operation="join", targets=["lid_display"],
-                     name=f"cpB_lid_cheek{i+1}"))
-    jig.append(C("solid.cylinder", diameter=V["m5_clear"], height=xb - xa + 20.0, base=[xa - 10.0, AY, AZ], axis="X", operation="cut",
-                 targets=["base_rail", "lid_display"], name="cpB_pivot_bore"))
-    jig.append(C("solid.combine", operation="join", target="lid_display", tools=["lid_spine"], name="cpB_spine_to_heel"))
-    parts = [("cpB_rail", ["base_rail"], (xa - 3.6, xb + 3.6, 0, 300, 0, 100), "+Z"),
-             ("cpB_lid", ["lid_display"], (xa - 8.0, xb + 8.0, 136, 300, 39, 70), "-Z"),
-             ("cpB_cover", ["ffc_cover"], None, "+Z"), ("cpB_wedge", ["ffc_clamp"], None, "-Z"),
-             ("cpB_deck", ["deck_pi"], (xa, 122, 118, 166, 0, 100), "-Z"), ("cpB_plate", ["name_plate"], (0, 132, 0, 300, 0, 100), "-Z")]
-    out["B"] = dict(title="Display cable through the hinge: guide, cover, lid window, wedge clamp, deck clamp", parts=parts, extra=jig,
-                    pre_trim=[("lid_spine", (xa + 0.3, xb - 0.3, 0, 300, 0, 100))],          # the spine slice turns between the jig's base cheeks
-                    hardware="2 x M5 x 25 + nuts as pivots (the product's own); 2 x M3 x 10 csk; the 300 mm display cable")
-    # ---------------------------------------------------------------- C: rear stabilizer, right side
-    parts = [("cpC_base", ["base", "base_plinth", "base_stripe"], (255, W, 88, g.D, -1, 8), "+Z"),
-             ("cpC_bar", ["rear_bar"], (255, W, 0, 300, -10, 20), "+Z"),
-             ("cpC_rail", ["rail_r"], None, "-Z"), ("cpC_gib_o", ["rail_gib_ro"], None, "+Z"), ("cpC_gib_i", ["rail_gib_ri"], None, "+Z")]
-    out["C"] = dict(title="Rear stabilizer: rail, gibs, floor slot, detent, stop, bar joint (right side)", parts=parts, extra=[],
-                    hardware="1 x M3 x 10 csk; 3 x M3 x 6 csk + 3 hex nuts; 2 x M3 x 8 csk")
-    # ---------------------------------------------------------------- D and H: POWER / AUX wall, shutter clearances, real plugs
-    v3, c3 = shutter_variant("c03", 0.2)
-    v4, c4 = shutter_variant("c04", 0.4)
-    parts = [("cpD_base", ["base", "base_plinth", "base_stripe"], (10, 176, 150, g.D, -1, 30), "+Z"),
-             ("cpD_panel", ["io_rear"], None, "+Y"), ("cpD_track", ["track_rear"], None, "+Y"),
-             ("cpD_shutter_c02", ["shutter_rear"], None, "+Y"), ("cpD_shutter_c03", [v3], None, "+Y"), ("cpD_shutter_c04", [v4], None, "+Y")]
-    out["D"] = dict(title="POWER / AUX wall: track, shutter at 0.2 / 0.3 / 0.4 mm clearance per side, stops, detent; real plugs (coupon H)",
-                    parts=parts, extra=c3 + c4, hardware="4 x M3 x 6 csk; the Pi itself and the owner's own HDMI, micro-USB and A/V plugs")
-    # ---------------------------------------------------------------- E: keyboard dock, left cheek
-    parts = [("cpE_base", ["base", "base_plinth", "base_stripe"], (0, 46, 6, 78, -1, 41), "+Z"),
-             ("cpE_latch", ["kb_latch_l"], None, "-Z"), ("cpE_block", ["kb_block_l"], None, "+Z")]
-    out["E"] = dict(title="Keyboard dock: latch, finger recess, pocket corner and ribs (left cheek)", parts=parts, extra=[],
-                    hardware="1 x M3 x 35 button + hex nut; the TH40 itself")
-    # ---------------------------------------------------------------- F: audio door, hinge and latch; the inserts are printed whole
-    box = (180.6, W, 0, 100, 39, 50.5)
-    parts = [("cpF_lid", ["lid_audio"], box, "-Z"), ("cpF_door", ["audio_door"], (0, 400, 0, 100, 0, 100), "+Z"),
-             ("cpF_window", ["door_window"], (0, 400, 0, 96, 0, 100), "+Z"), ("cpF_bezel", ["door_bezel"], (0, 400, 0, 100, 0, 100), "+Z"),
-             ("cpF_latch", ["door_latch"], None, "-Z"), ("cpF_insert_r4", ["insert_r4"], None, "-Z"), ("cpF_insert_echo", ["insert_echo"], None, "-Z")]
-    out["F"] = dict(title="Audio compartment: door hinge, latch, window straps; both inserts whole, for the players' fit", parts=parts, extra=[],
-                    hardware="1 x M3 x 10 csk; 100 mm of 1.75 mm filament; the R4 and the Echo Mini with their plugs")
-    # ---------------------------------------------------------------- G: structural joints
-    blk = "cpG_thread_block"
-    g_extra = [new_box(blk, 400, 470, 0, 24, 0, 12, "cpG_block")]
+    # ---------------------------------------------------------------- T1: hinge and display cable, left end of the hinge line
+    x1 = 132.0
+    jig = [C("solid.box", length=3.6 + E, width=18.0, height=AZ + 8.0 - 28.0, corner=[x1 - E, AY - 9.0, 28.0], operation="join", targets=["base_rail"],
+             name="cpT1_base_cheek"),
+           C("solid.box", length=4.0, width=AY + 8.0 - 150.0, height=16.0, corner=[x1 + 4.0, 150.0, g.ZC], operation="join", targets=["lid_display"],
+             name="cpT1_lid_cheek"),
+           C("solid.box", length=4.0 + E, width=16.0, height=16.0, corner=[x1 - E, 150.0, g.ZC], operation="join", targets=["lid_display"],
+             name="cpT1_lid_cheek_bridge"),
+           C("solid.cylinder", diameter=V["m5_clear"], height=12.0, base=[x1 - 2.0, AY, AZ], axis="X", operation="cut",
+             targets=["base_rail", "lid_display"], name="cpT1_pivot_bore")]
+    parts = [("cpT1_base", ["base", "base_plinth", "base_stripe"], (0, x1, 150, g.D, 20, 60), "+Z"),
+             ("cpT1_rail", ["base_rail"], (0, x1 + 3.6, 0, 300, 0, 100), "+Z"),
+             ("cpT1_lid", ["lid_display"], (0, x1 + 8.0, 130, 300, 39, 70), "-Z"),
+             ("cpT1_spine", ["lid_spine"], (0, x1, 0, 300, 0, 100), "+Y"),
+             ("cpT1_barrel_real", ["hinge_barrel_l"], None, "+X"), ("cpT1_ear_real", ["hinge_ear_l"], None, "+X"),
+             ("cpT1_pawl_real", ["hinge_pawl_l"], None, "+Z"), ("cpT1_cover_real", ["ffc_cover"], None, "+Z"), ("cpT1_wedge_real", ["ffc_clamp"], None, "-Z")]
+    out["T1"] = dict(title="Hinge and display cable: pivot, detent pawl, stop, ear fixing, cable guide, cover and wedge (left end, with a jig cheek as the second pivot)",
+                     parts=parts, extra=jig,
+                     hardware="2 x M5 x 25 button + nyloc nuts (the product's own); 2 x M3 x 20 csk (ear); 3 x M3 x 20 button (barrel, spine); 1 x M3 x 16 csk (rail); "
+                              "3 x M3 x 10 csk (pawl, cover); the display cable")
+    # ---------------------------------------------------------------- T2: screws in plastic, nut pockets
+    blk = "cpT2_thread_block"
+    ex = [new_box(blk, 400, 470, 0, 24, 0, 12, "cpT2_block")]
     for i, d in enumerate((2.5, 2.6, 2.7, 2.8, 2.9)):
-        g_extra.append(C("solid.cylinder", diameter=d, height=10.0, base=[408 + 13 * i, 8, 3.0], axis="Z", operation="cut", targets=[blk], name=f"cpG_pilot_v{i}"))
-        g_extra.append(C("solid.cylinder", diameter=d, height=10.0, base=[408 + 13 * i, 24 - 10.0, 6.0], axis="Y", operation="cut", targets=[blk], name=f"cpG_pilot_h{i}"))
-        g_extra.append(C("solid.box", length=d, width=0.6, height=0.6, corner=[408 + 13 * i - d / 2, 2, 11.5], operation="cut", targets=[blk], name=f"cpG_mark{i}"))
-    pl = "cpG_plate"
-    g_extra.append(new_box(pl, 400, 470, 30, 54, 0, 3.0, "cpG_plate_blank"))
-    for i in range(5):
-        p = [408 + 13 * i, 38, 3.0]
-        g_extra.append(C("solid.cylinder", diameter=V["m3_clear"], height=3.0 + 2 * E, base=[p[0], p[1], -E], axis="Z", operation="cut", targets=[pl], name=f"cpG_clr{i}"))
-        g_extra.append(g.chamfer(pl, [[round(p[0] + V["m3_clear"] / 2, 4), p[1], p[2]]], (V["m3_csk_d"] - V["m3_clear"]) / 2, f"cpG_csk{i}"))
-    nb = "cpG_nut_block"
-    g_extra.append(new_box(nb, 400, 470, 60, 78, 0, 6.0, "cpG_nut_blank"))
+        ex.append(C("solid.cylinder", diameter=d, height=10.0, base=[408 + 13 * i, 8, 3.0], axis="Z", operation="cut", targets=[blk], name=f"cpT2_pilot_v{i}"))
+        ex.append(C("solid.cylinder", diameter=d, height=10.0, base=[408 + 13 * i, 24 - 10.0, 6.0], axis="Y", operation="cut", targets=[blk], name=f"cpT2_pilot_h{i}"))
+        ex.append(C("solid.box", length=d, width=0.6, height=0.6, corner=[408 + 13 * i - d / 2, 2, 11.5], operation="cut", targets=[blk], name=f"cpT2_mark{i}"))
+    nb = "cpT2_nut_block"
+    ex.append(new_box(nb, 400, 470, 60, 78, 0, 6.0, "cpT2_nut_blank"))
     for i, af in enumerate((5.7, 5.9, 6.1)):
         x = 412 + 22 * i
-        g_extra.append(C("solid.box", length=af, width=V["nut_m3_e"] + 0.4, height=V["nut_m3_h"] + 0.4, corner=[x - af / 2, 69 - (V["nut_m3_e"] + 0.4) / 2, 6.0 - V["nut_m3_h"] - 0.4],
-                         operation="cut", targets=[nb], name=f"cpG_nut_pocket{i}"))
-        g_extra.append(C("solid.cylinder", diameter=V["m3_clear"], height=6.0 + 2 * E, base=[x, 69, -E], axis="Z", operation="cut", targets=[nb], name=f"cpG_nut_bore{i}"))
-    parts = [("cpG_thread_block", [blk], None, "+Z"), ("cpG_plate", [pl], None, "+Z"), ("cpG_nut_block", [nb], None, "+Z"),
-             ("cpG_floor_l", ["base", "base_plinth", "base_stripe"], None, "+Z"), ("cpG_keel", ["base_keel"], (0, 400, 0, 68, -10, 10), "+Z"),
-             ("cpG_lid_tab", ["lid_display"], (166, 200, 0, 36, 39, 70), "-Z"), ("cpG_lid_pocket", ["lid_audio"], (166, 204, 0, 36, 39, 70), "-Z")]
-    # the base floor round the keel: both halves, cut at the seam and trimmed (special-cased below)
-    out["G"] = dict(title="Structural joints: thread-forming pilots, nut pockets, countersinks; keel joint across the base seam; lid seam tab",
-                    parts=parts, extra=g_extra, base_floor=(126, 170, 5, 68, -1, 3.5),
-                    hardware="M3 x 8 and M3 x 10 csk for the pilots; 4 x M3 x 6 csk + 4 hex nuts for the keel; 1 x M3 x 20 csk for the lid tab")
+        ex.append(C("solid.box", length=af, width=V["nut_m3_e"] + 0.4, height=V["nut_m3_h"] + 0.4, corner=[x - af / 2, 69 - (V["nut_m3_e"] + 0.4) / 2, 6.0 - V["nut_m3_h"] - 0.4],
+                    operation="cut", targets=[nb], name=f"cpT2_nut_pocket{i}"))
+        ex.append(C("solid.cylinder", diameter=V["m3_clear"], height=6.0 + 2 * E, base=[x, 69, -E], axis="Z", operation="cut", targets=[nb], name=f"cpT2_nut_bore{i}"))
+    out["T2"] = dict(title="Screw joints: M3 pilot holes 2.5 to 2.9 (upright and lying), hex nut pockets 5.7 / 5.9 / 6.1",
+                     parts=[("cpT2_thread_block", [blk], None, "+Z"), ("cpT2_nut_block", [nb], None, "+Z")], extra=ex,
+                     hardware="a few M3 x 10 screws and three M3 hex nuts")
+    # ---------------------------------------------------------------- T3: stabilizer slide, right side
+    parts = [("cpT3_floor", ["base", "base_plinth", "base_stripe"], (255, W, 30, g.D, -1, 8), "+Z"),
+             ("cpT3_bar", ["rear_bar"], (255, W, 0, 300, -10, 20), "+Z"),
+             ("cpT3_rail_real", ["rail_r"], None, "-Z"), ("cpT3_guide_real", ["rail_guide_r"], None, "+Z")]
+    out["T3"] = dict(title="Stabilizer slide: rail in its guide and floor slot, click at stowed and deployed, stop, bar joint (right side)",
+                     parts=parts, extra=[], hardware="2 x M3 x 10 csk; 3 x M3 x 6 csk + 3 hex nuts; 2 x M3 x 8 csk")
     return out
 
 
@@ -163,13 +128,7 @@ def write():
             cmds += keep([nm], box, bodies)[1]
         cmds += cp["extra"]
         for pid, names, box, up in cp["parts"]:
-            if key == "G" and pid == "cpG_floor_l":
-                x0, x1, y0, y1, z0, z1 = cp["base_floor"]
-                t, cut = keep(names, (x0, x1, y0, y1, z0, z1), bodies)
-                cmds += cut
-                # the seam: a 0.2 mm saw cut at X = XS turns the slab into the two half floors
-                cmds.append(C("solid.box", length=0.2, width=2 * BIG, height=2 * BIG, corner=[g.XS - 0.1, -BIG, -BIG], operation="cut", targets=t, name="cpG_seam"))
-            elif box is None:
+            if box is None:
                 t = man.expand(names, bodies) or names
             else:
                 t, cut = keep(names, box, bodies)
@@ -194,7 +153,7 @@ def collect():
     man_ = json.load(open(os.path.join(HERE, "scripts", "coupon_manifest.json"), encoding="utf-8"))
     src, dst = man_["dir"], os.path.join(man.OUT, "coupons")
     os.makedirs(os.path.join(dst, "step"), exist_ok=True)
-    lines = ["# Test coupon files", "", f"Cut by the kernel from geometry revision `{man_['geometry_rev']}` (`coupons.py`). Procedures: `docs/COUPONS.md`.", "",
+    lines = ["# Test coupon files", "", f"Cut by the kernel from geometry revision `{man_['geometry_rev']}` (`coupons.py`). Procedures: `docs/TESTS.md`.", "",
              "`<piece>.stl` is in print orientation with its lowest corner at the origin. `step/` has the exact geometry in the assembly frame;",
              "`coupon_<x>.3mf` has all pieces of a coupon together, also in the assembly frame.", ""]
     fit = {}

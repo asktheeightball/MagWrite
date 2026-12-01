@@ -1,0 +1,704 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 4.6,
+   "width": 18.0,
+   "height": 28.0,
+   "corner": [
+    131.0,
+    166.0,
+    28.0
+   ],
+   "operation": "join",
+   "targets": [
+    "base_rail"
+   ],
+   "name": "cpT1_base_cheek"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 4.0,
+   "width": 33.0,
+   "height": 16.0,
+   "corner": [
+    136.0,
+    150.0,
+    40.0
+   ],
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "cpT1_lid_cheek"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 5.0,
+   "width": 16.0,
+   "height": 16.0,
+   "corner": [
+    131.0,
+    150.0,
+    40.0
+   ],
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "cpT1_lid_cheek_bridge"
+  }
+ },
+ {
+  "command": "solid.cylinder",
+  "params": {
+   "diameter": 5.3,
+   "height": 12.0,
+   "base": [
+    130.0,
+    175.0,
+    48.0
+   ],
+   "axis": "X",
+   "operation": "cut",
+   "targets": [
+    "base_rail",
+    "lid_display"
+   ],
+   "name": "cpT1_pivot_bore"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1000.0,
+   "width": 2000.0,
+   "height": 2000.0,
+   "corner": [
+    -1000.0,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "base"
+   ],
+   "name": "cp_base_trim0"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 868.0,
+   "width": 2000.0,
+   "height": 2000.0,
+   "corner": [
+    132.0,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "base"
+   ],
+   "name": "cp_base_trim1"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2000.0,
+   "width": 1150.0,
+   "height": 2000.0,
+   "corner": [
+    -1000.0,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "base"
+   ],
+   "name": "cp_base_trim2"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2000.0,
+   "width": 817.0,
+   "height": 2000.0,
+   "corner": [
+    -1000.0,
+    183.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "base"
+   ],
+   "name": "cp_base_trim3"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2000.0,
+   "width": 2000.0,
+   "height": 1020.0,
+   "corner": [
+    -1000.0,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "base"
+   ],
+   "name": "cp_base_trim4"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2000.0,
+   "width": 2000.0,
+   "height": 940.0,
+   "corner": [
+    -1000.0,
+    -1000.0,
+    60
+   ],
+   "operation": "cut",
+   "targets": [
+    "base"
+   ],
+   "name": "cp_base_trim5"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1000.0,
+   "width": 2000.0,
+   "height": 2000.0,
+   "corner": [
+    -1000.0,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "base_rail"
+   ],
+   "name": "cp_base_rail_trim0"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 864.4,
+   "width": 2000.0,
+   "height": 2000.0,
+   "corner": [
+    135.6,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "base_rail"
+   ],
+   "name": "cp_base_rail_trim1"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2000.0,
+   "width": 1000.0,
+   "height": 2000.0,
+   "corner": [
+    -1000.0,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "base_rail"
+   ],
+   "name": "cp_base_rail_trim2"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2000.0,
+   "width": 700.0,
+   "height": 2000.0,
+   "corner": [
+    -1000.0,
+    300,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "base_rail"
+   ],
+   "name": "cp_base_rail_trim3"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2000.0,
+   "width": 2000.0,
+   "height": 1000.0,
+   "corner": [
+    -1000.0,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "base_rail"
+   ],
+   "name": "cp_base_rail_trim4"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2000.0,
+   "width": 2000.0,
+   "height": 900.0,
+   "corner": [
+    -1000.0,
+    -1000.0,
+    100
+   ],
+   "operation": "cut",
+   "targets": [
+    "base_rail"
+   ],
+   "name": "cp_base_rail_trim5"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1000.0,
+   "width": 2000.0,
+   "height": 2000.0,
+   "corner": [
+    -1000.0,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "cp_lid_display_trim0"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 860.0,
+   "width": 2000.0,
+   "height": 2000.0,
+   "corner": [
+    140.0,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "cp_lid_display_trim1"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2000.0,
+   "width": 1130.0,
+   "height": 2000.0,
+   "corner": [
+    -1000.0,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "cp_lid_display_trim2"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2000.0,
+   "width": 700.0,
+   "height": 2000.0,
+   "corner": [
+    -1000.0,
+    300,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "cp_lid_display_trim3"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2000.0,
+   "width": 2000.0,
+   "height": 1039.0,
+   "corner": [
+    -1000.0,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "cp_lid_display_trim4"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2000.0,
+   "width": 2000.0,
+   "height": 930.0,
+   "corner": [
+    -1000.0,
+    -1000.0,
+    70
+   ],
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "cp_lid_display_trim5"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1000.0,
+   "width": 2000.0,
+   "height": 2000.0,
+   "corner": [
+    -1000.0,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "lid_spine"
+   ],
+   "name": "cp_lid_spine_trim0"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 868.0,
+   "width": 2000.0,
+   "height": 2000.0,
+   "corner": [
+    132.0,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "lid_spine"
+   ],
+   "name": "cp_lid_spine_trim1"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2000.0,
+   "width": 1000.0,
+   "height": 2000.0,
+   "corner": [
+    -1000.0,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "lid_spine"
+   ],
+   "name": "cp_lid_spine_trim2"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2000.0,
+   "width": 700.0,
+   "height": 2000.0,
+   "corner": [
+    -1000.0,
+    300,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "lid_spine"
+   ],
+   "name": "cp_lid_spine_trim3"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2000.0,
+   "width": 2000.0,
+   "height": 1000.0,
+   "corner": [
+    -1000.0,
+    -1000.0,
+    -1000.0
+   ],
+   "operation": "cut",
+   "targets": [
+    "lid_spine"
+   ],
+   "name": "cp_lid_spine_trim4"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 2000.0,
+   "width": 2000.0,
+   "height": 900.0,
+   "corner": [
+    -1000.0,
+    -1000.0,
+    100
+   ],
+   "operation": "cut",
+   "targets": [
+    "lid_spine"
+   ],
+   "name": "cp_lid_spine_trim5"
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_base.stl",
+   "bodies": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_base.step",
+   "bodies": [
+    "base"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_rail.stl",
+   "bodies": [
+    "base_rail"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_rail.step",
+   "bodies": [
+    "base_rail"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_lid.stl",
+   "bodies": [
+    "lid_display"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_lid.step",
+   "bodies": [
+    "lid_display"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_spine.stl",
+   "bodies": [
+    "lid_spine"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_spine.step",
+   "bodies": [
+    "lid_spine"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_barrel_real.stl",
+   "bodies": [
+    "hinge_barrel_l"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_barrel_real.step",
+   "bodies": [
+    "hinge_barrel_l"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_ear_real.stl",
+   "bodies": [
+    "hinge_ear_l"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_ear_real.step",
+   "bodies": [
+    "hinge_ear_l"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_pawl_real.stl",
+   "bodies": [
+    "hinge_pawl_l"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_pawl_real.step",
+   "bodies": [
+    "hinge_pawl_l"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_cover_real.stl",
+   "bodies": [
+    "ffc_cover"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_cover_real.step",
+   "bodies": [
+    "ffc_cover"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_wedge_real.stl",
+   "bodies": [
+    "ffc_clamp"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\cpT1_wedge_real.step",
+   "bodies": [
+    "ffc_clamp"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_5b56da4464\\coupon_T1.3mf",
+   "bodies": [
+    "base",
+    "base_rail",
+    "lid_display",
+    "lid_spine",
+    "hinge_barrel_l",
+    "hinge_ear_l",
+    "hinge_pawl_l",
+    "ffc_cover",
+    "ffc_clamp"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.0,
+   "width": 1.0,
+   "height": 1.0,
+   "corner": [
+    0,
+    0,
+    0
+   ],
+   "operation": "cut",
+   "targets": [
+    "THIS_BODY_DOES_NOT_EXIST"
+   ],
+   "name": "deliberate_failure_to_roll_the_cuts_back"
+  }
+ }
+]

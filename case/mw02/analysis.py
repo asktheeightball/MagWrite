@@ -194,8 +194,8 @@ def run():
 
     # ---- masses
     masses = {}
-    for label, c in (("as carried: R4, keyboard, 220 g bank", Config()),
-                     ("as carried: Echo Mini, keyboard, 220 g bank", Config(player="echo")),
+    for label, c in (("as carried: R4, keyboard, %d g bank" % V["bank_mass"], Config()),
+                     ("as carried: Echo Mini, keyboard, %d g bank" % V["bank_mass"], Config(player="echo")),
                      ("case and electronics only: no player, no keyboard, no bank", Config(player="none", keyboard=False, bank="none")),
                      ("lightest usable: Echo Mini, keyboard out, cartridge out", Config(player="echo", keyboard=False, cartridge=False))):
         m, cg = mass_cg(rows, c)
@@ -267,7 +267,7 @@ def run():
     i_full, s_full = stab.rail_section()
     a, e = stab.CANTILEVER, stab.ENGAGED
     rail = {}
-    for label, c in (("R4, keyboard in, 220 g bank", Config(lid=A_OPEN, bar=True)),
+    for label, c in (("R4, keyboard in, %d g bank" % V["bank_mass"], Config(lid=A_OPEN, bar=True)),
                      ("R4, keyboard out, no bank", Config(keyboard=False, bank="none", lid=A_OPEN, bar=True))):
         m, _ = mass_cg(rows, c)
         r_each = m / 1000.0 * G / 2                       # at the point of tipping the whole weight stands on the bar
@@ -358,7 +358,7 @@ def run():
         width=dict(value=c[0], target="285 to 300", met=285 <= c[0] <= 300),
         depth=dict(value=c[1], target="160 to 175", met=160 <= c[1] <= 175),
         thickness=dict(value=c[2], target="45 to 55 if the stack permits", met=45 <= c[2] <= 55),
-        note="depth and thickness are fixed by the hardware stack; see docs/DECISIONS.md and FINDINGS_CLOSURE.md M13")
+        note="depth and thickness are fixed by the hardware stack; see docs/FINDINGS.md M13")
 
     # ---- cooling: free areas of the air path (geometry only; temperatures need the owner's test)
     vent = dict(base_floor_intake_mm2=8 * 3.0 * (g.PY1 - g.PY0 - 12), deck_outlet_mm2=10 * 3.0 * (g.PY1 - g.PY0 - 12),

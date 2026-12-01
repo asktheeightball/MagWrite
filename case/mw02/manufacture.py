@@ -92,11 +92,7 @@ PARTS = {
     "insert_r4": (["insert_r4"], "-Z", 0, GRAPHITE, S_NONE, "back straps on the plate"),
     "insert_echo": (["insert_echo"], "-Z", 0, GRAPHITE, S_PLATE, "open back on the plate; supports stand inside the hollow under the 2 mm front skin and come out through the back"),
 }
-# Printed parts that are not in the assembly: id: (model direction up, yaw, colour, supports, note)
-OPTIONAL = {
-    "optional_ctrl_blank": ("-Z", 0, GRAPHITE, S_NONE, "only when the control electronics are NOT fitted: goes on the two board posts and backs the four keys"),
-    "optional_dial_pin": ("-Z", 0, GRAPHITE, S_NONE, "only when the encoder is NOT fitted: sits behind the dial carrier; the dial pushes on and turns"),
-}
+OPTIONAL = {}        # none: the control electronics are fitted as standard (owner, 2026-12-01), so the two dummy parts are gone
 SPLIT = {"base_l": ("x_max", g.XS), "base_r": ("x_min", g.XS)}
 UP = {"+Z": ((1, 0, 0), (0, 1, 0), (0, 0, 1)), "-Z": ((1, 0, 0), (0, -1, 0), (0, 0, -1)),
       "+Y": ((1, 0, 0), (0, 0, -1), (0, 1, 0)), "-Y": ((1, 0, 0), (0, 0, 1), (0, -1, 0)),
@@ -168,15 +164,6 @@ def jobs():
     plain.append(g.C("export", path=os.path.join(tdir, "MW02_assembly.glb"), bodies=[b for b in bodies if "ffc_flex" not in b or b.endswith("_000")]))
     g.write("export_parts", plain)
     written.insert(0, "export_parts")
-    import eng_ctrl
-    opt = []
-    for oid, cmds in eng_ctrl.optional_parts().items():
-        assert oid in OPTIONAL
-        opt += cmds + [g.C("export", path=os.path.join(tdir, oid + ".stl"), bodies=[oid]), g.C("export", path=os.path.join(tdir, oid + ".step"), bodies=[oid])]
-    opt.append(g.C("solid.box", length=1.0, width=1.0, height=1.0, corner=[0, 0, 0], operation="cut",
-                   targets=["THIS_BODY_DOES_NOT_EXIST"], name="deliberate_failure_to_roll_the_optional_parts_back"))
-    g.write("export_optional", opt)
-    written.append("export_optional")
     json.dump(dict(geometry_rev=rev, dir=tdir, scripts=written), open(os.path.join(HERE, "scripts", "export_manifest.json"), "w"), indent=1)
     print("geometry_rev", rev, "| export folder", tdir)
     for w in written:

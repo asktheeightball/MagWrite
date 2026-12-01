@@ -143,7 +143,7 @@ def main():
              f"Cable guide slot {V['ffc_slot']:.1f} wide, static bend R {V['ffc_guide_r']:.0f}; free span {cab.cg.CABLE:.2f} across the axis.",
              f"Fasteners: M3 only (ISO 10642 / ISO 7380), pilot {V['m3_pilot']:.1f}, clearance {V['m3_clear']:.1f}; two M5 x {V['m5_len']:.0f} hinge pivots.",
              "Dimensions are nominal CAD values. Tolerances: FDM, +/- 0.3 unless a coupon says otherwise.",
-             "Engineering release candidate. NOT validated physically: see RELEASE_GATES.md."]
+             "CAD prototype. NOT validated physically: see START_HERE.md."]
     text(nx, ny, "NOTES", "h", "start")
     for i, t in enumerate(notes):
         text(nx, ny + 10 * (i + 1), t, "dt", "start")

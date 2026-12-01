@@ -6,7 +6,7 @@ into the base floor. ONE printed guide per rail, screwed under the base, holds t
 fixes the gap between the legs, and that gap is the sliding fit, so it no longer depends on how two loose strips
 were screwed on. The inner leg carries the deployed stop (a step the rail's lug meets) and the sprung detent finger.
 The rail's depth (6.2 mm) is what makes a printed rail stiff enough: the 3.6 mm printed rail of the Option 3
-baseline was not (docs/DECISIONS.md E06). Everything that moves is listed in RAIL_SET (bar, accent bar, rails and
+baseline was not (the WP-001 baseline, decision E06). Everything that moves is listed in RAIL_SET (bar, accent bar, rails and
 the bar's screws; the guides are fixed to the base); it travels V["rail_travel"] straight back.
 """
 import eng_common as ec

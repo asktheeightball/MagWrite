@@ -131,27 +131,6 @@ def aux_cable():
     ec.LIDSET.extend(["PROXY_ffc_aux_lid", "PROXY_aux_breakout_lid"])
 
 
-def optional_parts():
-    """Two printed parts for a strip with no electronics behind it. They are not in the assembly (which shows the electronics
-    fitted); manufacture.py builds them beside it, exports them and rolls them back.
-      optional_ctrl_blank  the control board's outline on the same two posts, with four pads where the switches would be
-      optional_dial_pin    a block trapped between the dial carrier and the lid's back wall, with the encoder's bushing and D-shaft
-    """
-    x0, x1, y0, y1 = BOARD
-    b = "optional_ctrl_blank"
-    c = ec.box(b, x0, x1, y0, y1, Z_SW, Z_SW + 1.6, b + "_plate", None)
-    for k, (dx, y) in enumerate(BOARD_HOLES):
-        c.append(g.cyl(b, [SX + dx, y, Z_SW - E], 3.4, 1.6 + 2 * E, "Z", f"{b}_hole{k+1}", "cut"))
-    for i, y in enumerate(KEY_Y):
-        c.append(g.add(b, SX - 4.0, SX + 4.0, y - 4.0, y + 4.0, Z_SW - V["tact_h"], Z_SW + 0.2, f"{b}_pad{i+1}"))
-    p = "optional_dial_pin"
-    d = ec.box(p, SX - 10.0, SX + 10.0, g.DIAL_Y - 7.0, g.DIAL_Y + 7.0, Z_ENC, g.ZB - 0.4, p + "_block", None)
-    d.append(g.cyl(p, [SX, g.DIAL_Y, Z_ENC - 2.2], 7.0, 2.4, "Z", p + "_neck", "join"))
-    d.append(g.cyl(p, [SX, g.DIAL_Y, Z_TIP], 6.0, Z_ENC - 2.0 - Z_TIP, "Z", p + "_shaft", "join"))
-    d.append(g.cut(p, SX + V["enc_flat"], SX + 3.5, g.DIAL_Y - 3.5, g.DIAL_Y + 3.5, Z_TIP - E, Z_TIP + V["enc_flat_l"], p + "_flat"))
-    return {b: c, p: d}
-
-
 def build():
     ec.DROP.update({"strip_plate", "dial_carrier", "knob", "button1", "button2", "button3", "button4"})
     plate()

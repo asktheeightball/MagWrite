@@ -5,7 +5,7 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 1,
-  "n_against": 74
+  "n_against": 61
  },
  {
   "label": "keyboard to the shut lid's skirt (sideways)",
@@ -24,8 +24,8 @@
   "n_against": 5
  },
  {
-  "label": "LCD to bezel, lid and strip (it touches only its two carrier bars; its cable plugs into it)",
-  "need": 0.25,
+  "label": "LCD to bezel, lid and strip (it stands on four lid posts behind its pillars; its cable plugs into it)",
+  "need": 0.1,
   "limit": 6.0,
   "contact": [],
   "n_bodies": 1,
@@ -37,7 +37,7 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 1,
-  "n_against": 5
+  "n_against": 4
  },
  {
   "label": "Pi to base, deck posts, panels (it stands on four standoffs and under four posts)",
@@ -49,7 +49,7 @@
    "PROXY_ffc_base"
   ],
   "n_bodies": 1,
-  "n_against": 11
+  "n_against": 17
  },
  {
   "label": "power bank to cartridge and deck",
@@ -57,7 +57,7 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 1,
-  "n_against": 7
+  "n_against": 13
  },
  {
   "label": "shutters to their tracks, grooves and panels",
@@ -65,18 +65,18 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 2,
-  "n_against": 8
+  "n_against": 15
  },
  {
   "label": "stabilizer rails to gibs and floor slots, stowed",
   "need": 0.15,
   "limit": 6.0,
   "contact": [
-   "rail_gib_li",
-   "rail_gib_ri"
+   "rail_guide_l",
+   "rail_guide_r"
   ],
   "n_bodies": 2,
-  "n_against": 8
+  "n_against": 13
  },
  {
   "label": "screws and nuts to bought hardware",
@@ -86,7 +86,7 @@
    "PROXY_lcd",
    "PROXY_ctrl_board"
   ],
-  "n_bodies": 108,
+  "n_bodies": 83,
   "n_against": 8
  },
  {
@@ -95,7 +95,7 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 5,
-  "n_against": 25
+  "n_against": 22
  },
  {
   "label": "cable in the guide to guide walls and cover",
@@ -114,7 +114,7 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 1,
-  "n_against": 5
+  "n_against": 4
  },
  {
   "label": "native plugs to openings, track plates and each other",
@@ -122,18 +122,18 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 7,
-  "n_against": 11
+  "n_against": 18
  },
  {
   "label": "stabilizer rails to gibs and floor slots, deployed",
   "need": 0.15,
   "limit": 6.0,
   "contact": [
-   "rail_gib_li",
-   "rail_gib_ri"
+   "rail_guide_l",
+   "rail_guide_r"
   ],
   "n_bodies": 2,
-  "n_against": 8
+  "n_against": 13
  },
  {
   "label": "flexing cable to hinge, chamber and guide, lid 0",

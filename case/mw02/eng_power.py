@@ -69,6 +69,13 @@ def cartridge():
     assert IN_Y1 > ny0
     ec.cut(b, g.cut(b, g.BKX0, g.BKX0 + 3.0, ny0 - E, IN_Y1, 8.0, 18.0, "carrier_cable_notch_wide"))
     ec.cut("base", ec.box("base", g.SDZ1 - E, g.BKX0 + E, ny0 - E, IN_Y1, 8.0, 18.0, "partition_cable_notch_wide"))
+    # The tray's notch is open to the top of its end wall: with the tray out of the bay the lead is dropped into the slot from
+    # above, and as the tray is drawn out the wall slides along the lead until the unplugged plug passes through. A closed
+    # window there would have to be threaded every time.
+    ec.cut(b, g.cut(b, g.BKX0, g.BKX0 + 3.0, g.PY1 - 12.0, IN_Y1, 18.0 - E, g.DECK_Z0 + E, "carrier_cable_notch_open_top"))
+    # The window from the bay into the POWER / AUX garage passed 8.6 x 10 mm: a right-angle micro-USB plug (11 x 7.5 typical)
+    # did not go through. It is now 8.6 x 16.
+    ec.cut("base", ec.box("base", g.PX1 - 4.0, g.PX1 + 1.5, g.R_PANEL1 + 1.5, g.BKY1, 6.0, 22.0, "pigtail_notch_tall"))
     assert tx0 - 0.6 > kx0 + KEEP_T + 5.0, "the sprung tab and its slits lie outboard of the keeper and the guide rib"
 
     def bank():

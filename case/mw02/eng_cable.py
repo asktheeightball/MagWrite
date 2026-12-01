@@ -179,7 +179,7 @@ def proxies(zc):
     def lid_run():
         import eng_lcd as lcd                       # the DSI socket is on the LCD's rear; its position is an estimate
         b = "PROXY_ffc_lid"
-        zr = lcd.ZT + lcd.BAR_T + 0.6               # the cable runs just behind the carrier bars
+        zr = lcd.ZT + lcd.BAR_T + 0.6               # the cable runs just behind the plane the old carrier bars occupied
         fy0, fy1 = lcd.DSI_Y - V["ffc_w"] / 2, lcd.DSI_Y + V["ffc_w"] / 2
         c = ec.box(b, CX0, CX1, 138.2, g.LY1 - 14.0, zc - T2 / 2, zc + T2 / 2, b + "_clamped", None)        # through the wedge and the seat, to the chamber
         c.append(g.add(b, CX0, CX1, 124.0, 138.6, zc - 0.3, zr + T2, b + "_rise"))         # up behind the LCD
