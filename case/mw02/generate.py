@@ -64,7 +64,7 @@ LCD_CX, LCD_CY = 77.0, 76.5
 BAY_X0, BAY_X1 = 197.5, 197.5 + V["bay_w"]             # 10 mm latch stile on the strip side, hinge on the outer edge
 BAY_Y0 = BAY_Y0_ = 9.0
 BAY_Y1 = BAY_Y0 + V["bay_h"]
-BAY_Z0 = ZC + 3.5
+BAY_Z0 = ZC + V["door_zone"]
 BAY_Z1 = BAY_Z0 + V["bay_d"]
 # one fascia across the whole lid face: bezel | control strip | amber door | latch rail, all in one recess
 FX0, FX1 = 5.7, W - 5.7
@@ -83,7 +83,10 @@ GR_X0, GR_X1, GR_Y0, GR_P, GR_N = BAY_X0 + 7.5, BAY_X1 - 5.5, 14.0, 7.0, 18   # 
 # slide-out rear rail (replaces the fold-out feet): the stowed bar is the rear foot and the base's lower trim
 BAR_Y0 = D - 8.0
 BAR_Z1 = 1.8
-RAIL_CX = {"l": 14.0, "r": W - 14.0}
+RAIL_CX = {"l": V["rail_cx"], "r": W - V["rail_cx"]}
+# main hinge stack, from the outer face inward: outer leaf | gap | ear | gap | inner leaf | gap | barrel
+TL = V["hinge_leaf_out"] + V["ear_t"] + 2 * V["ear_gap"] + V["hinge_leaf_in"]   # tower width
+BARREL_X0 = TL + V["barrel_gap"]
 
 DERIVED = {k: round(v, 3) for k, v in dict(
     W=W, D=D, ZC=ZC, closed_h_lcd=ZL, closed_h_audio=ZA, lid_len=AY, hinge_y=AY, hinge_z=AZ,
@@ -185,9 +188,8 @@ def slashes(prefix, x0, yc, z0, z1, lean):
 
 
 # printed friction hinge: lid ear between two base leaves, clamped by an M5 screw (see hinge_ear)
-EAR = {"l": (9.2, 14.8), "r": (W - 14.8, W - 9.2)}
-STOP = V["open_angle"] + 1.0
-HEEL = (9.0 - 8.0 * 0.4226) / 0.9063 - 0.2      # heel length that lands on the slot floor at the open stop
+_e0 = V["hinge_leaf_out"] + V["ear_gap"]
+EAR = {"l": (_e0, _e0 + V["ear_t"]), "r": (W - _e0 - V["ear_t"], W - _e0)}
 
 
 def hinge_ear(nm):
@@ -197,8 +199,7 @@ def hinge_ear(nm):
     c = [box(b, e0, e1, LY1 - 14.7, LY1 + 0.5, ZC + 4.3, ZC + 15.7, b + "_tang")]
     c.append(add(b, e0, e1, LY1, AY, ZC + 0.2, ZC + 16, b + "_web"))
     c.append(cyl(b, [e0, AY, AZ], 2 * V["hinge_r"] - 0.4, e1 - e0, "X", b + "_barrel", "join"))
-    c.append(add(b, e0, e1, AY - 1, AY + HEEL, AZ, AZ + 8, b + "_stop_heel"))
-    c.append(cyl(b, [e0 - E, AY, AZ], V["hinge_pin_d"] + 0.3, e1 - e0 + 2 * E, "X", b + "_bore", "cut"))
+    c.append(cyl(b, [e0 - E, AY, AZ], V["m5_clear"], e1 - e0 + 2 * E, "X", b + "_bore", "cut"))
     return c
 
 
@@ -248,12 +249,12 @@ def base():
     c += badd(SDZ1, BKX0, RY0 - 0.5, BKY1 + 0.5, FLOOR - 0.5, DECK_Z0, "bank_partition")
     c += bcut(SDZ1 - E, BKX0 + E, PY1 - 12, BKY1 - 4, 8, 18, "partition_cable_notch")
     # top rear rail seat (the rail is its own part and ties the two base halves)
-    c += bcut(22, W - 22, AY - 9, D + E, DECK_Z0 + 0.5, ZC + E, "rail_seat")
+    c += bcut(TL, W - TL, AY - 9, D + E, DECK_Z0 + 0.5, ZC + E, "rail_seat")
     # hinge knuckles on the two rear towers
-    for nm, x0 in (("l", WALL), ("r", W - 22)):
-        c.append(add(b, x0, x0 + 19, AY - 8, D, ZC - 1, AZ, f"tower_{nm}"))
-        c.append(cyl(b, [x0, AY, AZ], 2 * V["hinge_r"], 19, "X", f"knuckle_{nm}", "join"))
-        c.append(cyl(b, [x0 - 1, AY, AZ], V["hinge_pin_d"] + 0.3, 21, "X", f"knuckle_{nm}_bore", "cut"))
+    for nm, x0 in (("l", 0.0), ("r", W - TL)):
+        c.append(add(b, x0, x0 + TL, AY - 8, D, ZC - 1, AZ, f"tower_{nm}"))
+        c.append(cyl(b, [x0, AY, AZ], 2 * V["hinge_r"], TL, "X", f"knuckle_{nm}", "join"))
+        c.append(cyl(b, [x0 - 1, AY, AZ], V["m5_clear"], TL + 2, "X", f"knuckle_{nm}_bore", "cut"))
         # slot between the two tower leaves for the lid's hinge ear (three friction faces per side)
         e0, e1 = EAR[nm]
         c.append(cut(b, e0 - 0.2, e1 + 0.2, AY - 9, D + E, ZC - 1, AZ + 9, f"ear_slot_{nm}"))
@@ -271,8 +272,8 @@ def base():
     c += bcut(S_LIP, S_GROOVE1, SW0 - 59.5, SW1 + 2, 4, 28, "side_groove")
     c += bcut(-E, S_LIP + E, SW0 - 59.5, SW1 + 2, TRK_Z0, 31, "side_track_seat")
     # keyboard: finger recesses and a PLACEHOLDER notch for the rear USB-C/switch (position unknown)
-    c += bcut(KX0 - 10, KX0 + E, 35, 70, 22, ZC + E, "finger_l")
-    c += bcut(KX1 - E, KX1 + 10, 35, 70, 22, ZC + E, "finger_r")
+    c += bcut(KX0 - 8, KX0 + E, 35, 70, 22, ZC + E, "finger_l")
+    c += bcut(KX1 - E, KX1 + 8, 35, 70, 22, ZC + E, "finger_r")
     # TH40 USB-C and mode switch are at the LEFT end of its rear edge (reviewers; no mm figure): position is a PLACEHOLDER
     c += bcut(KX0 + 12, KX0 + 52, KY1 - E, RY0 + E, DECK_Z1, ZC + E, "kb_port_notch_PLACEHOLDER")
     # Pi: standoffs, microSD service opening in the floor, floor vents
@@ -293,8 +294,7 @@ def base():
 
 def base_rail():
     b = "base_rail"
-    c = [box(b, 22.3, W - 22.3, AY - 8.8, D, DECK_Z0 + 0.5, ZC - 1, "rail_blank")]
-    c.append(cut(b, PX1 + 0.5, PX1 + 19.5, AY - 9, AY + 2, DECK_Z0, ZC, "rail_ribbon_slot_UNRESOLVED"))
+    c = [box(b, TL + 0.3, W - TL - 0.3, AY - 8.8, D, DECK_Z0 + 0.5, ZC - 1, "rail_blank")]
     return c
 
 
@@ -438,7 +438,7 @@ def lid_audio():
     c.append(cut(b, DOOR_GAP_X, FX1, FY0, FY1, ZC - E, BAY_Z0, "door_recess"))
     c.append(cut(b, DOOR_X1 - 0.1, FX1, FY0, FY1, BAY_Z0 - E, ZC + 5.2, "door_hinge_channel"))
     c.append(cut(b, BAY_X0, BAY_X1, BAY_Y0, BAY_Y1, BAY_Z0 - E, BAY_Z1, "audio_bay"))
-    c.append(cut(b, BAY_X0 + 6, BAY_X1 - 6, BAY_Y1 - E, BAY_Y1 + 18, BAY_Z0, BAY_Z1 - 3.5, "plug_well"))
+    c.append(cut(b, BAY_X0 + 6, BAY_X1 - 10.5, BAY_Y1 - E, BAY_Y1 + 18, BAY_Z0, BAY_Z1 - 3.5, "plug_well"))
     c.append(cut(b, BAY_X0 + 10, BAY_X1 - 10, BAY_Y1 + 5, BAY_Y1 + 16, ZC - E, BAY_Z0 + E, "plug_slot"))
     c.append(cut(b, DOOR_GAP_X + 0.7, DOOR_X0 - 0.3, 60, 90, ZC - E, ZC + 4, "latch_pocket"))
     c.append(cut(b, EAR["r"][0] - 0.2, EAR["r"][1] + 0.2, LY1 - 15, LY1 + E, ZC + 4, ZC + 16, "ear_pocket_r"))
@@ -456,22 +456,21 @@ def lid_spine():
     b = "lid_spine"
     c = [box(b, 70.2, W - 70.2, LY1, AY, ZC, ZC + 16, "spine_blank")]
     c.append(cyl(b, [70.2, AY, AZ], 2 * V["hinge_r"], W - 140.4, "X", "spine_barrel", "join"))
-    c.append(cut(b, PX1 + 0.5, PX1 + 18.5, LY1 - E, D + E, ZC + 11, ZC + 17, "spine_ribbon_slot_UNRESOLVED"))
     return c
 
 
 def hinge_barrel(nm):
     """Ribbed barrel at each end of the hinge line: the wear part that carries the friction faces."""
     b = f"hinge_barrel_{nm}"
-    x0, x1 = (22.5, 70.0) if nm == "l" else (W - 70.0, W - 22.5)
+    x0, x1 = (BARREL_X0, 70.0) if nm == "l" else (W - 70.0, W - BARREL_X0)
     c = [box(b, x0, x1, LY1, AY, ZC, ZC + 16, b + "_web")]
     c.append(cyl(b, [x0, AY, AZ], 2 * V["hinge_r"] - 1.6, x1 - x0, "X", b + "_core", "join"))
     k = 0
     while x0 + 8 * k + 4 <= x1 + 0.01:
         c.append(cyl(b, [x0 + 8 * k, AY, AZ], 2 * V["hinge_r"], 4.0, "X", f"{b}_ring{k+1}", "join"))
         k += 1
-    bx = x0 - E if nm == "l" else W - 41
-    c.append(cyl(b, [bx, AY, AZ], V["hinge_pin_d"] + 0.3, 19.5 + E, "X", b + "_bore", "cut"))
+    bx = x0 - E if nm == "l" else x1 - 6.0     # room for the end of the hinge screw, which does not touch it
+    c.append(cyl(b, [bx, AY, AZ], 6.5, 6.0 + E, "X", b + "_bore", "cut"))
     return c
 
 
