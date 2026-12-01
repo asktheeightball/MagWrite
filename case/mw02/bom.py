@@ -109,7 +109,7 @@ def rows():
             status = (f"about {estimate:.0f} g (estimate; not sliced on this revision)" if estimate is not None else "not sliced on this revision")
             if estimate is not None:
                 colour_of(pid, colour, estimate)
-        mat = "TPU 95A or PETG" if pid.startswith("foot") else "PETG, translucent" if pid == "door_window" else "PETG"
+        mat = "TPU 95A or PETG" if pid.startswith("foot") else "PETG, translucent" if pid == "audio_door" else "PETG"
         add(id="PR_" + pid, group="printed (optional)" if optional else "printed", description=pid.replace("_", " "), qty=1,
             specification=f"prints with model {up} up" + (f", turned {yaw} deg on the plate" if yaw else "") + f"; supports: {sup}",
             material=f"{mat}, {colour}", supplier_or_reference=f"manufacturing/print/{pid}.stl", compatibility=note, status=status, assembly_step="see ASSEMBLY.md")

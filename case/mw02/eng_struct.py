@@ -18,7 +18,7 @@ ZN1 = g.ZC - 2.0                       # name plate top
 ROOF = ZN1 - 2.0                       # underside of the name plate's roof
 BOSS_TOP = g.DECK_Z1 + 3.0             # deck_bank's bosses the name plate screws into
 UNDER = 6.0                            # deck_pi's bosses hang under it instead, so that deck prints flat on its top face
-PLATE = ((109.0, 122.0, "deck_pi"), (96.5, 156.0, "deck_pi"), (187.0, 122.0, "deck_bank"), (199.0, 156.0, "deck_bank"))
+PLATE = ((96.5, 156.0, "deck_pi"), (187.0, 122.0, "deck_bank"))     # two screws, on a diagonal
 HOOD = (94.0, 202.0, 120.0, 164.4)     # cavity under the name plate: x0, x1, y0, y1
 DECK_OPENING = (92.6, 100.8, 124.5, 147.0)   # over the Pi's DSI connector: the cable and the control wires come up here
 
@@ -38,7 +38,7 @@ def keel():
     for i, (x, y) in enumerate(pegs):
         ec.cut("base", ec.cyl("base", [x, y, -E], "+Z", 6.3, 1.6 + E, f"keel_peg_hole{i+1}"))
     n = 0
-    for y in (15.0, 55.0, 95.0, 115.0, 165.0):
+    for y in (15.0, 95.0, 165.0):
         for x in (XS - 6.0, XS + 6.0):
             n += 1
             ec.joint_n(f"keel{n}", [x, y, g.FLOOR], "-Z", ["base"], "base_keel", g.FLOOR, 6.0, along="+Y", step="base",
@@ -82,7 +82,7 @@ def pi_holddown():
 def hood():
     """The name plate is hollow: under it the cables cross the deck, fold, and the display cable drops into the Pi.
 
-    It goes on last, from above, with four countersunk screws into bosses on the two decks; its rib presses the
+    It goes on last, from above, with two countersunk screws, one into a boss on each deck; its rib presses the
     cable pair onto a pedestal just in front of base_rail, which is the base-side strain relief."""
     x0, x1, y0, y1 = HOOD
     z0 = g.DECK_Z1

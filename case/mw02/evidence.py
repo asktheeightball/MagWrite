@@ -58,7 +58,7 @@ def _thread(a, b, v):
 
 
 # sprung detents: the bump overlaps its partner while it rides between notches (in reality the finger bends away)
-DETENT_PAIRS = [("hinge_pawl_", "hinge_barrel_", 3.0), ("rail_gib_", "rail_", 4.0), ("shutter_rear", "track_rear", 3.0),
+DETENT_PAIRS = [("hinge_pawl_", "hinge_barrel_", 3.0), ("rail_guide_", "rail_", 4.0), ("shutter_rear", "track_rear", 3.0),
                 ("shutter_side", "track_side", 3.0), ("bank_carrier", "base", 6.0), ("insert_", "lid_audio", 12.0)]
 
 

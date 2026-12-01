@@ -45,10 +45,10 @@ REG = [
     ("pi_dsi_y", 28.0, "MFR", "DSI connector centre from the power-edge, on the SD-end edge"),
     ("pi_pcb_t", 1.4, "EST", "Pi PCB thickness"),
     ("pi_usb_over", 2.0, "ASM", "third-party source: USB/Ethernet overhang: 'The B+ has a USB port overhang of 2mm (and ethernet is the same)', a Raspberry Pi engineer on forums.raspberrypi.com t=81736"),
-    ("pi_jack_over", 2.5, "EST", "A/V jack overhang past the board edge"),
-    ("pi_hdmi_over", 1.2, "EST", "HDMI overhang"),
-    ("pi_sd_over", 2.3, "EST", "seated microSD end past the board edge"),
-    ("pi_sd_y", 28.0, "EST", "microSD centreline from the power-edge"),
+    ("pi_jack_over", 2.5, "MFR", "A/V jack overhang past the board edge. Raspberry Pi B+ mechanical DXF (official), read 2026-12-01; docs/research/HARDWARE_RESOLVED_RAW.md"),
+    ("pi_hdmi_over", 1.5, "MFR", "HDMI overhang. Raspberry Pi B+ mechanical DXF (official), read 2026-12-01; docs/research/HARDWARE_RESOLVED_RAW.md"),
+    ("pi_sd_over", 2.33, "MFR", "seated microSD end past the board edge (drawn card outline). Raspberry Pi B+ mechanical DXF (official), read 2026-12-01; docs/research/HARDWARE_RESOLVED_RAW.md"),
+    ("pi_sd_y", 28.0, "MFR", "microSD centreline from the power-edge. Raspberry Pi B+ mechanical DXF (official), read 2026-12-01; docs/research/HARDWARE_RESOLVED_RAW.md"),
     ("pi_mass", 45.0, "ASM", "third-party source: 45 g / 42 g both quoted by resellers (g)"),
     ("pi_standoff", 5.0, "ASM", "design decision: floor to PCB underside; microSD is on the underside"),
     # ---------------------------------------------------------------- LCD
@@ -61,7 +61,7 @@ REG = [
     ("lcd_pcb_h", 76.0, "MFR", "same '76.00 PCB OD'"),
     ("lcd_stack", 9.0, "MFR", "same side view '9.00', READ AS glass front to PCB rear. VERIFY"),
     ("lcd_tp", 5.4, "MFR", "same 'TP+LCD:5.40'"),
-    ("lcd_rear_clr", 5.0, "EST", "behind the LCD PCB for components and the FFC connector (no Pi behind it in MW-02)"),
+    ("lcd_rear_clr", 5.68, "MFR", "tallest part behind the LCD PCB: the DSI connector, 1.68 proud of the 4.00 pillars (Waveshare STEP model)"),
     ("lcd_mass", 150.0, "EST", "panel alone (g); Waveshare print only the 208 g package weight"),
     # ---------------------------------------------------------------- audio players
     ("r4_l", 129.6, "MFR", "HiBy R4 '129.6*68.3*18.5 mm' (store.hiby.com)"),
@@ -77,10 +77,10 @@ REG = [
     ("bay_h", 135.0, "ASM", "design decision: common audio bay height (brief: 133 provisional for the R4)"),
     ("bay_d", 21.0, "ASM", "design decision: common audio bay depth (brief: 22)"),
     # ---------------------------------------------------------------- power bank
-    ("bank_l", 122.0, "EST", "NO BANK SELECTED (owner: to be decided). Placeholder slim 10 Ah bank"),
-    ("bank_w", 60.0, "EST", "same"),
-    ("bank_t", 16.0, "EST", "same"),
-    ("bank_mass", 220.0, "EST", "same (g)"),
+    ("bank_l", 122.0, "EST", "NO BANK SELECTED (owner: to be decided). Placeholder: Nitecore NB10000 class, 121.9 x 59 x 10.6, 150 g"),
+    ("bank_w", 59.0, "EST", "same"),
+    ("bank_t", 10.6, "EST", "same"),
+    ("bank_mass", 150.0, "EST", "same (g)"),
     # ---------------------------------------------------------------- hinge
     ("hinge_pin_d", 5.0, "ASM", "design decision: M5 screw: the axle and clamp of the printed friction hinge (owner: hinge to be 3D printed if possible)"),
     ("hinge_mu", 0.25, "EST", "PETG on PETG friction coefficient, dry; needs a coupon test"),

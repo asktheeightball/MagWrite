@@ -1,12 +1,12 @@
-"""Audio door (finding B01): a real hinge, a window that is trapped mechanically, and a sliding latch.
+"""Audio door (finding B01): a real hinge, a one-piece door with its window printed in, and a sliding latch.
 
-Nothing is bought. The door is one printed frame: a front lip the window sheet rests against, and four corner
-straps behind it. The window is printed in translucent filament and is bowed in under the straps from the
-inside, like a photograph into corner mounts, so it can be changed without tools. The hinge pin is a length of
+Nothing is bought. The door is ONE part printed in translucent amber, outside face down on the bed: a rim RAIL
+wide and the full 4 mm thick carries the knuckles and the latch step, and the middle is thinned from the inside
+to a WIN_T window. Four low pads on the inside of the window steady the player. The hinge pin is a length of
 1.75 mm filament pushed in from the lid's front edge. The lid carries the stationary knuckles, so the hinge
 loads go straight into the shell.
 
-Door stack, outside to inside (4 mm):  front lip 1.2 | window sheet 2.0 | corner straps 0.8.
+Door section (4 mm):  rim 4.0 solid  |  window 2.0 with a 2.0 deep pocket behind it.
 """
 import eng_common as ec
 import generate as g
@@ -15,12 +15,12 @@ from registry import V
 E, ZC = g.E, g.ZC
 X0, X1, Y0, Y1 = g.DOOR_X0, g.DOOR_X1, g.DOOR_Y0, g.DOOR_Y1
 ZF = ZC + 0.5                                   # door's outer face
-ZR = ZF + V["door_ring_t"]                      # front lip / sheet plane
-ZS = ZR + V["door_win_t"]                       # sheet / strap plane
+ZR = ZF + V["door_ring_t"]                      # the latch step's depth, and where the knuckle webs start
+WIN_T = V["door_win_t"]                         # window thickness left in the middle of the door
+ZW = ZF + WIN_T                                 # inside face of the window
 ZK = ZF + V["door_t"]                           # door's inner face = bay front plane
 assert abs(ZK - g.BAY_Z0) < 1e-6
 RAIL = V["door_rail"]
-OV = 1.5                                        # sheet under the front lip, each side
 XP, ZP = X1 + V["door_axis_off"], ZF + V["door_t"] / 2          # hinge axis
 KR = V["door_knuckle_d"] / 2
 BORE = V["door_pin_bore"]
@@ -29,24 +29,19 @@ SIGN = -1                                       # rotation about +Y that swings 
 OPEN = 90.0                                     # design opening; the leaf's edge meets the recess wall at about 100
 LID_K = [(Y0 + 0.2, 20.0), (64.0, 89.0), (133.0, Y1 - 0.2)]      # stationary knuckles (on the lid)
 DOOR_K = [(20.3, 63.7), (89.3, 132.7)]                           # moving knuckles (on the door)
-DOOR_SET = ["audio_door", "door_window"]                         # everything that swings
-PX0, PX1, PY0, PY1 = X0 + RAIL - OV - 0.1, X1 - RAIL + OV + 0.1, Y0 + RAIL - OV - 0.1, Y1 - RAIL + OV + 0.1   # sheet pocket
+DOOR_SET = ["audio_door"]                                        # everything that swings
 PADS = ((-28.0, -58.0), (28.0, -58.0), (-28.0, 58.0), (28.0, 58.0))   # bumps on the window that steady the player
 
 
 def door():
-    def frame():
+    def make():
         b = "audio_door"
-        c = ec.box(b, X0, X1, Y0, Y1, ZF, ZK, "door_frame_blank", None)
-        c.append(g.cut(b, X0 + RAIL, X1 - RAIL, Y0 + RAIL, Y1 - RAIL, ZF - E, ZK + E, "door_aperture"))
-        c.append(g.cut(b, PX0, PX1, PY0, PY1, ZR, ZK + E, "door_sheet_pocket"))
-        # corner straps: a square block in each pocket corner, cut back to a triangle. They print as bridges.
-        leg = V["door_strap"]
-        for i, (x, sx, y, sy) in enumerate(((PX0, 1, PY0, 1), (PX1, -1, PY0, 1), (PX0, 1, PY1, -1), (PX1, -1, PY1, -1))):
-            xa, xb = sorted((x - sx * E, x + sx * leg))
-            ya, yb = sorted((y - sy * E, y + sy * leg))
-            c.append(g.add(b, xa, xb, ya, yb, ZS, ZK, f"door_strap{i+1}"))
-            c.append(g.chamfer(b, [[x + sx * leg, y + sy * leg, (ZS + ZK) / 2]], leg - 0.4, f"door_strap{i+1}_cut"))
+        c = ec.box(b, X0, X1, Y0, Y1, ZF, ZK, "door_blank", None)
+        # the window: the middle thinned from the INSIDE, so the outside face is one flat face on the print bed
+        c.append(g.cut(b, X0 + RAIL, X1 - RAIL, Y0 + RAIL, Y1 - RAIL, ZW, ZK + E, "door_window_pocket"))
+        cx, cy = (g.BAY_X0 + g.BAY_X1) / 2, (g.BAY_Y0 + g.BAY_Y1) / 2
+        for i, (dx, dy) in enumerate(PADS):
+            c.append(g.add(b, cx + dx - 5, cx + dx + 5, cy + dy - 4, cy + dy + 4, ZW - 0.5, ZK + 1.0, f"door_pad{i+1}"))
         for i, (a, e) in enumerate(DOOR_K):
             c.append(g.add(b, X1 - E, XP, a, e, ZR, ZK, f"door_knuckle_web{i+1}"))
             c.append(g.cyl(b, [XP, a, ZP], 2 * KR, e - a, "Y", f"door_knuckle{i+1}", "join"))
@@ -57,16 +52,8 @@ def door():
         c.append(g.cut(b, X0 - E, X0 + 1.8, 66.0, 84.0, ZF - E, ZR, "door_latch_step"))                 # the latch nose sits here, on the band's front face
         c.append(g.chamfer(b, [[X0, 75.0, ZK]], 1.6, "door_latch_leadin"))                                # shutting the door pushes the nose back
         return c
-
-    def window():
-        b = "door_window"
-        c = ec.box(b, PX0 + 0.1, PX1 - 0.1, PY0 + 0.1, PY1 - 0.1, ZR + 0.02, ZS - 0.03, "door_window_blank", None)
-        cx, cy = (g.BAY_X0 + g.BAY_X1) / 2, (g.BAY_Y0 + g.BAY_Y1) / 2
-        for i, (dx, dy) in enumerate(PADS):
-            c.append(g.add(b, cx + dx - 5, cx + dx + 5, cy + dy - 4, cy + dy + 4, ZS - 0.03 - E, ZK + 1.0, f"door_window_pad{i+1}"))
-        return c
-    ec.NEW.update({"audio_door": frame, "door_window": window})
-    ec.COL.update({"audio_door": g.CHAR, "door_window": g.AMBER})
+    ec.NEW["audio_door"] = make
+    ec.COL["audio_door"] = g.AMBER
     ec.LIDSET.extend(DOOR_SET)
 
 
@@ -144,11 +131,3 @@ def build():
 def latch_strain():
     """Peak bending strain in a flexure arm at full travel (fixed at the anchor, guided at the bolt)."""
     return 3 * 1.0 * V["latch_travel"] / V["latch_arm"] ** 2
-
-
-def window_strain():
-    """Bending strain in the window sheet while it is bowed far enough to pass under the corner straps at one end."""
-    length = PY1 - PY0
-    need = V["door_strap"] / 1.41 + 1.0                       # end must clear the strap's long edge
-    sag = (0.375 * length * need) ** 0.5
-    return 4 * (V["door_win_t"] - 0.05) * sag / length ** 2

@@ -73,7 +73,7 @@ OVERRIDES = {
     "every part": {"wall_loops": "4", "sparse_infill_density": "25%", "sparse_infill_pattern": "gyroid"},
     "supports " + S_PLATE: {"enable_support": "1", "support_type": "normal(auto)", "support_on_build_plate_only": "1"},
     "supports " + S_NONE: {"enable_support": "0"},
-    "door_window": {"sparse_infill_density": "100%", "sparse_infill_pattern": "zig-zag"},
+    "audio_door": {"sparse_infill_density": "100%", "sparse_infill_pattern": "zig-zag"},
 }
 COLOUR_Z = (6.0, 8.0)                       # the base changes colour at these heights
 COLOUR_PARTS = ("base_l", "base_r")

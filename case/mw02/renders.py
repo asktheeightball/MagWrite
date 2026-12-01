@@ -41,12 +41,12 @@ def exploded(s):
     """Parts moved apart along Z (and the cartridge and bar along their own travel), lid lifted and opened."""
     up = lambda names, dz, tag: s.move(st.expand(names), translate=[0, 0, dz], tag=tag)
     s.move(st.BAR, translate=[0, 70, -30], tag="bar")
-    s.move(st.expand(["rail_gib_lo", "rail_gib_li", "rail_gib_ro", "rail_gib_ri", "base_keel", "foot_l", "foot_r", "kb_block_l", "kb_block_r", "sd_hatch",
-                      "HW_nut_kblatch_l", "HW_nut_kblatch_r"] + [b for b in st.ALL if b.startswith(("HW_scr_gib", "HW_nut_gib", "HW_scr_foot", "HW_nut_keel", "HW_scr_sdhatch"))]),
+    s.move(st.expand(["rail_guide_l", "rail_guide_r", "base_keel", "foot_l", "foot_r", "sd_hatch",
+                      ] + [b for b in st.ALL if b.startswith(("HW_scr_guide", "HW_nut_guide", "HW_scr_gib", "HW_nut_gib", "HW_scr_foot", "HW_nut_keel", "HW_scr_sdhatch"))]),
            translate=[0, 0, -30], tag="under")
     s.move(st.CART, translate=[110, 0, 0], tag="cart")
     s.move(st.KB, translate=[0, -40, 70], tag="kb")
-    up(["PROXY_pi2b", "PROXY_microsd", "io_rear", "io_side", "usb_dock", "PROXY_usb_a_fixed", "PROXY_ra_microusb", "PROXY_nano_receiver"], 25, "pi")
+    up(["PROXY_pi2b", "PROXY_microsd", "io_rear", "io_side", "PROXY_ra_microusb", "PROXY_nano_receiver"], 25, "pi")
     up(["deck_pi", "deck_bank", "PROXY_aux_breakout_base"], 55, "deck")
     up(["base_rail", "hinge_pawl_l", "hinge_pawl_r", "ffc_cover", "PROXY_ffc_base"] + [b for b in st.ALL if b.startswith(("HW_scr_rail", "HW_scr_pawl", "HW_scr_ffccover"))], 75, "rail")
     up(["name_plate"] + [b for b in st.ALL if b.startswith("HW_scr_plate")], 95, "plate")
@@ -84,7 +84,7 @@ def views():
     add("19_hinge_detail", "Main hinge, left end: tower, ear, barrel, pawl (lid at 100)", cam([45, g.AY, g.AZ], PI - 0.9, 0.25, 210), lid=100.0, bar=True,
         hide=["lid_display", "lcd_bezel", "PROXY_lcd"])
     add("20_cable_detail", "Display cable through the hinge (lid at 60, shells cut away)", cam([110, g.AY - 10, g.AZ - 4], -PI / 2 + 0.25, 0.12, 190), lid=60.0, bar=True,
-        hide=["name_plate", "lid_audio", "hinge_barrel_r", "audio_door", "door_window", "door_bezel", "door_latch", "insert_r4", "PROXY_hiby_r4", "deck_bank",
+        hide=["name_plate", "lid_audio", "hinge_barrel_r", "audio_door", "door_bezel", "door_latch", "insert_r4", "PROXY_hiby_r4", "deck_bank",
               "bank_carrier", "PROXY_power_bank", "strip_plate", "lcd_bezel"], section=dict(origin=[118.5, 0, 0], normal=[1, 0, 0]))
     add("21_fasteners", "Every screw and nut, printed parts hidden", cam(MID, -0.62, 0.5, 620), only_hardware=True)
     add("22_exploded", "Exploded assembly", cam([W / 2, 150, 110], -0.6, 0.35, 1150), explode=True)

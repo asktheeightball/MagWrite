@@ -25,8 +25,7 @@ PROXY_MASS = {"PROXY_th40": "kb_mass", "PROXY_pi2b": "pi_mass", "PROXY_lcd": "lc
 PROXY_FIXED = {"PROXY_microsd": (0.3, "typical"), "PROXY_nano_receiver": (2.0, "typical"), "PROXY_ra_microusb": (8.0, "plug and 150 mm lead, typical"),
                "PROXY_encoder": (4.0, "typical"), "PROXY_ctrl_board": (5.0, "perfboard, estimated"), "PROXY_led": (0.2, "typical"),
                "PROXY_aux_breakout_lid": (3.0, "typical"), "PROXY_aux_breakout_base": (3.0, "typical"),
-               "PROXY_usb_a_fixed": (12.0, "plug and lead, typical"),
-               "PROXY_usb_a_socket": (10.0, "socket and lead, typical"),
+               "PROXY_bank_lead": (15.0, "short USB lead, typical"),
                "PROXY_ffc_base": (2.0, "both cables' base-side runs, typical for 15-way FFC"), "PROXY_ffc_lid": (1.5, "display cable in the lid, typical"),
                "PROXY_ffc_aux_lid": (1.0, "auxiliary cable in the lid, typical")}
 CONFIG = [  # (pattern, configuration it belongs to); everything else is in every configuration
@@ -65,7 +64,7 @@ def mass(body, vol):
     if body.startswith("HW_"):
         m = material(body)
         return vol / 1000.0 * DENSITY[m], f"volume x {m} {DENSITY[m]}"
-    if body in ("door_window",):
+    if body in ("audio_door",):
         return vol / 1000.0 * DENSITY["petg"], "volume x PETG 1.27 (printed solid)"
     return vol / 1000.0 * V["rho_print"], "volume x rho_print (ESTIMATE)"
 

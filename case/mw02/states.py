@@ -224,15 +224,6 @@ def sweeps():
         s.move(KB, translate=[0, 0, 8.0], tag="kb")
         s.check(f"lid open, keyboard lifted {8 * (k + 1)} mm", lid_angle=A)
     files.append((s.name, s.finish()))
-    # interlock: with the bar stowed the latch must be stopped before it lets the keyboard go
-    s = Script("interlock")
-    s.show()
-    n = dock.interlock_numbers()
-    s.latches(n["blocked_at_deg"] - 2.0)
-    s.check("bar stowed, latches 2 deg short of the block: free", blocked_at=n["blocked_at_deg"])
-    s.latches(4.0)
-    s.check("bar stowed, latches 2 deg past the block: must hit the rail", expect="overlap latch blocker / rail")
-    files.append((s.name, s.finish()))
     return files
 
 
@@ -310,16 +301,16 @@ def clearances():
             [b for b in asm.lid_bodies() if b not in shells], V["close_gap"] - 0.7)
     s.clear("keyboard to the shut lid's skirt (sideways)", ["PROXY_th40"], shells, 0.5)
     s.clear("keyboard to its latches, decks and name plate", ["PROXY_th40"], ["kb_latch_l", "kb_latch_r", "deck_pi", "deck_bank", "name_plate"], 0.25)
-    s.clear("LCD to bezel, lid and strip (it touches only its two carrier bars; its cable plugs into it)", ["PROXY_lcd"],
+    s.clear("LCD to bezel, lid and strip (it stands on four lid posts behind its pillars; its cable plugs into it)", ["PROXY_lcd"],
             ["lid_display", "lcd_bezel", "strip_plate", "PROXY_ffc_aux_lid", "ffc_clamp"], 0.25)
-    s.clear("R4 to door, window pads and insert", ["PROXY_hiby_r4"], ["audio_door", "door_window", "insert_r4", "lid_audio", "door_bezel"], 0.15)
+    s.clear("R4 to door, window pads and insert", ["PROXY_hiby_r4"], ["audio_door", "insert_r4", "lid_audio", "door_bezel"], 0.15)
     s.clear("Pi to base, deck posts, panels (it stands on four standoffs and under four posts)", ["PROXY_pi2b"],
-            base + ["deck_pi", "io_rear", "io_side", "sd_hatch", "usb_dock", "PROXY_ffc_base", "PROXY_ra_microusb"], 0.15,
+            base + ["deck_pi", "io_rear", "io_side", "sd_hatch", "PROXY_ffc_base", "PROXY_ra_microusb"], 0.15,
             contact=["base", "PROXY_ra_microusb", "PROXY_ffc_base"])      # standoffs under it; the power plug and the display cable are plugged into it
-    s.clear("power bank to cartridge and deck", ["PROXY_power_bank"], ["bank_carrier", "deck_bank", "PROXY_usb_a_socket"] + base, 0.3)
+    s.clear("power bank to cartridge and deck", ["PROXY_power_bank"], ["bank_carrier", "deck_bank"] + base, 0.3)
     s.clear("shutters to their tracks, grooves and panels", ["shutter_rear", "shutter_side"], ["track_rear", "track_side", "io_rear", "io_side"] + base, 0.15)
-    s.clear("stabilizer rails to gibs and floor slots, stowed", ["rail_l", "rail_r"], ["rail_gib_lo", "rail_gib_li", "rail_gib_ro", "rail_gib_ri"] + base, 0.15,
-            contact=["rail_gib_li", "rail_gib_ri"])             # the detent bump sits in its notch
+    s.clear("stabilizer rails to gibs and floor slots, stowed", ["rail_l", "rail_r"], ["rail_guide_l", "rail_guide_r"] + base, 0.15,
+            contact=["rail_guide_l", "rail_guide_r"])             # the detent bump sits in its notch
     s.clear("screws and nuts to bought hardware", screws, bought, 0.15,
             contact=["PROXY_lcd", "PROXY_ctrl_board"])          # the LCD's own pillar screws, the control board's two screws. Keel screw heads sit 0.2 under the keyboard
     s.clear("shut lid to name plate, decks, rear rail and cable post", ["name_plate", "deck_pi", "deck_bank", "base_rail", "ffc_cover"], lid_printed, 0.5)
@@ -327,7 +318,7 @@ def clearances():
             contact=["name_plate", "deck_pi"])                  # held between the name plate's rib and the deck
     # ---- Echo Mini in place of the R4
     s.show(player="echo")
-    s.clear("Echo Mini to door, window pads and insert", ["PROXY_echo_mini"], ["audio_door", "door_window", "insert_echo", "lid_audio", "door_bezel"], 0.15)
+    s.clear("Echo Mini to door, window pads and insert", ["PROXY_echo_mini"], ["audio_door", "insert_echo", "lid_audio", "door_bezel"], 0.15)
     # ---- shutters open, every native plug in
     s.show(plugs=True)
     s.move(expand(["shutter_rear"]), translate=[io.TR_REAR, 0, 0], tag="shr")
@@ -340,8 +331,8 @@ def clearances():
     # ---- bar out
     s.show()
     s.move(BAR, translate=[0, V["rail_travel"], 0], tag="bar")
-    s.clear("stabilizer rails to gibs and floor slots, deployed", ["rail_l", "rail_r"], ["rail_gib_lo", "rail_gib_li", "rail_gib_ro", "rail_gib_ri"] + base, 0.15,
-            contact=["rail_gib_li", "rail_gib_ri"])             # the stop lug stands 0.3 from the inner gib; contact there is the stop
+    s.clear("stabilizer rails to gibs and floor slots, deployed", ["rail_l", "rail_r"], ["rail_guide_l", "rail_guide_r"] + base, 0.15,
+            contact=["rail_guide_l", "rail_guide_r"])             # the stop lug stands 0.3 from the inner gib; contact there is the stop
     s.do += list(s.undo)
     s.undo.clear()
     # ---- the flexing cable at each modelled lid angle

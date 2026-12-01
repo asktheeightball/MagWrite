@@ -214,7 +214,7 @@ def lengths():
     dsi_lid = (clamp_y - 138.2) + (zr - zc) + (138.2 - lcd.DSI_Y) + (xm - lcd.DSI_X) + (zr - (lcd.ZP + 5.5))
     aux_base = (AUX_BOARD[0] - xm) + (RAMP_Y[0] - sum(AUX_Y) / 2) + ramp + (AY + YF - RAMP_Y[1])
     zra = zr + 1.2
-    aux_lid = (clamp_y - 138.2) + (zra - zc) + (138.2 - 108.0) + (ctrl.SX - 9.5 - xm)
+    aux_lid = (clamp_y - 138.2) + (zra - zc) + (138.2 - 123.5) + (ctrl.SX - 9.5 - xm)
     ins = 5.0                                                   # contacts inside each socket
     mouth = clamp_y - 139.0                                     # from the clamp point on to the seat's mouth in the display cavity: the visible reference
     return dict(free_span=round(cg.CABLE, 2), guide=round(guide, 1),

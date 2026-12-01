@@ -1,9 +1,13 @@
 """Rear stabilizer (finding B06) and the feet. Everything is printed; the only bought parts are M3 screws and nuts.
 
 Each rail is a printed T: a 12.7 wide web that hangs in the foot gap, and a flange that runs in a slot cut 2 mm
-into the base floor. Two printed gib strips screwed under the base hold the flange up. The rail's depth (6.2 mm)
-is what makes a printed rail stiff enough: the 3.6 mm printed rail of the Option 3 baseline was not
-(docs/DECISIONS.md E06). Everything that moves is listed in RAIL_SET; it travels V["rail_travel"] straight back.
+into the base floor. ONE printed guide per rail, screwed under the base, holds the flange up: a U whose two legs
+(the gibs) lie either side of the web and are joined by a cross tie ahead of the stowed rail's front end. The tie
+fixes the gap between the legs, and that gap is the sliding fit, so it no longer depends on how two loose strips
+were screwed on. The inner leg carries the deployed stop (a step the rail's lug meets) and the sprung detent finger.
+The rail's depth (6.2 mm) is what makes a printed rail stiff enough: the 3.6 mm printed rail of the Option 3
+baseline was not (docs/DECISIONS.md E06). Everything that moves is listed in RAIL_SET (bar, accent bar, rails and
+the bar's screws; the guides are fixed to the base); it travels V["rail_travel"] straight back.
 """
 import eng_common as ec
 import generate as g
@@ -13,21 +17,27 @@ W, D, E = g.W, g.D, g.E
 FH = V["foot_h"]
 RW, FW, FT = V["rail_w"], V["rail_flange_w"], V["rail_flange_t"]
 Z_RB = -(FH - V["rail_desk_clr"])                 # rail underside
-Z_FB = V["rail_z_clr"]                            # flange underside (the gibs' tops are the base underside, Z 0)
+Z_FB = V["rail_z_clr"]                            # flange underside (the guide's top is the base underside, Z 0)
 Z_FT = Z_FB + FT                                  # flange top
 Z_ROOF = Z_FT + V["rail_z_clr"]                   # slot roof
 assert abs(Z_ROOF - (g.FLOOR - V["rail_roof"])) < 1e-6, "slot roof = floor less the skin left above it"
 assert abs(Z_ROOF - (g.BAR_Z1 + 0.2)) < 1e-6, "the rail slot runs straight into the bar's seat"
 GIB_Z0 = -FH + 0.4
-HW_ = RW / 2 + V["rail_side_clr"]                 # gib face, from the rail centreline
-GIB_W = 9.0
+HW_ = RW / 2 + V["rail_side_clr"]                 # leg face, from the rail centreline
+GIB_W = 9.0                                       # width of each leg of the guide
 TY0, TY1 = V["tray_y0"], g.BAR_Y0 - 0.5
 RAIL_Y1 = D - 2.0                                 # stowed: rear end of the rail, inside the bar
 RAIL_Y0 = RAIL_Y1 - V["rail_len"]
 LUG = 6.0                                         # stop lug on the rail's inner side, at its front end
-GIB_IN_Y0 = RAIL_Y0 + LUG + V["rail_travel"] + 0.3   # the inner gib's front end is the deployed stop
+LUG_W = (FW - RW) / 2                             # the lug stands this far out of the web (as far as the flange)
+LUG_CLR = 0.3                                     # inner leg to the lug's sweep, ahead of the stop
+GIB_IN_Y0 = RAIL_Y0 + LUG + V["rail_travel"] + 0.3   # the step in the inner leg is the deployed stop
+TIE_GAP, TIE_W = 1.0, 6.0                         # cross tie: this far ahead of the stowed rail's front end, and its width (Y)
+TIE_Y1 = RAIL_Y0 - TIE_GAP
+TIE_Y0 = TIE_Y1 - TIE_W
+assert GIB_W - (LUG_W + LUG_CLR - V["rail_side_clr"]) >= 3.0, "inner leg, where it stands back from the lug"
 DETENT_Y = 140.0
-FINGER_T = 2.0                                    # detent finger in the inner gib
+FINGER_T = 2.0                                    # detent finger in the inner leg
 BUMP = 0.7                                        # its bump stands this far proud (0.4 into the rail's notch)
 STEEP_DEG = 60.0                                  # the bump's rear flank, from the direction of travel (70 would self-lock at a friction of 0.36)
 STEEP = 0.577                                     # its run per rise: tan(90 - STEEP_DEG)
@@ -39,45 +49,58 @@ def cx(nm):
     return V["rail_cx"] if nm == "l" else W - V["rail_cx"]
 
 
-def gibs(nm):
+def guide(nm):
+    """One U-shaped guide per rail: outer leg, inner leg, and the cross tie that joins their front ends.
+
+    Seen from above (left rail; the right one is its mirror image):
+        outer leg  X c0-15.65 .. c0-6.65      TIE_Y0 .. TY1
+        inner leg  X c0+9.15  .. c0+15.65     TIE_Y0 .. GIB_IN_Y0   (stands back LUG_W + LUG_CLR: the lug passes)
+                   X c0+6.65  .. c0+15.65     GIB_IN_Y0 .. TY1      (its front step is the deployed stop)
+        tie        both legs' full width      TIE_Y0 .. TIE_Y1      (1 mm ahead of the stowed rail)
+    All of it lies in the foot gap, Z GIB_Z0 .. 0, flat against the base's underside. Above the tie is the keyboard
+    pocket's floor (3 mm, X 18 .. 278) and, outboard of it, the solid cheek beside the pocket; nothing hangs below
+    the base there. It is one box with the rail's channel and the lug's lane cut out of it."""
     c0 = cx(nm)
     s = 1 if nm == "l" else -1                    # +1: the machine's centre is toward +X
-    out, inn = f"rail_gib_{nm}o", f"rail_gib_{nm}i"
-    xo0, xo1 = sorted((c0 - s * (HW_ + GIB_W), c0 - s * HW_))
-    xi0, xi1 = sorted((c0 + s * HW_, c0 + s * (HW_ + GIB_W)))
-    xf = c0 + s * HW_                             # inner gib's rail-facing face
+    b = f"rail_guide_{nm}"
+    xa, xb = sorted((c0 - s * (HW_ + GIB_W), c0 + s * (HW_ + GIB_W)))
+    xf = c0 + s * HW_                             # inner leg's rail-facing face
+    xl = c0 + s * (RW / 2 + LUG_W + LUG_CLR)      # the same face ahead of the stop, clear of the lug
 
-    def make_out():
-        return ec.box(out, xo0, xo1, TY0, TY1, GIB_Z0, 0.0, out + "_blank", None)
-
-    def make_in():
-        c = ec.box(inn, xi0, xi1, GIB_IN_Y0, TY1, GIB_Z0, 0.0, inn + "_blank", None)
+    def make():
+        c = ec.box(b, xa, xb, TIE_Y0, TY1, GIB_Z0, 0.0, b + "_blank", None)
+        c.append(g.cut(b, c0 - HW_, c0 + HW_, TIE_Y1, TY1 + E, GIB_Z0 - E, E, b + "_channel"))
+        x0, x1 = sorted((xf - s * E, xl))
+        c.append(g.cut(b, x0, x1, TIE_Y1, GIB_IN_Y0, GIB_Z0 - E, E, b + "_lug_lane"))
         # detent: a finger left standing on the rail-facing side, free at its front end, with a bump toward the rail
-        a, b = sorted((xf + s * FINGER_T, xf + s * (FINGER_T + 0.9)))
-        c.append(g.cut(inn, a, b, DETENT_Y - 3.0, DETENT_Y + 14.0, GIB_Z0 - E, E, inn + "_finger_slot"))
-        a, b = sorted((xf - s * E, xf + s * (FINGER_T + 0.9)))
-        c.append(g.cut(inn, a, b, DETENT_Y - 3.6, DETENT_Y - 3.0 + E, GIB_Z0 - E, E, inn + "_finger_end"))
+        x0, x1 = sorted((xf + s * FINGER_T, xf + s * (FINGER_T + 0.9)))
+        c.append(g.cut(b, x0, x1, DETENT_Y - 3.0, DETENT_Y + 14.0, GIB_Z0 - E, E, b + "_finger_slot"))
+        x0, x1 = sorted((xf - s * E, xf + s * (FINGER_T + 0.9)))
+        c.append(g.cut(b, x0, x1, DETENT_Y - 3.6, DETENT_Y - 3.0 + E, GIB_Z0 - E, E, b + "_finger_end"))
         # bump profile, seen from above. Front flank 45 deg: the rail's notch rides up it when the bar is pulled OUT.
         # Rear flank 60 deg: the deployed notch has to climb that one for the bar to be pushed back IN (about twice the force).
         tip = xf - s * BUMP
         ya, yb = DETENT_Y - 1.2 - BUMP, DETENT_Y + 1.2 + BUMP * STEEP
         prof = [(xf + s * 0.3, ya), (xf, ya), (tip, DETENT_Y - 1.2), (tip, DETENT_Y + 1.2), (xf, yb), (xf + s * 0.3, yb)]      # 0.3 of root inside the finger
-        c += g.xy_prism(inn, prof, -4.0, 3.4, inn + "_detent_bump", "join")
+        c += g.xy_prism(b, prof, -4.0, 3.4, b + "_detent_bump", "join")
         return c
-    ec.NEW[out], ec.NEW[inn] = make_out, make_in
-    ec.COL[out] = ec.COL[inn] = g.CHAR
+    ec.NEW[b] = make
+    ec.COL[b] = g.CHAR
     xo, xi = c0 - s * 11.7, c0 + s * 11.5
-    # (gib, x, y, joint): P = screw from below into solid plastic above; N = screw from the floor above into a nut in the gib
-    plan = [(out, xo, 100.5, "P"), (out, xo, 170.0, "P" if nm == "l" else "N"),
-            (inn, xi, 116.0, "N"), (inn, xi, 170.0, "P" if nm == "l" else "N")]
-    for k, (gib, x, y, typ) in enumerate(plan):
+    # (x, y, joint): P = screw from below into solid plastic above; N = screw from the floor above into a nut in the guide.
+    # Two in each leg, where they were when the legs were separate strips: the front pair takes the deployed rail's
+    # downward reaction, the rear pair is beside the bar. The tie and the legs' front 55 mm carry no load.
+    plan = [(xo, 100.5, "P"), (xo, 170.0, "P" if nm == "l" else "N"),
+            (xi, 116.0, "N"), (xi, 170.0, "P" if nm == "l" else "N")]
+    plan.append((xo, TIE_Y0 + TIE_W / 2, "P"))         # the tie end would otherwise hang 60 mm ahead of the nearest screw
+    for k, (x, y, typ) in enumerate(plan):
         fid = f"gib_{nm}{k+1}"
         if typ == "P":
-            ec.joint_p(fid, [x, y, GIB_Z0], "+Z", [gib], "base", -GIB_Z0, 10.0, step="stabilizer",
-                       note="gib strip to the base, from below into solid plastic", extra=0.5)      # the pilot stays inside the 6 mm graphite layer
+            ec.joint_p(fid, [x, y, GIB_Z0], "+Z", [b], "base", -GIB_Z0, 10.0, step="stabilizer",
+                       note="rail guide to the base, from below into solid plastic", extra=0.5)      # the pilot stays inside the 6 mm graphite layer
         else:
-            ec.joint_n(fid, [x, y, g.FLOOR], "-Z", ["base"], gib, g.FLOOR, 6.0, along="+Y", step="stabilizer",
-                       note="gib strip to the base through the 3 mm floor; hex nut in a pocket in the gib's top face")
+            ec.joint_n(fid, [x, y, g.FLOOR], "-Z", ["base"], b, g.FLOOR, 6.0, along="+Y", step="stabilizer",
+                       note="rail guide to the base through the 3 mm floor; hex nut in a pocket in the guide's top face")
 
 
 def rail(nm):
@@ -143,7 +166,7 @@ def build():
     ec.DROP.update({"rear_bar", "rail_l", "rail_r", "guide_la", "guide_lb", "guide_ra", "guide_rb", "foot_l", "foot_r"})
     bar()
     for nm in ("l", "r"):
-        gibs(nm)
+        guide(nm)
         rail(nm)
         foot(nm)
 

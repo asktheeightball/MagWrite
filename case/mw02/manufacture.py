@@ -21,7 +21,16 @@ import sys
 import generate as g
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TEMP = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Temp", "solidcraft-mcp-76124-264be544")
+def _mcp_temp():
+    """The CAD server's own folder (it reads and writes nowhere else). MW02_SC_TEMP names it; otherwise the newest one."""
+    if os.environ.get("MW02_SC_TEMP"):
+        return os.environ["MW02_SC_TEMP"]
+    import glob
+    c = sorted(glob.glob(os.path.join(os.environ.get("LOCALAPPDATA", ""), "Temp", "solidcraft-mcp-*")), key=os.path.getmtime)
+    return c[-1] if c else ""
+
+
+TEMP = _mcp_temp()
 OUT = os.path.join(HERE, "manufacturing")
 PLATE = (256.0, 256.0, 250.0)          # Bambu Lab X1C, usable (docs/research/HARDWARE_LOOKUP.md section 9)
 EXCLUDE = (18.0, 28.0)                 # front-left corner the slicer keeps clear
@@ -47,21 +56,16 @@ PARTS = {
     "bank_carrier": (["bank_carrier"], "+Z", 0, IVORY, S_NONE, ""),
     "bank_pull": (["bank_pull"], "+Z", 0, ORANGE, S_NONE, ""),
     "sd_hatch": (["sd_hatch"], "+Z", 0, GRAPHITE, S_PLATE, "2 mm of support under the plate; the ear is on the bed"),
-    "usb_dock": (["usb_dock"], "+Z", 0, GRAPHITE, S_NONE, ""),
     "rear_bar": (["rear_bar"], "+Z", 45, GRAPHITE, S_NONE, "284 mm long: diagonal on the plate"),
     "accent_bar": (["accent_bar"], "+Y", 0, ORANGE, S_NONE, "on its side: 30 x 2.5 on the plate, 1 mm tall"),
     "rail_l": (["rail_l"], "-Z", 0, GRAPHITE, S_NONE, "flange on the plate, layers run along the rail"),
     "rail_r": (["rail_r"], "-Z", 0, GRAPHITE, S_NONE, "flange on the plate"),
-    "rail_gib_lo": (["rail_gib_lo"], "+Z", 0, GRAPHITE, S_NONE, ""),
-    "rail_gib_li": (["rail_gib_li"], "+Z", 0, GRAPHITE, S_NONE, "detent finger flexes in the plane of the layers"),
-    "rail_gib_ro": (["rail_gib_ro"], "+Z", 0, GRAPHITE, S_NONE, ""),
-    "rail_gib_ri": (["rail_gib_ri"], "+Z", 0, GRAPHITE, S_NONE, ""),
+    "rail_guide_l": (["rail_guide_l"], "+Z", 0, GRAPHITE, S_NONE, "one U-shaped guide per rail; detent finger flexes in the plane of the layers"),
+    "rail_guide_r": (["rail_guide_r"], "+Z", 0, GRAPHITE, S_NONE, ""),
     "foot_l": (["foot_l"], "+Z", 0, BLACK, S_NONE, "TPU if available, otherwise PETG"),
     "foot_r": (["foot_r"], "+Z", 0, BLACK, S_NONE, "TPU if available, otherwise PETG"),
-    "kb_latch_l": (["kb_latch_l"], "-Z", 0, ORANGE, S_NONE, "hub top and arm on the plate"),
+    "kb_latch_l": (["kb_latch_l"], "-Z", 0, ORANGE, S_NONE, "turn button: hub top and arm on the plate"),
     "kb_latch_r": (["kb_latch_r"], "-Z", 0, ORANGE, S_NONE, ""),
-    "kb_block_l": (["kb_block_l"], "-Z", 0, GRAPHITE, S_NONE, "top face on the plate (hub and arm are flush there); nut pocket opens upward"),
-    "kb_block_r": (["kb_block_r"], "-Z", 0, GRAPHITE, S_NONE, "top face on the plate"),
     "hinge_pawl_l": (["hinge_pawl_l"], "+Z", 0, GRAPHITE, S_NONE, "wear part: print two spares"),
     "hinge_pawl_r": (["hinge_pawl_r"], "+Z", 0, GRAPHITE, S_NONE, "wear part: print two spares"),
     "ffc_cover": (["ffc_cover"], "+Z", 0, GRAPHITE, S_PLATE, "support under the curved nose; smooth that face afterwards"),
@@ -75,8 +79,6 @@ PARTS = {
     "ffc_clamp": (["ffc_clamp"], "-Z", 0, GRAPHITE, S_NONE, "wedge: flat top on the plate"),
     "lcd_bezel": (["lcd_bezel"], "+Z", 0, GRAPHITE, S_NONE, "visible face on the plate"),
     "strip_plate": (["strip_plate"], "+Z", 0, GRAPHITE, S_NONE, "visible face on the plate"),
-    "lcd_bar_l": (["lcd_bar_l"], "+Z", 0, GRAPHITE, S_NONE, ""),
-    "lcd_bar_r": (["lcd_bar_r"], "+Z", 0, GRAPHITE, S_NONE, ""),
     "knob": (["knob"], "+Z", 0, GRAPHITE, S_NONE, "visible face on the plate"),
     "dial_carrier": (["dial_carrier"], "+Z", 0, GRAPHITE, S_NONE, ""),
     "button1": (["button1"], "-Z", 0, GRAPHITE, S_NONE, "flange on the plate"),
@@ -84,8 +86,7 @@ PARTS = {
     "button3": (["button3"], "-Z", 0, GRAPHITE, S_NONE, ""),
     "button4": (["button4"], "-Z", 0, ORANGE, S_NONE, ""),
     "front_latch": (["front_latch"], "+Y", 0, GRAPHITE, S_NONE, ""),
-    "audio_door": (["audio_door"], "+Z", 0, GRAPHITE, S_NONE, "outer face on the plate; the four corner straps bridge"),
-    "door_window": (["door_window"], "+Z", 0, AMBER, S_NONE, "100 % infill, outer face on a smooth plate"),
+    "audio_door": (["audio_door"], "+Z", 0, AMBER, S_NONE, "one piece, translucent; 100 % infill, outer face on a smooth plate"),
     "door_bezel": (["door_bezel"], "+Z", 0, GRAPHITE, S_NONE, ""),
     "door_latch": (["door_latch"], "-Z", 0, ORANGE, S_PLATE, "arms on the plate; a little support under the nose"),
     "insert_r4": (["insert_r4"], "-Z", 0, GRAPHITE, S_NONE, "back straps on the plate"),

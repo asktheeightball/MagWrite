@@ -1,8 +1,9 @@
 """Native I/O (findings M02, M03): screwed track plates, shutters with real stops and detents, and plug stand-ins.
 
 The track plates and the shutters themselves are generate.py bodies; this module adds what makes them mechanisms.
-Stops: the thumb slot in each track plate is exactly grip + travel long. Detents: a sprung strip cut into each
-shutter carries a bump that drops into a dimple in the track plate at both ends of travel.
+Each track plate is held by one M3 screw in each ear. Stops: the thumb slot in each track plate is exactly
+grip + travel long. Detents: a low bump on each shutter's outer face drops into a dimple in the track plate at both
+ends of travel; in between, the whole shutter gives way within its groove clearance (no sprung strips).
 """
 import eng_common as ec
 import generate as g
@@ -14,8 +15,7 @@ Z0, Z1 = g.TRK_Z0 + 0.2, 27.8
 SIDE_Z1 = 30.8
 EAR = 8.0
 EAR_Z0 = g.STRIPE_Z + 0.4                        # the ears and their seats stay in the base's ivory layer
-STRIP_THIN = 0.8                                 # taken off the detent strip's outer face: the strip is 1.2 thick
-STRIP_ROOM = 0.8                                 # relief behind the strip where a wall stands behind it (it springs 0.5 at most)
+SCREW_Z = 15.5                                   # one screw per ear, mid-height
 PLUG_SET = []                                    # bodies shown only in the "cables connected" states
 
 
@@ -25,61 +25,43 @@ def tracks():
     for nm, a, e in (("l", xl - EAR, xl), ("r", xr, xr + EAR)):
         ec.join("track_rear", g.add("track_rear", a - (0 if nm == "l" else E), e + (E if nm == "l" else 0), g.R_GROOVE1, D, EAR_Z0, Z1, f"track_rear_ear_{nm}"))
         ec.cut("base", ec.box("base", a - 0.2, e + 0.2, g.R_GROOVE1, D + E, EAR_Z0 - 0.2, 28.0, f"track_rear_ear_seat_{nm}"))
-        for k, z in enumerate((12.0, 19.0)):          # countersinks clear of the ear's lower edge
-            ec.joint_p(f"trk_r{nm}{k+1}", [(a + e) / 2, D, z], "-Y", ["track_rear"], "base", V["track_lip"], 6.0,
-                       step="io", note="POWER/AUX track plate to the rear wall")
+        ec.joint_p(f"trk_r{nm}1", [(a + e) / 2, D, SCREW_Z], "-Y", ["track_rear"], "base", V["track_lip"], 6.0,
+                   step="io", note="POWER/AUX track plate to the rear wall")
     # ---- DATA / NETWORK (left face)
     yf, yr = g.SW0 - 59.3, g.SW1 + 1.8
     for nm, a, e in (("f", yf - EAR, yf), ("r", yr, yr + EAR)):
         ec.join("track_side", g.add("track_side", 0, g.S_LIP, a - (0 if nm == "f" else E), e + (E if nm == "f" else 0), EAR_Z0, SIDE_Z1, f"track_side_ear_{nm}"))
         ec.cut("base", ec.box("base", -E, g.S_LIP, a - 0.2, e + 0.2, EAR_Z0 - 0.2, 31.0, f"track_side_ear_seat_{nm}"))
-        for k, z in enumerate((12.0, 19.0)):          # countersinks clear of the ear's lower edge
-            ec.joint_p(f"trk_s{nm}{k+1}", [0.0, (a + e) / 2, z], "+X", ["track_side"], "base", V["track_lip"], 6.0,
-                       step="io", note="DATA/NETWORK track plate to the left wall")
+        ec.joint_p(f"trk_s{nm}1", [0.0, (a + e) / 2, SCREW_Z], "+X", ["track_side"], "base", V["track_lip"], 6.0,
+                   step="io", note="DATA/NETWORK track plate to the left wall")
+
+
+BUMP_H = 0.35                                    # detent bump, proud of the shutter's outer face
+DIMPLE_DEPTH = 0.5
+GROOVE_PLAY = 0.4                                # groove width less shutter thickness (0.2 a side as drawn)
+assert BUMP_H <= GROOVE_PLAY - 0.05, "between the dimples the shutter must be able to give way inside its groove"
 
 
 def detents():
-    """Sprung strip in each shutter, bump toward the track plate, dimples in the plate at shut and open.
+    """Friction / bump retention: one low bump on each shutter's outer face, two dimples in its track plate (shut, open).
 
-    The strip is thinned on its OUTER face (the face that is up on the print bed), so the whole inner face of the shutter
-    lies on the bed and nothing hangs. It springs inward when the bump rides on the track plate between the dimples:
-    the garage is open behind it, the strip stays clear of the garage's floor or ceiling in height, and the groove's
-    inner wall is relieved 0.8 mm along the rest of the strip's travel (STRIP_ROOM)."""
-    # rear shutter: strip along its top edge, hidden behind the track's top frame (the window stops at Z 21)
-    y0, y1 = g.R_GROOVE0 + 0.2, g.R_GROOVE1 - 0.2
-    xs0, xs1, zt = g.RW0 + 14.0, g.RW0 + 27.0, 24.3                       # strip from xs0 (free) to xs1 (root)
-    ztop = 26.9                                                           # the strip's top edge: just under the garage's ceiling (27.0)
-    zb_r = (zt + ztop) / 2                                                # bump and dimple centre
-    ec.cut("shutter_rear", g.cut("shutter_rear", xs0 - 0.6, xs1, y0 - E, y1 + E, zt - 0.6, zt, "shutter_rear_strip_slit"))
-    ec.cut("shutter_rear", g.cut("shutter_rear", xs0 - 0.6, xs0, y0 - E, y1 + E, zt - 0.6, 27.7 + E, "shutter_rear_strip_end"))
-    ec.cut("shutter_rear", g.cut("shutter_rear", xs0 - 0.6, xs1, y0 - E, y1 + E, ztop, 27.7 + E, "shutter_rear_strip_top"))
-    # thinned either side of the bump; under the bump the strip keeps its full thickness (these cuts run after the bump is joined)
-    ec.cut("shutter_rear", g.cut("shutter_rear", xs0 - 0.6, xs0 + 0.5, y1 - STRIP_THIN, y1 + E, zt, 27.7 + E, "shutter_rear_strip_thin_tip"))
-    ec.cut("shutter_rear", g.cut("shutter_rear", xs0 + 2.5, xs1 - 1.0, y1 - STRIP_THIN, y1 + E, zt, 27.7 + E, "shutter_rear_strip_thin"))
-    ec.join("shutter_rear", g.add("shutter_rear", xs0 + 0.5, xs0 + 2.5, y1 - E, y1 + 0.7, zb_r - 1.0, zb_r + 1.0, "shutter_rear_bump"))
-    for k, x in enumerate((xs0 + 0.5, xs0 + 2.5)):
-        ec.join("shutter_rear", g.chamfer("shutter_rear", [[x, y1 + 0.7, zb_r]], 0.5, f"shutter_rear_bump_ramp{k+1}"))
+    Nothing is cut into the shutters. Between the dimples the 0.35 mm bump rides on the track plate and the whole 2 mm
+    shutter gives way: it shifts and bows inward within its 0.4 mm groove clearance, which is also what makes it drag a
+    little and stay where it is put. At either end of travel the bump drops into a 0.5 mm dimple."""
+    # rear shutter: bump near its top edge, hidden behind the track's top frame (the window stops at Z 21)
+    y1 = g.R_GROOVE1 - 0.2                                                # the shutter's outer face
+    xb, zb_r = g.RW0 + 15.5, 25.6                                         # bump and dimple centre (where the old strip's bump was)
+    assert zb_r - 1.0 > 21.0 + 1.0 and zb_r + 1.0 < Z1, "rear bump lies behind the track's frame"
+    ec.join("shutter_rear", g.add("shutter_rear", xb - 1.0, xb + 1.0, y1 - 0.3, y1 + BUMP_H, zb_r - 1.0, zb_r + 1.0, "shutter_rear_bump"))
     for k, dx in enumerate((0.0, TR_REAR)):
-        ec.cut("track_rear", ec.cyl("track_rear", [xs0 + 1.5 + dx, g.R_GROOVE1 - E, zb_r], "+Y", 3.4, 0.8 + E, f"track_rear_dimple{k+1}"))
-    # beyond the garage the strip has the bay's rear wall behind it: relieve that wall along the strip's travel
-    ec.cut("base", ec.box("base", g.RW1 - E, xs1 + TR_REAR + 1.5, g.R_GROOVE0 - STRIP_ROOM, g.R_GROOVE0 + E, zt - 0.3, 27.0, "shutter_rear_strip_room"))
-    # side shutter: strip along its bottom edge, behind the track's bottom frame (the window starts at Z 8.5)
-    x0, x1 = g.S_LIP + 0.2, g.S_GROOVE1 - 0.2
-    ys0, ys1, zb = g.SW1 - 18.0, g.SW1 - 31.0, 7.7                          # free end ys0, root ys1
-    zbot = 5.1                                                              # the strip's bottom edge: just over the garage's floor (5.0)
-    zb_s = (zbot + zb) / 2
-    ec.cut("shutter_side", g.cut("shutter_side", x0 - E, x1 + E, ys1, ys0 + 0.6, zb, zb + 0.6, "shutter_side_strip_slit"))
-    ec.cut("shutter_side", g.cut("shutter_side", x0 - E, x1 + E, ys0, ys0 + 0.6, 4.3 - E, zb + 0.6, "shutter_side_strip_end"))
-    ec.cut("shutter_side", g.cut("shutter_side", x0 - E, x1 + E, ys1, ys0 + 0.6, 4.3 - E, zbot, "shutter_side_strip_bottom"))
-    ec.cut("shutter_side", g.cut("shutter_side", x0 - E, x0 + STRIP_THIN, ys0 - 0.5, ys0 + 0.6, 4.3 - E, zb, "shutter_side_strip_thin_tip"))
-    ec.cut("shutter_side", g.cut("shutter_side", x0 - E, x0 + STRIP_THIN, ys1 + 1.0, ys0 - 2.5, 4.3 - E, zb, "shutter_side_strip_thin"))
-    ec.join("shutter_side", g.add("shutter_side", x0 - 0.7, x0 + E, ys0 - 2.5, ys0 - 0.5, zb_s - 1.0, zb_s + 1.0, "shutter_side_bump"))
-    for k, y in enumerate((ys0 - 2.5, ys0 - 0.5)):
-        ec.join("shutter_side", g.chamfer("shutter_side", [[x0 - 0.7, y, zb_s]], 0.5, f"shutter_side_bump_ramp{k+1}"))
+        ec.cut("track_rear", ec.cyl("track_rear", [xb + dx, g.R_GROOVE1 - E, zb_r], "+Y", 3.4, DIMPLE_DEPTH + E, f"track_rear_dimple{k+1}"))
+    # side shutter: bump near its bottom edge, behind the track's bottom frame (the window starts at Z 8.5)
+    x0 = g.S_LIP + 0.2                                                    # the shutter's outer face
+    yb, zb_s = g.SW1 - 19.5, 6.4
+    assert zb_s + 1.0 < 8.5 - 1.0 and zb_s - 1.0 > 4.3, "side bump lies behind the track's frame"
+    ec.join("shutter_side", g.add("shutter_side", x0 - BUMP_H, x0 + 0.3, yb - 1.0, yb + 1.0, zb_s - 1.0, zb_s + 1.0, "shutter_side_bump"))
     for k, dy in enumerate((0.0, -TR_SIDE)):
-        ec.cut("track_side", ec.cyl("track_side", [g.S_LIP + E, ys0 - 1.5 + dy, zb_s], "-X", 3.4, 0.8 + E, f"track_side_dimple{k+1}"))
-    # ahead of the garage the strip has the cheek behind it: relieve it along the strip's travel
-    ec.cut("base", ec.box("base", g.S_GROOVE1 - E, g.S_GROOVE1 + STRIP_ROOM, ys1 - TR_SIDE - 1.5, g.SW0 + E, 5.0, zb + 0.3, "shutter_side_strip_room"))
+        ec.cut("track_side", ec.cyl("track_side", [g.S_LIP + E, yb + dy, zb_s], "-X", 3.4, DIMPLE_DEPTH + E, f"track_side_dimple{k+1}"))
 
 
 def garage_partition():
@@ -89,7 +71,7 @@ def garage_partition():
     xb = g.PX1 - V["pi_hdmi_x"] - V["plug_hdmi_w"] / 2                 # HDMI plug's edge
     x0 = (xa + xb) / 2 - 1.5
     assert xb - xa >= 6.0, "no room for a wall between the two plugs"
-    # it stops 1.2 mm short of the shutter's groove: the shutter's detent strip springs inward just there
+    # it stops 1.2 mm short of the shutter's groove: that leaves the shutter its clearance
     ec.join("base", ec.box("base", x0, x0 + 3.0, g.R_PANEL1 + 0.3, g.R_GROOVE0 - 1.2, 4.5, 27.5, "garage_partition", "join"))
 
 

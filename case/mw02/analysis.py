@@ -321,7 +321,7 @@ def run():
     interlock = [r for r in stability if "keyboard out" in r["config"] and "bar stowed" in r["config"] and "lid 0" not in r["config"]]
     out["stability_notes"] = dict(
         support="two 14 mm front feet and the rear bar's underside; margins are distances from the centre of gravity to the edges of that polygon",
-        interlock="keyboard-out rows with the bar stowed cannot occur: the keyboard latches cannot release until the bar is out",
+        interlock="there is no interlock: keyboard out with the lid open and the bar stowed CAN occur and is the least stable state; the rule of use is bar out before the keyboard comes out",
         contact_uncertainty="feet: 14 mm discs, taken at their full edge. Bar: taken at its rear edge; if a warped bar bears on its front edge "
                             "instead, every rear margin is bar_depth (8 mm) smaller: see rear_margin_if_bar_bears_on_its_front_edge_mm",
         touch="a press on either screen acts at push_back_at_screen_centre_N; a firm touch is 1 to 2 N (assumption, not measured)",

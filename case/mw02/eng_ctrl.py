@@ -19,6 +19,7 @@ Z_ENC = Z_TIP + V["enc_shaft_l"]    # encoder body's mounting face = back of the
 Z_SW = ZPB + 1.0 + 0.1 + V["tact_h"]   # front face of the control board (key flange 1.0, 0.1 free play, switch)
 BOARD = (SX - 11.0, SX + 11.0, 62.0, 141.0 - 0.6)
 BOARD_HOLES = ((-7.0, 73.0), (7.0, 136.0))          # the first post stands clear of the dial carrier
+AUX_Y = (115.5, 131.5)              # the auxiliary cable's lane where it crosses behind the LCD to the strip (16 wide)
 
 
 def plate():
@@ -35,7 +36,7 @@ def plate():
     ec.NEW["strip_plate"] = make
     ec.COL["strip_plate"] = g.CHAR
     ec.LIDSET.append("strip_plate")
-    for i, (dx, y) in enumerate(((-10.0, 8.8), (10.0, 8.8), (-10.0, 144.2), (10.0, 144.2))):
+    for i, (dx, y) in enumerate(((-10.0, 8.8), (10.0, 144.2))):          # two, on a diagonal
         ec.joint_p(f"strip{i+1}", [SX + dx, y, ZF], "+Z", ["strip_plate"], "lid_display", 2.5, 8.0, lid=True, step="controls",
                    note="strip plate to the lid, visible graphite screw")
 
@@ -113,14 +114,15 @@ def aux_cable():
     """The auxiliary FFC leaves the hinge chamber with the DSI cable, crosses behind the LCD and enters the strip cavity."""
     import eng_cable as cab
     import eng_lcd as lcd
-    zr = lcd.ZT + lcd.BAR_T + 1.8             # behind the carrier bars, their screw heads and the DSI cable
-    ec.cut("lid_display", ec.box("lid_display", 146.0 - E, g.SP0 + E, 98.0, 118.0, zr - 1.5, zr + 2.5, "aux_cable_pass"))
+    zr = lcd.ZT + lcd.BAR_T + 1.8             # behind the panel, its DSI connector and the DSI cable
+    y0, y1 = AUX_Y                            # the lane passes 1.5 mm clear of the LCD's rear right post (Y 107 .. 114)
+    ec.cut("lid_display", ec.box("lid_display", 146.0 - E, g.SP0 + E, y0 - 2.0, y1 + 2.0, zr - 1.5, zr + 2.5, "aux_cable_pass"))
 
     def run():
         b = "PROXY_ffc_aux_lid"
         t = V["ffc_t"]
-        c = ec.box(b, cab.CX0, cab.CX1, 100.0, 116.0, zr, zr + 2 * t, b + "_fold", None)
-        c.append(g.add(b, cab.CX1 - 0.5, SX - 9.5, 100.0, 116.0, zr, zr + t, b + "_cross"))
+        c = ec.box(b, cab.CX0, cab.CX1, y0, y1, zr, zr + 2 * t, b + "_fold", None)
+        c.append(g.add(b, cab.CX1 - 0.5, SX - 9.5, y0, y1, zr, zr + t, b + "_cross"))
         return c
     ec.PROX["PROXY_ffc_aux_lid"] = run
     ec.PROX["PROXY_aux_breakout_lid"] = lambda: ec.box("PROXY_aux_breakout_lid", SX - 10, SX + 10, 96.0, 130.0, Z_SW + 1.8, Z_SW + 6.8,

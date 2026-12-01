@@ -1,71 +1,88 @@
-"""Keyboard dock (finding M05) and the stability interlock (finding B02).
+"""Keyboard dock (finding M05): two printed turn buttons and the pocket's locating ribs.
 
-Two turn latches, one in each finger recess, hold the keyboard down by its case border. Each latch's shaft
-goes down through the cheek to a blocker arm in the foot gap, just ahead of the stowed rail:
-  * bar stowed  -> the rail's front end stops the blocker after about 21 deg; the latch needs 43 deg to let go.
-  * latch open (60 deg) -> the blocker stands where the rail would be, so the bar cannot be pushed home.
-So the keyboard can only come out with the rear bar deployed.
+One turn button (picture-frame style) sits in a well in each cheek, beside the finger recess. Its arm reaches
+3.5 mm over the keyboard's case border; turned 60 degrees it is clear and the keyboard lifts out.
+Each button turns on a boss that is part of the base and is held by one M3 x 16 button-head screw:
+
+    well floor (ZK) -> boss, 6.6 dia, up inside the hub's 7.0 bore to 0.3 under the hub's top web
+                    -> spigot, 4.4 dia, up through the web's 4.8 hole, ending PLAY (0.2) above the hub's top
+                    -> screw head (5.7 dia) tightened down onto the spigot; it overlaps the web all round
+
+So the screw is tight on the base, not on the button: the button keeps 0.1 mm under it and 0.2 mm over it and
+turns freely, and cannot lift off. (If a spigot ever crushes, the web lands on the boss shoulder 0.3 lower and the
+button becomes an ordinary friction turn button: tighten the screw until it turns stiffly.)
+There is no interlock with the rear bar any more, and nothing from this module is in the foot gap.
 """
 import math
 
 import eng_common as ec
-import eng_stab as stab
 import generate as g
 from registry import V
 
 E, W = g.E, g.W
-SY = 37.0                               # latch axis, Y (ahead of the DATA shutter's parking groove and its track ear)
-SOFF = 8.0                              # latch axis, in from each side face
-ZK = g.FLOOR + V["kb_case_h"]           # top of the keyboard's case border (ESTIMATE)
-Z_ARM = ZK + 0.6
+SY = 37.0                               # button axis, Y (ahead of the DATA shutter's parking groove and its track ear)
+SOFF = 8.0                              # button axis, in from each side face
+ZK = g.FLOOR + V["kb_case_h"]           # top of the keyboard's case border (ESTIMATE) = floor of the button's well
+Z_ARM = ZK + 0.6                        # arm underside: passes over the case border
+HUB_Z0 = ZK + 0.1                       # drawn 0.1 above the well floor
 HUB_TOP = 30.6
-BLK_Z0, BLK_Z1 = -4.5, -0.4          # blocker hub, in the foot gap
-SHAFT_Z0 = -1.4
+HUB_D, WELL_D = 12.0, 12.8
+WEB_T = 2.0                             # the hub's top web, the part trapped under the screw head
+BOSS_D, BORE_D = 6.6, 7.0               # boss on the base, and the hub's bore over it
+SPIGOT_D, WEB_HOLE_D = 4.4, 4.8         # thin top of the boss, through the web
+SHOULDER_GAP = 0.3                      # boss shoulder to the underside of the web
+PLAY = 0.2                              # spigot top above the hub's top: the screw clamps the spigot, the button stays free
+Z_SHOULDER = HUB_TOP - WEB_T - SHOULDER_GAP
+Z_SEAT = HUB_TOP + PLAY                 # top of the spigot = underside of the screw head
+SCREW_L = 16.0                          # 2.5 in the spigot, 5.3 in the boss, the rest in the solid cheek below the well
+BOSS_ROOT = 22.0 - 0.3                  # the boss starts 0.3 under the finger recess floor (Z 22), see latch()
 ARM_L = 14.5                            # hold-down arm, axis to tip: 3.5 mm over the case border
-BLOCK_L = 13.0
 OPEN_DEG = 60.0
 LATCH_SET = {}
+
+assert abs(Z_SEAT - HUB_TOP - 0.2) < 1e-9, "the boss stands 0.2 mm taller than the button"
+assert HUB_Z0 - ZK < SHOULDER_GAP, "the button must land on the well floor before its web lands on the boss shoulder"
+assert (V["m3_btn_d"] - WEB_HOLE_D) / 2 >= 0.4, "screw head must overlap the web"
+assert V["m3_btn_d"] > SPIGOT_D and WEB_HOLE_D - SPIGOT_D > 0.39 and BORE_D - BOSS_D > 0.39
+assert (BOSS_D - V["m3_pilot"]) / 2 >= 1.6, "plastic round the pilot hole in the boss"
+assert (HUB_D - BORE_D) / 2 >= 2.0 and WELL_D > HUB_D
+assert Z_SEAT + V["m3_btn_h"] < g.ZC - 2.0, "screw head stays well under the closed lid"
+
+
+def release_deg():
+    """Angle at which the arm's tip leaves the keyboard's case border (degrees)."""
+    return math.degrees(math.acos((g.KX0 + V["kb_clr"] - SOFF) / ARM_L))
 
 
 def latch(nm):
     sx = SOFF if nm == "l" else W - SOFF
     s = 1 if nm == "l" else -1                       # +1: the keyboard is toward +X
-    top, blk = f"kb_latch_{nm}", f"kb_block_{nm}"
+    top = f"kb_latch_{nm}"
 
     def make_top():
-        c = ec.cyl(top, [sx, SY, ZK + 0.3], "+Z", 12.0, HUB_TOP - ZK - 0.3, top + "_hub", None)
+        c = ec.cyl(top, [sx, SY, HUB_Z0], "+Z", HUB_D, HUB_TOP - HUB_Z0, top + "_hub", None)
         x0, x1 = sorted((sx, sx + s * ARM_L))
         c.append(g.add(top, x0, x1, SY - 1.7, SY + 1.7, Z_ARM, HUB_TOP, top + "_arm"))        # up to the hub's top: prints flat, top down
-        c.append(g.cyl(top, [sx, SY, SHAFT_Z0], 7.0, ZK + 0.3 - SHAFT_Z0 + E, "Z", top + "_shaft", "join"))
-        c.append(g.cyl(top, [sx, SY, SHAFT_Z0 - E], V["m3_clear"], HUB_TOP - SHAFT_Z0 + 2 * E, "Z", top + "_bolt_hole", "cut"))
+        c.append(g.cyl(top, [sx, SY, HUB_Z0 - E], BORE_D, HUB_TOP - WEB_T - HUB_Z0 + E, "Z", top + "_bore", "cut"))
+        c.append(g.cyl(top, [sx, SY, HUB_TOP - WEB_T - E], WEB_HOLE_D, WEB_T + 2 * E, "Z", top + "_web_hole", "cut"))
         return c
-
-    def make_blk():
-        c = ec.cyl(blk, [sx, SY, BLK_Z0], "+Z", 11.0, BLK_Z1 - BLK_Z0, blk + "_hub", None)
-        x0, x1 = sorted((sx, sx + s * BLOCK_L))
-        c.append(g.add(blk, x0, x1, SY - 1.5, SY + 1.5, -3.4, BLK_Z1, blk + "_arm"))
-        c.append(g.cyl(blk, [sx, SY, SHAFT_Z0 - 0.1], 7.2, BLK_Z1 - SHAFT_Z0 + 0.1 + E, "Z", blk + "_shaft_socket", "cut"))
-        c.append(g.cyl(blk, [sx, SY, BLK_Z0 - E], V["m3_clear"], 4.0, "Z", blk + "_bolt_hole", "cut"))
-        c.append(g.cut(blk, sx - 2.95, sx + 2.95, SY - 3.4, SY + 3.4, BLK_Z0 - E, BLK_Z0 + 2.5, blk + "_nut_pocket"))
-        return c
-    ec.NEW[top], ec.NEW[blk] = make_top, make_blk
-    ec.COL[top], ec.COL[blk] = g.ORANGE, g.CHAR
-    # cheek: shaft bore, a well for the hub, and room for the arm's root to swing
-    ec.cut("base", ec.cyl("base", [sx, SY, -E], "+Z", 7.4, ZK + 0.3 + E, f"kb_latch_bore_{nm}"))
-    ec.cut("base", ec.cyl("base", [sx, SY, ZK], "+Z", 12.8, g.ZC - ZK + E, f"kb_latch_well_{nm}"))
+    ec.NEW[top] = make_top
+    ec.COL[top] = g.ORANGE
+    # cheek: a well for the hub, and room for the arm's root to swing. Both are PRE cuts (before any join), so that the
+    # boss joined next stands in them.
+    ec.pre("base", ec.cyl("base", [sx, SY, ZK], "+Z", WELL_D, g.ZC - ZK + E, f"kb_latch_well_{nm}"))
     x0, x1 = sorted((sx - s * 1.7, sx + s * 2.2))
-    ec.cut("base", ec.box("base", x0, x1, SY, SY + 7.5, ZK, HUB_TOP + 0.4, f"kb_latch_swing_{nm}"))
-    # axial bolt: M3 x 35 from the top through the shaft, hex nut in a pocket under the blocker hub (in the foot gap)
-    scr = ec.screw(f"kblatch_{nm}", [sx, SY, HUB_TOP], "-Z", "M3", 35.0, "btn")
-    nut = f"HW_nut_kblatch_{nm}"
-    nz = BLK_Z0 + 0.05
-    ec.PROX[nut] = lambda: (ec.box(nut, sx - 2.75, sx + 2.75, SY - 3.175, SY + 3.175, nz, nz + V["nut_m3_h"], nut + "_blank", None)
-                            + [g.cyl(nut, [sx, SY, nz - E], 3.0, V["nut_m3_h"] + 2 * E, "Z", nut + "_bore", "cut")])
-    ec.COL[nut] = ec.STEEL
-    ec.FAST.append(dict(id=f"kblatch_{nm}", type="N", size="M3", length=35.0, head="btn", insert="DIN 934 M3 hex nut in the blocker", pos=[sx, SY, HUB_TOP],
-                        axis="-Z", through=[top, blk], into=nut, engage=V["nut_m3_h"], step="keyboard",
-                        note="clamps latch top, shaft and blocker together; tightened until the latch turns stiffly"))
-    LATCH_SET[nm] = dict(bodies=[top, blk, scr, nut], origin=[sx, SY, 0.0], sign=s)
+    ec.pre("base", ec.box("base", x0, x1, SY, SY + 7.5, ZK, HUB_TOP + 0.4, f"kb_latch_swing_{nm}"))
+    # The boss. The cheek is solid under the well except on the keyboard side, where the finger recess (8 mm wide from the
+    # pocket wall, Y 35 to 70, floor at Z 22) comes within 0.65 mm of the pilot hole. The boss is therefore joined from
+    # 0.3 mm below the recess floor, not from the well floor: it fills that corner of the recess (inside the hub's own
+    # footprint) and puts 1.95 mm of plastic round the pilot all the way up. SY and SOFF stay where they were.
+    ec.join("base", ec.cyl("base", [sx, SY, BOSS_ROOT], "+Z", BOSS_D, Z_SHOULDER - BOSS_ROOT, f"kb_latch_boss_{nm}", "join"))
+    ec.join("base", ec.cyl("base", [sx, SY, Z_SHOULDER - 0.3], "+Z", SPIGOT_D, Z_SEAT - Z_SHOULDER + 0.3, f"kb_latch_spigot_{nm}", "join"))
+    fid = f"kbbtn_{nm}"
+    ec.joint_p(fid, [sx, SY, Z_SEAT], "-Z", [], "base", 0.0, SCREW_L, head="btn", step="keyboard",
+               note="keyboard turn button: tighten fully onto the boss; the button stays free to turn")
+    LATCH_SET[nm] = dict(bodies=[top, "HW_scr_" + fid], origin=[sx, SY, 0.0], sign=s)
 
 
 RIB_GAP = 0.3     # printed locating ribs stop this far short of the keyboard's nominal case (kb_clr is 1 mm)
@@ -83,18 +100,9 @@ def pads():
 
 
 def build():
+    assert OPEN_DEG >= release_deg() + 10.0, "open position must clear the keyboard's border with margin"
+    # the pilot (SCREW_L + 1 deep) ends in solid cheek, above the floor and anything let into it
+    assert Z_SEAT - SCREW_L - 1.0 > g.STRIPE_Z + 2.0
     for nm in ("l", "r"):
         latch(nm)
     pads()
-
-
-def interlock_numbers():
-    """Angles that make the interlock work, from the geometry above (degrees)."""
-    edge = g.KX0 + V["kb_clr"]                                     # keyboard case edge
-    release = math.degrees(math.acos((edge - SOFF) / ARM_L))       # arm tip leaves the case border
-    rail_x = V["rail_cx"] - V["rail_w"] / 2                        # rail's outer edge
-    tip = math.hypot(BLOCK_L, 1.5)
-    blocked = math.degrees(math.asin((stab.RAIL_Y0 - SY) / tip)) - math.degrees(math.atan2(1.5, BLOCK_L))
-    open_tip = (SOFF + BLOCK_L * math.cos(math.radians(OPEN_DEG)), SY + BLOCK_L * math.sin(math.radians(OPEN_DEG)))
-    return dict(release_deg=round(release, 1), blocked_at_deg=round(blocked, 1), open_deg=OPEN_DEG,
-                open_tip_in_rail_lane=bool(open_tip[0] > rail_x and open_tip[1] > stab.RAIL_Y0), open_tip=[round(v, 1) for v in open_tip])
