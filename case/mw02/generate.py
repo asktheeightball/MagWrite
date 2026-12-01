@@ -154,7 +154,8 @@ def yz_prism(body, pts, x0, length, name, op):
     return [C("sketch.create", plane="YZ", offset=x0, name=sk),
             C("sketch.line", closed=True, points=p),
             C("sketch.solve"), C("sketch.finish"),
-            C("solid.extrude", sketch=sk, distance=length, operation=op, targets=[body], name=name)]
+            C("solid.extrude", sketch=sk, distance=length, name=name,
+              **(dict(operation="new", body_name=body) if op == "new" else dict(operation=op, targets=[body])))]
 
 
 TEXT_N = {"name_text": 8, "name_slash": 3, "lid_text": 13, "lid_slash": 3}
@@ -302,7 +303,6 @@ def deck_pi():
     b = "deck_pi"
     c = [box(b, S_PANEL1 + 0.3, BKX0 - 0.3, RY0 + 0.3, AY - 9.3, DECK_Z0, DECK_Z1, "deck_pi_blank")]
     c += slats(b, 24, PY0 + 6, PY1 - 6, DECK_Z0 - E, DECK_Z1 + E, 10, "deck_vent")
-    c.append(cut(b, PX1 + 0.5, PX1 + 19.5, PY1 - 12, AY - 8, DECK_Z0 - E, DECK_Z1 + E, "deck_ribbon_slot"))
     return c
 
 
@@ -505,9 +505,8 @@ def front_latch():
 def name_plate():
     """Raised plate on the rear deck between keyboard and hinge, as on the board. It also roofs the ribbon."""
     b = "name_plate"
-    c = [box(b, 92, 204, 112, 160, DECK_Z1, ZC - 2, "name_plate_blank")]
+    c = [box(b, 92, 204, 112, 166, DECK_Z1, ZC - 2, "name_plate_blank")]      # reaches back to base_rail: it hoods the cables
     c.append(chamfer(b, [[148, 112, ZC - 2]], 6.0, "name_plate_slope"))
-    c.append(cut(b, PX1 - 1, PX1 + 20, 146, 160 + E, DECK_Z1 - E, DECK_Z1 + 6, "name_plate_ribbon_tunnel"))
     # owner: lettering goes on as a label afterwards. This is its seat (MAGWRITE ///)
     c.append(cut(b, 102, 194, 127, 145, ZC - 2.4, ZC, "name_label_seat"))
     return c
@@ -760,7 +759,7 @@ COLOURS = {
     "rear_bar": CHAR, "rail_l": CHAR, "rail_r": CHAR, "guide_la": CHAR, "guide_lb": CHAR, "guide_ra": CHAR,
     "guide_rb": CHAR, "track_rear": CHAR, "track_side": CHAR, "door_bezel": CHAR, "front_latch": CHAR,
     "hinge_barrel_l": METAL, "hinge_barrel_r": METAL,
-    "base_stripe": ORANGE, "base_stripe (1)": ORANGE, "accent_bar": ORANGE, "button4": ORANGE, "door_latch": ORANGE, "bank_pull": ORANGE,
+    "base_stripe": ORANGE, "accent_bar": ORANGE, "button4": ORANGE, "door_latch": ORANGE, "bank_pull": ORANGE,
     "audio_door": AMBER,
     **{b: ORANGE for b in ACCENTS2},
     "PROXY_th40": "#8f8a7c", "PROXY_pi2b": "#2f8f55", "PROXY_microsd": "#c02020", "PROXY_lcd": "#0c0c10",
@@ -774,7 +773,7 @@ def names_of(key):
     if key == "PROXY_plugs":
         return PLUG_BODIES
     if key == "base":
-        return ["base", "base_plinth", "base_stripe", "base_stripe (1)"]   # the 2 mm layer is cut in two at the rear-left corner
+        return ["base", "base_plinth", "base_stripe"]   # logical bodies; the kernel may split the 2 mm stripe into "base_stripe (n)" pieces
     return text_names(key) if key in TEXT_N else [key]
 
 

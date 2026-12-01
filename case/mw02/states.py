@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Check scripts for the SolidCraft MCP server: static states and sampled motions, each one self-undoing.
+
+  python states.py     writes scripts/chk_<name>.json and scripts/chk_<name>.states.json for every check below,
+                       plus scripts/paint.json (colours for bodies the kernel split and renamed)
+
+Needs evidence/bodies.json (written by `evidence.py ingest` of the build reply): the kernel's actual body names.
+Every check: show everything, hide what the state excludes, move, inspect.interference on what is shown, ... ,
+then a full measure of the last state (its bounding boxes are the envelope evidence), then undo every move.
+The .states.json file says, for each interference result in order, which state it is (evidence.py uses it).
+"""
+import json
+import os
+import re
+
+import assembly as asm
+import eng_cable as cab
+import eng_dock as dock
+import eng_door as door
+import eng_hinge as hinge
+import eng_io as io
+import eng_power as power
+import eng_stab as stab
+import generate as g
+from registry import V
+
+HERE = g.HERE
+ACTUAL = json.load(open(os.path.join(HERE, "evidence", "bodies.json"), encoding="utf-8"))["bodies"]
+C = g.C
+A = V["open_angle"]
+
+
+def expand(names):
+    """Logical names -> the kernel's names (a split body is 'name', 'name (1)', ...)."""
+    out = []
+    for n in names:
+        out += [a for a in ACTUAL if a == n or re.fullmatch(re.escape(n) + r" \(\d+\)'*", a)]
+    return out
+
+
+ALL = expand(asm.all_bodies())
+LID = expand(asm.lid_bodies())
+R4 = expand(["insert_r4", "PROXY_hiby_r4"])
+ECHO = expand(["insert_echo", "PROXY_echo_mini"])
+FLEX = {a: f"PROXY_ffc_flex_{a:03d}" for a in cab.FLEX_ANGLES}
+PLUGS = expand(io.PLUG_SET)
+LEAD = expand(["PROXY_ra_microusb"])                    # the internal power lead's plug, in the Pi's socket
+DOOR = expand(door.DOOR_SET)
+BAR = expand(stab.RAIL_SET)
+CART = expand(power.CARTRIDGE_SET)
+KB = expand(["PROXY_th40"])
+
+
+class Script:
+    def __init__(self, name):
+        self.name, self.do, self.undo, self.states, self.hidden = name, [], [], [], set()
+
+    def show(self, player="r4", lid_angle=0.0, plugs=False, hide=()):
+        hidden = set(expand(hide))
+        hidden |= set(ECHO if player == "r4" else R4 if player == "echo" else R4 + ECHO)
+        hidden |= {b for a, b in FLEX.items() if abs(a - lid_angle) > 0.01}
+        hidden |= set(LEAD) if plugs else set(PLUGS)
+        self.hidden = hidden
+        self.do.append(C("browser.visibility", visible=True, items=ALL))
+        self.do.append(C("browser.visibility", visible=False, items=sorted(hidden)))
+
+    def move(self, bodies, translate=None, axis=None, angle=None, origin=None, tag="m"):
+        if not bodies:
+            return
+        n = f"{self.name}_{tag}{len(self.do)}"
+        if translate:
+            self.do.append(C("solid.move", bodies=bodies, translate=list(translate), name=n))
+            self.undo.insert(0, C("solid.move", bodies=bodies, translate=[-x for x in translate], name=n + "_back"))
+        else:
+            self.do.append(C("solid.move", bodies=bodies, axis=list(axis), angle=angle, origin=list(origin), name=n))
+            self.undo.insert(0, C("solid.move", bodies=bodies, axis=list(axis), angle=-angle, origin=list(origin), name=n + "_back"))
+
+    def lid(self, angle):
+        self.move(LID, axis=[-1, 0, 0], angle=angle, origin=[0, g.AY, g.AZ], tag="lid")
+
+    def door(self, angle):
+        self.move(DOOR, axis=[0, 1, 0], angle=door.SIGN * angle, origin=door.PIVOT, tag="door")
+
+    def latches(self, angle):
+        for nm, s in dock.LATCH_SET.items():
+            self.move(expand(s["bodies"]), axis=[0, 0, 1], angle=s["sign"] * angle, origin=s["origin"], tag="latch")
+
+    def check(self, label, **info):
+        shown = [b for b in ALL if b not in self.hidden]
+        self.do.append(C("inspect.interference", bodies=shown))
+        self.states.append(dict(name=label, **info))
+
+    def finish(self):
+        cmds = self.do + [C("inspect.measure")] + self.undo
+        cmds += [C("browser.visibility", visible=True, items=ALL), C("browser.visibility", visible=False, items=sorted(set(ECHO) | set(PLUGS)
+                 | {b for a, b in FLEX.items() if a != 0}))]
+        g.write("chk_" + self.name, cmds)
+        json.dump(self.states, open(os.path.join(HERE, "scripts", f"chk_{self.name}.states.json"), "w"), indent=1)
+        return len(self.states)
+
+
+def static_states():
+    """One file, many states: each is set up from closed, checked, and undone before the next."""
+    table = [
+        ("closed", dict()),
+        ("closed, Echo Mini", dict(player="echo")),
+        ("closed, no player", dict(player="none")),
+        ("closed, shutters open, cables in", dict(shutters=True, plugs=True)),
+        ("closed, bar out", dict(bar=True)),
+        (f"open {A:g}, bar out", dict(lid=A, bar=True)),
+        (f"open {A:g}, bar stowed", dict(lid=A)),
+        (f"open {A:g}, bar out, door open, R4", dict(lid=A, bar=True, door=door.OPEN)),
+        (f"open {A:g}, bar out, door open, Echo Mini", dict(lid=A, bar=True, door=door.OPEN, player="echo")),
+        (f"open {A:g}, bar out, door open, bay empty", dict(lid=A, bar=True, door=door.OPEN, player="none")),
+        (f"open {A:g}, bar out, latches open, keyboard out", dict(lid=A, bar=True, latch=dock.OPEN_DEG, kb=(0, -80, 60))),
+        (f"open {A:g}, bar out, cartridge out", dict(lid=A, bar=True, cart=190.0)),
+        (f"open {A:g}, bar out, shutters open, cables in", dict(lid=A, bar=True, shutters=True, plugs=True)),
+        ("open 60, bar out", dict(lid=60.0, bar=True)),
+    ]
+    files = []
+    for i in range(0, len(table), 5):
+        s = Script(f"static{i // 5 + 1}")
+        for label, st in table[i:i + 5]:
+            n0 = len(s.undo)
+            s.show(player=st.get("player", "r4"), lid_angle=st.get("lid", 0.0), plugs=st.get("plugs", False), hide=["PROXY_th40"] if st.get("kb") is False else ())
+            if st.get("bar"):
+                s.move(BAR, translate=[0, V["rail_travel"], 0], tag="bar")
+            if st.get("shutters"):
+                s.move(expand(["shutter_rear"]), translate=[io.TR_REAR, 0, 0], tag="shr")
+                s.move(expand(["shutter_side"]), translate=[0, -io.TR_SIDE, 0], tag="shs")
+            if st.get("cart"):
+                s.move(CART, translate=[st["cart"], 0, 0], tag="cart")
+            if st.get("latch"):
+                s.latches(st["latch"])
+            if st.get("kb"):
+                s.move(KB, translate=list(st["kb"]), tag="kb")
+            if st.get("door"):
+                s.door(st["door"])
+            if st.get("lid"):
+                s.lid(st["lid"])
+            s.check(label, lid_angle=st.get("lid", 0.0))
+            s.do.append(C("inspect.measure", summary=True)) if "open" in label and "bar out" in label and len(st) == 2 else None
+            back = s.undo[:len(s.undo) - n0]            # undo this state's moves now, so the next starts from closed
+            s.do += back
+            del s.undo[:len(s.undo) - n0]
+        files.append((s.name, s.finish()))
+    return files
+
+
+def sweeps():
+    files = []
+    # lid: every 5 degrees to 1 degree past the stop; the cable's flex stand-ins are checked separately at their own angles
+    s = Script("sweep_lid")
+    s.show(lid_angle=-1)
+    s.move(BAR, translate=[0, V["rail_travel"], 0], tag="bar")
+    step, a = 5.0, 0.0
+    while a < A - 1e-6:
+        d = min(step, A - a)
+        a += d
+        s.lid(d)
+        s.check(f"lid {a:g}", lid_angle=a, transit=a not in hinge.DET_ANGLES)
+    s.lid(1.0)
+    s.check(f"lid {A + 1:g} (1 deg past the stop: the stop rib must be the only overlap)", lid_angle=A + 1)
+    files.append((s.name, s.finish()))
+    # cable flex stand-ins, each at its own lid angle
+    s = Script("cable_flex")
+    for a in cab.FLEX_ANGLES:
+        n0 = len(s.undo)
+        s.show(lid_angle=a)
+        if a:
+            s.lid(float(a))
+        s.check(f"cable at lid {a}", lid_angle=float(a))
+        back = s.undo[:len(s.undo) - n0]
+        s.do += back
+        del s.undo[:len(s.undo) - n0]
+    files.append((s.name, s.finish()))
+    # audio door: every 10 degrees to its stop, lid open, with each player and empty
+    for player in ("r4", "echo"):
+        s = Script(f"sweep_door_{player}")
+        s.show(player=player, lid_angle=A)
+        s.lid(A)
+        for k in range(9):                            # to the design opening, 90 deg
+            s.move(DOOR, axis=_lid_axis(), angle=door.SIGN * 10.0, origin=_lid_point(door.PIVOT), tag="door")
+            s.check(f"door {10 * (k + 1)}, {player}", lid_angle=A)
+        files.append((s.name, s.finish()))
+    # stabilizer bar, shutters, cartridge: sampled along their travel
+    s = Script("sweep_slides")
+    s.show(plugs=False)
+    for k in range(5):
+        s.move(BAR, translate=[0, V["rail_travel"] / 5, 0], tag="bar")
+        s.check(f"bar {V['rail_travel'] / 5 * (k + 1):g} mm", transit=k < 4)
+    for k in range(4):
+        s.move(expand(["shutter_rear"]), translate=[io.TR_REAR / 4, 0, 0], tag="shr")
+        s.move(expand(["shutter_side"]), translate=[0, -io.TR_SIDE / 4, 0], tag="shs")
+        s.check(f"shutters {25 * (k + 1)} % open", transit=k < 3)
+    for k in range(8):
+        s.move(CART, translate=[25.0, 0, 0], tag="cart")
+        s.check(f"cartridge {25 * (k + 1)} mm out", transit=True)
+    files.append((s.name, s.finish()))
+    # keyboard: latches in steps, then the keyboard straight up and out
+    s = Script("sweep_keyboard")
+    s.show()
+    s.move(BAR, translate=[0, V["rail_travel"], 0], tag="bar")
+    for k in range(4):
+        s.latches(dock.OPEN_DEG / 4)
+        s.check(f"latches {dock.OPEN_DEG / 4 * (k + 1):g} deg, bar out")
+    for k in range(5):
+        s.move(KB, translate=[0, 0, 8.0], tag="kb")
+        s.check(f"keyboard lifted {8 * (k + 1)} mm")
+    files.append((s.name, s.finish()))
+    # interlock: with the bar stowed the latch must be stopped before it lets the keyboard go
+    s = Script("interlock")
+    s.show()
+    n = dock.interlock_numbers()
+    s.latches(n["blocked_at_deg"] - 2.0)
+    s.check("bar stowed, latches 2 deg short of the block: free", blocked_at=n["blocked_at_deg"])
+    s.latches(4.0)
+    s.check("bar stowed, latches 2 deg past the block: must hit the rail", expect="overlap latch blocker / rail")
+    files.append((s.name, s.finish()))
+    return files
+
+
+def _lid_axis():
+    """Door hinge axis (lid frame: +Y) as the base sees it with the lid at open_angle."""
+    return [0, _rot(1.0, 0.0)[0], _rot(1.0, 0.0)[1]]
+
+
+def _rot(y, z):
+    import math
+    t = math.radians(A)
+    return (y * math.cos(t) + z * math.sin(t), -y * math.sin(t) + z * math.cos(t))
+
+
+def _lid_point(p):
+    y, z = _rot(p[1] - g.AY, p[2] - g.AZ)
+    return [p[0], g.AY + y, g.AZ + z]
+
+
+def paint():
+    col = asm.colours()
+    cmds = []
+    for a in ACTUAL:
+        base = re.sub(r" \(\d+\)'*$", "", a)
+        if a != base and base in col:
+            cmds.append(C("appearance.assign", bodies=[a], color=col[base], opacity=1.0))
+    cmds.append(C("browser.visibility", visible=False, items=sorted(set(ECHO) | set(PLUGS) | {b for a, b in FLEX.items() if a != 0})))
+    g.write("paint", cmds)
+
+
+if __name__ == "__main__":
+    paint()
+    for name, n in static_states() + sweeps():
+        print(f"chk_{name}: {n} checks")

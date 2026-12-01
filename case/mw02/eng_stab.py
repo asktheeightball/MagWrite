@@ -1,7 +1,9 @@
-"""Rear stabilizer (finding B06) and the feet: aluminium flat-bar rails in printed trays, a printed bar, real stops.
+"""Rear stabilizer (finding B06) and the feet. Everything is printed; the only bought parts are M3 screws and nuts.
 
-The earlier printed 3.6 mm rails could not carry the load (see docs/DECISIONS.md E06). Everything that moves is
-listed in RAIL_SET; it travels V["rail_travel"] straight back.
+Each rail is a printed T: a 12.7 wide web that hangs in the foot gap, and a flange that runs in a slot cut 2 mm
+into the base floor. Two printed gib strips screwed under the base hold the flange up. The rail's depth (6.2 mm)
+is what makes a printed rail stiff enough: the 3.6 mm printed rail of the Option 3 baseline was not
+(docs/DECISIONS.md E06). Everything that moves is listed in RAIL_SET; it travels V["rail_travel"] straight back.
 """
 import eng_common as ec
 import generate as g
@@ -9,103 +11,103 @@ from registry import V
 
 W, D, E = g.W, g.D, g.E
 FH = V["foot_h"]
-RT, RW = V["rail_t"], V["rail_w"]
-Z_RT = -V["rail_top_clr"]                         # rail top
-Z_RB = Z_RT - RT                                  # rail bottom
-Z_TF = Z_RB - V["rail_under_clr"]                 # tray floor top
-Z_TB = Z_TF - V["tray_floor"]                     # tray underside
-assert Z_TB > -FH + 0.2, "the tray must clear the desk"
+RW, FW, FT = V["rail_w"], V["rail_flange_w"], V["rail_flange_t"]
+Z_RB = -(FH - V["rail_desk_clr"])                 # rail underside
+Z_FB = V["rail_z_clr"]                            # flange underside (the gibs' tops are the base underside, Z 0)
+Z_FT = Z_FB + FT                                  # flange top
+Z_ROOF = Z_FT + V["rail_z_clr"]                   # slot roof
+assert abs(Z_ROOF - (g.FLOOR - V["rail_roof"])) < 1e-6, "slot roof = floor less the skin left above it"
+assert abs(Z_ROOF - (g.BAR_Z1 + 0.2)) < 1e-6, "the rail slot runs straight into the bar's seat"
+GIB_Z0 = -FH + 0.4
+HW_ = RW / 2 + V["rail_side_clr"]                 # gib face, from the rail centreline
+GIB_W = 9.0
 TY0, TY1 = V["tray_y0"], g.BAR_Y0 - 0.5
 RAIL_Y1 = D - 2.0                                 # stowed: rear end of the rail, inside the bar
 RAIL_Y0 = RAIL_Y1 - V["rail_len"]
-STOP_Y = RAIL_Y0 + 20.0                           # stop screw, stowed
-DETENT_Y = 153.0
+LUG = 6.0                                         # stop lug on the rail's inner side, at its front end
+GIB_IN_Y0 = RAIL_Y0 + LUG + V["rail_travel"] + 0.3   # the inner gib's front end is the deployed stop
+DETENT_Y = 140.0
 BAR_TOP, BOSS_TOP = g.BAR_Z1, 4.8
-PAD_T = 1.0
-RAIL_SET = ["rear_bar", "accent_bar"]
+RAIL_SET = ["rear_bar", "accent_bar", "rail_l", "rail_r"]
 
 
 def cx(nm):
     return V["rail_cx"] if nm == "l" else W - V["rail_cx"]
 
 
-def tray(nm):
+def gibs(nm):
     c0 = cx(nm)
-    b = f"rail_tray_{nm}"
-    hw = RW / 2 + V["rail_side_clr"]
-    wo = hw + V["tray_wall"]
+    s = 1 if nm == "l" else -1                    # +1: the machine's centre is toward +X
+    out, inn = f"rail_gib_{nm}o", f"rail_gib_{nm}i"
+    xo0, xo1 = sorted((c0 - s * (HW_ + GIB_W), c0 - s * HW_))
+    xi0, xi1 = sorted((c0 + s * HW_, c0 + s * (HW_ + GIB_W)))
+    xf = c0 + s * HW_                             # inner gib's rail-facing face
 
-    def make():
-        c = ec.box(b, c0 - wo, c0 + wo, TY0, TY1, Z_TB, 0.0, b + "_blank", None)
-        c.append(g.cut(b, c0 - hw, c0 + hw, TY0 - E, TY1 + E, Z_TF, E, b + "_channel"))
-        # detent: a finger cut free on three sides in the floor, with a bump that drops into a dimple in the rail
-        for k, (x0, x1, y0, y1) in enumerate(((c0 - 3.1, c0 - 2.5, DETENT_Y - 3, DETENT_Y + 14), (c0 + 2.5, c0 + 3.1, DETENT_Y - 3, DETENT_Y + 14),
-                                              (c0 - 3.1, c0 + 3.1, DETENT_Y - 3.6, DETENT_Y - 3))):
-            c.append(g.cut(b, x0, x1, y0, y1, Z_TB - E, Z_TF + E, f"{b}_finger_slot{k+1}"))
-        c.append(g.add(b, c0 - 1.5, c0 + 1.5, DETENT_Y - 1.5, DETENT_Y + 1.5, Z_TF, Z_TF + 0.7, b + "_detent_bump"))
+    def make_out():
+        return ec.box(out, xo0, xo1, TY0, TY1, GIB_Z0, 0.0, out + "_blank", None)
+
+    def make_in():
+        c = ec.box(inn, xi0, xi1, GIB_IN_Y0, TY1, GIB_Z0, 0.0, inn + "_blank", None)
+        # detent: a finger left standing on the rail-facing side, free at its front end, with a bump toward the rail
+        a, b = sorted((xf + s * 2.0, xf + s * 2.9))
+        c.append(g.cut(inn, a, b, DETENT_Y - 3.0, DETENT_Y + 14.0, GIB_Z0 - E, E, inn + "_finger_slot"))
+        a, b = sorted((xf - s * E, xf + s * 2.9))
+        c.append(g.cut(inn, a, b, DETENT_Y - 3.6, DETENT_Y - 3.0 + E, GIB_Z0 - E, E, inn + "_finger_end"))
+        a, b = sorted((xf - s * 0.7, xf + s * E))
+        c.append(g.add(inn, a, b, DETENT_Y - 1.2, DETENT_Y + 1.2, -4.0, -0.6, inn + "_detent_bump"))
         return c
-    ec.NEW[b] = make
-    ec.COL[b] = g.CHAR
-    sgn = 1 if nm == "l" else -1
-    xo, xi = c0 - sgn * (hw + V["tray_wall"] / 2), c0 + sgn * (hw + V["tray_wall"] / 2)   # outer / inner wall centres
-    grip_b = g.FLOOR + 0.75
-    out_dir, in_dir = ("-X", "+X") if nm == "l" else ("+X", "-X")
-    # (wall x, y, joint type, where the nut slot opens)
-    plan = [(xo, 98.0, "A", None), (xi, 98.0, "B", in_dir), (xi, 170.0, "A" if nm == "l" else "B", in_dir),
-            (xo, 170.0, "A" if nm == "l" else "B", out_dir)]
-    for k, (x, y, typ, sd) in enumerate(plan):
-        fid = f"tray_{nm}{k+1}"
-        if typ == "A":
-            ec.joint_a(fid, [x, y, Z_TB], "+Z", [b], "base", -Z_TB, 10.0, step="stabilizer",
-                       note="rail tray to the base, insert in solid plastic above")
+    ec.NEW[out], ec.NEW[inn] = make_out, make_in
+    ec.COL[out] = ec.COL[inn] = g.CHAR
+    xo, xi = c0 - s * 11.7, c0 + s * 11.5
+    # (gib, x, y, joint): P = screw from below into solid plastic above; N = screw from the floor above into a nut in the gib
+    plan = [(out, xo, 100.5, "P"), (out, xo, 170.0, "P" if nm == "l" else "N"),
+            (inn, xi, 116.0, "N"), (inn, xi, 170.0, "P" if nm == "l" else "N")]
+    for k, (gib, x, y, typ) in enumerate(plan):
+        fid = f"gib_{nm}{k+1}"
+        if typ == "P":
+            ec.joint_p(fid, [x, y, GIB_Z0], "+Z", [gib], "base", -GIB_Z0, 10.0, step="stabilizer",
+                       note="gib strip to the base, from below into solid plastic")
         else:
-            ec.joint_b(fid, [x, y, g.FLOOR], "-Z", ["base"], b, grip_b, 8.0, sd, 1.2, step="stabilizer",
-                       note="rail tray to the base through the 3 mm floor, nut trapped in the tray wall")
+            ec.joint_n(fid, [x, y, g.FLOOR], "-Z", ["base"], gib, g.FLOOR, 6.0, along="+Y", step="stabilizer",
+                       note="gib strip to the base through the 3 mm floor; hex nut in a pocket in the gib's top face")
 
 
 def rail(nm):
     c0 = cx(nm)
-    b = f"HW_rail_{nm}"
+    s = 1 if nm == "l" else -1
+    b = f"rail_{nm}"
 
     def make():
-        c = ec.box(b, c0 - RW / 2, c0 + RW / 2, RAIL_Y0, RAIL_Y1, Z_RB, Z_RT, b + "_blank", None)
-        for k, y in enumerate((DETENT_Y, DETENT_Y - V["rail_travel"])):          # dimples: stowed, deployed
-            c.append(g.cyl(b, [c0, y, Z_RB - E], 5.0, 0.8 + E, "Z", f"{b}_dimple{k+1}", "cut"))
-        c.append(g.cyl(b, [c0, STOP_Y, Z_RB - E], 3.0, RT + 2 * E, "Z", b + "_stop_tap", "cut"))
-        for k, dx in enumerate((-3.5, 3.5)):
-            c.append(g.cyl(b, [c0 + dx, D - 4.0, Z_RB - E], 3.0, RT + 2 * E, "Z", f"{b}_bar_tap{k+1}", "cut"))
+        c = ec.box(b, c0 - RW / 2, c0 + RW / 2, RAIL_Y0, RAIL_Y1, Z_RB, Z_FB + E, b + "_web", None)
+        c.append(g.add(b, c0 - FW / 2, c0 + FW / 2, RAIL_Y0, TY1, Z_FB, Z_FT, b + "_flange"))
+        c.append(g.add(b, c0 - RW / 2, c0 + RW / 2, TY1 - E, RAIL_Y1, Z_FB, Z_FT, b + "_bar_end"))
+        x0, x1 = sorted((c0 + s * (RW / 2 - E), c0 + s * FW / 2))
+        c.append(g.add(b, x0, x1, RAIL_Y0, RAIL_Y0 + LUG, Z_RB, Z_FB + E, b + "_stop_lug"))
+        x0, x1 = sorted((c0 + s * (RW / 2 - 0.5), c0 + s * (RW / 2 + E)))
+        for k, y in enumerate((DETENT_Y, DETENT_Y - V["rail_travel"])):          # notches: stowed, deployed
+            c.append(g.cut(b, x0, x1, y - 1.7, y + 1.7, Z_RB - E, 0.0, f"{b}_notch{k+1}"))
         return c
-    ec.PROX[b] = make
-    ec.COL[b] = ec.ALU
-    RAIL_SET.append(b)
-    # stop screw: an M3 x 5 grub screw standing 1.4 mm proud of the rail, running in a blind groove under the base
-    s = ec.hw_cyl(f"rail_stop_{nm}", [c0, STOP_Y, Z_RB + 0.2], "+Z", 3.0, RT + 1.2)
-    RAIL_SET.append(s)
-    ec.cut("base", ec.box("base", c0 - 1.9, c0 + 1.9, STOP_Y - 1.9, STOP_Y + V["rail_travel"] + 1.9, -E, 1.6, f"rail_stop_groove_{nm}"))
-    # bar to rail: two countersunk M3 x 8 from the bar's boss into tapped holes in the rail
+    ec.NEW[b] = make
+    ec.COL[b] = g.CHAR
+    # slot in the base floor for the flange; it runs out into the bar's seat
+    ec.cut("base", ec.box("base", c0 - FW / 2 - 0.3, c0 + FW / 2 + 0.3, RAIL_Y0 - 0.5, g.BAR_Y0 - 0.3 + E, -E, Z_ROOF, f"rail_slot_{nm}"))
+    # bar to rail: two countersunk M3 from the bar's boss, threading into the rail
     for k, dx in enumerate((-3.5, 3.5)):
-        p = [c0 + dx, D - 4.0, BOSS_TOP]
-        fid = f"bar_{nm}{k+1}"
-        ec.cut("rear_bar", ec.cyl("rear_bar", ec.at(p, "-Z", -E), "-Z", V["m3_clear"], BOSS_TOP - Z_RT + E, f"f{fid}_clr"))
-        ec.cut("rear_bar", ec.countersink("rear_bar", p, "-Z", "M3", f"f{fid}_csk"))
-        RAIL_SET.append(ec.screw(fid, p, "-Z", "M3", 8.0, "csk"))
-        ec.FAST.append(dict(id=fid, type="T", size="M3", length=8.0, head="csk", insert="tapped hole in the rail", pos=p, axis="-Z",
-                            through=["rear_bar"], into=b, engage=round(8.0 - (BOSS_TOP - Z_RT), 2), step="stabilizer",
-                            note="bar to rail; drill 2.5 and tap M3 in the aluminium"))
-    pad = ec.hw_box(f"bar_pad_{nm}", c0 - 10, c0 + 10, g.BAR_Y0 + 1, D - 1, -FH, -FH + PAD_T, ec.RUBBER)
-    RAIL_SET.append(pad)
+        RAIL_SET.append("HW_scr_" + f"bar_{nm}{k+1}")
+        ec.joint_p(f"bar_{nm}{k+1}", [c0 + dx, D - 4.0, BOSS_TOP], "-Z", ["rear_bar"], b, BOSS_TOP - Z_FT, 8.0, step="stabilizer",
+                   note="bar to rail, from the top of the bar's boss (reached with the bar pulled out)", extra=0.6)
 
 
 def bar():
     def make():
         b = "rear_bar"
-        c = ec.box(b, 6.0, W - 6.0, g.BAR_Y0, D, -FH + PAD_T, BAR_TOP, "rear_bar_blank", None)
+        c = ec.box(b, 6.0, W - 6.0, g.BAR_Y0, D, -FH, BAR_TOP, "rear_bar_blank", None)
         for nm in ("l", "r"):
             c0 = cx(nm)
             c.append(g.add(b, c0 - 9.0, c0 + 9.0, g.BAR_Y0, D, BAR_TOP, BOSS_TOP, f"rear_bar_boss_{nm}"))
         for nm in ("l", "r"):
             c0 = cx(nm)
-            c.append(g.cut(b, c0 - RW / 2 - 0.2, c0 + RW / 2 + 0.2, g.BAR_Y0 - E, RAIL_Y1 + 0.2, -FH, Z_RT + 0.1, f"rear_bar_rail_slot_{nm}"))
+            c.append(g.cut(b, c0 - RW / 2 - 0.2, c0 + RW / 2 + 0.2, g.BAR_Y0 - E, RAIL_Y1 + 0.2, -FH - E, Z_FT + 0.1, f"rear_bar_rail_slot_{nm}"))
         c.append(g.cut(b, g.XS - 15, g.XS + 15, D - 1, D + E, -2.5, 0, "bar_accent_groove"))
         return c
     ec.NEW["rear_bar"] = make
@@ -124,25 +126,36 @@ def foot(nm):
         c.append(g.cyl(b, [x, 12.0, -FH - E], 6.6, 2.0 + E, "Z", b + "_counterbore", "cut"))
         return c
     ec.NEW[b] = make
-    ec.COL[b] = ec.RUBBER
-    ec.joint_a(f"foot_{nm}", [x, 12.0, -FH + 2.0], "+Z", [b], "base", FH - 2.0, 8.0, head="btn", step="feet",
-               note="TPU foot, screw head sunk 0.35 mm below the sole")
+    ec.COL[b] = ec.SOFT
+    ec.joint_p(f"foot_{nm}", [x, 12.0, -FH + 2.0], "+Z", [b], "base", FH - 2.0, 8.0, head="btn", step="feet",
+               note="printed foot (TPU if the owner has it, otherwise PETG); screw head sunk 0.35 mm below the sole")
 
 
 def build():
     ec.DROP.update({"rear_bar", "rail_l", "rail_r", "guide_la", "guide_lb", "guide_ra", "guide_rb", "foot_l", "foot_r"})
     bar()
     for nm in ("l", "r"):
-        tray(nm)
+        gibs(nm)
         rail(nm)
         foot(nm)
 
 
-def rail_section():
-    """Second moment of area and section modulus of one rail about its bending axis (mm4, mm3)."""
-    i = RW * RT ** 3 / 12
-    return i, i / (RT / 2)
+def rail_section(part="full"):
+    """Second moment of area and least section modulus of one rail about its bending axis (mm4, mm3).
+
+    full: web + flange (inside the base). web: the web alone plus the bar-end block, i.e. a 12.7 x 6.2 rectangle."""
+    hw = Z_FB - Z_RB
+    if part == "web":
+        h = Z_FT - Z_RB
+        i = RW * h ** 3 / 12
+        return i, i / (h / 2)
+    a1, c1 = RW * hw, (Z_RB + Z_FB) / 2
+    a2, c2 = FW * FT, (Z_FB + Z_FT) / 2
+    c = (a1 * c1 + a2 * c2) / (a1 + a2)
+    i = RW * hw ** 3 / 12 + a1 * (c1 - c) ** 2 + FW * FT ** 3 / 12 + a2 * (c2 - c) ** 2
+    return i, i / max(c - Z_RB, Z_FT - c)
 
 
-CANTILEVER = (g.SUPPORT_Y + V["rail_travel"]) - TY1        # bar centre, deployed, to the tray's rear end
-ENGAGED = TY1 - (RAIL_Y0 + V["rail_travel"])                # rail left inside the tray when deployed
+FULCRUM_Y = g.BAR_Y0 - 0.3                                 # rear edge of the slot roof: where the deployed rail bears up on the base
+CANTILEVER = (g.SUPPORT_Y + V["rail_travel"]) - FULCRUM_Y  # bar centre, deployed, to that edge
+ENGAGED = FULCRUM_Y - (RAIL_Y0 + V["rail_travel"])         # flange left inside the base when deployed

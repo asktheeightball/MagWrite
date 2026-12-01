@@ -1,7 +1,11 @@
-"""Structural joints (finding B04): base halves, base_rail, decks, name plate, lid halves, LCD bezel, front clasp.
+"""Structural joints (finding B04): base halves, base_rail, decks, name plate, lid halves, LCD bezel, front clasp,
+and the Pi's hold-down.
 
-Hinge fixings are in eng_hinge.py; the door bezel and strip plate fix in eng_audio.py / eng_ctrl.py.
+Every joint is an M3 screw that either cuts its own thread in a printed pilot hole (type P) or runs into a hex
+nut held in a printed pocket (type N). Hinge fixings are in eng_hinge.py; door, strip and I/O fixings are in
+their own modules.
 """
+import eng_cable as cab
 import eng_common as ec
 import generate as g
 from registry import V
@@ -10,6 +14,12 @@ W, D, E, XS, LS = g.W, g.D, g.E, g.XS, g.LS
 FH = V["foot_h"]
 KEEL_Z0 = -FH + 0.4
 KEEL = (XS - V["keel_w"] / 2, XS + V["keel_w"] / 2, 8.0, 172.0)
+ZN1 = g.ZC - 2.0                       # name plate top
+ROOF = ZN1 - 2.0                       # underside of the name plate's roof
+BOSS_TOP = g.DECK_Z1 + 3.0             # deck bosses the name plate screws into
+PLATE = ((109.0, 122.0, "deck_pi"), (96.5, 156.0, "deck_pi"), (187.0, 122.0, "deck_bank"), (199.0, 156.0, "deck_bank"))
+HOOD = (94.0, 202.0, 120.0, 164.4)     # cavity under the name plate: x0, x1, y0, y1
+DECK_OPENING = (92.6, 100.8, 124.5, 147.0)   # over the Pi's DSI connector: the cable and the control wires come up here
 
 
 def keel():
@@ -26,23 +36,22 @@ def keel():
     ec.COL["base_keel"] = g.CHAR
     for i, (x, y) in enumerate(pegs):
         ec.cut("base", ec.cyl("base", [x, y, -E], "+Z", 6.3, 1.6 + E, f"keel_peg_hole{i+1}"))
-    grip = g.FLOOR + 0.75
     n = 0
     for y in (15.0, 55.0, 95.0, 115.0, 165.0):
-        for x, sd in ((XS - 6.0, "-X"), (XS + 6.0, "+X")):
+        for x in (XS - 6.0, XS + 6.0):
             n += 1
-            ec.joint_b(f"keel{n}", [x, y, g.FLOOR], "-Z", ["base"], "base_keel", grip, 8.0, sd, 1.4, step="base",
-                       note="keel to one base half; head flush in the pocket or bay floor")
+            ec.joint_n(f"keel{n}", [x, y, g.FLOOR], "-Z", ["base"], "base_keel", g.FLOOR, 6.0, along="+Y", step="base",
+                       note="keel to one base half; head flush in the pocket or bay floor, hex nut in a pocket in the keel's top face")
 
 
 def rail_fixing():
     """base_rail is pulled down onto the rear wall by long screws from below; their heads hide in the bar's seat."""
     z0, y = g.BAR_Z1 + 0.2, D - 4.4
-    for i, x in enumerate((174.0, 215.0, 262.0)):
-        ec.joint_a(f"rail{i+2}", [x, y, z0], "+Z", ["base"], "base_rail", g.DECK_Z0 + 0.5 - z0, 30.0, step="base",
-                   note="base_rail to the rear wall; these three carry the lid's stop load")
+    for i, x in enumerate((174.0, 204.0, 262.0)):
+        ec.joint_p(f"rail{i+2}", [x, y, z0], "+Z", ["base"], "base_rail", g.DECK_Z0 + 0.5 - z0, 35.0, step="base",
+                   note="base_rail to the rear wall, from below")
     # the left end has the POWER/AUX track's fixings beside it: one screw from above instead, into the solid corner
-    ec.joint_a("rail1", [31.5, y, g.ZC - 1.0], "-Z", ["base_rail"], "base", g.ZC - 1.0 - (g.DECK_Z0 + 0.5), 16.0, step="base",
+    ec.joint_p("rail1", [31.5, y, g.ZC - 1.0], "-Z", ["base_rail"], "base", g.ZC - 1.0 - (g.DECK_Z0 + 0.5), 16.0, step="base",
                note="base_rail's left end to the rear-left corner, from above, before the lid goes on")
 
 
@@ -56,9 +65,48 @@ def decks():
         for i, x in enumerate(rears):
             ec.join(deck, g.add(deck, x - 5.8, x + 5.8, g.AY - 9.4, g.AY - 7.4, z0 + 0.55, z1, f"{deck}_rear_tongue{i+1}"))
             ec.cut("base_rail", ec.box("base_rail", x - 6.1, x + 6.1, g.AY - 8.8 - E, g.AY - 7.1, z0 + 0.5 - E, z1 + 0.2, f"{deck}_rear_notch{i+1}"))
-    for i, (x, deck) in enumerate(((105.0, "deck_pi"), (180.0, "deck_bank"))):
-        ec.joint_a(f"plate{i+1}", [x, 136.0, z0], "+Z", [deck], "name_plate", V["deck_t"], 8.0, step="base",
-                   note="name plate to a deck, from below before the deck goes in")
+
+
+def pi_holddown():
+    """The Pi takes no screws (its holes are for M2.5): four posts under the deck sit on its hole pads, 0.2 mm clear,
+    and a peg on each goes through the hole. With the deck in, the board cannot lift or slide."""
+    hx = V["pi_hole_inset"]
+    for i, (dx, dy) in enumerate(((0, 0), (V["pi_hole_dx"], 0), (0, V["pi_hole_dy"]), (V["pi_hole_dx"], V["pi_hole_dy"]))):
+        x, y = g.PX1 - hx - dx, g.PY1 - hx - dy
+        ec.join("deck_pi", g.cyl("deck_pi", [x, y, g.PZ1 + 0.2], 5.0, g.DECK_Z0 - g.PZ1 - 0.2 + E, "Z", f"pi_post{i+1}", "join"))
+        ec.join("deck_pi", g.cyl("deck_pi", [x, y, g.PZ0 + 0.2], 2.4, g.PZ1 - g.PZ0 + E, "Z", f"pi_peg{i+1}", "join"))
+        ec.cut("PROXY_pi2b", g.cyl("PROXY_pi2b", [x, y, g.PZ0 - E], 2.75, g.PZ1 - g.PZ0 + 2 * E, "Z", f"pi_hole{i+1}", "cut"))
+
+
+def hood():
+    """The name plate is hollow: under it the cables cross the deck, fold, and the display cable drops into the Pi.
+
+    It goes on last, from above, with four countersunk screws into bosses on the two decks; its rib presses the
+    cable pair onto a pedestal just in front of base_rail, which is the base-side strain relief."""
+    x0, x1, y0, y1 = HOOD
+    z0 = g.DECK_Z1
+    ec.pre("name_plate", g.cut("name_plate", x0, x1, y0, y1, z0 - E, ROOF, "name_plate_cavity"))
+    ec.pre("name_plate", g.cut("name_plate", cab.SLX0 - 0.5, cab.SLX1 + 0.5, y1 - E, 166.0 + E, z0 - E, ROOF, "name_plate_cable_gap"))
+    ox0, ox1, oy0, oy1 = DECK_OPENING
+    ec.cut("deck_pi", g.cut("deck_pi", ox0, ox1, oy0, oy1, g.DECK_Z0 - E, z0 + E, "deck_cable_opening"))
+    for i, (x, y, deck) in enumerate(PLATE):
+        ec.join(deck, g.add(deck, x - 4.0, x + 4.0, y - 4.0, y + 4.0, z0 - E, BOSS_TOP, f"plate_boss{i+1}"))
+        ec.join("name_plate", g.add("name_plate", x - 4.0, x + 4.0, y - 4.0, y + 4.0, BOSS_TOP + 0.2, ROOF + E, f"plate_roof_boss{i+1}"))
+        ec.joint_p(f"plate{i+1}", [x, y, ZN1], "-Z", ["name_plate"], deck, ZN1 - BOSS_TOP, 10.0, step="cables",
+                   note="name plate to a deck boss, from above; the last part on before the lid is closed")
+    # strain relief: pedestal on the deck, rib under the name plate's roof, the cable pair between them
+    ca, cb = cab.CLAMP_Y
+    ec.join("deck_pi", g.add("deck_pi", cab.SLX0, cab.SLX1, ca, cb, z0 - E, cab.ZCAB - cab.T2 / 2 - 0.02, "ffc_pedestal"))
+    ec.join("name_plate", g.add("name_plate", cab.SLX0, cab.SLX1, ca, cb, cab.ZCAB + cab.T2 / 2 + 0.02, ROOF + E, "ffc_clamp_rib"))
+    # seat for the auxiliary cable's breakout board on deck_bank: two ledges, a fence round it, the roof above keeps it down
+    bx0, bx1, by0, by1, zb = cab.AUX_BOARD
+    zf = zb + 1.6
+    feats = [(bx0, bx1, by0, by0 + 2.0, zb, "ledge1"), (bx0, bx1, by1 - 2.0, by1, zb, "ledge2"),
+             (bx0, bx1, by0 - 1.6, by0 - 0.2, zf, "fence1"), (bx0, bx1, by1 + 0.2, by1 + 1.6, zf, "fence2"),
+             (bx1 + 0.2, bx1 + 1.7, by0 - 1.6, by1 + 1.6, zf, "stop1"),
+             (bx0 - 1.7, bx0 - 0.2, by0 - 1.6, by0 + 1.6, zf, "stop2"), (bx0 - 1.7, bx0 - 0.2, by1 - 1.6, by1 + 1.6, zf, "stop3")]
+    for a, b, c, d, top, nm in feats:
+        ec.join("deck_bank", g.add("deck_bank", a, b, c, d, z0 - E, top, "aux_seat_" + nm))
 
 
 def lid_seam():
@@ -67,14 +115,14 @@ def lid_seam():
     for i, y0 in enumerate((7.0, 126.0)):       # clear of the latch's flexure seats and of the stile's own screws
         ec.join("lid_display", g.add("lid_display", LS - E, LS + 13.0, y0, y0 + 20.0, z0, g.ZA, f"lid_tab{i+1}"))
         ec.cut("lid_audio", ec.box("lid_audio", LS - E, LS + 13.3, y0 - 0.3, y0 + 20.3, z0 - 0.2, g.ZA + E, f"lid_tab_pocket{i+1}"))
-        ec.joint_a(f"lidseam{i+1}", [LS + 7.5, y0 + 10.0, g.BAY_Z0], "+Z", ["lid_audio"], "lid_display", z0 - g.BAY_Z0, 20.0, lid=True,
+        ec.joint_p(f"lidseam{i+1}", [LS + 7.5, y0 + 10.0, g.BAY_Z0], "+Z", ["lid_audio"], "lid_display", z0 - g.BAY_Z0, 20.0, lid=True,
                    step="lid", note="lid halves; head under the door bezel's latch stile")
 
 
 def lcd_bezel_screws():
     z = g.ZC + 0.5
     for i, (x, y) in enumerate(((20.0, 9.5), (132.0, 9.5), (20.0, 143.5), (132.0, 143.5))):
-        ec.joint_a(f"bezel{i+1}", [x, y, z], "+Z", ["lcd_bezel"], "lid_display", 2.5, 6.0, size="M2.5", lid=True, step="lid",
+        ec.joint_p(f"bezel{i+1}", [x, y, z], "+Z", ["lcd_bezel"], "lid_display", 2.5, 8.0, lid=True, step="lid",
                    note="LCD bezel to the lid, visible graphite screw")
 
 
@@ -101,7 +149,7 @@ def clasp():
                        + [g.cyl(nb, [x, 3.0 - E, 27.5], 3.0, V["nut_m3_h"] + 2 * E, "Y", nb + "_bore", "cut")])
         ec.COL[nb] = ec.STEEL
         ec.LIDSET.append(nb)
-        ec.FAST.append(dict(id=f"clasp{i+1}", type="N", size="M3", length=6.0, head="btn", insert="DIN 562 M3 nut, loose", pos=p,
+        ec.FAST.append(dict(id=f"clasp{i+1}", type="N", size="M3", length=6.0, head="btn", insert="DIN 934 M3 hex nut, loose", pos=p,
                             axis="+Y", through=["front_latch", "lid_display"], into=nb, engage=V["nut_m3_h"], step="clamshell",
                             note="clasp to the lid skirt; nut held from inside the skirt"))
     assert lh < 22.0
@@ -112,6 +160,8 @@ def build():
     keel()
     rail_fixing()
     decks()
+    pi_holddown()
+    hood()
     lid_seam()
     lcd_bezel_screws()
     clasp()

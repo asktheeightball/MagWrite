@@ -37,8 +37,8 @@ def dock():
         return c
     ec.NEW["usb_dock"] = make
     ec.COL["usb_dock"] = g.CHAR
-    ec.joint_a("usbdock", [(DOCK_X0 + DOCK_X1) / 2, YC, 0.0], "+Z", ["base"], "usb_dock", g.FLOOR + 0.1, 8.0, step="power",
-               note="USB dock block to the floor, head under the base")
+    ec.joint_p("usbdock", [(DOCK_X0 + DOCK_X1) / 2, YC, 0.0], "+Z", ["base"], "usb_dock", g.FLOOR + 0.1, 8.0, step="power",
+               note="USB dock block to the floor, head under the base", extra=0.5)
 
     def plug():
         b = "PROXY_usb_a_fixed"
@@ -57,7 +57,7 @@ def cartridge():
     ec.join(b, g.add(b, IN_X0 + SOCKET_L, IN_X0 + SOCKET_L + 2.0, YC - UW / 2 - 0.2 - E, IN_Y1 + E, IN_Z0 - E, ZCN - 1.5, "carrier_socket_stop"))
     ec.join(b, g.add(b, IN_X0 + 4.0, IN_X0 + SOCKET_L - 4.0, YC - UW / 2 - 0.2 - E, YC - UW / 2 + 0.6, ZCN + UH / 2 + 0.3, ZCN + UH / 2 + 1.1, "carrier_socket_nib"))
     # detent: a sprung tab in the cartridge floor with a bump that drops into a dimple in the bay floor
-    tx0, tx1, ty0, ty1 = g.W - 30.0, g.W - 16.0, 138.0, 144.0
+    tx0, tx1, ty0, ty1 = g.W - 33.0, g.W - 19.0, 138.0, 144.0      # its dimple stays clear of the right rail's slot in the floor
     for k, (x0, x1, y0, y1) in enumerate(((tx0 - 0.6, tx1, ty0 - 0.6, ty0), (tx0 - 0.6, tx1, ty1, ty1 + 0.6), (tx0 - 0.6, tx0, ty0 - 0.6, ty1 + 0.6))):
         ec.cut(b, g.cut(b, x0, x1, y0, y1, g.FLOOR + 0.2 - E, IN_Z0 + E, f"carrier_tab_slit{k+1}"))
     ec.join(b, g.add(b, tx0 + 0.6, tx0 + 2.6, ty0 + 2.0, ty1 - 2.0, g.FLOOR - 0.5, g.FLOOR + 0.2 + E, "carrier_tab_bump"))

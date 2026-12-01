@@ -46,7 +46,7 @@ def latch(nm):
         c.append(g.add(blk, x0, x1, SY - 1.5, SY + 1.5, -3.4, BLK_Z1, blk + "_arm"))
         c.append(g.cyl(blk, [sx, SY, SHAFT_Z0 - 0.1], 7.2, BLK_Z1 - SHAFT_Z0 + 0.1 + E, "Z", blk + "_shaft_socket", "cut"))
         c.append(g.cyl(blk, [sx, SY, BLK_Z0 - E], V["m3_clear"], 4.0, "Z", blk + "_bolt_hole", "cut"))
-        c.append(g.cut(blk, sx - 2.95, sx + 2.95, SY - 2.95, SY + 2.95, BLK_Z0 - E, BLK_Z0 + 2.0, blk + "_nut_pocket"))
+        c.append(g.cut(blk, sx - 2.95, sx + 2.95, SY - 3.4, SY + 3.4, BLK_Z0 - E, BLK_Z0 + 2.5, blk + "_nut_pocket"))
         return c
     ec.NEW[top], ec.NEW[blk] = make_top, make_blk
     ec.COL[top], ec.COL[blk] = g.ORANGE, g.CHAR
@@ -55,28 +55,31 @@ def latch(nm):
     ec.cut("base", ec.cyl("base", [sx, SY, ZK], "+Z", 12.8, g.ZC - ZK + E, f"kb_latch_well_{nm}"))
     x0, x1 = sorted((sx - s * 1.7, sx + s * 2.2))
     ec.cut("base", ec.box("base", x0, x1, SY, SY + 7.5, ZK, ZK + 4.4, f"kb_latch_swing_{nm}"))
-    # axial bolt: M3 x 30 from the top through the shaft, square nut under the blocker hub (in the foot gap)
+    # axial bolt: M3 x 35 from the top through the shaft, hex nut in a pocket under the blocker hub (in the foot gap)
     scr = ec.screw(f"kblatch_{nm}", [sx, SY, HUB_TOP], "-Z", "M3", 35.0, "btn")
     nut = f"HW_nut_kblatch_{nm}"
-    nz = BLK_Z0 + 0.2
-    ec.PROX[nut] = lambda: (ec.box(nut, sx - 2.75, sx + 2.75, SY - 2.75, SY + 2.75, nz, nz + V["nut_m3_h"], nut + "_blank", None)
+    nz = BLK_Z0 + 0.05
+    ec.PROX[nut] = lambda: (ec.box(nut, sx - 2.75, sx + 2.75, SY - 3.175, SY + 3.175, nz, nz + V["nut_m3_h"], nut + "_blank", None)
                             + [g.cyl(nut, [sx, SY, nz - E], 3.0, V["nut_m3_h"] + 2 * E, "Z", nut + "_bore", "cut")])
     ec.COL[nut] = ec.STEEL
-    ec.FAST.append(dict(id=f"kblatch_{nm}", type="N", size="M3", length=35.0, head="btn", insert="DIN 562 M3 nut in the blocker", pos=[sx, SY, HUB_TOP],
+    ec.FAST.append(dict(id=f"kblatch_{nm}", type="N", size="M3", length=35.0, head="btn", insert="DIN 934 M3 hex nut in the blocker", pos=[sx, SY, HUB_TOP],
                         axis="-Z", through=[top, blk], into=nut, engage=V["nut_m3_h"], step="keyboard",
                         note="clamps latch top, shaft and blocker together; tightened until the latch turns stiffly"))
     LATCH_SET[nm] = dict(bodies=[top, blk, scr, nut], origin=[sx, SY, 0.0], sign=s)
 
 
+RIB_GAP = 0.3     # printed locating ribs stop this far short of the keyboard's nominal case (kb_clr is 1 mm)
+
+
 def pads():
-    """Felt pads take up the pocket's 1 mm clearance against rattle. They touch the keyboard's case, not its keys."""
-    t = V["kb_clr"]
-    spots = [(g.KX0, g.KX0 + t, 14, 26), (g.KX0, g.KX0 + t, 78, 90), (g.KX1 - t, g.KX1, 14, 26), (g.KX1 - t, g.KX1, 78, 90)]
+    """Printed ribs on the pocket walls take up most of the 1 mm clearance. They face the keyboard's case, not its keys."""
+    t = V["kb_clr"] - RIB_GAP
+    spots = [(g.KX0 - E, g.KX0 + t, 14, 26), (g.KX0 - E, g.KX0 + t, 78, 90), (g.KX1 - t, g.KX1 + E, 14, 26), (g.KX1 - t, g.KX1 + E, 78, 90)]
     for i, (x0, x1, y0, y1) in enumerate(spots):
-        ec.hw_box(f"kb_pad_side{i+1}", x0, x1, y0, y1, 8.0, 18.0, ec.RUBBER)
+        ec.join("base", ec.box("base", x0, x1, y0, y1, 8.0, 18.0, f"kb_rib_side{i+1}", "join"))
     for i, x in enumerate((60.0, 236.0)):
-        ec.hw_box(f"kb_pad_front{i+1}", x - 6, x + 6, g.KY0, g.KY0 + t, 8.0, 14.0, ec.RUBBER)
-        ec.hw_box(f"kb_pad_rear{i+1}", x - 6, x + 6, g.KY1 - t, g.KY1, 8.0, 18.0, ec.RUBBER)
+        ec.join("base", ec.box("base", x - 6, x + 6, g.KY0 - E, g.KY0 + t, 8.0, 14.0, f"kb_rib_front{i+1}", "join"))
+        ec.join("base", ec.box("base", x - 6, x + 6, g.KY1 - t, g.KY1 + E, 8.0, 18.0, f"kb_rib_rear{i+1}", "join"))
 
 
 def build():

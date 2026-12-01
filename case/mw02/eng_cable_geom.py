@@ -26,32 +26,55 @@ def u(deg):
     return (math.cos(a), math.sin(a))
 
 
-def guide_centreline(step=0.5):
-    """Base guide, from 2 mm past the axis (the lips) down through base_rail. Returned top to bottom.
+def guide_centreline(step=0.5, y_end=None, up=2.0):
+    """Base guide, from `up` mm past the axis (the lips are at 2) down the post and forward through base_rail.
 
-    Below the axis the path first runs back along the exit direction, then a static bend of radius
-    ffc_guide_r turns it to ffc_guide_down (just forward of straight down), so it leaves base_rail's
-    underside in front of the bank bay's rear wall and not in the shutter groove.
+    Below the axis the path runs back along the exit direction, then one static bend of radius ffc_guide_r turns
+    it to horizontal, heading forward, at ffc_exit_z below the axis. It leaves base_rail through its FRONT face,
+    into the hollow name plate. The straight length before the bend is solved so the exit lands at that height.
+    y_end: where to stop, relative to the axis (default: base_rail's front face, plus 1 mm). Exact, not stepped.
     """
-    pts = []
-    h = PHI_B + 180.0                              # heading going down from the axis
-    y, z = u(PHI_B)[0] * 2.0, u(PHI_B)[1] * 2.0
-    n = int(round(3.0 / step))
-    for _ in range(n):                             # 2 mm above the axis to 1 mm below it, straight
-        pts.append((y, z))
-        y, z = y + u(h)[0] * step, z + u(h)[1] * step
-    r, target = V["ffc_guide_r"], V["ffc_guide_down"]
-    dh = math.degrees(step / r)
-    while h - dh > target:                         # the static bend
-        pts.append((y, z))
-        h -= dh
-        y, z = y + u(h)[0] * step, z + u(h)[1] * step
-    h = target
-    while z > V["ffc_guide_z_end"]:                # straight down through base_rail
-        pts.append((y, z))
-        y, z = y + u(h)[0] * step, z + u(h)[1] * step
-    pts.append((y, z))
+    r = V["ffc_guide_r"]
+    h0 = math.radians(PHI_B + 180.0)                 # heading going down from the axis
+    c0, s0 = math.cos(h0), math.sin(h0)
+    l0 = (-V["ffc_exit_z"] - r * (c0 + 1.0)) / -s0   # the bend from h0 round to 180 deg loses r (cos h0 + 1) in height
+    assert l0 > 0.5, "the bend does not fit above the exit height"
+    if y_end is None:
+        y_end = -(V["hinge_r"] + 0.8) - 1.0          # base_rail's front face is 8.8 in front of the axis
+    n = int(round((up + l0) / step))
+    pts = [(c0 * (-up + (up + l0) * i / n), s0 * (-up + (up + l0) * i / n)) for i in range(n + 1)]
+    cy, cz = c0 * l0 + r * s0, s0 * l0 - r * c0      # bend centre: to the right of travel
+    turn = h0 - math.pi
+    m = max(2, int(math.ceil(turn * r / step)))
+    for i in range(1, m + 1):
+        h = h0 - turn * i / m
+        pts.append((cy - r * math.sin(h), cz + r * math.cos(h)))
+    y, z = pts[-1]
+    k = int(math.ceil((y - y_end) / step))
+    pts += [(y - (y - y_end) * i / k, z) for i in range(1, k + 1)]
     return pts
+
+
+def offset_line(pts, d):
+    """The polyline moved d to the left of travel (negative: to the right)."""
+    out = []
+    for i, (y, z) in enumerate(pts):
+        a, b = pts[max(i - 1, 0)], pts[min(i + 1, len(pts) - 1)]
+        ty, tz = b[0] - a[0], b[1] - a[1]
+        m = math.hypot(ty, tz)
+        out.append((y - tz / m * d, z + ty / m * d))
+    return out
+
+
+def side_polygon(pts, inner, outer):
+    """Closed band on ONE side of a polyline, between two signed offsets (positive = left of travel)."""
+    return offset_line(pts, inner) + offset_line(pts, outer)[::-1]
+
+
+def polar_range(poly, r0, r1):
+    """Smallest and largest polar angle (0..360) of polygon points whose radius is between r0 and r1."""
+    ang = [math.degrees(math.atan2(z, y)) % 360 for y, z in poly if r0 <= math.hypot(y, z) <= r1]
+    return min(ang), max(ang)
 
 
 def offset_polygon(pts, half):
@@ -228,7 +251,8 @@ def lid_frame(pts, theta):
 if __name__ == "__main__":
     print(f"PHI_B {PHI_B:.1f}  PHI_L {PHI_L:.1f}  free {RHO}  cable {CABLE:.2f}  R_min (beam) {R_MIN_EST:.2f}")
     g = guide_centreline()
-    print("guide: lips", tuple(round(x, 2) for x in g[0]), " end", tuple(round(x, 2) for x in g[-1]))
+    print("guide: lips", tuple(round(x, 2) for x in g[0]), " end", tuple(round(x, 2) for x in g[-1]), " points", len(g))
+    print("post sweeps polar angles", tuple(round(a, 1) for a in polar_range(offset_polygon(g, 2.4), 5.0, 10.0)), "at r 5..10")
     print("branches: from closed up to", branch_limits()[0], "deg; from open down to", branch_limits()[1], "deg")
     for th in (0, 30, 57.5, 90, TH):
         for sh in free_span(th, both=True):

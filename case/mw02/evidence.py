@@ -36,13 +36,54 @@ def cat(body):
     return "proxy" if body.startswith("PROXY_") else "hardware" if body.startswith("HW_") else "printed"
 
 
+def _base(n):
+    """Kernel piece name -> logical body ('base_stripe (2)' -> 'base'; the three colour layers of the base are one part)."""
+    n = re.sub(r" \(\d+\)'*$", "", n)
+    return "base" if n in ("base_plinth", "base_stripe") else n
+
+
+_FAST = None
+
+
+def _thread(a, b, v):
+    """A type P screw overlaps the part it threads into by the thread depth: 3.0 screw in a 2.7 pilot."""
+    global _FAST
+    if _FAST is None:
+        _FAST = {"HW_scr_" + f["id"]: f for f in _meta()["fasteners"] if f["type"] == "P"}
+    for s, o in ((a, b), (b, a)):
+        f = _FAST.get(s)
+        if f and _base(o) == f["into"]:
+            return v <= 1.5 * f["engage"] + 0.5              # annulus 1.34 mm2 per mm of thread, plus a margin
+    return False
+
+
+# sprung detents: the bump overlaps its partner while it rides between notches (in reality the finger bends away)
+DETENT_PAIRS = [("hinge_pawl_", "hinge_barrel_", 3.0), ("rail_gib_", "rail_", 4.0), ("shutter_rear", "track_rear", 3.0),
+                ("shutter_side", "track_side", 3.0), ("bank_carrier", "base", 6.0), ("insert_", "lid_audio", 12.0)]
+
+
+def _detent(a, b, v, st):
+    if not st.get("transit"):
+        return False
+    for p, q, cap in DETENT_PAIRS:
+        for s, o in ((a, b), (b, a)):
+            if s.startswith(p) and _base(o).startswith(q) and v <= cap:
+                return True
+    return False
+
+
 # (rule name, test(a, b, volume, state) -> bool, why it is intended)
 ALLOW = [
-    ("press fit", lambda a, b, v, st: any(x.startswith("HW_ins_") for x in (a, b)) and v <= 40.0,
-     "heat-set insert modelled at its real diameter in a hole of the as-printed diameter"),
+    ("thread forming", lambda a, b, v, st: _thread(a, b, v),
+     "M3 screw modelled at 3.0 mm in the 2.7 mm pilot hole it cuts its own thread in"),
+    ("detent in transit", _detent,
+     "a sprung detent bump between its notches: the model does not bend the finger, the print does"),
     ("designed stop", lambda a, b, v, st: st.get("lid_angle", 0) > st.get("open_angle", 999) and v <= 5.0
      and {a, b} & {"base_rail"} and any(x in (a, b) for x in ("lid_spine", "hinge_barrel_l", "hinge_barrel_r")),
      "stop rib driven past open_angle on purpose, to show that the stop engages"),
+    ("interlock demonstration", lambda a, b, v, st: st.get("expect") == "overlap latch blocker / rail"
+     and any(x.startswith("kb_block_") for x in (a, b)) and any(x.startswith("rail_") for x in (a, b)),
+     "latch blocker driven into the stowed rail on purpose, to show that the interlock blocks it"),
 ]
 
 

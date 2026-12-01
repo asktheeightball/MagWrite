@@ -11,7 +11,7 @@ from registry import V
 
 E = g.E
 BX0, BX1, BY0, BY1 = g.BAY_X0, g.BAY_X1, g.BAY_Y0, g.BAY_Y1
-Z0 = g.BAY_Z0 + 1.0                # insert front face: 1 mm behind the door for the door's pads
+Z0 = g.BAY_Z0 + 1.0                # insert front face: 1 mm behind the door (the window's printed pads fill it)
 Z1 = g.BAY_Z1 - 0.2
 CX, CY = (BX0 + BX1) / 2, (BY0 + BY1) / 2
 OX0, OX1, OY0, OY1 = BX0 + 0.3, BX1 - 0.3, BY0 + 0.3, BY1 - 0.3
@@ -48,11 +48,11 @@ def r4():
         c.append(g.cut(b, CX + hw - E, OX1 + E, 20, 110, Z0 - E, Z0 + 14.5, "r4_right_buttons_PLACEHOLDER"))
         c.append(g.cut(b, OX0 - E, CX - hw + E, 20, 110, Z0 - E, Z0 + 14.5, "r4_left_volume_sd_PLACEHOLDER"))
         c.append(g.cut(b, CX - 6, CX + 30, OY0 - E, CY - hl + E, Z0 - E, Z0 + 14.5, "r4_top_edge_PLACEHOLDER"))
+        for i, y in enumerate((CY - 40.0, CY + 40.0)):      # two straps across the back: the player rests on them
+            c.append(g.add(b, CX - hw - E, CX + hw + E, y - 8, y + 8, Z1 - 0.8, Z1, f"r4_back_strap{i+1}"))
         return _retention(b, c)
     ec.NEW[b] = make
     ec.COL[b] = g.CHAR
-    for i, y in enumerate((CY - 40.0, CY + 40.0)):          # foam pads the player's back rests on
-        ec.hw_box(f"r4_back_pad{i+1}", CX - 12, CX + 12, y - 8, y + 8, Z1 - 1.0 + 0.2, g.BAY_Z1, ec.RUBBER, lid=True)
 
 
 def echo():
@@ -87,6 +87,3 @@ def build():
     bay_features()
     r4()
     ECHO_AT = echo()
-    for i, (x, y) in enumerate(((CX - 28, CY - 58), (CX + 28, CY - 58), (CX - 28, CY + 58), (CX + 28, CY + 58))):
-        pad = ec.hw_box(f"door_pad{i+1}", x - 5, x + 5, y - 4, y + 4, door.ZK, door.ZK + 1.0, ec.RUBBER, lid=True)
-        door.DOOR_SET.append(pad)

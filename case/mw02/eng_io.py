@@ -23,7 +23,7 @@ def tracks():
         ec.join("track_rear", g.add("track_rear", a - (0 if nm == "l" else E), e + (E if nm == "l" else 0), g.R_GROOVE1, D, Z0, Z1, f"track_rear_ear_{nm}"))
         ec.cut("base", ec.box("base", a - 0.2, e + 0.2, g.R_GROOVE1, D + E, g.TRK_Z0, 28.0, f"track_rear_ear_seat_{nm}"))
         for k, z in enumerate((9.5, 17.0)):
-            ec.joint_a(f"trk_r{nm}{k+1}", [(a + e) / 2, D, z], "-Y", ["track_rear"], "base", V["track_lip"], 6.0, ins_l="ins_m3s_l",
+            ec.joint_p(f"trk_r{nm}{k+1}", [(a + e) / 2, D, z], "-Y", ["track_rear"], "base", V["track_lip"], 6.0,
                        step="io", note="POWER/AUX track plate to the rear wall")
     # ---- DATA / NETWORK (left face)
     yf, yr = g.SW0 - 59.3, g.SW1 + 1.8
@@ -31,7 +31,7 @@ def tracks():
         ec.join("track_side", g.add("track_side", 0, g.S_LIP, a - (0 if nm == "f" else E), e + (E if nm == "f" else 0), Z0, SIDE_Z1, f"track_side_ear_{nm}"))
         ec.cut("base", ec.box("base", -E, g.S_LIP, a - 0.2, e + 0.2, g.TRK_Z0, 31.0, f"track_side_ear_seat_{nm}"))
         for k, z in enumerate((9.5, 17.0)):
-            ec.joint_a(f"trk_s{nm}{k+1}", [0.0, (a + e) / 2, z], "+X", ["track_side"], "base", V["track_lip"], 6.0, ins_l="ins_m3s_l",
+            ec.joint_p(f"trk_s{nm}{k+1}", [0.0, (a + e) / 2, z], "+X", ["track_side"], "base", V["track_lip"], 6.0,
                        step="io", note="DATA/NETWORK track plate to the left wall")
 
 
@@ -68,8 +68,9 @@ def sd_hatch_screw():
     sdy = g.PY1 - V["pi_sd_y"]
     x, y = g.PX1 + 2.5, sdy + 14.5
     ec.join("sd_hatch", g.add("sd_hatch", x - 4.0, x + 4.0, sdy + 10.2 - E, y + 4.0, -2.0, 0.0, "sd_hatch_ear"))
-    ec.join("base", ec.cyl("base", [x, y, g.FLOOR - E], "+Z", 8.0, 4.5 + E, "sd_hatch_boss", "join"))
-    ec.joint_a("sdhatch", [x, y, -2.0], "+Z", ["sd_hatch"], "base", 2.0, 8.0, ins_l="ins_m3s_l", step="service",
+    ec.join("base", ec.box("base", x - 5.0, x + 5.0, y - 5.0, y + 5.0, g.FLOOR - E, g.FLOOR + 4.5, "sd_hatch_boss", "join"))
+    # undone at every card change, so it runs in a steel nut, not in plastic: the nut slides into the boss from behind
+    ec.joint_n("sdhatch", [x, y, -2.0], "+Z", ["sd_hatch"], "base", 6.0, 10.0, slot_dir="+Y", slot_len=3.0, step="service",
                note="microSD hatch; the one screw to undo to change the card")
 
 

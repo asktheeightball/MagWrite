@@ -41,6 +41,8 @@ def proxies():
 def body_cmds(key, fn):
     c = list(fn())
     for b in LAYERS.get(key, [key]):
+        c += ec.PRE.get(b, [])
+    for b in LAYERS.get(key, [key]):
         c += ec.JOIN.get(b, [])
     for b in LAYERS.get(key, [key]):
         c += ec.CUT.get(b, [])
@@ -94,7 +96,7 @@ def geometry_rev(cmds):
 def check_unknown_targets():
     """Every JOIN/CUT must name a body that is actually built."""
     known = set(all_bodies()) | {"base_plinth", "base_stripe"}
-    bad = sorted(b for b in list(ec.JOIN) + list(ec.CUT) if b not in known)
+    bad = sorted(b for b in list(ec.PRE) + list(ec.JOIN) + list(ec.CUT) if b not in known)
     assert not bad, f"features target bodies that are not built: {bad}"
 
 

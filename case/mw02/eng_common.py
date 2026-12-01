@@ -13,12 +13,13 @@ from registry import V
 C, E = g.C, g.E
 
 JOIN, CUT = {}, {}          # body -> [commands] appended to a generate body
+PRE = {}                    # body -> [commands] run straight after the body's own, before any JOIN (a cavity that later joins stand in)
 NEW, PROX = {}, {}          # new printed bodies / new proxy and hardware bodies: name -> function
 DROP = set()                # generate bodies that no longer exist
 LIDSET = []                 # new bodies that turn with the lid
 COL = {}                    # body -> colour
 FAST = []                   # fastener table rows (BOM, assembly, checks)
-STEEL, BRASS, ALU, RUBBER = "#9aa0a6", "#b08d3c", "#c9ccd1", "#1c1c1e"
+STEEL, SOFT = "#9aa0a6", "#1c1c1e"
 
 AX = {"+X": (0, 1), "-X": (0, -1), "+Y": (1, 1), "-Y": (1, -1), "+Z": (2, 1), "-Z": (2, -1)}
 BASE_Z = (("base_plinth", 0.0, g.PLINTH_Z), ("base_stripe", g.PLINTH_Z, g.STRIPE_Z), ("base", g.STRIPE_Z, 999.0))
@@ -30,6 +31,10 @@ def join(body, cmds):
 
 def cut(body, cmds):
     CUT.setdefault(body, []).extend(cmds if isinstance(cmds, list) else [cmds])
+
+
+def pre(body, cmds):
+    PRE.setdefault(body, []).extend(cmds if isinstance(cmds, list) else [cmds])
 
 
 def at(p, axis, dist):
@@ -101,10 +106,9 @@ def hw_box(name, x0, x1, y0, y1, z0, z1, colour=STEEL, lid=False):
     return b
 
 
-SIZES = {"M3": dict(d=3.0, clear="m3_clear", csk_d="m3_csk_d", csk_h="m3_csk_h", btn_d="m3_btn_d", btn_h="m3_btn_h",
-                    ins_d="ins_m3_d", ins_hole="ins_m3_hole", ins_l="ins_m3_l"),
-         "M2.5": dict(d=2.5, clear="m25_clear", csk_d=5.4, csk_h=1.5, btn_d=4.7, btn_h=1.4,
-                      ins_d="ins_m25_d", ins_hole="ins_m25_hole", ins_l="ins_m25_l")}
+SIZES = {"M3": dict(d=3.0, clear="m3_clear", csk_d="m3_csk_d", csk_h="m3_csk_h", btn_d="m3_btn_d", btn_h="m3_btn_h"),
+         # M2.5 exists only for the four screws Waveshare supplies with the LCD, into the LCD's own pillars
+         "M2.5": dict(d=2.5, clear="m25_clear", csk_d=5.4, csk_h=1.5, btn_d=4.7, btn_h=1.4)}
 
 
 def _v(x):
@@ -153,54 +157,59 @@ def _cylargs(p, axis, d, length):
     return (list(p) if s > 0 else at(p, axis, length), d, length, "XYZ"[i])
 
 
-def joint_a(fid, p, axis, through, into, grip, length, size="M3", head="csk", ins_l=None, lid=False, step="", note=""):
-    """Type A joint: screw from p along axis, clearance through `through`, heat-set insert in `into` starting `grip` in."""
-    s = SIZES[size]
-    il = _v(ins_l or s["ins_l"])
+def joint_p(fid, p, axis, through, into, grip, length, head="csk", lid=False, step="", note="", extra=1.0):
+    """Type P joint: M3 machine screw from p along axis, clearance through `through`, cutting its own thread in a
+    printed pilot hole in `into` that starts `grip` in. No insert: the owner buys screws and nuts only."""
     for t in through:
-        cut(t, cyl(t, at(p, axis, -E), axis, _v(s["clear"]), grip + E + 0.3, f"f{fid}_clr_{t}"))
+        cut(t, cyl(t, at(p, axis, -E), axis, V["m3_clear"], grip + E + 0.3, f"f{fid}_clr_{t}"))
     if head == "csk" and through:
-        cut(through[0], countersink(through[0], p, axis, size, f"f{fid}_csk"))
+        cut(through[0], countersink(through[0], p, axis, "M3", f"f{fid}_csk"))
+    eng = length - grip
+    assert eng >= 3.5, (fid, "thread engagement", eng)
     q = at(p, axis, grip)
-    cut(into, cyl(into, q, axis, _v(s["ins_hole"]), il + 1.0, f"f{fid}_inshole"))
-    ib = "HW_ins_" + fid
-    PROX[ib] = lambda: (cyl(ib, q, axis, _v(s["ins_d"]), il, ib + "_blank", None)
-                        + [g.cyl(ib, *_cylargs(at(q, axis, -E), axis, s["d"], il + 2 * E), ib + "_bore", "cut")])
-    COL[ib] = BRASS
-    if lid:
-        LIDSET.append(ib)
-    screw(fid, p, axis, size, length, head, lid)
-    FAST.append(dict(id=fid, type="A", size=size, length=length, head=head, insert=f"{size} x {il:g}", pos=[round(x, 2) for x in p],
-                     axis=axis, through=list(through), into=into, engage=round(min(length - grip, il), 2), step=step, note=note))
+    cut(into, cyl(into, q, axis, V["m3_pilot"], eng + extra, f"f{fid}_pilot"))
+    screw(fid, p, axis, "M3", length, head, lid)
+    FAST.append(dict(id=fid, type="P", size="M3", length=length, head=head, insert="-", pos=[round(x, 2) for x in p],
+                     axis=axis, through=list(through), into=into, engage=round(eng, 2), step=step, note=note))
 
 
-def joint_b(fid, p, axis, through, nut_in, grip, length, slot_dir, slot_len, lid=False, step="", note=""):
-    """Type B joint: countersunk M3 from p, square nut trapped in `nut_in` at `grip`; the nut slot opens along slot_dir."""
-    s = SIZES["M3"]
+def joint_n(fid, p, axis, through, nut_in, grip, length, slot_dir=None, slot_len=0.0, along=None, lid=False, step="", note=""):
+    """Type N joint: countersunk M3 from p, DIN 934 hex nut held in `nut_in` at `grip`.
+
+    slot_dir None: the nut drops into a pocket that is open toward the head side (the mating face closes it);
+    `along` names the axis its corners point along (the pocket is longer that way).
+    slot_dir given: the nut slides into a slot that opens along slot_dir; flats bear on the slot's side walls."""
     for t in through + [nut_in]:
         cut(t, cyl(t, at(p, axis, -E), axis, V["m3_clear"], length + E + 0.5, f"f{fid}_clr_{t}"))
     cut(through[0], countersink(through[0], p, axis, "M3", f"f{fid}_csk"))
     i, sg = AX[axis]
     q = at(p, axis, grip)
-    hs, hh, cl = V["nut_m3_s"] / 2, V["nut_m3_h"], V["nut_slot_clr"]
-    lo = [q[k] - hs - cl for k in range(3)]
-    hi = [q[k] + hs + cl for k in range(3)]
-    lo[i], hi[i] = min(q[i], q[i] + sg * (hh + 2 * cl)), max(q[i], q[i] + sg * (hh + 2 * cl))
-    j, sj = AX[slot_dir]
-    if sj > 0:
-        hi[j] += slot_len
+    hs, hc, hh, cl = V["nut_m3_s"] / 2, V["nut_m3_e"] / 2, V["nut_m3_h"], V["nut_slot_clr"]
+    j = AX[slot_dir][0] if slot_dir else AX[along][0] if along else (i + 1) % 3      # the nut's corners point along j
+    k = 3 - i - j
+    lo, hi, nlo, nhi = [0.0] * 3, [0.0] * 3, [0.0] * 3, [0.0] * 3
+    lo[k], hi[k], nlo[k], nhi[k] = q[k] - hs - cl, q[k] + hs + cl, q[k] - hs, q[k] + hs
+    lo[j], hi[j], nlo[j], nhi[j] = q[j] - hc - cl, q[j] + hc + cl, q[j] - hc, q[j] + hc
+    if slot_dir:
+        a, b = q[i], q[i] + sg * (hh + 2 * cl)
+        if AX[slot_dir][1] > 0:
+            hi[j] += slot_len
+        else:
+            lo[j] -= slot_len
+        n0 = q[i] + sg * cl
     else:
-        lo[j] -= slot_len
-    cut(nut_in, box(nut_in, lo[0], hi[0], lo[1], hi[1], lo[2], hi[2], f"f{fid}_nutslot"))
-    nlo = [q[k] - hs for k in range(3)]
-    nhi = [q[k] + hs for k in range(3)]
-    nlo[i], nhi[i] = min(q[i] + sg * cl, q[i] + sg * (cl + hh)), max(q[i] + sg * cl, q[i] + sg * (cl + hh))
+        a, b = q[i] - sg * E, q[i] + sg * (hh + 0.4)
+        n0 = q[i] + sg * 0.1
+    lo[i], hi[i] = min(a, b), max(a, b)
+    nlo[i], nhi[i] = min(n0, n0 + sg * hh), max(n0, n0 + sg * hh)
+    cut(nut_in, box(nut_in, lo[0], hi[0], lo[1], hi[1], lo[2], hi[2], f"f{fid}_nutseat"))
     nb = "HW_nut_" + fid
     PROX[nb] = lambda: (box(nb, nlo[0], nhi[0], nlo[1], nhi[1], nlo[2], nhi[2], nb + "_blank", None)
-                        + [g.cyl(nb, *_cylargs(at(q, axis, -E), axis, 3.0, hh + 2 * cl + 2 * E), nb + "_bore", "cut")])
+                        + [g.cyl(nb, *_cylargs(at(q, axis, -2 * E), axis, 3.0, hh + 0.5 + 4 * E), nb + "_bore", "cut")])
     COL[nb] = STEEL
     if lid:
         LIDSET.append(nb)
     screw(fid, p, axis, "M3", length, "csk", lid)
-    FAST.append(dict(id=fid, type="B", size="M3", length=length, head="csk", insert="DIN 562 M3 nut", pos=[round(x, 2) for x in p],
+    assert length >= grip + hh, (fid, "screw too short for its nut")
+    FAST.append(dict(id=fid, type="N", size="M3", length=length, head="csk", insert="DIN 934 M3 hex nut", pos=[round(x, 2) for x in p],
                      axis=axis, through=list(through), into=nut_in, engage=V["nut_m3_h"], step=step, note=note))

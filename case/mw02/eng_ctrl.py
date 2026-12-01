@@ -25,7 +25,7 @@ def plate():
         b = "strip_plate"
         c = ec.box(b, g.XS + 0.15, g.DOOR_GAP_X - 0.1, g.FY0 + 0.3, g.FY1 - 0.3, ZF, ZPB, "strip_blank", None)
         for i in range(4):
-            c.append(g.cut(b, SX - 9, SX + 9, 12 + 5 * i, 14 + 5 * i, ZF - E, ZPB + E, f"strip_intake{i+1}"))
+            c.append(g.cut(b, SX - 9, SX + 9, 14 + 5 * i, 16 + 5 * i, ZF - E, ZPB + E, f"strip_intake{i+1}"))
         c.append(g.cyl(b, [SX, g.DIAL_Y, ZF - E], V["knob_d"] + 1.2, 2.5 + 2 * E, "Z", "strip_dial_hole", "cut"))
         for i, y in enumerate(KEY_Y):
             c.append(g.cut(b, SX - 8.2, SX + 8.2, y - 4.7, y + 4.7, ZF - E, ZPB + E, f"strip_key_hole{i+1}"))
@@ -34,8 +34,8 @@ def plate():
     ec.NEW["strip_plate"] = make
     ec.COL["strip_plate"] = g.CHAR
     ec.LIDSET.append("strip_plate")
-    for i, (dx, y) in enumerate(((-10.0, 8.6), (10.0, 8.6), (-10.0, 144.6), (10.0, 144.6))):
-        ec.joint_a(f"strip{i+1}", [SX + dx, y, ZF], "+Z", ["strip_plate"], "lid_display", 2.5, 6.0, size="M2.5", lid=True, step="controls",
+    for i, (dx, y) in enumerate(((-10.0, 8.8), (10.0, 8.8), (-10.0, 144.2), (10.0, 144.2))):
+        ec.joint_p(f"strip{i+1}", [SX + dx, y, ZF], "+Z", ["strip_plate"], "lid_display", 2.5, 8.0, lid=True, step="controls",
                    note="strip plate to the lid, visible graphite screw")
 
 
@@ -66,7 +66,7 @@ def dial():
     for i, dy in enumerate((-11.5, 11.5)):          # posts from the lid's back wall carry the encoder's push load
         p = [SX, g.DIAL_Y + dy, Z_ENC - 2.0]
         ec.join("lid_display", ec.cyl("lid_display", [SX, g.DIAL_Y + dy, Z_ENC + 0.1], "+Z", 8.0, g.ZB - Z_ENC, f"dial_post{i+1}", "join"))
-        ec.joint_a(f"dial{i+1}", p, "+Z", ["dial_carrier"], "lid_display", 2.1, 8.0, lid=True, step="controls",
+        ec.joint_p(f"dial{i+1}", p, "+Z", ["dial_carrier"], "lid_display", 2.1, 8.0, lid=True, step="controls",
                    note="dial carrier to a post on the lid's back wall")
     # the encoder's pins end 0.6 mm short of the back wall: a shallow relief gives the solder joints room
     ec.cut("lid_display", ec.box("lid_display", SX - 7, SX + 7, g.DIAL_Y - 8, g.DIAL_Y + 8, g.ZB - E, g.ZB + 1.5, "enc_pin_relief"))
@@ -89,7 +89,7 @@ def keys():
         ec.COL[t] = "#6a6f78"
         ec.LIDSET.append(t)
     x0, x1, y0, y1 = BOARD
-    holes = ((-7.0, 66.0), (7.0, 136.0))
+    holes = ((-7.0, 73.0), (7.0, 136.0))          # the first post stands clear of the dial carrier
     ec.PROX["PROXY_ctrl_board"] = lambda: (ec.box("PROXY_ctrl_board", x0, x1, y0, y1, Z_SW, Z_SW + 1.6, "ctrl_board_blank", None)
                                            + [g.cyl("PROXY_ctrl_board", [SX + dx, y, Z_SW - E], 3.2, 1.6 + 2 * E, "Z", f"ctrl_board_hole{k+1}", "cut")
                                               for k, (dx, y) in enumerate(holes)])
@@ -100,7 +100,7 @@ def keys():
         ec.join("lid_display", ec.cyl("lid_display", [SX + dx, y, Z_SW + 1.7], "+Z", 8.0, g.ZB - Z_SW - 1.7 + E, f"board_post{i+1}", "join"))
         p = [SX + dx, y, Z_SW]
         fid = f"board{i+1}"
-        ec.joint_a(fid, p, "+Z", [], "lid_display", 1.7, 8.0, head="btn", lid=True, step="controls",
+        ec.joint_p(fid, p, "+Z", [], "lid_display", 1.7, 8.0, head="btn", lid=True, step="controls",
                    note="control board to a post on the lid's back wall (hole in the perfboard)")
 
 

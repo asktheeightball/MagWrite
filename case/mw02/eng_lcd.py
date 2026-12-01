@@ -57,12 +57,12 @@ def carrier():
             fid = f"lcd_{nm}{i+1}"
             ec.cut(b, ec.cyl(b, ec.at(p, "-Z", -E), "-Z", V["m25_clear"], BAR_T + 2 * E, f"f{fid}_clr"))
             ec.screw(fid, p, "-Z", "M2.5", 5.0, "btn", lid=True)
-            ec.FAST.append(dict(id=fid, type="T", size="M2.5", length=5.0, head="btn", insert="LCD's own M2.5 pillar", pos=p, axis="-Z",
+            ec.FAST.append(dict(id=fid, type="T", size="M2.5", length=5.0, head="btn", insert="LCD's own M2.5 pillar; screw supplied with the LCD", pos=p, axis="-Z",
                                 through=[b], into="PROXY_lcd", engage=round(5.0 - BAR_T, 2), step="lcd",
                                 note="carrier bar to the LCD's threaded pillar, before the panel goes into the lid"))
         for i, y in enumerate(BOSS_Y):                           # bar to the lid, from the front
             ec.join("lid_display", ec.cyl("lid_display", [x, y, ZT + BAR_T + 0.1], "+Z", 9.0, g.ZB - (ZT + BAR_T + 0.1) + E, f"lcd_boss_{nm}{i+1}", "join"))
-            ec.joint_a(f"lcdlid_{nm}{i+1}", [x, y, ZT], "+Z", [b], "lid_display", BAR_T + 0.1, 8.0, lid=True, step="lcd",
+            ec.joint_p(f"lcdlid_{nm}{i+1}", [x, y, ZT], "+Z", [b], "lid_display", BAR_T + 0.1, 8.0, lid=True, step="lcd",
                        note="LCD carrier bar to a lid boss, reachable with the bezel off")
 
 
