@@ -11,7 +11,7 @@ Hardware: 2 x M5 x 25 button + nyloc nuts (the product's own); 2 x M3 x 20 csk (
 
 | Piece | Cut from | Up on the plate | Size on the plate (mm) | Fits the plate |
 |---|---|---|---|---|
-| `cpT1_base` | base | +Z | 132 x 33 x 36 | yes |
+| `cpT1_base` | base, base_plinth, base_stripe | +Z | 132 x 33 x 56 | yes |
 | `cpT1_rail` | base_rail | +Z | 109.8 x 18 x 28 | yes |
 | `cpT1_lid` | lid_display | -Z | 140 x 53 x 29 | yes |
 | `cpT1_spine` | lid_spine | +Y | 61.8 x 16 x 18 | yes |

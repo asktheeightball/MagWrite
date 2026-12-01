@@ -15,6 +15,8 @@ Files: `manufacturing/coupons/` (print-oriented STL per piece, STEP in `step/`, 
 
 ### T1: hinge and display cable (8 pieces, the largest 140 mm long)
 
+![Test T1 pieces on the print bed; orange pieces are production parts](../renders/final/tests_T1.png)
+
 What it is: the left 132 mm of the hinge line, cut from the real model: a slice of the base with its tower, a slice
 of the rear rail with the cable guide, a slice of the lid heel, a slice of the spine, and the real barrel, ear, pawl,
 and cable cover. A cheek added to the rail slice and the lid slice carries the second pivot screw.
@@ -36,6 +38,8 @@ stiff to open: thinner (2.8). The pawl is a ten minute print and is the only thi
 
 ### T2: screws and nuts (2 small blocks)
 
+![Test T2 pieces on the print bed; orange pieces are production parts](../renders/final/tests_T2.png)
+
 | Check | How | Pass |
 |---|---|---|
 | Pilot size, upright holes | Drive an M3 screw by hand into each upright hole (2.5 to 2.9 mm, marked by a notch as wide as the hole) | Pick the smallest hole the screw enters without the block whitening or splitting, and that still holds when you pull on the screw with pliers |
@@ -48,6 +52,8 @@ The design is drawn with 2.7 mm pilots, pockets that match the 5.9 column and 4.
 tight, leave the model alone and ease those holes with a 2.5 mm drill at assembly.
 
 ### T3: stabilizer slide (4 pieces)
+
+![Test T3 pieces on the print bed; orange pieces are production parts](../renders/final/tests_T3.png)
 
 What it is: the right-hand strip of the base floor with its rail slot, a slice of the rear bar, and the real rail and
 rail guide.

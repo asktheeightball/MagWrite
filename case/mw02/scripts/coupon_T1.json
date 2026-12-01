@@ -85,7 +85,15 @@
    ],
    "operation": "cut",
    "targets": [
-    "base"
+    "base",
+    "base_plinth",
+    "base_stripe",
+    "base_stripe (1)",
+    "base_stripe (2)",
+    "base_stripe (3)",
+    "base_stripe (4)",
+    "base_stripe (5)",
+    "base_stripe (8)"
    ],
    "name": "cp_base_trim0"
   }
@@ -103,7 +111,15 @@
    ],
    "operation": "cut",
    "targets": [
-    "base"
+    "base",
+    "base_plinth",
+    "base_stripe",
+    "base_stripe (1)",
+    "base_stripe (2)",
+    "base_stripe (3)",
+    "base_stripe (4)",
+    "base_stripe (5)",
+    "base_stripe (8)"
    ],
    "name": "cp_base_trim1"
   }
@@ -121,7 +137,15 @@
    ],
    "operation": "cut",
    "targets": [
-    "base"
+    "base",
+    "base_plinth",
+    "base_stripe",
+    "base_stripe (1)",
+    "base_stripe (2)",
+    "base_stripe (3)",
+    "base_stripe (4)",
+    "base_stripe (5)",
+    "base_stripe (8)"
    ],
    "name": "cp_base_trim2"
   }
@@ -139,7 +163,15 @@
    ],
    "operation": "cut",
    "targets": [
-    "base"
+    "base",
+    "base_plinth",
+    "base_stripe",
+    "base_stripe (1)",
+    "base_stripe (2)",
+    "base_stripe (3)",
+    "base_stripe (4)",
+    "base_stripe (5)",
+    "base_stripe (8)"
    ],
    "name": "cp_base_trim3"
   }
@@ -149,7 +181,7 @@
   "params": {
    "length": 2000.0,
    "width": 2000.0,
-   "height": 1020.0,
+   "height": 999.0,
    "corner": [
     -1000.0,
     -1000.0,
@@ -157,7 +189,15 @@
    ],
    "operation": "cut",
    "targets": [
-    "base"
+    "base",
+    "base_plinth",
+    "base_stripe",
+    "base_stripe (1)",
+    "base_stripe (2)",
+    "base_stripe (3)",
+    "base_stripe (4)",
+    "base_stripe (5)",
+    "base_stripe (8)"
    ],
    "name": "cp_base_trim4"
   }
@@ -175,7 +215,15 @@
    ],
    "operation": "cut",
    "targets": [
-    "base"
+    "base",
+    "base_plinth",
+    "base_stripe",
+    "base_stripe (1)",
+    "base_stripe (2)",
+    "base_stripe (3)",
+    "base_stripe (4)",
+    "base_stripe (5)",
+    "base_stripe (8)"
    ],
    "name": "cp_base_trim5"
   }
@@ -509,7 +557,15 @@
   "params": {
    "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_base.stl",
    "bodies": [
-    "base"
+    "base",
+    "base_plinth",
+    "base_stripe",
+    "base_stripe (1)",
+    "base_stripe (2)",
+    "base_stripe (3)",
+    "base_stripe (4)",
+    "base_stripe (5)",
+    "base_stripe (8)"
    ]
   }
  },
@@ -518,7 +574,15 @@
   "params": {
    "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\cpT1_base.step",
    "bodies": [
-    "base"
+    "base",
+    "base_plinth",
+    "base_stripe",
+    "base_stripe (1)",
+    "base_stripe (2)",
+    "base_stripe (3)",
+    "base_stripe (4)",
+    "base_stripe (5)",
+    "base_stripe (8)"
    ]
   }
  },
@@ -654,6 +718,14 @@
    "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_103129711e\\coupon_T1.3mf",
    "bodies": [
     "base",
+    "base_plinth",
+    "base_stripe",
+    "base_stripe (1)",
+    "base_stripe (2)",
+    "base_stripe (3)",
+    "base_stripe (4)",
+    "base_stripe (5)",
+    "base_stripe (8)",
     "base_rail",
     "lid_display",
     "lid_spine",

@@ -2,10 +2,10 @@
  "geometry_rev": "103129711e",
  "grams": {
   "cpT1_barrel_real": 8.5,
-  "cpT1_base": 17.36,
+  "cpT1_base": 36.78,
   "cpT1_cover_real": 1.92,
   "cpT1_ear_real": 2.39,
-  "cpT1_lid": 57.06,
+  "cpT1_lid": 57.07,
   "cpT1_pawl_real": 1.12,
   "cpT1_rail": 15.91,
   "cpT1_spine": 8.34,
@@ -18,7 +18,7 @@
  },
  "part_grams": {
   "cpT1_barrel_real": 8.06,
-  "cpT1_base": 14.33,
+  "cpT1_base": 34.63,
   "cpT1_cover_real": 1.57,
   "cpT1_ear_real": 2.06,
   "cpT1_lid": 55.94,

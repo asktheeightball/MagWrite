@@ -119,31 +119,31 @@
     "not in manufacture.PARTS: PETG, supports from the plate only",
     "17 of the 237 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 2.8
+   "slicing_seconds": 1.5
   },
   "cpT1_base": {
    "ok": true,
-   "grams": 17.36,
-   "metres": 5.773,
-   "time": "58m",
-   "seconds": 3485,
-   "layers": 237,
+   "grams": 36.78,
+   "metres": 12.232,
+   "time": "1h44m",
+   "seconds": 6249,
+   "layers": 414,
    "layer_height": 0.2,
    "first_layer": 0.2,
    "supports": true,
    "warnings": [],
    "error": null,
-   "part_grams": 14.33,
-   "support_grams": 2.7,
-   "model_seconds": 3049,
-   "object_layers": 180,
-   "printed_height": 36.0,
+   "part_grams": 34.63,
+   "support_grams": 1.81,
+   "model_seconds": 5813,
+   "object_layers": 280,
+   "printed_height": 56.0,
    "support_setting": "from the plate only",
    "notes": [
     "not in manufacture.PARTS: PETG, supports from the plate only",
-    "57 of the 237 layers hold only support, at heights of their own"
+    "134 of the 414 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 1.5
+   "slicing_seconds": 2.2
   },
   "cpT1_cover_real": {
    "ok": true,
@@ -166,7 +166,7 @@
    "notes": [
     "not in manufacture.PARTS: PETG, supports from the plate only"
    ],
-   "slicing_seconds": 2.7
+   "slicing_seconds": 1.0
   },
   "cpT1_ear_real": {
    "ok": true,
@@ -190,14 +190,14 @@
     "not in manufacture.PARTS: PETG, supports from the plate only",
     "supports were enabled but the slicer found nothing to support"
    ],
-   "slicing_seconds": 1.1
+   "slicing_seconds": 1.0
   },
   "cpT1_lid": {
    "ok": true,
-   "grams": 57.06,
-   "metres": 18.979,
+   "grams": 57.07,
+   "metres": 18.981,
    "time": "1h55m",
-   "seconds": 6895,
+   "seconds": 6891,
    "layers": 181,
    "layer_height": 0.2,
    "first_layer": 0.2,
@@ -206,7 +206,7 @@
    "error": null,
    "part_grams": 55.94,
    "support_grams": 0.79,
-   "model_seconds": 6459,
+   "model_seconds": 6455,
    "object_layers": 145,
    "printed_height": 29.0,
    "support_setting": "from the plate only",
@@ -214,7 +214,7 @@
     "not in manufacture.PARTS: PETG, supports from the plate only",
     "36 of the 181 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 2.7
+   "slicing_seconds": 2.5
   },
   "cpT1_pawl_real": {
    "ok": true,
@@ -238,7 +238,7 @@
     "not in manufacture.PARTS: PETG, supports from the plate only",
     "supports were enabled but the slicer found nothing to support"
    ],
-   "slicing_seconds": 3.1
+   "slicing_seconds": 0.8
   },
   "cpT1_rail": {
    "ok": true,
@@ -278,7 +278,7 @@
    "error": null,
    "part_grams": 7.98,
    "support_grams": 0.02,
-   "model_seconds": 1344,
+   "model_seconds": 1345,
    "object_layers": 90,
    "printed_height": 18.0,
    "support_setting": "from the plate only",
@@ -310,7 +310,7 @@
     "not in manufacture.PARTS: PETG, supports from the plate only",
     "supports were enabled but the slicer found nothing to support"
    ],
-   "slicing_seconds": 2.7
+   "slicing_seconds": 0.9
   },
   "cpT2_thread_block": {
    "ok": true,
@@ -334,7 +334,7 @@
     "not in manufacture.PARTS: PETG, supports from the plate only",
     "supports were enabled but the slicer found nothing to support"
    ],
-   "slicing_seconds": 1.9
+   "slicing_seconds": 1.8
   },
   "cpT3_bar": {
    "ok": true,
@@ -358,7 +358,7 @@
     "not in manufacture.PARTS: PETG, supports from the plate only",
     "21 of the 70 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 3.2
+   "slicing_seconds": 0.8
   },
   "cpT3_floor": {
    "ok": true,
@@ -382,7 +382,7 @@
     "not in manufacture.PARTS: PETG, supports from the plate only",
     "17 of the 57 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 1.3
+   "slicing_seconds": 1.2
   },
   "cpT3_guide_real": {
    "ok": true,

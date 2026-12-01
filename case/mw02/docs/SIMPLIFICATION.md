@@ -21,7 +21,7 @@ height and lid thickness are the same to the tenth of a millimetre.
 | Filament, all print files, with supports | 1.13 kg | 1.12 kg | Bambu Studio, 0.20 mm, 4 walls, 25 % gyroid, PETG. Effectively unchanged: the parts removed were small, and the one-piece door is printed solid |
 | Print time, every file printed alone | 44 h | 41 h | same basis |
 | As carried (R4, keyboard, bank) | 2.32 kg with a 220 g placeholder bank | 2.22 kg with a 150 g placeholder bank | the bank placeholder changed to a real model class; like for like the case is about 30 g lighter |
-| Test pieces before the enclosure | 40 pieces in 7 coupons | 14 pieces in 3 tests, 6 of them production parts that are used afterwards | 180 g, 9 h |
+| Test pieces before the enclosure | 40 pieces in 7 coupons | 14 pieces in 3 tests, 6 of them production parts that are used afterwards | 199 g, 10 h |
 | Checks asked of the owner | 40 on the coupons, 50 on the machine | 12 on the test pieces, 12 on the machine | `TESTS.md` |
 | Owner measurements asked for | 46 rows | 17 items (A to Q) | 7 dimensions now come from the makers' own CAD |
 | Documents to read | 16 | 9 | `START_HERE.md` lists them |

@@ -23,7 +23,7 @@ needs the measurements and the three test pieces below. PHYSICAL PROTOTYPE VALID
    for it yet. Tell Claude the numbers, or put them in `registry.py` / `reg_eng.py`.
 2. **Bench-try the power bank** as soon as you have one: Pi and display on the desk, an hour at the writing screen.
    A bank that switches itself off at low current is no use, and no maker publishes that figure.
-3. **Print the three test pieces** (`manufacturing/coupons/`, 180 g, about 9 h) and run `docs/TESTS.md`
+3. **Print the three test pieces** (`manufacturing/coupons/`, 199 g, about 10 h) and run `docs/TESTS.md`
    T1 to T3: the hinge and display cable, screws in plastic, the stabilizer slide. Six of the fourteen pieces are
    production parts you keep.
 4. **Print the small fit parts** listed in `docs/TESTS.md` (I/O panels, inserts, tray, a keyboard button, the door)

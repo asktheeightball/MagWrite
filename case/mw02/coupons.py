@@ -81,7 +81,7 @@ def coupons(bodies):
              name="cpT1_lid_cheek_bridge"),
            C("solid.cylinder", diameter=V["m5_clear"], height=12.0, base=[x1 - 2.0, AY, AZ], axis="X", operation="cut",
              targets=["base_rail", "lid_display"], name="cpT1_pivot_bore")]
-    parts = [("cpT1_base", ["base", "base_plinth", "base_stripe"], (0, x1, 150, g.D, 20, 60), "+Z"),
+    parts = [("cpT1_base", ["base", "base_plinth", "base_stripe"], (0, x1, 150, g.D, -1, 60), "+Z"),
              ("cpT1_rail", ["base_rail"], (0, x1 + 3.6, 0, 300, 0, 100), "+Z"),
              ("cpT1_lid", ["lid_display"], (0, x1 + 8.0, 130, 300, 39, 70), "-Z"),
              ("cpT1_spine", ["lid_spine"], (0, x1, 0, 300, 0, 100), "+Y"),

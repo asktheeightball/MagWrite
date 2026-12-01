@@ -9,7 +9,15 @@
     {
      "id": "cpT1_base",
      "bodies": [
-      "base"
+      "base",
+      "base_plinth",
+      "base_stripe",
+      "base_stripe (1)",
+      "base_stripe (2)",
+      "base_stripe (3)",
+      "base_stripe (4)",
+      "base_stripe (5)",
+      "base_stripe (8)"
      ],
      "up": "+Z"
     },
