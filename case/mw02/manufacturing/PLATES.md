@@ -8,20 +8,20 @@ The label is the plate's name in Bambu Studio. Plates 1 to 11 are the whole mach
 
 | Plate | Label | Colour | Parts | Filament | Print time |
 |---|---|---|---|---|---|
-| 1 | 01 ivory - lid_display +7 | ivory | lid_display, hinge_barrel_r, hinge_barrel_l, base_rail, lid_spine, io_rear, sd_hatch, ffc_cover | 325.67 g | 8h49m |
-| 2 | 02 ivory + orange stripe - base_l +9 | ivory, orange stripe on base_l | base_l, rail_guide_l, rail_guide_r, front_latch, key_strip, hinge_ear_r, hinge_ear_l, knob, hinge_pawl_l, hinge_pawl_r | 206.89 g (200.69 g ivory, 6.20 g orange) | 5h45m |
-| 3 | 03 ivory + orange stripe - base_r +3 | ivory, orange stripe on base_r | base_r, track_side, track_rear, dial_carrier | 179.68 g (175.32 g ivory, 4.36 g orange) | 4h51m |
-| 4 | 04 ivory - lid_audio +2 | ivory | lid_audio, insert_echo, deck_pi | 239.70 g | 6h23m |
+| 1 | 01 ivory - lid_display +7 | ivory | lid_display, hinge_barrel_r, hinge_barrel_l, base_rail, lid_spine, io_rear, sd_hatch, ffc_cover | 325.54 g | 8h48m |
+| 2 | 02 ivory + orange stripe - base_l +9 | ivory, orange stripe on base_l | base_l, rail_guide_l, rail_guide_r, front_latch, key_strip, hinge_ear_r, hinge_ear_l, knob, hinge_pawl_l, hinge_pawl_r | 206.59 g (200.40 g ivory, 6.19 g orange) | 5h44m |
+| 3 | 03 ivory + orange stripe - base_r +3 | ivory, orange stripe on base_r | base_r, track_side, track_rear, dial_carrier | 179.15 g (174.81 g ivory, 4.34 g orange) | 4h49m |
+| 4 | 04 ivory - lid_audio +2 | ivory | lid_audio, insert_echo, deck_pi | 238.46 g | 6h20m |
 | 5 | 05 ivory - rear_bar +2 | ivory | rear_bar, rail_r, rail_l | 33.04 g | 1h00m |
 | 6 | 06 ivory - bank_carrier +2 | ivory | bank_carrier, insert_r4, name_plate | 112.55 g | 2h33m |
 | 7 | 07 ivory - lcd_bezel +3 | ivory | lcd_bezel, door_bezel, shutter_rear, shutter_side | 50.05 g | 1h25m |
 | 8 | 08 ivory - deck_bank +2 | ivory | deck_bank, base_keel, io_side | 40.41 g | 1h08m |
-| 9 | 09 orange - door_latch +5 | orange | door_latch, button4, kb_latch_r, kb_latch_l, accent_bar, bank_pull | 5.08 g | 18m |
+| 9 | 09 orange - door_latch +5 | orange | door_latch, button4, kb_latch_r, kb_latch_l, accent_bar, bank_pull | 4.94 g | 18m |
 | 10 | 10 translucent amber - audio_door | translucent amber | audio_door | 39.86 g | 54m |
 | 11 | 11 black - foot_r +1 | black | foot_r, foot_l | 1.84 g | 11m |
-| **Total** | | | **47 parts on 11 plates** | **1234.77 g** | **33h18m** |
+| **Total** | | | **47 parts on 11 plates** | **1232.43 g** | **33h10m** |
 
-Per filament: ivory 1177.43 g, orange 15.64 g, translucent amber 39.86 g, black 1.84 g.
+Per filament: ivory 1175.26 g, orange 15.47 g, translucent amber 39.86 g, black 1.84 g.
 
 ### Option plates
 
@@ -29,13 +29,13 @@ Not in the total above. Print one in place of the plain part it names, and leave
 
 | Plate | Label | Colour | Parts | Filament | Print time |
 |---|---|---|---|---|---|
-| 12 | OPTION logo lid (AMS) - replaces lid_display | ivory + orange + black | lid_display_logo | 247.01 g (240.31 g ivory, 2.73 g orange, 3.97 g black) | 6h48m |
+| 12 | OPTION logo lid (AMS) - replaces lid_display | ivory + orange + black | lid_display_logo | 247.00 g (240.31 g ivory, 2.73 g orange, 3.96 g black) | 6h48m |
 | 13 | OPTION logo name plate (AMS) - replaces name_plate | ivory + black | name_plate_logo | 22.11 g (21.20 g ivory, 0.91 g black) | 47m |
 | 14 | OPTION acrylic door frame - replaces audio_door | ivory | audio_door_acrylic | 12.65 g | 28m |
 
 The two logo plates mix filaments within their first three layers, so they print a small prime tower and change filament by AMS (plate 12: 6 changes, plate 13: 3 changes). The acrylic door frame takes the laser-cut pane of `laser/door_pane.svg`.
 
-Compared with slicing every part alone (`slicer_results.json`, 47 parts): 1241.06 g and 37h52m there, 1234.77 g and 33h18m here. That is -6.29 g and 4h34m less: every job has about 7 minutes of start sequence and 0.33 g of purge, and here there are 11 jobs, not 47.
+Compared with slicing every part alone (`slicer_results.json`, 47 parts): 1241.06 g and 37h52m there, 1232.43 g and 33h10m here. That is -8.63 g and 4h42m less: every job has about 7 minutes of start sequence and 0.33 g of purge, and here there are 11 jobs, not 47.
 
 Checks on the file: all passed (every part and option once and on a plate, every plate named, nothing outside a plate, one filament per plate apart from the stripe and the logo options, print orientation kept, per-object support and infill settings present, stripe changes in the G-code at the right layers, prime towers where they were put, every logo inlay in the first layer at the size of its STL).
 
