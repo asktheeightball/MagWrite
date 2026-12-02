@@ -208,6 +208,21 @@ class Editor:
             (self.row, start), "cut",
         )
 
+    def text_between(self, a, b):
+        """The text from one ``(row, column)`` to another, either way round."""
+        (r1, c1), (r2, c2) = sorted((tuple(a), tuple(b)))
+        if r1 == r2:
+            return self.lines[r1][c1:c2]
+        return "\n".join([self.lines[r1][c1:]] + self.lines[r1 + 1:r2] + [self.lines[r2][:c2]])
+
+    def cut_between(self, a, b):
+        """Take that text out, as one undoable step."""
+        (r1, c1), (r2, c2) = sorted((tuple(a), tuple(b)))
+        if (r1, c1) == (r2, c2):
+            return False
+        joined = self.lines[r1][:c1] + self.lines[r2][c2:]
+        return self._replace(r1, r2 - r1 + 1, [joined], (r1, c1), "cut")
+
     def kill_line(self):
         """Delete to the end of the paragraph, or join if already there."""
         line = self.line

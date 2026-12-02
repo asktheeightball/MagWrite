@@ -158,6 +158,10 @@ HELP = (
     ("CTRL+O", "page menu, and back to the page"),
     ("CTRL+S", "save now and keep a snapshot"),
     ("CTRL+Z / CTRL+Y", "undo / redo"),
+    ("ALT+/", "find; then CTRL+G next, CTRL+R back"),
+    ("ALT+M", "mark; move, then ALT+C cut or ALT+W copy"),
+    ("ALT+C / ALT+W", "no mark: cut / copy this paragraph"),
+    ("ALT+P", "paste (documents and the journal)"),
     ("", ""),
     ("ARROWS", "move"),
     ("CTRL+B / CTRL+F", "left / right"),
@@ -274,6 +278,11 @@ class App(bookui.BookMode):
         self.trail = []         # the menus ESC walks back through, outermost first
         self.choice = None
         self.shell_request = False
+        self.find_text = ""         # what was last looked for
+        self.found = None           # (editor, revision, row, column, length) to light
+        self.sel = None             # (row, column) the selection was marked at
+        self._sel_at = None         # (editor, revision) it was marked in
+        self.clip = ""              # what was last cut or copied
         self.off_request = None     # what to leave with once the picture is gone
         self.flash_until = 0.0
         self._goal_seen = None      # (day, mode, target) the goal was last looked at for
@@ -772,11 +781,30 @@ class App(bookui.BookMode):
             if self.editor is editor and editor.revision != before:
                 self._edited()
             return
+        self.found = None
+        if self.sel is not None and (self._sel_at != (editor, editor.revision) or name == "esc"):
+            self.sel = None             # a mark does not outlive an edit
+            if name == "esc":
+                return
         if len(name) == 1:
             if name.isprintable():
                 editor.insert(name)
         elif name == "enter":
             editor.newline()
+        elif name == "alt+/":
+            self.cmd_find()
+        elif name == "ctrl+g":
+            self._find(1)
+        elif name == "ctrl+r":
+            self._find(-1)
+        elif name == "alt+m":
+            self.cmd_select()
+        elif name == "alt+c":
+            self.cmd_cut()
+        elif name == "alt+w":
+            self.cmd_copy()
+        elif name == "alt+p":
+            self.cmd_paste()
         elif name == "tab":
             editor.insert("    ")
         elif name == "backspace":
@@ -1307,6 +1335,127 @@ class App(bookui.BookMode):
             return
         self._say(result, sticky=True)
 
+    # ------------------------------------------------------------------ find
+
+    def cmd_find(self):
+        """Ask what to look for in this document or chapter, and go to it."""
+        if self.editor is None:
+            return
+
+        def submit(text):
+            if not text:
+                raise ValueError("FIND WHAT?")
+            self.find_text = text
+            self._find(1)
+
+        self._ask("FIND", self.find_text,
+                  "ENTER finds it. Then CTRL+G is the next one, CTRL+R the one before.", submit)
+
+    def _find(self, step):
+        """Go to the next (or the previous) place the text is, either case."""
+        wanted = self.find_text
+        if not wanted:
+            self.cmd_find()
+            return
+        editor = self.editor
+        needle = wanted.lower()
+        spots = []
+        for row, line in enumerate(editor.lines):
+            low = line.lower()
+            if len(low) != len(line):
+                low = line              # a letter whose small form is longer
+            at = low.find(needle)
+            while at >= 0:
+                spots.append((row, at))
+                at = low.find(needle, at + 1)
+        if not spots:
+            self._say("NOT FOUND: " + wanted)
+            return
+        here = (editor.row, editor.column)
+        if step > 0:
+            later = [spot for spot in spots if spot > here]
+            spot, wrapped = (later[0], "") if later else (spots[0], " (BACK AT THE TOP)")
+        else:
+            earlier = [spot for spot in spots if spot < here]
+            spot, wrapped = (earlier[-1], "") if earlier else (spots[-1], " (ROUND TO THE END)")
+        editor.place(spot[0], spot[1])
+        self.peek = 0
+        self.found = (editor, editor.revision, spot[0], spot[1], len(needle))
+        self._say("FOUND %d OF %d%s - CTRL+G NEXT, CTRL+R BACK" % (
+            spots.index(spot) + 1, len(spots), wrapped))
+
+    # -------------------------------------------------- cut, copy and paste
+
+    def _documents_only(self):
+        if self.book is None and self.editor is not None:
+            return True
+        self._say("THAT IS FOR DOCUMENTS - IN A BOOK, ALT+C CUTS TO DARLINGS")
+        return False
+
+    def cmd_select(self):
+        """Start (or drop) a selection at the cursor."""
+        if not self._documents_only():
+            return
+        if self.sel is not None:
+            self.sel = None
+            self._say("MARK DROPPED")
+            return
+        editor = self.editor
+        self.sel = (editor.row, editor.column)
+        self._sel_at = (editor, editor.revision)
+        self._say("MARKED - MOVE, THEN ALT+C CUTS, ALT+W COPIES (ESC DROPS)")
+
+    def _selection(self):
+        """((row, column), (row, column)) in order, or None with no mark."""
+        editor = self.editor
+        if self.sel is None or self._sel_at != (editor, editor.revision):
+            return None
+        return tuple(sorted((self.sel, (editor.row, editor.column))))
+
+    def _take(self, cut):
+        if not self._documents_only():
+            return
+        editor = self.editor
+        span = self._selection()
+        self.sel = None
+        if span is None:
+            # No mark: the whole paragraph, which pastes back as a paragraph.
+            text = editor.line + "\n"
+            if cut and text.strip():
+                row = editor.row
+                editor.replace_lines(row, 1, [], (min(row, max(0, len(editor.lines) - 2)), 0))
+        else:
+            text = editor.text_between(*span)
+            if cut:
+                editor.cut_between(*span)
+        if cut:
+            self._edited()      # (said here too: the page menu also cuts)
+        if not text.strip():
+            self._say("NOTHING THERE TO " + ("CUT" if cut else "COPY"))
+            return
+        self.clip = text
+        self._say("%s %d WORDS - ALT+P PASTES" % ("CUT" if cut else "COPIED", words.count_text(text)))
+
+    def cmd_cut(self):
+        self._take(True)
+
+    def cmd_copy(self):
+        self._take(False)
+
+    def cmd_paste(self):
+        if not self._documents_only():
+            return
+        if not self.clip:
+            self._say("NOTHING TO PASTE")
+            return
+        editor = self.editor
+        self.sel = None
+        if self.clip.endswith("\n"):
+            editor.place(editor.row, 0)     # whole paragraphs go in above this one
+        editor.insert(self.clip)
+        self._edited()
+        self._say("PASTED %d WORDS" % words.count_text(self.clip))
+
     def cmd_quit(self):
         self._leave("shell")
 
@@ -1359,6 +1508,11 @@ class App(bookui.BookMode):
         ("a", "MOVE TO ARCHIVE", "cmd_archive"),
         ("h", "HISTORY", "cmd_history"),
         ("g", "WORD GOAL", "cmd_goal"),
+        ("f", "FIND", "cmd_find"),
+        ("m", "MARK TEXT", "cmd_select"),
+        ("c", "CUT", "cmd_cut"),
+        ("w", "COPY", "cmd_copy"),
+        ("p", "PASTE", "cmd_paste"),
     )
     MENU_BOOK = (
         ("o", "OUTLINE", "cmd_outline"),
@@ -1367,6 +1521,7 @@ class App(bookui.BookMode):
         ("n", "NEW CHAPTER", "cmd_new_chapter"),
         ("r", "CHAPTER TITLE", "cmd_chapter_title"),
         ("h", "CHAPTER HISTORY", "cmd_history"),
+        ("f", "FIND", "cmd_find"),
     )
     MENU_TOOLS = (
         ("s", "WORD SPRINT", "cmd_sprint"),
@@ -1631,10 +1786,24 @@ class App(bookui.BookMode):
         pad = " " * margin
         body = []
         top = self._view_top(lines, body_rows)
+        lit = self._selection()
+        if lit is None and self.found and self.found[:2] == (editor, editor.revision):
+            _, _, row, at, length = self.found
+            lit = ((row, at), (row, at + length))
         for logical_row, start, end in self.layout.window(lines, top, body_rows):
             line = lines[logical_row]
             style = BOLD if line.startswith("#") else NORMAL
-            body.append([(fit(pad + display(line[start:end]), cols), style)])
+            shown = display(line[start:end])
+            lo = hi = 0
+            if lit and lit[0][0] <= logical_row <= lit[1][0]:
+                lo = max(start, lit[0][1] if logical_row == lit[0][0] else 0)
+                hi = min(end, lit[1][1] if logical_row == lit[1][0] else end)
+            if lo < hi:
+                lo, hi = lo - start, hi - start
+                body.append([(pad + shown[:lo], style), (shown[lo:hi], REVERSE),
+                             (fit(shown[hi:], cols - margin - hi), style)])
+            else:
+                body.append([(fit(pad + shown, cols), style)])
         while len(body) < body_rows:
             body.append([(fit("", cols), NORMAL)])
         if not top <= index < top + body_rows:
