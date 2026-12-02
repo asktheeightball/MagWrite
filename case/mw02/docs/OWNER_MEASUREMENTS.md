@@ -25,13 +25,13 @@ where to measure, with diagrams. Updated 2026-12-01.
 | 16 | C | LCD panel mass | owner: use the published figure. None is published; 150 g estimate kept |
 | 17 | F | Display cable you will use: length, thickness, stiffener length at each end | owner has a 150 mm cable, too short and poor. A 300 mm cable must be bought (route is 281 mm) |
 | 18 | - | Which player goes in first: HiBy R4 or Echo Mini | both, swapping: both inserts are needed |
-| 19 | M | R4, right edge: power, previous, play, next, each from the nearest corner | right edge: 4 buttons (owner). Positions not measured |
-| 20 | M | R4, left edge: microSD slot, volume up, volume down, each from the nearest corner | left edge: 2 buttons (owner). Positions not measured |
-| 21 | M | R4, top edge: the lever, from the nearest corner | power is at the top left (owner). Positions not measured |
-| 22 | M | R4, bottom edge: 4.4 mm, 3.5 mm and USB-C sockets, each from the nearest corner | bottom: two headphone jacks and USB-C (owner). Positions not measured |
+| 19 | M | R4, right edge: power, previous, play, next, each from the nearest corner | right edge: 4 buttons (owner). Now taken from a clip-on reference case: one slot 17 to 71 mm below the top of the handle. Check on the reprint |
+| 20 | M | R4, left edge: microSD slot, volume up, volume down, each from the nearest corner | left edge: 2 buttons (owner). From the reference case: openings 5 to 15 and 37 to 63 mm below the top of the handle, made one slot. Check on the reprint |
+| 21 | M | R4, top edge: the lever, from the nearest corner | power is at the top left (owner). The reference case's top opening is on the lower shelf right of the handle, 48 to 62 mm from the left edge; the insert opens both. Say which is right |
+| 22 | M | R4, bottom edge: 4.4 mm, 3.5 mm and USB-C sockets, each from the nearest corner | bottom: two headphone jacks and USB-C (owner). From the reference case: jacks 3 to 30 mm and USB-C 36 to 51 mm from the left edge; one notch covers both |
 | 23 | N | Your headphone plug: body length, diameter, straight or right-angle | owner: use typical sizes; right-angle plugs still assumed |
 | 24 | N | Your USB-C plug for the player: body length, width, straight or right-angle | see 23 |
-| 25 | O | Echo Mini: check the scaled positions in the table below (only if you will use it) | open |
+| 25 | O | Echo Mini: check the scaled positions in the table below (only if you will use it) | owner, with the first printed insert: width and length fit; buttons are on the top edge, headphones on the right; the button cut-out was too shallow (now down to the pocket floor, over all five buttons). Button positions from a reference case: 8-16.5, 20.5-37, 40-48, 52-60, 64-72 mm from one end |
 | 26 | P | Power bank: which one; length, width, thickness, mass | to be decided |
 | 27 | P | Power bank: where the output port sits on its end face, and its type | to be decided |
 | 28 | Q | Plugs you will really use, each as width x thickness x length: USB-A, Ethernet with boot, HDMI, micro-USB power, 3.5 mm A/V | only USB-A, Ethernet and micro-USB power will be used (owner). Sizes not measured; typical sizes kept. HDMI and A/V unused |

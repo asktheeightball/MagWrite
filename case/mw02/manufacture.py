@@ -85,7 +85,7 @@ PARTS = {
     "audio_door": (["audio_door"], "+Z", 0, AMBER, S_NONE, "one piece, translucent; 100 % infill, outer face on a smooth plate"),
     "door_bezel": (["door_bezel"], "+Z", 0, GRAPHITE, S_NONE, ""),
     "door_latch": (["door_latch"], "-Z", 0, ORANGE, S_PLATE, "arms on the plate; a little support under the nose"),
-    "insert_r4": (["insert_r4"], "-Z", 0, GRAPHITE, S_NONE, "back straps on the plate"),
+    "insert_r4": (["insert_r4"], "-Z", 0, GRAPHITE, S_NONE, "back panel on the plate"),
     "insert_echo": (["insert_echo"], "-Z", 0, GRAPHITE, S_PLATE, "open back on the plate; supports stand inside the hollow under the 2 mm front skin and come out through the back"),
 }
 OPTIONAL = {}        # none: the control electronics are fitted as standard (owner, 2026-12-01), so the two dummy parts are gone

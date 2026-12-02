@@ -160,6 +160,18 @@ Terms: an *FFC* is a flat flexible cable; *DSI* is the Pi's display connector; a
 - Licence and make counts for every Printables, MakerWorld and Thingiverse model listed above.
 
 
+## Player cases supplied by the owner, measured 2026-12-01
+
+The owner downloaded these and handed them over as dimensional references. Only measurements were taken (cavity size, outline, where the openings are); no geometry was copied, and the files are not in this repository. The figures are in `generate.py` (`R4_OUTLINE`, `R4_PORTS`, `ECHO_BODY`).
+
+| File | From | What it gave | How it was used |
+|---|---|---|---|
+| `R4 Case v2.stl`, a tight clip-on case | https://www.printables.com/model/1233608-hiby-r4-slim-case (the owner's link; the page itself was not opened) | Cavity 68.24 wide, 130.11 long over the handle and 127.0 right of it, 16.8 deep under the lip. Corner cut-offs of 5 mm top left and bottom right. Openings on all four edges and a window in the back | `insert_r4` pocket outline, thickness 16.8 instead of the published 18.5, every cut-out, the back window |
+| `Echo Mini Case V5 TPU.3mf`, a cassette-style sleeve | MakerWorld, "Fiio SnowSky Echo Mini Case, TPU Edition" | Cavity 80.84 x 54.02 x 14.4; a 22.5 mm slot in each end; no button openings | Start of the plug channel in `insert_echo`. Size not adopted: the owner's printed insert already fitted at 80 x 54.5 |
+| `snowsky_echomini_a.stl`, `_b.stl`, `_button.stl`, a two-part hard case | source not stated by the owner | Cavity 80.35 x 54.9 x 13.9; five buttons along one long edge at 8-16.5, 20.5-37, 40-48, 52-60 and 64-72 mm from one end | Width and reach of the button cut-out in `insert_echo` |
+
+HiBy's own front-view product image (store.hiby.com) was scaled to the published length as a cross-check of the R4 outline; it agrees with the case within 0.5 mm.
+
 ## MakerWorld leads found 2026-12-01, not yet downloaded
 
 Found by browsing MakerWorld signed in as the owner. Print and download counts are as the search page showed them. None of these has been opened or measured yet.

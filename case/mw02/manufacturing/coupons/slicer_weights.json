@@ -1,5 +1,5 @@
 {
- "geometry_rev": "5a62868040",
+ "geometry_rev": "c3d1cdafdc",
  "grams": {
   "cpT1_barrel_real": 8.83,
   "cpT1_base": 46.65,
@@ -12,7 +12,7 @@
   "cpT2_nut_block": 6.5,
   "cpT2_thread_block": 19.53,
   "cpT3_bar": 2.35,
-  "cpT3_floor": 21.06,
+  "cpT3_floor": 21.05,
   "cpT3_guide_real": 10.3,
   "cpT3_rail_real": 10.1
  },

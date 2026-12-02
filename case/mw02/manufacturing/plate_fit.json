@@ -1,5 +1,5 @@
 {
- "geometry_rev": "5a62868040",
+ "geometry_rev": "c3d1cdafdc",
  "plate": [
   256.0,
   256.0,
@@ -743,7 +743,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 5140,
+   "triangles": 3294,
    "up": "-Z",
    "yaw": 0
   },
@@ -759,7 +759,7 @@
    ],
    "fits": true,
    "needs_excluded_corner": false,
-   "triangles": 4758,
+   "triangles": 4658,
    "up": "-Z",
    "yaw": 0
   }

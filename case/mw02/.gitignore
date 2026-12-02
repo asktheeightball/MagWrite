@@ -12,3 +12,5 @@ __pycache__/
 /out/mw02_wp002.sc
 /manufacturing/MW02_all_plates.3mf
 /manufacturing/MW02_logo_parts.3mf
+# third-party reference models handed over by the owner: measured, never redistributed
+/reference/

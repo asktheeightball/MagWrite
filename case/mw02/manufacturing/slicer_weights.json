@@ -1,8 +1,8 @@
 {
- "geometry_rev": "5a62868040",
+ "geometry_rev": "c3d1cdafdc",
  "grams": {
   "base_l": 172.36,
-  "base_r": 164.47,
+  "base_r": 164.53,
   "base_rail": 30.84,
   "base_keel": 12.5,
   "deck_pi": 17.03,
@@ -46,8 +46,8 @@
   "audio_door": 39.87,
   "door_bezel": 7.07,
   "door_latch": 2.0,
-  "insert_r4": 20.82,
-  "insert_echo": 68.35
+  "insert_r4": 39.93,
+  "insert_echo": 66.69
  },
  "part_grams": {
   "base_l": 168.42,
@@ -95,7 +95,7 @@
   "audio_door": 39.53,
   "door_bezel": 6.74,
   "door_latch": 1.53,
-  "insert_r4": 20.48,
-  "insert_echo": 47.87
+  "insert_r4": 39.6,
+  "insert_echo": 49.67
  }
 }

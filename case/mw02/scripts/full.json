@@ -13720,15 +13720,15 @@
  {
   "command": "solid.box",
   "params": {
-   "length": 60.0,
+   "length": 50.5,
    "width": 3.4,
    "height": 21.8,
    "corner": [
-    210.5,
+    208.15,
     141.3,
     50.5
    ],
-   "name": "r4_jacks_bottom",
+   "name": "r4_sockets_bottom",
    "operation": "cut",
    "targets": [
     "insert_r4"
@@ -13739,14 +13739,14 @@
   "command": "solid.box",
   "params": {
    "length": 9.55,
-   "width": 90,
-   "height": 15.5,
+   "width": 57.0,
+   "height": 16.3,
    "corner": [
     274.65,
-    20,
+    27.15,
     50.5
    ],
-   "name": "r4_right_buttons_PLACEHOLDER",
+   "name": "r4_right_buttons",
    "operation": "cut",
    "targets": [
     "insert_r4"
@@ -13757,14 +13757,14 @@
   "command": "solid.box",
   "params": {
    "length": 9.55,
-   "width": 90,
-   "height": 15.5,
+   "width": 61.5,
+   "height": 16.3,
    "corner": [
     196.8,
-    20,
+    14.65,
     50.5
    ],
-   "name": "r4_left_volume_sd_PLACEHOLDER",
+   "name": "r4_left_volume_sd",
    "operation": "cut",
    "targets": [
     "insert_r4"
@@ -13774,15 +13774,183 @@
  {
   "command": "solid.box",
   "params": {
-   "length": 60.0,
-   "width": 3.4,
-   "height": 15.5,
+   "length": 72.3,
+   "width": 133.6,
+   "height": 2.5,
    "corner": [
-    210.5,
+    204.35,
+    9.7,
+    68.8
+   ],
+   "name": "r4_back_panel",
+   "operation": "join",
+   "targets": [
+    "insert_r4"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 65.2,
+   "width": 45.0,
+   "height": 4.5,
+   "corner": [
+    207.85,
+    16.05,
+    67.8
+   ],
+   "name": "r4_back_window",
+   "operation": "cut",
+   "targets": [
+    "insert_r4"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 70.3,
+   "width": 1.4,
+   "height": 4.3,
+   "corner": [
+    205.35,
+    142.3,
+    67.0
+   ],
+   "name": "r4_bottom_bar",
+   "operation": "join",
+   "targets": [
+    "insert_r4"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 26.2,
+   "width": 4.1,
+   "height": 18.3,
+   "corner": [
+    250.45,
+    9.7,
+    51.5
+   ],
+   "name": "r4_fill_top_right",
+   "operation": "join",
+   "targets": [
+    "insert_r4"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 51.5,
+   "name": "sk_r4_fill_top_left"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     204.35,
+     9.7
+    ],
+    [
+     210.35,
+     9.7
+    ],
+    [
+     204.35,
+     15.7
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_r4_fill_top_left",
+   "distance": 18.299999999999997,
+   "name": "r4_fill_top_left",
+   "operation": "join",
+   "targets": [
+    "insert_r4"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 51.5,
+   "name": "sk_r4_fill_bottom_right"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     276.65,
+     143.3
+    ],
+    [
+     270.85,
+     143.3
+    ],
+    [
+     276.65,
+     137.5
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_r4_fill_bottom_right",
+   "distance": 18.299999999999997,
+   "name": "r4_fill_bottom_right",
+   "operation": "join",
+   "targets": [
+    "insert_r4"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 33.1,
+   "width": 3.4,
+   "height": 16.3,
+   "corner": [
+    212.35,
     8.3,
     50.5
    ],
-   "name": "r4_top_edge_PLACEHOLDER",
+   "name": "r4_top_handle",
    "operation": "cut",
    "targets": [
     "insert_r4"
@@ -13792,34 +13960,16 @@
  {
   "command": "solid.box",
   "params": {
-   "length": 72.3,
-   "width": 16.0,
-   "height": 0.8,
+   "length": 16.5,
+   "width": 6.5,
+   "height": 16.3,
    "corner": [
-    204.35,
-    28.5,
-    70.5
+    253.25,
+    8.3,
+    50.5
    ],
-   "name": "r4_back_strap1",
-   "operation": "join",
-   "targets": [
-    "insert_r4"
-   ]
-  }
- },
- {
-  "command": "solid.box",
-  "params": {
-   "length": 72.3,
-   "width": 16.0,
-   "height": 0.8,
-   "corner": [
-    204.35,
-    108.5,
-    70.5
-   ],
-   "name": "r4_back_strap2",
-   "operation": "join",
+   "name": "r4_top_button",
+   "operation": "cut",
    "targets": [
     "insert_r4"
    ]
@@ -14020,11 +14170,11 @@
   "command": "solid.box",
   "params": {
    "length": 5.2,
-   "width": 82.2,
+   "width": 83.7,
    "height": 16.5,
    "corner": [
     279.0,
-    62.5,
+    61.0,
     50.5
    ],
    "name": "echo_jack_channel",
@@ -14037,11 +14187,11 @@
  {
   "command": "solid.box",
   "params": {
-   "length": 61.0,
+   "length": 67.0,
    "width": 28.45,
-   "height": 10.0,
+   "height": 16.5,
    "corner": [
-    209.0,
+    206.0,
     21.3,
     50.5
    ],
@@ -14057,11 +14207,11 @@
   "params": {
    "length": 81.4,
    "width": 35.45,
-   "height": 9.8,
+   "height": 3.3,
    "corner": [
     199.8,
     11.3,
-    62.5
+    69.0
    ],
    "name": "echo_hollow_far",
    "operation": "cut",
@@ -15158,15 +15308,177 @@
   "command": "solid.box",
   "params": {
    "length": 68.3,
-   "width": 129.6,
-   "height": 18.5,
+   "width": 130.1,
+   "height": 16.8,
    "corner": [
     206.35,
-    11.7,
+    11.45,
     51.8
    ],
    "name": "r4_blank",
    "body_name": "PROXY_hiby_r4"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 50.8,
+   "name": "sk_r4_top_left_chamfer"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     205.35,
+     10.45
+    ],
+    [
+     211.35,
+     10.45
+    ],
+    [
+     205.35,
+     16.45
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_r4_top_left_chamfer",
+   "distance": 18.8,
+   "name": "r4_top_left_chamfer",
+   "operation": "cut",
+   "targets": [
+    "PROXY_hiby_r4"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 50.8,
+   "name": "sk_r4_handle_end"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     245.95,
+     10.45
+    ],
+    [
+     250.45,
+     10.45
+    ],
+    [
+     250.45,
+     14.55
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_r4_handle_end",
+   "distance": 18.8,
+   "name": "r4_handle_end",
+   "operation": "cut",
+   "targets": [
+    "PROXY_hiby_r4"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 50.8,
+   "name": "sk_r4_bottom_right_chamfer"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     269.55,
+     142.55
+    ],
+    [
+     275.65,
+     142.55
+    ],
+    [
+     275.65,
+     136.45
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_r4_bottom_right_chamfer",
+   "distance": 18.8,
+   "name": "r4_bottom_right_chamfer",
+   "operation": "cut",
+   "targets": [
+    "PROXY_hiby_r4"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 26.2,
+   "width": 4.1,
+   "height": 18.8,
+   "corner": [
+    249.45,
+    10.45,
+    50.8
+   ],
+   "name": "r4_top_right_step",
+   "operation": "cut",
+   "targets": [
+    "PROXY_hiby_r4"
+   ]
   }
  },
  {

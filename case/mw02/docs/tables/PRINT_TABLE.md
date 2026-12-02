@@ -1,13 +1,13 @@
 # Print table
 
-Generated from `manufacture.py`, `manufacturing/plate_fit.json`. Geometry revision `5a62868040`.
+Generated from `manufacture.py`, `manufacturing/plate_fit.json`. Geometry revision `c3d1cdafdc`.
 
 Up = the model direction that points up on the plate. Size = the part as it lies on the plate (X, Y, Z), from the exported mesh.
 
 | Part | Up | Yaw | Colour | Supports | Size on plate | Fits 256 x 256 x 250 with 5 mm brim | Sliced: g / time | Note |
 |---|---|---|---|---|---|---|---|---|
 | `base_l` | +Z |  | ivory, with an orange stripe from 6 to 8 mm | from the plate only | 148 x 187 x 62 | yes | 172 g / 4h36m | left half, cut at X = 148 |
-| `base_r` | +Z |  | ivory, with an orange stripe from 6 to 8 mm | from the plate only | 148 x 187 x 62 | yes | 164 g / 4h17m | right half |
+| `base_r` | +Z |  | ivory, with an orange stripe from 6 to 8 mm | from the plate only | 148 x 187 x 62 | yes | 165 g / 4h17m | right half |
 | `base_rail` | +Z |  | ivory | none | 244.4 x 16.8 x 25.64 | yes | 31 g / 1h05m | cable guide and pawl pockets face up |
 | `base_keel` | +Z |  | ivory | none | 20 x 164 x 6 | yes | 12 g / 29m |  |
 | `deck_pi` | -Z |  | ivory | none | 107.4 x 64.1 x 27.8 | yes | 17 g / 45m | top face on the plate; posts and bosses stand up |
@@ -51,13 +51,13 @@ Up = the model direction that points up on the plate. Size = the part as it lies
 | `audio_door` | +Z |  | translucent amber | none | 97.4 x 137 x 5 | yes | 40 g / 54m | one piece, translucent; 100 % infill, outer face on a smooth plate |
 | `door_bezel` | +Z |  | ivory | none | 108.1 x 142.4 x 4 | yes | 7 g / 19m |  |
 | `door_latch` | -Z |  | orange | from the plate only | 8.6 x 100 x 7 | yes | 2 g / 12m | arms on the plate; a little support under the nose |
-| `insert_r4` | -Z |  | ivory | none | 85.4 x 137.3 x 19.8 | yes | 21 g / 41m | back straps on the plate |
-| `insert_echo` | -Z |  | ivory | from the plate only | 85.4 x 137.3 x 19.8 | yes | 68 g / 1h45m | open back on the plate; supports stand inside the hollow under the 2 mm front skin and come out through the back |
+| `insert_r4` | -Z |  | ivory | none | 85.4 x 137.3 x 19.8 | yes | 40 g / 1h07m | back panel on the plate |
+| `insert_echo` | -Z |  | ivory | from the plate only | 85.4 x 137.3 x 19.8 | yes | 67 g / 1h45m | open back on the plate; supports stand inside the hollow under the 2 mm front skin and come out through the back |
 
 ## What the slicer said
 
 Bambu Studio 02.09.02.62; printer `Bambu Lab X1 Carbon 0.4 nozzle`; process `0.20mm Standard @BBL X1C`; filament `Bambu PLA Basic @BBL X1C`; plate Textured PEI Plate.
-47 of 47 print files sliced: 1224 g of filament in all (1177 g in the parts, 31 g in supports; the rest is the start purge), 37.4 h of machine time if every part is printed alone.
+47 of 47 print files sliced: 1241 g of filament in all (1198 g in the parts, 27 g in supports; the rest is the start purge), 37.9 h of machine time if every part is printed alone.
 
 Warnings are Bambu Studio's own words. Notes are what `slice.py` noticed in the result. A part with neither is not listed.
 
@@ -75,4 +75,4 @@ Test pieces are sliced with supports from the plate allowed; where the slicer fi
 | `lid_spine` | - | 24 of the 114 layers hold only support, at heights of their own |
 | `knob` | - | turned -179.9 degrees about Z by the arranger (its own choice of placement; the part is not tipped or scaled) |
 | `door_latch` | - | 18 of the 53 layers hold only support, at heights of their own |
-| `insert_echo` | - | 56 of the 155 layers hold only support, at heights of their own |
+| `insert_echo` | - | 48 of the 147 layers hold only support, at heights of their own |

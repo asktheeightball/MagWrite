@@ -1,5 +1,5 @@
 {
- "geometry_rev": "5a62868040",
+ "geometry_rev": "c3d1cdafdc",
  "rows": [
   {
    "check": "keycaps to everything on the shut lid's face (bezel, strip, dial, keys, door, LCD)",
@@ -96,8 +96,8 @@
    ],
    "at": [
     206.3,
-    28.5,
-    70.5
+    15.4,
+    68.8
    ],
    "intended_contacts": [],
    "overlaps": [],
@@ -271,9 +271,9 @@
     "PROXY_echo_mini"
    ],
    "at": [
-    199.5,
+    279.0,
     104.2,
-    66.3
+    66.2
    ],
    "intended_contacts": [],
    "overlaps": [],

@@ -1,6 +1,6 @@
 # Kernel checks
 
-Generated from `evidence/checks.json` and `evidence/clearances.json`. Geometry revision `5a62868040`.
+Generated from `evidence/checks.json` and `evidence/clearances.json`. Geometry revision `c3d1cdafdc`.
 Raw replies: `evidence/raw/<script>.json`. A check passes when every overlap the kernel reports matches a named rule
 (the allow-list in `evidence.py`) and nothing was left unchecked or truncated.
 

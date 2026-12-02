@@ -644,6 +644,34 @@ def _insert(b):
     return [box(b, BAY_X0 + 0.3, BAY_X1 - 0.3, BAY_Y0 + 0.3, BAY_Y1 - 0.3, INS_Z0, INS_Z1, b + "_blank")]
 
 
+# HiBy R4, front view, mm: u from the left edge, v from the top of the handle. Not a rectangle: the top left corner is
+# cut off (tl), the handle ends at step_u and everything right of it is step_d lower, the bottom right corner is cut off
+# (br). Measured on 2026-12-01 from the cavity of a tight clip-on case the owner supplied ("R4 Case v2.stl", from
+# printables.com/model/1233608-hiby-r4-slim-case; dimensional reference only, no geometry copied): cavity 68.24 wide,
+# 130.11 long over the handle, 127.0 right of it, 16.8 deep under its lip. HiBy's front-view product image agrees
+# within 0.5 mm. Owner, 2026-12-01: use the case's measurements, so the player is taken as 16.8 thick, not the published
+# 18.5 (which must include the raised back panel). back_window (u0, u1, v0, v1) is that case's window for the R4's raised back panel.
+R4_OUTLINE = dict(len=130.1, thick=16.8, tl=5.0, step_u=43.1, step_d=3.1, br=5.1, back_window=(2.0, 66.2, 5.1, 49.1))
+# Openings of the same case, along each edge: bottom (u) both jacks and USB-C; right (v) the four buttons; left (v) the
+# small slot near the top and the two volume buttons; top (u) the button on the lower shelf.
+R4_PORTS = dict(bottom=(3.3, 50.8), right=(17.2, 71.2), left=(4.7, 63.2), top=(48.4, 61.9))
+
+
+# Snowsky Echo Mini, lying landscape, mm. Measured on 2026-12-01 from the cavity of a TPU sleeve case the owner supplied
+# ("Echo Mini Case V5 TPU.3mf", MakerWorld model 1596691's TPU edition; dimensional reference only, no geometry copied):
+# cavity 80.84 x 54.02 x 14.4. A TPU sleeve is made a little small, so each figure is the larger of the cavity and the
+# published 80 x 54.5 x 14.5. end_slot: the sleeve's opening in each end (jacks one end, USB-C and card the other),
+# across the width from the player's centre line; it is 6.5 high, centred 1 mm toward the back. The sleeve has no
+# openings for the buttons (they are pressed through it), so it does not say where they are.
+# A second reference the same day, a two-part hard case with a separate button strip ("snowsky_echomini_a/b/button.stl"):
+# cavity 80.35 x 54.9 x 13.9, so the width is 54.9; five buttons along ONE long edge at 8.0-16.5, 20.5-37.0 (double),
+# 40-48, 52-60 and 64-72 mm from one end, 3.7 to 9.55 from one face. Its end openings are 11 mm, inside end_slot.
+# Owner, 2026-12-01, with the first printed insert (pocket for 54.5 wide, button scoop 9 deep) and the player in hand:
+# "the width was fine but the buttons were semi hidden. The buttons are on the top, headphones are on the right."
+# So the width stays 54.5, and the scoop now goes down to the pocket floor. "Length was fine" too: it stays 80.0.
+ECHO_BODY = dict(l=80.0, w=54.5, t=14.5, end_slot=(-14.0, 9.0), buttons=(8.0, 72.0), button_depth=10.2)
+
+
 def insert_r4():
     b = "insert_r4"
     cl = V["player_clr"]
@@ -733,8 +761,16 @@ def ribbon():
 
 def r4():
     cx, cy = (BAY_X0 + BAY_X1) / 2, (BAY_Y0 + BAY_Y1) / 2
-    return [box("PROXY_hiby_r4", cx - V["r4_w"] / 2, cx + V["r4_w"] / 2, cy - V["r4_l"] / 2, cy + V["r4_l"] / 2,
-                INS_Z0 + 0.3, INS_Z0 + 0.3 + V["r4_t"], "r4_blank")]
+    b, w, o = "PROXY_hiby_r4", V["r4_w"], R4_OUTLINE
+    l, z0, t = o["len"], INS_Z0 + 0.3, o["thick"]
+    x0, y0 = cx - w / 2, cy - l / 2                      # the player's top left corner, seen from the front (top = lid's free edge)
+    c = [box(b, x0, x0 + w, y0, y0 + l, z0, z0 + t, "r4_blank")]
+    for name, tri in (("r4_top_left_chamfer", [(-E, -E), (o["tl"], -E), (-E, o["tl"])]),
+                      ("r4_handle_end", [(o["step_u"] - 3.5, -E), (o["step_u"] + E, -E), (o["step_u"] + E, o["step_d"])]),
+                      ("r4_bottom_right_chamfer", [(w - o["br"], l + E), (w + E, l + E), (w + E, l - o["br"])])):
+        c += xy_prism(b, [(round(x0 + u, 4), round(y0 + v, 4)) for u, v in tri], z0 - E, t + 2 * E, name, "cut")
+    c.append(cut(b, x0 + o["step_u"], x0 + w + E, y0 - E, y0 + o["step_d"], z0 - E, z0 + t + E, "r4_top_right_step"))
+    return c
 
 
 def echo():

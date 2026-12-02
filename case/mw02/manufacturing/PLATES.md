@@ -9,19 +9,19 @@ Bambu Studio 02.09.02.62, Bambu Lab X1 Carbon 0.4 nozzle, Bambu PLA Basic, Textu
 | 1 | ivory | lid_display, hinge_barrel_r, hinge_barrel_l, base_rail, lid_spine, io_rear, sd_hatch, ffc_cover | 325.67 g | 8h49m |
 | 2 | ivory, orange stripe on base_l | base_l, rail_guide_l, track_rear, base_keel, io_side, front_latch, dial_carrier, key_strip, hinge_ear_r, hinge_ear_l, knob, hinge_pawl_l, hinge_pawl_r | 217.30 g (211.33 g ivory, 5.97 g orange) | 6h02m |
 | 3 | ivory, orange stripe on base_r | base_r, rail_guide_r | 175.67 g (171.54 g ivory, 4.13 g orange) | 4h41m |
-| 4 | ivory | lid_audio, insert_echo, deck_pi | 241.36 g | 6h23m |
+| 4 | ivory | lid_audio, insert_echo, deck_pi | 239.70 g | 6h23m |
 | 5 | ivory | rear_bar, rail_r, rail_l | 33.04 g | 1h00m |
-| 6 | ivory | bank_carrier, insert_r4, name_plate | 93.37 g | 2h07m |
+| 6 | ivory | bank_carrier, insert_r4, name_plate | 112.55 g | 2h33m |
 | 7 | ivory | lcd_bezel, door_bezel, shutter_rear | 46.98 g | 1h20m |
 | 8 | ivory | deck_bank, track_side, shutter_side | 34.69 g | 57m |
 | 9 | orange | door_latch, button4, kb_latch_r, kb_latch_l, accent_bar, bank_pull | 5.08 g | 18m |
 | 10 | translucent amber | audio_door | 39.86 g | 54m |
 | 11 | black | foot_r, foot_l | 1.84 g | 11m |
-| **Total** | | **47 parts on 11 plates** | **1214.86 g** | **32h43m** |
+| **Total** | | **47 parts on 11 plates** | **1232.38 g** | **33h09m** |
 
-Per filament: ivory 1157.98 g, orange 15.18 g, translucent amber 39.86 g, black 1.84 g.
+Per filament: ivory 1175.50 g, orange 15.18 g, translucent amber 39.86 g, black 1.84 g.
 
-Compared with slicing every part alone (`slicer_results.json`, 47 parts): 1223.55 g and 37h26m there, 1214.86 g and 32h43m here. That is -8.69 g and 4h43m less: every job has about 7 minutes of start sequence and 0.33 g of purge, and here there are 11 jobs, not 47.
+Compared with slicing every part alone (`slicer_results.json`, 47 parts): 1241.06 g and 37h52m there, 1232.38 g and 33h09m here. That is -8.68 g and 4h43m less: every job has about 7 minutes of start sequence and 0.33 g of purge, and here there are 11 jobs, not 47.
 
 Checks on the file: all passed (every part once and on a plate, nothing outside a plate, one filament per plate apart from the stripe, print orientation kept, per-object support and infill settings present, stripe changes in the G-code at the right layers).
 

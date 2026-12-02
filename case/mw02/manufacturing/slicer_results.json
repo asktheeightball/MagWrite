@@ -1,5 +1,5 @@
 {
- "geometry_rev": "5a62868040",
+ "geometry_rev": "c3d1cdafdc",
  "slicer": "Bambu Studio 02.09.02.62",
  "printer": "Bambu Lab X1 Carbon 0.4 nozzle",
  "process": "0.20mm Standard @BBL X1C",
@@ -92,7 +92,7 @@
    "notes": [
     "151 of the 461 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 4.9,
+   "slicing_seconds": 4.7,
    "colour_change": {
     "6.0": {
      "on_layer_boundary": true,
@@ -106,10 +106,10 @@
   },
   "base_r": {
    "ok": true,
-   "grams": 164.47,
-   "metres": 54.269,
+   "grams": 164.53,
+   "metres": 54.287,
    "time": "4h17m",
-   "seconds": 15425,
+   "seconds": 15429,
    "layers": 464,
    "layer_height": 0.2,
    "first_layer": 0.2,
@@ -117,15 +117,15 @@
    "warnings": [],
    "error": null,
    "part_grams": 159.95,
-   "support_grams": 4.19,
-   "model_seconds": 14989,
+   "support_grams": 4.25,
+   "model_seconds": 14993,
    "object_layers": 310,
    "printed_height": 62.0,
    "support_setting": "from the plate only",
    "notes": [
     "154 of the 464 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 4.2,
+   "slicing_seconds": 4.4,
    "colour_change": {
     "6.0": {
      "on_layer_boundary": true,
@@ -158,7 +158,7 @@
    "notes": [
     "the STL is 25.64 tall but the part's last layer is at 25.40: the slicer printed nothing of it above that (it drops walls too thin to print and says nothing)"
    ],
-   "slicing_seconds": 1.8
+   "slicing_seconds": 1.9
   },
   "base_keel": {
    "ok": true,
@@ -179,7 +179,7 @@
    "printed_height": 6.0,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.0
+   "slicing_seconds": 1.1
   },
   "deck_pi": {
    "ok": true,
@@ -200,7 +200,7 @@
    "printed_height": 27.8,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.7
+   "slicing_seconds": 1.8
   },
   "deck_bank": {
    "ok": true,
@@ -242,7 +242,7 @@
    "printed_height": 8.0,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.1
+   "slicing_seconds": 1.2
   },
   "io_rear": {
    "ok": true,
@@ -284,7 +284,7 @@
    "printed_height": 2.0,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 0.7
+   "slicing_seconds": 0.8
   },
   "track_rear": {
    "ok": true,
@@ -305,7 +305,7 @@
    "printed_height": 2.0,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 0.8
+   "slicing_seconds": 0.9
   },
   "track_side": {
    "ok": true,
@@ -368,7 +368,7 @@
    "printed_height": 4.6,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 0.8
+   "slicing_seconds": 1.0
   },
   "bank_carrier": {
    "ok": true,
@@ -389,7 +389,7 @@
    "printed_height": 30.0,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.0
+   "slicing_seconds": 1.1
   },
   "bank_pull": {
    "ok": true,
@@ -410,7 +410,7 @@
    "printed_height": 10.0,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 0.7
+   "slicing_seconds": 0.9
   },
   "sd_hatch": {
    "ok": true,
@@ -433,7 +433,7 @@
    "notes": [
     "4 of the 55 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 0.8
+   "slicing_seconds": 1.0
   },
   "rear_bar": {
    "ok": true,
@@ -454,7 +454,7 @@
    "printed_height": 9.8,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.0
+   "slicing_seconds": 1.1
   },
   "accent_bar": {
    "ok": true,
@@ -475,7 +475,7 @@
    "printed_height": 1.0,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 0.8
+   "slicing_seconds": 0.9
   },
   "rail_l": {
    "ok": true,
@@ -496,7 +496,7 @@
    "printed_height": 6.2,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 0.9
+   "slicing_seconds": 1.0
   },
   "rail_r": {
    "ok": true,
@@ -517,7 +517,7 @@
    "printed_height": 6.2,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.0
+   "slicing_seconds": 1.1
   },
   "rail_guide_l": {
    "ok": true,
@@ -559,7 +559,7 @@
    "printed_height": 4.6,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.0
+   "slicing_seconds": 1.1
   },
   "foot_l": {
    "ok": true,
@@ -605,7 +605,7 @@
    "notes": [
     "turned -45 degrees about Z by the arranger (its own choice of placement; the part is not tipped or scaled)"
    ],
-   "slicing_seconds": 1.0
+   "slicing_seconds": 1.1
   },
   "kb_latch_l": {
    "ok": true,
@@ -626,7 +626,7 @@
    "printed_height": 7.4,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.0
+   "slicing_seconds": 1.2
   },
   "kb_latch_r": {
    "ok": true,
@@ -647,7 +647,7 @@
    "printed_height": 7.4,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.0
+   "slicing_seconds": 1.1
   },
   "hinge_pawl_l": {
    "ok": true,
@@ -668,7 +668,7 @@
    "printed_height": 4.8,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 0.9
+   "slicing_seconds": 1.0
   },
   "hinge_pawl_r": {
    "ok": true,
@@ -689,7 +689,7 @@
    "printed_height": 4.8,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 0.8
+   "slicing_seconds": 1.0
   },
   "ffc_cover": {
    "ok": true,
@@ -710,7 +710,7 @@
    "printed_height": 14.2,
    "support_setting": "from the plate only",
    "notes": [],
-   "slicing_seconds": 1.0
+   "slicing_seconds": 1.1
   },
   "lid_display": {
    "ok": true,
@@ -731,7 +731,7 @@
    "printed_height": 58.4,
    "support_setting": "from the plate only",
    "notes": [],
-   "slicing_seconds": 6.4
+   "slicing_seconds": 6.6
   },
   "lid_audio": {
    "ok": true,
@@ -754,7 +754,7 @@
    "notes": [
     "37 of the 329 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 4.3
+   "slicing_seconds": 4.4
   },
   "lid_spine": {
    "ok": true,
@@ -798,7 +798,7 @@
    "printed_height": 44.0,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.5
+   "slicing_seconds": 1.7
   },
   "hinge_barrel_r": {
    "ok": true,
@@ -819,7 +819,7 @@
    "printed_height": 44.0,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.5
+   "slicing_seconds": 1.7
   },
   "hinge_ear_l": {
    "ok": true,
@@ -840,7 +840,7 @@
    "printed_height": 5.6,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.0
+   "slicing_seconds": 1.1
   },
   "hinge_ear_r": {
    "ok": true,
@@ -882,7 +882,7 @@
    "printed_height": 2.4,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.3
+   "slicing_seconds": 1.4
   },
   "knob": {
    "ok": true,
@@ -905,7 +905,7 @@
    "notes": [
     "turned -179.9 degrees about Z by the arranger (its own choice of placement; the part is not tipped or scaled)"
    ],
-   "slicing_seconds": 1.1
+   "slicing_seconds": 1.2
   },
   "dial_carrier": {
    "ok": true,
@@ -926,7 +926,7 @@
    "printed_height": 2.0,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 0.8
+   "slicing_seconds": 0.9
   },
   "key_strip": {
    "ok": true,
@@ -947,7 +947,7 @@
    "printed_height": 4.6,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 0.8
+   "slicing_seconds": 1.0
   },
   "button4": {
    "ok": true,
@@ -968,7 +968,7 @@
    "printed_height": 4.6,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 0.7
+   "slicing_seconds": 0.9
   },
   "front_latch": {
    "ok": true,
@@ -989,7 +989,7 @@
    "printed_height": 2.2,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 0.8
+   "slicing_seconds": 0.9
   },
   "audio_door": {
    "ok": true,
@@ -1010,7 +1010,7 @@
    "printed_height": 5.0,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.4
+   "slicing_seconds": 1.5
   },
   "door_bezel": {
    "ok": true,
@@ -1031,7 +1031,7 @@
    "printed_height": 4.0,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 0.9
+   "slicing_seconds": 1.0
   },
   "door_latch": {
    "ok": true,
@@ -1054,51 +1054,51 @@
    "notes": [
     "18 of the 53 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 0.7
+   "slicing_seconds": 0.9
   },
   "insert_r4": {
    "ok": true,
-   "grams": 20.82,
-   "metres": 6.868,
-   "time": "41m",
-   "seconds": 2472,
+   "grams": 39.93,
+   "metres": 13.176,
+   "time": "1h07m",
+   "seconds": 4011,
    "layers": 99,
    "layer_height": 0.2,
    "first_layer": 0.2,
    "supports": false,
    "warnings": [],
    "error": null,
-   "part_grams": 20.48,
+   "part_grams": 39.6,
    "support_grams": 0.0,
-   "model_seconds": 2037,
+   "model_seconds": 3575,
    "object_layers": 99,
    "printed_height": 19.8,
    "support_setting": "none",
    "notes": [],
-   "slicing_seconds": 1.1
+   "slicing_seconds": 1.4
   },
   "insert_echo": {
    "ok": true,
-   "grams": 68.35,
-   "metres": 22.554,
+   "grams": 66.69,
+   "metres": 22.005,
    "time": "1h45m",
-   "seconds": 6300,
-   "layers": 155,
+   "seconds": 6306,
+   "layers": 147,
    "layer_height": 0.2,
    "first_layer": 0.2,
    "supports": true,
    "warnings": [],
    "error": null,
-   "part_grams": 47.87,
-   "support_grams": 20.15,
-   "model_seconds": 5864,
+   "part_grams": 49.67,
+   "support_grams": 16.68,
+   "model_seconds": 5870,
    "object_layers": 99,
    "printed_height": 19.8,
    "support_setting": "from the plate only",
    "notes": [
-    "56 of the 155 layers hold only support, at heights of their own"
+    "48 of the 147 layers hold only support, at heights of their own"
    ],
-   "slicing_seconds": 1.3
+   "slicing_seconds": 1.4
   }
  }
 }
