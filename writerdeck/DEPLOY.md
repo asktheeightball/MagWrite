@@ -74,8 +74,12 @@ Notes on these lines:
 
 Three ways, in order of convenience:
 
-1. **From inside the shell:** `Alt+Q`, or `Esc` then `Q` ("QUIT TO LINUX
-   PROMPT"). The draft is saved first. Type `deck` to return.
+1. **From inside the shell:** HOME (`Esc`, `Esc` from the page), then `T`
+   ("TERMINAL"). The draft is saved first, the deck keeps running underneath,
+   and `exit` at the prompt returns to HOME. **Unverified on the device**
+   (`tui.terminal`): check that Ctrl+C at the prompt does not end the deck and
+   that the screen comes back whole. `Alt+Q` on the page still ends the deck
+   program outright, as before; type `deck` to return from that.
 2. **Before boot:** create an empty file named `noshell` in the `magwrite`
    folder on the boot partition. The login then goes straight to the prompt.
    Delete the file to restore normal behaviour.
@@ -106,6 +110,26 @@ snapshots to the stick as well). Book mode adds two keys. An existing
     "ascii_display": false       true: draw curly quotes, dashes and accents as
                                  plain ASCII (the files keep the real characters)
 
+Three more keys, also hand-added to an existing `config.json`:
+
+    "typewriter_scroll": true    the line being written stays in the upper two
+                                 thirds of the screen; false lets it ride the
+                                 bottom row, as it used to
+    "paragraph_indent": 2        book mode: cells the first line of a prose
+                                 paragraph is set in by, on the screen only
+                                 (0 for none)
+    "block_cursor": true         the cursor on the page is a solid block; false
+                                 gives the console's underline
+    "effects": true              also covers the picture collapsing to a line
+                                 and a dot at power off (about a second, after
+                                 the save), and the bottom row flashing once
+                                 when the word goal is reached
+
+`ascii_display` now also covers the status line's goal meter, the bookshelf's
+goal bars and the name on HOME, which are drawn with the solid block and the
+middle dot. If either shows as a box on the panel, set it true: they become
+`[###...]` and `#`.
+
 ## 6. Book mode
 
 Books live in `~/writing/NEO Library` in the format of NEO
@@ -114,7 +138,12 @@ app. `NEO-FORMAT.md` is the format as implemented and the list of what is
 unverified; `NOTICE-NEO.md` is the credit. The journal and the Markdown
 documents are untouched by it.
 
-Keys (every one is also in the Esc menu, which changes while a book is open):
+The menus are one tree: the page, then the page menu (`Esc` or `Ctrl+O`: the
+tools for what is open), then HOME (`Esc` again: books, documents, journal,
+new, export, setup, terminal, power off). `Esc` always goes out one level and
+`Enter` goes back in. Every start lands on HOME.
+
+Keys (every one is also in the page menu, which changes while a book is open):
 
     ALT+L            bookshelf            (from anywhere)
       in the list    ENTER open, N new book, R rename book or shelf, G word goal,
@@ -208,12 +237,23 @@ first:
    prefix. If Alt chords are flaky, that window is `ALT_WAIT_MS` in `tui.py`.
 7. **Bold / dim / reverse** on the amber console: headings are bold, hints are
    dim, the status line is reverse. If dim is invisible or bold changes the
-   colour unpleasantly, the mapping is the five-line table in `tui.py`.
+   colour unpleasantly, the mapping is the table in `_attributes` in `tui.py`.
+   **Two inks, never seen on the device.** SETUP, INK COLOUR, `IVORY + ORANGE`:
+   the words should be ivory, and the frames, the menu letters, the selection
+   bar and the status bar orange. It relies on colour pair 1 being console
+   colour 3 (bold: 11), which the deck repaints to the scheme's second ink. If
+   everything stays one colour, the pair was not made; if the frames are the
+   wrong colour, look at `TRIM_COLOUR` and `ink_sequence`. Messages and
+   questions on the bottom row are drawn in plain reverse now, not bold and
+   reverse, because the console would otherwise put the dim tone on a lit
+   bar: say if they were easier to read before.
+   **Frames** are box-drawing characters; if they show as boxes or question
+   marks, `"ascii_display": true` draws them with `+ - |`.
 8. **USB export** (`Alt+X`). Never run against a real stick. It expects the
    stick to be `/dev/sd*` and `sudo -n mount` to work for `writer`. With no stick
    it should say `NO USB STICK FOUND`. If mounting fails it says so; the fix
    lives in `UsbStick` in `export.py`.
-9. **Power off** (menu, `P`). Runs `systemctl poweroff`, then `sudo -n poweroff`.
+9. **Power off** (HOME, `P`). Runs `systemctl poweroff`, then `sudo -n poweroff`.
    Unverified.
 10. **The pull-the-plug test.** Type a sentence, wait two seconds, pull power.
     On the next boot the boot text should say `LAST SESSION ... POWER LOST` and

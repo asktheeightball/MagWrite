@@ -285,7 +285,8 @@ class Editor:
         if target == index:
             return
         logical_row, start, end, hard = self.layout.row_at(self.lines, target)
-        column = min(start + self.preferred, end)
+        shift = self.layout.indent(self.lines[logical_row]) if start == 0 else 0
+        column = min(start + max(0, self.preferred - shift), end)
         if hard and column == end and end > start:
             column = end - 1
         self.row = logical_row

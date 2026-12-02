@@ -40,8 +40,9 @@ from .deckclock import DeckClock
 from .neolib import NeoError
 from .storage import Library, LibraryError
 from .ui import (
-    BOLD, BOLD_REVERSE, DIM, NORMAL, REVERSE, Confirm, Frame, Message, Prompt,
-    display, fit, fit_status,
+    BOLD, BOLD_REVERSE, DIM, MARK_WIDTH, NORMAL, REVERSE, TRIM, TRIM_BOLD,
+    TRIM_REVERSE, Choice, Confirm, Frame, Message, Prompt, display, fit,
+    fit_status, panel, wordmark,
 )
 from .wrap import Layout
 
@@ -50,11 +51,15 @@ MIN_ROWS = 12
 
 MODE_BOOT = "boot"
 MODE_EDIT = "edit"
-MODE_MENU = "menu"
+MODE_HOME = "home"      # the main menu: where the deck starts, and ends
+MODE_MENU = "menu"      # the page menu: tools for whatever is open
+MODE_SETUP = "setup"
+MENU_MODES = (MODE_HOME, MODE_MENU, MODE_SETUP)
 MODE_DOCS = "docs"
 MODE_HISTORY = "history"
 MODE_HELP = "help"
 MODE_INK = "ink"
+MODE_OFF = "off"        # the picture collapsing, on the way to power off
 STRIP_KEYS = ("f1", "f2", "f3", "f4", "dial+", "dial-")
 MODE_SHELF = bookui.MODE_SHELF
 MODE_OUTLINE = bookui.MODE_OUTLINE
@@ -74,16 +79,23 @@ DEFAULT_CONFIG = {
     "snapshot_minutes": 5,
     "history_keep": 200,
     "effects": True,
+    # The cursor on the page: a solid block, or the console's underline.
+    "block_cursor": True,
     "export_history": False,
     # Book mode: -- to a dash, ... to an ellipsis, straight quotes to curly.
     "smart_typography": True,
     # Set true if the console font lacks curly quotes, dashes or the ellipsis:
     # they are then drawn as plain ASCII (the files keep the real characters).
     "ascii_display": False,
-    # Every start opens on the main menu, whether the last session ended
-    # cleanly or the power went. ESC from there goes to the page that was
-    # open. Set false to start straight on that page.
+    # Every start opens on HOME, the main menu, whether the last session
+    # ended cleanly or the power went. ENTER there resumes the page that was
+    # open. (False starts straight on that page; the tests use it.)
     "start_in_menu": True,
+    # The line being written stays in the upper two thirds of the screen,
+    # as the paper does in a typewriter, instead of riding the bottom row.
+    "typewriter_scroll": True,
+    # Book mode: cells the first line of a prose paragraph is set in by.
+    "paragraph_indent": 2,
     # The colour of the text: one of the names in INKS.
     "ink": "AMBER",
 }
@@ -101,16 +113,49 @@ INKS = (
     ("PALE BLUE", "a8d4ff", "e2f1ff", "56708a"),
     ("PHOSPHOR GREEN", "38f068", "a8ffbc", "1c7a36"),
     ("NIGHT RED", "ff3a26", "ff7a66", "801c12"),
+    # Two inks: the words in the first colour, the deck's own furniture
+    # (frames, keys, the status bar, the selection) in the second.
+    ("IVORY + ORANGE", "e6e2d0", "ffffff", "8a877c"),
+    ("IVORY + AMBER", "e6e2d0", "ffffff", "8a877c"),
+    ("AMBER + IVORY", "ff8c00", "ffb028", "964e00"),
+    ("PALE BLUE + ORANGE", "a8d4ff", "e2f1ff", "56708a"),
+    # Further apart in hue, for a panel that washes colours out off-angle.
+    ("IVORY + RED", "e6e2d0", "ffffff", "8a877c"),
+    ("IVORY + GREEN", "e6e2d0", "ffffff", "8a877c"),
+    ("IVORY + CYAN", "e6e2d0", "ffffff", "8a877c"),
+    ("AMBER + CYAN", "ff8c00", "ffb028", "964e00"),
+    ("GREEN + AMBER", "38f068", "a8ffbc", "1c7a36"),
+    ("PALE BLUE + RED", "a8d4ff", "e2f1ff", "56708a"),
 )
+
+# The second ink of each two-ink scheme: normal and bold. An ink that is not
+# named here is one ink: its furniture is the colour of its text.
+TRIMS = {
+    "IVORY + ORANGE": ("ff8c00", "ffb028"),
+    "IVORY + AMBER": ("ffb000", "ffd060"),
+    "AMBER + IVORY": ("e6e2d0", "ffffff"),
+    "PALE BLUE + ORANGE": ("ff8c00", "ffb028"),
+    "IVORY + RED": ("ff3a26", "ff7a66"),
+    "IVORY + GREEN": ("38f068", "a8ffbc"),
+    "IVORY + CYAN": ("20c8ff", "90e4ff"),
+    "AMBER + CYAN": ("20c8ff", "90e4ff"),
+    "GREEN + AMBER": ("ff8c00", "ffb028"),
+    "PALE BLUE + RED": ("ff3a26", "ff7a66"),
+}
 
 TYPE_CPS = 90.0         # typed-out titles and messages
 BOOT_CPS = 260.0        # typed-out boot text
 BOOT_HOLD = 0.35        # pause on the finished boot screen
 MESSAGE_SECONDS = 4.0
+OFF_SECONDS = 0.9       # the picture collapsing at power off
+FLASH_SECONDS = 1.6     # the bottom row flashing when the goal is reached
+FLASH_BEAT = 0.2
 SAVE_RETRY_SECONDS = 2.0  # after a failed save, before trying again
 
 HELP = (
-    ("ESC  or  CTRL+O", "menu (everything is in it)"),
+    ("ESC", "out one level: page, page menu, HOME"),
+    ("ENTER", "in a menu: back in (HOME: resume the page)"),
+    ("CTRL+O", "page menu, and back to the page"),
     ("CTRL+S", "save now and keep a snapshot"),
     ("CTRL+Z / CTRL+Y", "undo / redo"),
     ("", ""),
@@ -135,7 +180,7 @@ HELP = (
     ("ALT+G", "word goal"),
     ("ALT+X", "export everything to USB stick"),
     ("ALT+K", "this list"),
-    ("ALT+Q", "quit to the Linux prompt"),
+    ("ALT+Q", "end the deck program (HOME has TERMINAL)"),
 ) + bookui.BOOK_HELP + (
     ("", ""),
     ("IN LISTS", "arrows or J/K, ENTER, ESC"),
@@ -143,31 +188,42 @@ HELP = (
 
 
 def status_line(cols, name, word_count, session, done, target, goal_mode,
-                date_label, save_state):
-    """The status line at a given width: richest variant that fits."""
-    count = "%dw" % word_count
+                date_label, save_state, blocks=False):
+    """The status line at a given width: richest variant that fits.
+
+    It reads like the front of a tape deck: the name of what is loaded, a
+    counter of its words, the session's words, a meter toward the goal, the
+    date, and whether the words are on the card."""
+    words = goals_module.counter(word_count) + " WORDS"
+    count = "%dW" % word_count
     net = "%+d" % session
     variants = []
     if target > 0:
         mark = " *" if done >= target else ""
         ratio = "%d/%d%s" % (done, target, mark)
         variants.append([
-            count, net + " SESSION",
-            "%s [%s] %s" % (goal_mode.upper(), goals_module.bar(done, target, 10), ratio),
+            words, net + " SESSION",
+            "%s %s %s" % (goal_mode.upper(), goals_module.meter(done, target, 10, blocks), ratio),
             date_label, save_state,
         ])
         variants.append([
-            count, net, "[%s] %s" % (goals_module.bar(done, target, 6), ratio),
+            words, net, "%s %s" % (goals_module.meter(done, target, 10, blocks), ratio),
             date_label[5:], save_state,
+        ])
+        variants.append([
+            words, net, "%s %s" % (goals_module.meter(done, target, 10, blocks), ratio), save_state,
+        ])
+        variants.append([
+            words, net, "%s %s" % (goals_module.meter(done, target, 6, blocks), ratio), save_state,
         ])
         variants.append([count, net, ratio, save_state])
         variants.append([count, ratio, save_state])
     else:
-        variants.append([count, net + " SESSION", date_label, save_state])
-        variants.append([count, net, save_state])
+        variants.append([words, net + " SESSION", date_label, save_state])
+        variants.append([words, net, save_state])
     variants.append([count, save_state])
     variants.append([save_state])
-    return fit_status(cols, name, variants, save_state)
+    return fit_status(cols, name, variants, save_state, keep=10 if cols < 60 else 16)
 
 
 class App(bookui.BookMode):
@@ -182,6 +238,7 @@ class App(bookui.BookMode):
         self.strict = strict
         self.peek = 0           # rows the dial has rolled the page away from the cursor
         self.ink = INKS[0][1:]      # (normal, bold, dim); the display layer paints it
+        self.trim = INKS[0][1:3]    # (normal, bold) of the second ink
         self.ink_name = INKS[0][0]
         self.ink_index = 0
         self.ink_before = INKS[0][0]
@@ -213,8 +270,15 @@ class App(bookui.BookMode):
         self.recovery_notes = []
         self.boot_lines = []
         self.boot_until = 0.0
-        self.menu_index = 0
-        self.via_menu = False
+        self.menu_at = {mode: 0 for mode in MENU_MODES}
+        self.trail = []         # the menus ESC walks back through, outermost first
+        self.choice = None
+        self.shell_request = False
+        self.off_request = None     # what to leave with once the picture is gone
+        self.flash_until = 0.0
+        self._goal_seen = None      # (day, mode, target) the goal was last looked at for
+        self._goal_was = False      # whether it was met then
+        self._goal_told = False     # whether reaching it has been said
         self.docs_section = storage.SECTION_DOCUMENTS
         self.docs = []
         self.docs_index = 0
@@ -364,7 +428,7 @@ class App(bookui.BookMode):
         self.mode = MODE_EDIT
         self.mode_since = self._mono()
         if self.config["start_in_menu"]:
-            self.cmd_menu()
+            self.cmd_home()
         if self.recovered and not self.message:
             note = "POWER WAS LOST - RECOVERED TO LAST AUTOSAVE"
             if self.recovery_notes:
@@ -576,7 +640,9 @@ class App(bookui.BookMode):
             pass
         self.prompt = None
         self.confirm = None
+        self.choice = None
         self.pending = None
+        self.trail = []
         self.mode = MODE_EDIT
         last = detail.strip().splitlines()[-1] if detail.strip() else "UNKNOWN"
         self.message = Message("INTERNAL FAULT: " + last, self._mono(), None, True)
@@ -584,6 +650,8 @@ class App(bookui.BookMode):
     def _key(self, name):
         if name == "resize" or not name:
             return
+        if self.mode == MODE_OFF:
+            return                  # saved and going: nothing is listening
         if self.message and self.message.until is None:
             self.message = None
         if self.mode == MODE_BOOT:
@@ -599,11 +667,13 @@ class App(bookui.BookMode):
             self.peek = 0       # any key on the keyboard returns to the cursor
         if self.confirm:
             self._confirm_key(name)
+        elif self.choice:
+            self._choice_key(name)
         elif self.prompt:
             self._prompt_key(name)
         elif self.mode == MODE_EDIT:
             self._edit_key(name)
-        elif self.mode == MODE_MENU:
+        elif self.mode in MENU_MODES:
             self._menu_key(name)
         elif self.mode == MODE_DOCS:
             self._docs_key(name)
@@ -627,6 +697,10 @@ class App(bookui.BookMode):
         now = self._mono()
         if self.mode == MODE_BOOT and now >= self.boot_until:
             self._after_boot()
+        if self.mode == MODE_OFF:
+            if now - self.mode_since >= OFF_SECONDS:
+                self.exit_request = self.off_request
+            return
         message = self.message
         if message and message.until is not None and now >= message.until:
             self.message = None
@@ -637,6 +711,7 @@ class App(bookui.BookMode):
         if self.editor is None:
             return
         self._sprint_tick()
+        self._goal_tick(now)
         if self.dirty and now >= self.retry_at:
             idle = float(self.config["autosave_idle_seconds"])
             # A save that takes long (a big file on a slow card) must not come
@@ -651,11 +726,36 @@ class App(bookui.BookMode):
             if interval > 0 and now - self.last_snapshot_at >= interval:
                 self._snapshot()
 
+    def _goal_tick(self, now):
+        """Say so, once, when the writing crosses the word goal."""
+        if self.mode != MODE_EDIT or self.prompt or self.confirm or self.choice:
+            return
+        if self.book is not None:
+            key, count = self._goal_key(), self._book_words()
+        else:
+            key, count = self.doc_id, self.word_count()
+        day = self.clock.iso()
+        done, target = self.goals.progress(day, key, count)
+        met = target > 0 and done >= target
+        seen = (day, self.goals.mode, target)
+        if seen != self._goal_seen:
+            # A new day or a new goal: where it stands now is not news.
+            self._goal_seen = seen
+            self._goal_was = met
+            self._goal_told = False
+            return
+        if met and not self._goal_was and not self._goal_told:
+            self._goal_told = True      # once: not again for dipping under and back
+            self._say("GOAL REACHED  %s WORDS %s" % (
+                goals_module.counter(done), self.goals.mode.upper()))
+            self.flash_until = now + FLASH_SECONDS
+        self._goal_was = met
+
     @property
     def animating(self):
         """True while something is being typed out and needs fast redraws."""
         now = self._mono()
-        if self.mode == MODE_BOOT or self.pending:
+        if self.mode in (MODE_BOOT, MODE_OFF) or self.pending or now < self.flash_until:
             return True
         if self.mode != MODE_EDIT and now - self.mode_since < 0.6:
             return True
@@ -752,7 +852,7 @@ class App(bookui.BookMode):
     # and F3 and the dial's push as F4 (see CONTROLS.md); the dial's turning
     # arrives as "dial+" (clockwise) and "dial-".
     #
-    #   F1      the main menu; from the menu, back to the page
+    #   F1      the page menu; from that menu, back to the page
     #   F2      the outline in a book, the document list otherwise; again to close
     #   F3      the next ink colour
     #   dial    on the page, rolls the text like a typewriter's platen, and
@@ -763,7 +863,7 @@ class App(bookui.BookMode):
     DIAL_ROWS = 2       # rows of text for each click of the dial
 
     def _strip_key(self, name):
-        if self.confirm:
+        if self.confirm or self.choice:
             return              # a yes or no is answered on the keyboard
         turn = {"dial+": 1, "dial-": -1}.get(name, 0)
         if self.prompt:
@@ -818,6 +918,17 @@ class App(bookui.BookMode):
         self._save_config()
         self._say("INK: " + self.ink_name)
 
+    def _follow(self, index, rows):
+        """Scroll so the cursor's row (``index``) is on the page."""
+        if index < self.top:
+            self.top = index
+            return
+        hold = rows
+        if self.config["typewriter_scroll"] and rows >= 9:
+            hold = rows - rows // 3
+        if index >= self.top + hold:
+            self.top = index - hold + 1
+
     def _view_top(self, lines, rows):
         """The first row to draw: where the cursor wants it, moved by however
         far the dial has rolled the page, and kept inside the text."""
@@ -867,6 +978,13 @@ class App(bookui.BookMode):
         if name in ("y", "Y"):
             confirm.on_yes()
 
+    def _choice_key(self, name):
+        choice = self.choice
+        self.choice = None
+        action = choice.options.get(name.lower()) if len(name) == 1 else None
+        if action:
+            action()
+
     def _say(self, text, sticky=False, error=False):
         now = self._mono()
         sticky = sticky or error
@@ -874,16 +992,16 @@ class App(bookui.BookMode):
 
     def _enter(self, mode):
         if mode == MODE_EDIT:
-            self.via_menu = False
+            self.trail = []
         self.mode = mode
         self.mode_since = self._mono()
 
     def _back(self):
-        # ESC on a list goes back one screen: to the menu if the list was
-        # opened from it, to the page if a key chord opened it from there.
-        if self.via_menu:
-            self.via_menu = False
-            self.mode = MODE_MENU
+        # ESC goes out one level: to the menu a screen was opened from (and
+        # that menu is as it was left), or to the page if a key chord opened
+        # it from there.
+        if self.trail:
+            self.mode = self.trail.pop()
             self.mode_since = self._mono()
         else:
             self._enter(MODE_EDIT)
@@ -900,10 +1018,53 @@ class App(bookui.BookMode):
         else:
             self._say("SAVED - NO CHANGE SINCE LAST SNAPSHOT")
 
+    @property
+    def menu_index(self):
+        return self.menu_at[self.mode if self.mode in MENU_MODES else MODE_MENU]
+
+    @menu_index.setter
+    def menu_index(self, value):
+        self.menu_at[self.mode if self.mode in MENU_MODES else MODE_MENU] = value
+
     def cmd_menu(self):
-        self.menu_index = 0
-        self.via_menu = False
+        """The page menu: the tools for whatever is open."""
+        self.menu_at[MODE_MENU] = 0
+        self.trail = []
         self._enter(MODE_MENU)
+
+    def cmd_home(self):
+        """HOME, the main menu. Going there puts the words on the card."""
+        if self.editor is not None and self.dirty and not self.save():
+            self._say("SAVE FAILED: " + str(self.save_error), error=True)
+        self.menu_at[MODE_HOME] = 0
+        self.trail = []
+        self._enter(MODE_HOME)
+
+    def cmd_resume(self):
+        self._enter(MODE_EDIT)
+
+    def cmd_setup(self):
+        self.menu_at[MODE_SETUP] = 0
+        self._enter(MODE_SETUP)
+
+    def cmd_documents_list(self):
+        self.cmd_documents(storage.SECTION_DOCUMENTS)
+
+    def cmd_new_any(self):
+        self.choice = Choice(
+            "NEW:  D DOCUMENT   B BOOK   J JOURNAL ENTRY   (ESC)",
+            {"d": self.cmd_new, "b": lambda: self._new_book(None), "j": self.cmd_journal},
+        )
+
+    def cmd_terminal(self):
+        """The Linux prompt, as a visit: ``exit`` there comes back to HOME.
+        The display layer runs it (``tui.terminal``)."""
+        if self.editor is not None and (self.dirty or self.save_error) and not self.save():
+            self._say("SAVE FAILED (%s) - NOT LEAVING THE PAGE" % self.save_error, error=True)
+            return
+        self._store_cursor()
+        self._save_state()
+        self.shell_request = True
 
     def _use_ink(self, name):
         """Make ``name`` the colour of the text (an unknown name: the default)."""
@@ -911,6 +1072,7 @@ class App(bookui.BookMode):
         index = names.index(name) if name in names else 0
         self.ink_name = names[index]
         self.ink = INKS[index][1:]
+        self.trim = TRIMS.get(self.ink_name, self.ink[:2])
         return index
 
     def cmd_ink(self):
@@ -1153,7 +1315,12 @@ class App(bookui.BookMode):
 
     def _leave(self, request):
         if self.shutdown():
-            self.exit_request = request
+            if request == "poweroff" and self.config["effects"]:
+                self.off_request = request
+                self.message = None
+                self._enter(MODE_OFF)
+            else:
+                self.exit_request = request
         else:
             self._enter(MODE_EDIT)
             self._say(
@@ -1163,24 +1330,30 @@ class App(bookui.BookMode):
 
     # ----------------------------------------------------------- list modes
 
-    # The menu is one screen in two columns: places and the deck on the left,
-    # tools for whatever is open on the right. Every item is one letter away.
-    MENU_GO = (
+    # Three menus, one tree. HOME is the root: places to go and the deck
+    # itself. The page menu holds the tools for whatever is open, and is the
+    # level between the page and HOME. SETUP hangs off HOME. In all of them
+    # every item is one letter away, ENTER goes in and ESC goes out.
+    HOME_WRITE = (
+        ("enter", "RESUME", "cmd_resume"),
         ("b", "BOOKS", "cmd_bookshelf"),
-        ("d", "DOCUMENTS", "cmd_documents"),
-        ("j", "JOURNAL: TODAY'S ENTRY", "cmd_journal"),
-        ("e", "JOURNAL: ALL ENTRIES", "cmd_journal_list"),
-        ("v", "ARCHIVE", "cmd_archive_list"),
+        ("d", "DOCUMENTS", "cmd_documents_list"),
+        ("j", "JOURNAL", "cmd_journal_list"),
+        ("n", "NEW ...", "cmd_new_any"),
     )
-    MENU_NEW = (("n", "NEW DOCUMENT", "cmd_new"),)
-    MENU_DECK = (
-        ("t", "SET TODAY'S DATE", "cmd_date"),
+    HOME_DECK = (
         ("x", "EXPORT TO USB STICK", "cmd_export"),
-        ("i", "INK COLOUR", "cmd_ink"),
-        ("k", "KEYS", "cmd_help"),
-        ("q", "QUIT TO LINUX PROMPT", "cmd_quit"),
+        ("s", "SETUP", "cmd_setup"),
+        ("t", "TERMINAL", "cmd_terminal"),
         ("p", "POWER OFF", "cmd_poweroff"),
     )
+    SETUP = (
+        ("i", "INK COLOUR", "cmd_ink"),
+        ("t", "TODAY'S DATE", "cmd_date"),
+        ("g", "DAILY / SESSION WORD GOAL", "cmd_goal"),
+        ("k", "KEYS", "cmd_help"),
+    )
+    BACK = (("enter", "BACK TO THE PAGE", "cmd_resume"),)
     MENU_DOC = (
         ("r", "RENAME", "cmd_rename"),
         ("a", "MOVE TO ARCHIVE", "cmd_archive"),
@@ -1188,33 +1361,38 @@ class App(bookui.BookMode):
         ("g", "WORD GOAL", "cmd_goal"),
     )
     MENU_BOOK = (
-        ("o", "OUTLINE: CHAPTERS AND SCENES", "cmd_outline"),
+        ("o", "OUTLINE", "cmd_outline"),
         (",", "PREVIOUS CHAPTER", "cmd_previous_chapter"),
         (".", "NEXT CHAPTER", "cmd_next_chapter"),
-        ("n", "NEW CHAPTER AFTER THIS ONE", "cmd_new_chapter"),
+        ("n", "NEW CHAPTER", "cmd_new_chapter"),
         ("r", "CHAPTER TITLE", "cmd_chapter_title"),
+        ("h", "CHAPTER HISTORY", "cmd_history"),
+    )
+    MENU_TOOLS = (
+        ("s", "WORD SPRINT", "cmd_sprint"),
         ("w", "WORD GOAL FOR THE BOOK", "cmd_book_goal"),
+        ("g", "DAILY / SESSION WORD GOAL", "cmd_goal"),
         ("y", "POETRY PARAGRAPH ON / OFF", "cmd_poetry"),
         ("u", "FLUSH PARAGRAPH ON / OFF", "cmd_flush"),
-        ("c", "CUT PARAGRAPH TO DARLINGS", "cmd_darling"),
         ("m", "MARK PARAGRAPHS TO CUT", "cmd_mark"),
-        ("a", "DARLINGS", "cmd_darlings"),
-        ("s", "WORD SPRINT", "cmd_sprint"),
-        ("h", "HISTORY OF THIS CHAPTER", "cmd_history"),
-        ("g", "DAILY / SESSION WORD GOAL", "cmd_goal"),
+        ("c", "CUT PARAGRAPH TO DARLINGS", "cmd_darling"),
+        ("d", "DARLINGS", "cmd_darlings"),
     )
     # Flat, in the order the arrows walk: down the left column, then the right.
-    MENU = MENU_GO + MENU_NEW + MENU_DECK + MENU_DOC
-    BOOK_MENU = MENU_GO + MENU_DECK + MENU_BOOK
-    MENU_ALIASES = {"l": "b"}      # L was the bookshelf's letter; it still works
+    HOME = HOME_WRITE + HOME_DECK
+    MENU = BACK + MENU_DOC
+    BOOK_MENU = BACK + MENU_BOOK + MENU_TOOLS
 
-    def _menu_columns(self):
+    def _menu_columns(self, mode=None):
         """[(heading, items)] for the left column and for the right."""
+        mode = mode or self.mode
+        if mode == MODE_HOME:
+            return ([("WRITE", self.HOME_WRITE)], [("DECK", self.HOME_DECK)])
+        if mode == MODE_SETUP:
+            return ([("THE DECK", self.SETUP)], [])
         if self.book is not None:
-            return ([("GO TO", self.MENU_GO), ("DECK", self.MENU_DECK)],
-                    [("THIS BOOK", self.MENU_BOOK)])
-        return ([("GO TO", self.MENU_GO + self.MENU_NEW), ("DECK", self.MENU_DECK)],
-                [("THIS DOCUMENT", self.MENU_DOC)])
+            return ([("THIS BOOK", self.BACK + self.MENU_BOOK)], [("TOOLS", self.MENU_TOOLS)])
+        return ([("THIS DOCUMENT", self.BACK + self.MENU_DOC)], [])
 
     def cmd_journal_list(self):
         self.cmd_documents(storage.SECTION_JOURNAL)
@@ -1222,8 +1400,9 @@ class App(bookui.BookMode):
     def cmd_archive_list(self):
         self.cmd_documents(storage.SECTION_ARCHIVE)
 
-    def _menu(self):
-        return self.BOOK_MENU if self.book is not None else self.MENU
+    def _menu(self, mode=None):
+        left, right = self._menu_columns(mode)
+        return tuple(item for _, items in left + right for item in items)
 
     @staticmethod
     def _step(name):
@@ -1234,23 +1413,43 @@ class App(bookui.BookMode):
         return 0
 
     def _menu_key(self, name):
-        # J and K are menu letters here, so only the arrows and chords move.
-        step = -1 if name in ("up", "ctrl+p") else 1 if name in ("down", "ctrl+n") else 0
+        """HOME, the page menu and SETUP: one set of keys for all three."""
+        origin = self.mode
         menu = self._menu()
+        # J and K are menu letters, so only the arrows and chords move.
+        step = -1 if name in ("up", "ctrl+p") else 1 if name in ("down", "ctrl+n") else 0
         if step:
             self.menu_index = (self.menu_index + step) % len(menu)
             return
         if name in ("left", "right", "tab"):
             # Across to the other column, staying near the same row.
             left = sum(len(items) for _, items in self._menu_columns()[0])
-            if self.menu_index < left:
-                self.menu_index = min(len(menu) - 1, left + min(self.menu_index, len(menu) - left - 1))
-            else:
-                self.menu_index = min(left - 1, self.menu_index - left)
+            if left < len(menu):
+                if self.menu_index < left:
+                    self.menu_index = left + min(self.menu_index, len(menu) - left - 1)
+                else:
+                    self.menu_index = min(left - 1, self.menu_index - left)
             return
-        name = self.MENU_ALIASES.get(name.lower(), name) if len(name) == 1 else name
-        if name in ("esc", "ctrl+o"):
-            self._enter(MODE_EDIT)
+        if name == "esc":
+            # Out one level: the page menu to HOME, SETUP to HOME. HOME is
+            # the top; there is nowhere further out.
+            if origin == MODE_MENU:
+                self.cmd_home()
+            elif origin == MODE_SETUP:
+                self._back()
+                if self.mode == MODE_EDIT:
+                    self.cmd_home()
+            else:
+                self._say("THIS IS HOME - ENTER RESUMES THE PAGE")
+            return
+        if name == "ctrl+o":
+            # The page-menu key: from that menu back to the page, from the
+            # others to that menu.
+            if origin == MODE_MENU:
+                self._enter(MODE_EDIT)
+            else:
+                self._enter(MODE_EDIT)
+                self.cmd_menu()
             return
         chosen = None
         if name == "enter":
@@ -1259,10 +1458,18 @@ class App(bookui.BookMode):
             for item in menu:
                 if item[0] == name.lower():
                     chosen = item
-        if chosen:
-            self._enter(MODE_EDIT)
-            getattr(self, chosen[2])()
-            self.via_menu = self.mode not in (MODE_EDIT, MODE_MENU)
+        if not chosen:
+            return
+        trail = self.trail + [origin]
+        getattr(self, chosen[2])()
+        if self.mode == origin:
+            # Nothing opened. A tool from the page menu did its work on the
+            # page (or is asking about it): show the page. HOME and SETUP
+            # stay up, under any question, so cancelling leaves you there.
+            if origin == MODE_MENU:
+                self._enter(MODE_EDIT)
+        elif self.mode != MODE_EDIT:
+            self.trail = trail      # a list or a menu: ESC comes back here
 
     def _docs_key(self, name):
         step = self._step(name)
@@ -1343,12 +1550,14 @@ class App(bookui.BookMode):
             body = [[(fit("SCREEN TOO SMALL", max(1, cols)), BOLD)]]
             body += [[(fit("", max(1, cols)), NORMAL)] for _ in range(max(0, rows - 1))]
             return Frame(body[:max(1, rows)], None)
+        if self.mode == MODE_OFF:
+            return Frame(self._render_off(cols, rows), None)
         body_rows = rows - 1
         self._body_rows = body_rows
         cursor = None
         if self.mode == MODE_BOOT:
             body, cursor = self._render_boot(cols, body_rows)
-        elif self.mode == MODE_MENU:
+        elif self.mode in MENU_MODES:
             body = self._render_menu(cols, body_rows)
         elif self.mode == MODE_DOCS:
             body = self._render_docs(cols, body_rows)
@@ -1371,8 +1580,8 @@ class App(bookui.BookMode):
             body, cursor = self._render_text(cols, body_rows)
 
         now = self._mono()
-        if self.confirm:
-            bottom = [(fit(" " + self.confirm.question, cols), BOLD_REVERSE)]
+        if self.confirm or self.choice:
+            bottom = [(fit(" " + (self.confirm or self.choice).question, cols), BOLD_REVERSE)]
             cursor = None
         elif self.prompt:
             prompt = self.prompt
@@ -1380,7 +1589,7 @@ class App(bookui.BookMode):
             label = " %s: " % prompt.label
             room = max(1, cols - len(label) - 1)
             shown = display(prompt.text)[-room:]
-            bottom = [(label, BOLD), (fit(shown, cols - len(label)), NORMAL)]
+            bottom = [(label, TRIM_BOLD), (fit(shown, cols - len(label)), NORMAL)]
             cursor = (rows - 1, min(cols - 1, len(label) + len(shown)))
             if self.message and self.message.error:
                 body[-1] = [(fit(" " + self.message.text, cols), BOLD)]
@@ -1388,9 +1597,12 @@ class App(bookui.BookMode):
             text = self.message.text
             if self.config["effects"]:
                 text = text[:int((now - self.message.since) * TYPE_CPS) + 1]
-            bottom = [(fit(" " + text, cols), BOLD_REVERSE)]
+            style = BOLD_REVERSE
+            if now < self.flash_until and int((self.flash_until - now) / FLASH_BEAT) % 2:
+                style = TRIM_BOLD
+            bottom = [(fit(" " + text, cols), style)]
         else:
-            bottom = [(self._status(cols), REVERSE)]
+            bottom = [(self._status(cols), TRIM_REVERSE)]
         return Frame(body + [bottom], cursor)
 
     def _status(self, cols):
@@ -1403,6 +1615,7 @@ class App(bookui.BookMode):
             cols, storage.title_of(self.doc_id), count,
             self.goals.session_words(self.doc_id, count), done, target,
             self.goals.mode, self.clock.label(), self.save_state,
+            blocks=not self.config["ascii_display"],
         ), cols)
 
     def _render_text(self, cols, body_rows):
@@ -1414,10 +1627,7 @@ class App(bookui.BookMode):
         editor = self.editor
         lines = editor.lines
         index, column = editor.visual_position()
-        if index < self.top:
-            self.top = index
-        elif index >= self.top + body_rows:
-            self.top = index - body_rows + 1
+        self._follow(index, body_rows)
         pad = " " * margin
         body = []
         top = self._view_top(lines, body_rows)
@@ -1430,6 +1640,24 @@ class App(bookui.BookMode):
         if not top <= index < top + body_rows:
             return body, None       # rolled away: the cursor is off the page
         return body, (index - top, min(cols - 1, margin + column))
+
+    def _render_off(self, cols, rows):
+        """A tube switching off: the picture closes to a bright line across
+        the middle, the line draws in to a dot, and the dot goes out."""
+        part = (self._mono() - self.mode_since) / OFF_SECONDS
+        blank = [(fit("", cols), NORMAL)]
+        body = [blank for _ in range(rows)]
+        middle = rows // 2
+        if part < 0.4:
+            half = int((rows / 2.0) * (1.0 - part / 0.4))
+            for y in range(max(0, middle - half), min(rows, middle + half + 1)):
+                body[y] = [(fit("", cols), REVERSE)]
+        elif part < 0.8:
+            width = max(1, int(cols * (1.0 - (part - 0.4) / 0.4)))
+            left = (cols - width) // 2
+            body[middle] = [(" " * left, NORMAL), (" " * width, REVERSE),
+                            (" " * (cols - left - width), NORMAL)]
+        return body
 
     def _render_boot(self, cols, body_rows):
         budget = int((self._mono() - self.mode_since) * BOOT_CPS)
@@ -1449,7 +1677,7 @@ class App(bookui.BookMode):
     def _title(self, text, cols):
         if self.config["effects"]:
             text = text[:int((self._mono() - self.mode_since) * TYPE_CPS) + 1]
-        return [(fit(" > " + text, cols), BOLD)]
+        return [(" > ", TRIM_BOLD), (fit(text, cols - 3), BOLD)]
 
     def _list(self, cols, body_rows, title, items, selected, hint):
         """A titled, scrolling, single-selection list filling the body."""
@@ -1459,40 +1687,113 @@ class App(bookui.BookMode):
         if selected is not None and selected >= room:
             top = selected - room + 1
         for index in range(top, min(len(items), top + room)):
-            style = REVERSE if index == selected else NORMAL
+            style = TRIM_REVERSE if index == selected else NORMAL
             body.append([(fit("  " + items[index], cols), style)])
         while len(body) < body_rows - 1:
             body.append([(fit("", cols), NORMAL)])
         body.append([(fit(" " + hint, cols), DIM)])
         return body[:body_rows]
 
+    MENU_TITLES = {MODE_HOME: "MAGWRITE", MODE_MENU: "PAGE MENU", MODE_SETUP: "SETUP"}
+    MENU_HINTS = {
+        MODE_HOME: "Press a letter, or arrows and ENTER.",
+        MODE_MENU: "A letter, or arrows and ENTER. ESC goes out to HOME.",
+        MODE_SETUP: "A letter, or arrows and ENTER. ESC back to HOME.",
+    }
+
+    def _menu_label(self, item):
+        key, label = item[0], item[1]
+        if item[2] == "cmd_resume" and self.mode == MODE_HOME:
+            title = self.book.title if self.book is not None else self._current_title()
+            label = "RESUME: " + display(title).upper()
+        return " %s  %s" % ("ENTER" if key == "enter" else key.upper() + "    ", label)
+
     def _render_menu(self, cols, body_rows):
         menu = self._menu()
         chosen = menu[self.menu_index] if menu else None
-        wide = cols // 2
+        left, right = self._menu_columns()
+        wide = cols // 2 if right else cols
+        framed = self._render_framed(cols, body_rows, left, right, chosen)
+        if framed:
+            return framed
         columns = []
-        for groups in self._menu_columns():
+        for groups in (left, right):
             lines = []
             for heading, items in groups:
                 if lines:
                     lines.append(("", NORMAL))
                 lines.append((" " + heading, DIM))
                 for item in items:
-                    style = REVERSE if item is chosen else NORMAL
-                    lines.append((" %s  %s" % (item[0].upper(), item[1]), style))
+                    lines.append((self._menu_label(item), TRIM_REVERSE if item is chosen else NORMAL))
             columns.append(lines)
-        body = [self._title("MENU", cols)]
+        body = self._menu_head(cols, body_rows, max(len(lines) for lines in columns))
         for row in range(max(len(lines) for lines in columns)):
             cells = []
             for index, lines in enumerate(columns):
+                if index and not right:
+                    continue
                 text, style = lines[row] if row < len(lines) else ("", NORMAL)
                 cells.append((fit(text, wide if index == 0 else cols - wide), style))
             body.append(cells)
         while len(body) < body_rows - 1:
             body.append([(fit("", cols), NORMAL)])
         body = body[:max(1, body_rows - 1)]
-        body.append([(fit(" Press a letter, or arrows and ENTER. ESC back to the page.", cols), DIM)])
+        body.append([(fit(" " + self.MENU_HINTS[self.mode], cols), DIM)])
         return body[:body_rows]
+
+    def _render_framed(self, cols, body_rows, left, right, chosen):
+        """The menu as framed panels, or None where the screen is too small
+        for them (the plain columns are drawn instead)."""
+        if cols < 60:
+            return None
+        wide = cols // 2 if right else min(cols, 44)
+        ascii_only = bool(self.config["ascii_display"])
+        columns = []
+        for groups, width in ((left, wide), (right, cols - wide)):
+            lines = []
+            for heading, items in groups:
+                pairs = []
+                for item in items:
+                    label = self._menu_label(item).strip()
+                    key, _, text = label.partition("  ")
+                    pairs.append((key.strip(), text.strip()))
+                at = items.index(chosen) if chosen in items else None
+                for row in panel(heading, pairs, width - 2, at, ascii_only):
+                    lines.append([(" ", NORMAL)] + row + [(" ", NORMAL)])
+            columns.append((lines, width))
+        tall = max(len(lines) for lines, _ in columns)
+        body = self._menu_head(cols, body_rows, tall)
+        if len(body) + tall + 1 > body_rows:
+            return None
+        for row in range(tall):
+            cells = []
+            for lines, width in columns:
+                if not width:
+                    continue
+                cells += lines[row] if row < len(lines) else [(fit("", width), NORMAL)]
+            used = sum(len(text) for text, _ in cells)
+            if used < cols:
+                cells.append((" " * (cols - used), NORMAL))
+            body.append(cells)
+        while len(body) < body_rows - 1:
+            body.append([(fit("", cols), NORMAL)])
+        body.append([(fit(" " + self.MENU_HINTS[self.mode], cols), DIM)])
+        return body
+
+    def _menu_head(self, cols, body_rows, needed):
+        """The rows above a menu's items. HOME carries the deck's name in
+        block letters when the screen has the room for it."""
+        if self.mode != MODE_HOME or cols < MARK_WIDTH + 3 or body_rows < needed + 11:
+            return [self._title(self.MENU_TITLES[self.mode], cols)]
+        left, right = " PERSONAL WRITING COMPUTER", "MW-02 "
+        head = [[(fit(left, cols - len(right)), DIM), (right, DIM)], [(fit("", cols), NORMAL)]]
+        pad = " " * ((cols - MARK_WIDTH) // 2)
+        for row in wordmark(bool(self.config["ascii_display"])):
+            used = len(pad) + sum(len(text) for text, _ in row)
+            head.append([(pad, NORMAL)] + row + [(" " * (cols - used), NORMAL)])
+        head.append([(fit(" " + "/ " * ((cols - 2) // 2), cols), TRIM)])
+        head.append([(fit("", cols), NORMAL)])
+        return head
 
     def _render_docs(self, cols, body_rows):
         names = []

@@ -16,6 +16,7 @@ from writerdeck import app as app_module
 from writerdeck import export, neohtml, neolib
 from writerdeck.bookui import book_status_line
 from writerdeck.tests.helpers import TempDirCase, keys, screen, type_text
+from writerdeck.tests.helpers import to_page
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SIZES = ((40, 12), (66, 20), (100, 30))
@@ -107,16 +108,16 @@ class StatusLineTests(unittest.TestCase):
 
     def test_book_goal_sits_beside_the_session_and_daily_goals(self):
         line = self.line(110)
-        for part in ("Chapter 3 - The Arrival", "1204w", "BOOK 45210/80000 56%", "+210 SESSION",
+        for part in ("Chapter 3 - The Arrival", "1204 WORDS", "BOOK 45210/80000 56%", "+210 SESSION",
                      "DAILY 210/500", "2026-12-01?", "SAVED"):
             self.assertIn(part, line)
         line = self.line(66)
-        for part in ("Chapter 3", "1204w", "BOOK 45210/80000", "210/500", "SAVED"):
+        for part in ("Chapter 3", "1204W", "BOOK 45210/80000", "210/500", "SAVED"):
             self.assertIn(part, line)
         line = self.line(40)
-        for part in ("Chapter", "1204w", "56%", "210/500", "SAVED"):
+        for part in ("Chapter", "1204W", "56%", "210/500", "SAVED"):
             self.assertIn(part, line)
-        self.assertIn("BOOK 45210w", self.line(100, book_goal=0))
+        self.assertIn("BOOK 45210W", self.line(100, book_goal=0))
         self.assertIn("SAVE FAILED", self.line(24, save_state="SAVE FAILED"))
 
 
@@ -180,7 +181,10 @@ class BookshelfTests(BookCase):
         keys(app, "enter")
         self.assertEqual(self.meta(app)["wordGoal"], 20)
         line = screen(app)[3]
-        self.assertIn("5w [##........]  25%", line)
+        self.assertIn("5w ██" + "·" * 8 + "  25%", line)
+        app.config["ascii_display"] = True
+        self.assertIn("5w [##........]  25%", screen(app)[3])
+        app.config["ascii_display"] = False
         self.assertIn("5w 25%", screen(app, 40, 12)[3])
         keys(app, "g", "ctrl+u", "x", "enter")
         self.assertIsNotNone(app.prompt)
@@ -513,7 +517,7 @@ class TypographyTests(BookCase):
         row = frame.lines()[1]
         self.assertIn('"Cafe," she said-so.', row)
         self.assertTrue(all(ord(c) < 127 for line in frame.lines() for c in line))
-        self.assertEqual(frame.cursor, (1, 2 + len(app.editor.text)))
+        self.assertEqual(frame.cursor, (1, 4 + len(app.editor.text)))
         self.settle(app)
         self.assertEqual(self.chapter_html(app),
                          "<p>" + LQ + "Café," + RQ + " she said" + EM + "so" + ELLIPSIS + "</p>")
@@ -540,7 +544,7 @@ class TypographyTests(BookCase):
         keys(app, "tab")
         type_text(app, "x")
         self.assertEqual(app.editor.text, "  x")
-        self.assertEqual(screen(app)[1][:5], "    x")
+        self.assertEqual(screen(app)[1][:7], "      x")      # margin, indent, the two spaces
 
 
 class ChapterTests(BookCase):
@@ -585,8 +589,8 @@ class ChapterTests(BookCase):
         lines = screen(app, 100, 30)
         self.assertIn("CHAPTER 3 - THE ARRIVAL", lines[0])
         self.assertIn("Chapter 3 - The Arrival", lines[-1])
-        self.assertIn("1w", lines[-1])
-        self.assertIn("BOOK 8w", lines[-1])
+        self.assertIn("0001 WORDS", lines[-1])
+        self.assertIn("BOOK 8W", lines[-1])
         self.assertNotIn("The Arrival", self.chapter_html(app))    # the title is not in the chapter file
 
     def test_book_goal_in_the_status_line_beside_the_others(self):
@@ -615,7 +619,7 @@ class ChapterTests(BookCase):
         app.tick()
         line = screen(app, 110, 30)[-1]
         self.assertIn("+4 SESSION", line)
-        self.assertIn("BOOK 4w", line)
+        self.assertIn("BOOK 4W", line)
         keys(app, "backspace")
         self.clock.advance(5)
         app.tick()
@@ -627,7 +631,8 @@ class ChapterTests(BookCase):
         type_text(app, "one two three")
         self.settle(app)
         self.assertNotIn("dailyCounts", self.meta(app))
-        keys(app, "esc", "t", "enter")               # the writer confirms today's date
+        keys(app, "esc", "esc", "s", "t", "enter")   # the writer confirms today's date
+        to_page(app)
         type_text(app, " four five")
         self.settle(app)
         # every word of the session counts once the date is trusted
@@ -665,8 +670,12 @@ class ChapterTests(BookCase):
         self.assertEqual(len(letters), len(set(letters)))
         keys(app, "o")
         self.assertEqual(app.mode, app_module.MODE_OUTLINE)
-        keys(app, "esc", "alt+d", "enter", "esc", "l")
+        keys(app, "esc")
+        self.assertEqual(app.mode, app_module.MODE_MENU)       # back to the page menu
+        keys(app, "esc", "b")                                  # out to HOME, and BOOKS
         self.assertEqual(app.mode, app_module.MODE_SHELF)
+        to_page(app)
+        keys(app, "alt+d", "enter")
         letters = [item[0] for item in app.MENU]
         self.assertEqual(len(letters), len(set(letters)))
 
@@ -1078,17 +1087,17 @@ class SprintTests(BookCase):
         keys(app, "ctrl+u", "2", "enter")
         self.clock.advance(5)
         app.tick()
-        self.assertIn("SPRINT 1:55 +0", screen(app)[-1])
+        self.assertIn("TAPE 1:55 +0", screen(app)[-1])
         type_text(app, " and three more")
-        self.assertIn("SPRINT 1:55 +3", screen(app)[-1])
-        self.assertIn("SPRINT 1:55 +3", screen(app, 40, 12)[-1])
+        self.assertIn("TAPE 1:55 +3", screen(app)[-1])
+        self.assertIn("TAPE 1:55 +3", screen(app, 40, 12)[-1])
         keys(app, "alt+n")                           # the sprint is the book's, not the chapter's
         type_text(app, "next chapter words")
         self.clock.advance(60)
         app.tick()
-        self.assertIn("SPRINT 0:55 +6", screen(app)[-1])
+        self.assertIn("TAPE 0:55 +6", screen(app)[-1])
         keys(app, "ctrl+w", "ctrl+w", "ctrl+w")
-        self.assertIn("SPRINT 0:55 +3", screen(app)[-1])
+        self.assertIn("TAPE 0:55 +3", screen(app)[-1])
         self.clock.advance(56)
         app.tick()
         self.assertIsNone(app.sprint)
@@ -1142,7 +1151,7 @@ class RoundTripTests(BookCase):
         app = self.make_app()
         self.open_made_book(app)
         for _ in range(4):
-            for name in ("alt+e", "alt+t", "down", "right", "alt+o", "j", "esc", "esc", "esc", "alt+."):
+            for name in ("alt+e", "alt+t", "down", "right", "alt+o", "j", "esc", "esc", "esc", "enter", "alt+."):
                 keys(app, name)
             self.settle(app)
         keys(app, "alt+,", "alt+,", "alt+,", "alt+l", "esc", "alt+d", "esc", "ctrl+s", "alt+h", "esc")
@@ -1451,7 +1460,7 @@ class FrameTests(BookCase):
             (), ("esc",), ("alt+l",), ("alt+l", "n"), ("alt+l", "r"), ("alt+l", "g"),
             ("alt+l", "s"), ("alt+l", "up", "r"), ("alt+o",), ("alt+o", "r"), ("alt+o", "n"),
             ("alt+o", "k", "n"), ("alt+o", "u"), ("alt+r",), ("alt+w",), ("alt+h",),
-            ("alt+k",), ("alt+g",), ("alt+d",), ("esc", "p"), ("alt+,",), ("alt+.",),
+            ("alt+k",), ("alt+g",), ("alt+d",), ("esc", "esc", "p"), ("esc", "esc"), ("alt+,",), ("alt+.",),
             ("alt+y",), ("ctrl+s",), ("alt+m",), ("alt+m", "up"), ("alt+a",), ("alt+s",),
             ("alt+s", "enter"), ("alt+c",), ("alt+a",), ("alt+a", "enter"),
         )
@@ -1466,9 +1475,7 @@ class FrameTests(BookCase):
                 if frame.cursor is not None:
                     self.assertTrue(0 <= frame.cursor[0] < rows, opener)
                     self.assertTrue(0 <= frame.cursor[1] < cols, opener)
-            for _ in range(3):
-                if app.confirm or app.prompt or app.mode != app_module.MODE_EDIT:
-                    keys(app, "esc")
+            to_page(app)
             self.assertEqual(app.mode, app_module.MODE_EDIT, opener)
             self.assertIsNone(app.prompt)
             self.assertIsNone(app.confirm)
@@ -1488,19 +1495,43 @@ class FrameTests(BookCase):
             self.assertEqual(len(app.render(40, 12).rows), 12)
             keys(app, "esc", "alt+.")
 
+    def test_prose_is_indented_on_the_screen_and_nowhere_else(self):
+        app = self.start_book()
+        words = "word " * 30
+        type_text(app, words.strip())
+        keys(app, "enter")
+        type_text(app, "Second.")
+        lines = screen(app)
+        self.assertTrue(lines[1].startswith("    word"))     # first row of a paragraph: set in
+        self.assertTrue(lines[2].startswith("  word"))       # the rows after it: not
+        self.assertTrue(all(len(line) == 66 for line in lines))
+        self.assertTrue(lines[1].rstrip().endswith("word") and len(lines[1].rstrip()) <= 64)
+        self.assertTrue(lines[4].startswith("    Second."))
+        self.assertEqual(app.render(66, 20).cursor, (4, 4 + len("Second.")))
+        self.assertEqual(app.editor.text, words.strip() + chr(10) + "Second.")   # the text has no indent in it
+        keys(app, "up", "up", "up")                          # up the wrapped rows, column kept
+        self.assertEqual(app.render(66, 20).cursor, (1, 11))
+        keys(app, "alt+y")                                   # poetry is not prose
+        self.assertFalse(screen(app)[1].startswith("    "))
+        keys(app, "alt+y")
+        app.config["paragraph_indent"] = 0
+        self.settle(app)
+        app._reload_chapter()                                # (the setting is read as a chapter opens)
+        self.assertTrue(screen(app)[1].startswith("  word"))
+
     def test_the_cursor_follows_the_text_and_the_view_scrolls(self):
         app = self.start_book()
         for number in range(40):
             type_text(app, "paragraph %d" % number)
             app.editor.newline()
         frame = app.render(66, 20)
-        self.assertEqual(frame.cursor[0], 18)
-        self.assertIn("paragraph 39", frame.lines()[17])
+        self.assertEqual(frame.cursor[0], 12)                # held off the bottom of the page
+        self.assertIn("paragraph 39", frame.lines()[11])
         self.assertIn("CHAPTER 1", frame.lines()[0])
         keys(app, "alt+t")
         frame = app.render(66, 20)
-        self.assertEqual(frame.cursor, (1, 2))
-        self.assertIn("paragraph 0", frame.lines()[1])
+        self.assertEqual(frame.cursor, (1, 4))               # margin, and the paragraph's indent
+        self.assertTrue(frame.lines()[1].startswith("    paragraph 0"))
         keys(app, "alt+e")
         keys(app, "backspace")
         type_text(app, "x")
@@ -1528,7 +1559,7 @@ class FrameTests(BookCase):
                 + ["\x1b", "n", None] + list("Chapter two.") + [None] * 12
                 + ["\x1b", ",", None, "\x1b", ".", None, "\x1b", "o", None, "\x1b", None, None]
                 + ["\x1b", "a", None, "\x1b", None, None, "\x1b", "s", "\r", None, None]
-                + ["\x1b", None, None, "q"]
+                + ["\x1b", None, None, "\x1b", None, None, "\r", None, "\x1b", "q"]
             )
             curses = FakeCurses(self.clock, script, rows, cols)
             tui.run(app, curses)

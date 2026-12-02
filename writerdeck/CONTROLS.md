@@ -10,7 +10,7 @@ written and tested; **nothing here has run with real hardware.**
 | --- | --- | --- |
 | Dial, turned | Rolls the text like a typewriter's platen. The cursor stays where it was. | Moves the selection. |
 | Dial, pushed | Returns to the cursor. | Chooses. |
-| Key 1 | Opens the main menu. | From the menu, back to the page; from a list, to the menu. |
+| Key 1 | Opens the page menu (the tools for what is open). | From that menu, back to the page; from HOME or a list, to that menu. |
 | Key 2 | The outline in a book, the document list otherwise. | Pressed again, closes it. |
 | Key 3 | The next ink colour, kept across restarts. | The same. |
 | Key 4, orange | Held for two seconds: clean shutdown. Pressed when off: power on. | The same. |

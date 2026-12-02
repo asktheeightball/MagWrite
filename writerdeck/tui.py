@@ -216,17 +216,44 @@ class Keys:
         return "alt+" + name if name else ""
 
 
+TRIM_PAIR = 1       # the colour pair the second ink is drawn with
+TRIM_COLOUR = 3     # the console colour behind it (and 11, its bold)
+
+
 def _attributes(curses):
+    """How each style name is drawn.
+
+    The Linux console works a cell's colour out in this order: dim replaces
+    the text colour with colour 8, reverse swaps text and background, and
+    bold then brightens the text colour (7 to 15, 3 to 11, and black to 8).
+    So bold and reverse together would put the dim tone on a lit bar, which
+    is hard to read: "bold+reverse" is drawn as plain reverse.
+
+    The second ink is colour pair 1 (console colour 3; bold makes it 11).
+    STATUS: never seen on the device. If the pair cannot be made the trim
+    styles fall back to normal, bold and reverse, which is the one-ink look.
+    """
+    trim = 0
+    try:
+        curses.init_pair(TRIM_PAIR, TRIM_COLOUR, -1)
+        trim = curses.color_pair(TRIM_PAIR)
+    except Exception:
+        trim = 0
     return {
         "normal": curses.A_NORMAL,
         "bold": curses.A_BOLD,
         "dim": curses.A_DIM,
         "reverse": curses.A_REVERSE,
-        "bold+reverse": curses.A_BOLD | curses.A_REVERSE,
+        "bold+reverse": curses.A_REVERSE,
+        "trim": trim | curses.A_NORMAL,
+        "trim+bold": trim | curses.A_BOLD,
+        "trim+reverse": trim | curses.A_REVERSE,
     }
 
 
-def draw(curses, window, frame, attributes):
+def draw(curses, window, frame, attributes, cursor=1):
+    """Put a frame on the window. ``cursor`` is how a shown cursor looks:
+    1 the console's underline, 2 "very visible", a solid block there."""
     window.erase()
     for y, row in enumerate(frame.rows):
         x = 0
@@ -241,7 +268,10 @@ def draw(curses, window, frame, attributes):
         if frame.cursor is None:
             curses.curs_set(0)
         else:
-            curses.curs_set(1)
+            try:
+                curses.curs_set(cursor)
+            except curses.error:
+                curses.curs_set(1)
             window.move(frame.cursor[0], frame.cursor[1])
     except curses.error:
         pass
@@ -278,26 +308,31 @@ def diary(*words):
             pass
 
 
-def ink_sequence(ink):
-    """What sets the Linux console's colours to an ink: (normal, bold, dim).
+def ink_sequence(ink, trim=None):
+    """What sets the Linux console's colours to an ink: (normal, bold, dim),
+    and to a second ink for the deck's furniture: (trim, trim bold).
 
     The console draws normal text in colour 7, bold in 15 and dim in 8;
     10 and 11 are the same two again, for programs that ask for "bright".
+    The second ink is colour 3, and 11 when bold (see ``_attributes``).
     Changing a colour recolours everything already on the screen.
     """
     normal, bold, dim = ink
-    pairs = (("7", normal), ("a", normal), ("f", bold), ("b", bold), ("8", dim))
+    pairs = [("7", normal), ("a", normal), ("f", bold), ("b", bold), ("8", dim)]
+    if trim:
+        pairs[3] = ("b", trim[1])
+        pairs.append(("3", trim[0]))
     return "".join("\033]P%s%s" % pair for pair in pairs)
 
 
-def paint_ink(ink, environ=None, write=None):
+def paint_ink(ink, environ=None, write=None, trim=None):
     """Put an ink on the panel. Only the Linux console understands this;
     anywhere else (a terminal window on a PC) nothing is written."""
     import os
     if (os.environ if environ is None else environ).get("TERM") != "linux":
         return False
     try:
-        (write or (lambda data: os.write(1, data)))(ink_sequence(ink).encode("ascii"))
+        (write or (lambda data: os.write(1, data)))(ink_sequence(ink, trim).encode("ascii"))
     except OSError:
         return False
     return True
@@ -344,6 +379,61 @@ class Unveiling:
         return False
 
 
+def terminal(curses, window, run=None, write=None):
+    """A visit to the Linux prompt, from HOME. The deck steps aside, a shell
+    runs on the panel, and ``exit`` there brings the deck back.
+
+    STATUS: never run on the device. The shape is the usual one for a curses
+    program that shells out (save the terminal's state, leave curses, run,
+    restore). To check there: Ctrl+C at the prompt must not end the deck, and
+    the screen must come back whole.
+    """
+    import signal
+    import subprocess
+    import sys
+    for call in ("def_prog_mode", "endwin"):
+        try:
+            getattr(curses, call)()
+        except Exception:
+            pass
+    try:
+        (write or sys.stdout.write)(
+            ESC + "[2J" + ESC + "[H" + ESC + "[?25h"
+            "MAGWRITE TERMINAL. Type 'exit' to return to the deck." + chr(10))
+        if write is None:
+            sys.stdout.flush()
+    except (OSError, ValueError):
+        pass
+    environ = dict(os.environ)
+    for name in ("WRITERDECK_READY_FLAG", "WRITERDECK_SHOWN_FLAG", "WRITERDECK_BOOT_LOG"):
+        environ.pop(name, None)
+    environ["MAGWRITE_DECK"] = "1"      # so a prompt can tell it is inside the deck
+    held = None
+    try:
+        held = signal.signal(signal.SIGINT, signal.SIG_IGN)   # Ctrl+C is the prompt's
+    except (ValueError, OSError):
+        pass
+    try:
+        (run or subprocess.call)([os.environ.get("SHELL") or "/bin/sh"], env=environ)
+    except OSError:
+        pass
+    finally:
+        if held is not None:
+            try:
+                signal.signal(signal.SIGINT, held)
+            except (ValueError, OSError):
+                pass
+    for call in ("reset_prog_mode",):
+        try:
+            getattr(curses, call)()
+        except Exception:
+            pass
+    try:
+        window.clearok(True)        # the next refresh repaints every cell
+    except Exception:
+        pass
+
+
 def loop(curses, window, app):
     """Run until the app asks to exit. Input is always applied before drawing."""
     keys = Keys(curses, window, Dial())
@@ -355,12 +445,13 @@ def loop(curses, window, app):
     ink = None
     while not app.exit_request:
         rows, cols = window.getmaxyx()
-        wanted = getattr(app, "ink", None)
-        if wanted and wanted != ink:
+        wanted = (getattr(app, "ink", None), getattr(app, "trim", None))
+        if wanted[0] and wanted != ink:
             ink = wanted
-            paint_ink(ink)
+            paint_ink(ink[0], trim=ink[1])
         unveiling.check(window)
-        draw(curses, window, app.render(cols, rows), attributes)
+        block = getattr(app, "config", {}).get("block_cursor", True)
+        draw(curses, window, app.render(cols, rows), attributes, 2 if block else 1)
         if first:
             first = False
             announce()
@@ -376,6 +467,10 @@ def loop(curses, window, app):
                 break
             name = keys.read(0)
         app.tick()
+        if getattr(app, "shell_request", False):
+            app.shell_request = False
+            terminal(curses, window)
+            ink = None              # the prompt may have changed the colours
         beat += 1
         lamp.show(getattr(app, "save_state", "SAVED"), beat)
 

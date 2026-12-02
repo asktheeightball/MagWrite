@@ -28,7 +28,21 @@ class Layout:
     def __init__(self, width):
         self._cache = {}
         self.width = 2
+        self._indent_of = None
         self.set_width(width)
+
+    def set_indent(self, indent_of):
+        """Indent the first row of some paragraphs: ``indent_of(line)`` is
+        the number of cells (0 for none), or ``None`` to indent nothing. The
+        indent is on the screen only; columns in the text do not move."""
+        self._indent_of = indent_of
+        self._cache = {}
+
+    def indent(self, line):
+        """Cells the first row of ``line`` is set in by."""
+        if self._indent_of is None:
+            return 0
+        return max(0, min(int(self._indent_of(line)), self.width - 2))
 
     def set_width(self, width):
         width = max(2, int(width))
@@ -51,12 +65,13 @@ class Layout:
     def _wrap(self, line):
         width = self.width
         length = len(line)
-        if length <= width:
+        first = width - self.indent(line)
+        if length <= first:
             return ((0, length),)
         spans = []
         start = 0
-        while length - start > width:
-            limit = start + width
+        while length - start > (width if start else first):
+            limit = start + (width if start else first)
             # Prefer the last space that still fits. Searching one past the
             # limit lets a space land exactly on the boundary.
             brk = line.rfind(SPACE, start + 1, limit + 1)
@@ -96,7 +111,8 @@ class Layout:
         for offset, (start, end) in enumerate(spans):
             if start <= column <= end:
                 found = offset  # keep going: the later row wins
-        return index + found, column - spans[found][0]
+        shift = self.indent(lines[row]) if found == 0 else 0
+        return index + found, column - spans[found][0] + shift
 
     def row_at(self, lines, index):
         """Return ``(logical_row, start, end, hard)`` for a visual row index.

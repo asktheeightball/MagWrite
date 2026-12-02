@@ -6,6 +6,7 @@ from writerdeck import app as app_module
 from writerdeck import export
 from writerdeck.app import status_line
 from writerdeck.tests.helpers import TempDirCase, keys, screen, type_text
+from writerdeck.tests.helpers import to_page
 
 SIZES = ((40, 12), (66, 20), (100, 30), (53, 15))
 
@@ -26,18 +27,23 @@ class StatusLineTests(unittest.TestCase):
 
     def test_everything_shows_when_there_is_room(self):
         line = self.line(100)
-        for part in ("chapter-01", "1234w", "+210 SESSION", "DAILY", "210/500",
+        for part in ("chapter-01", "1234 WORDS", "+210 SESSION", "DAILY", "210/500",
                      "[####......]", "2026-12-01?", "SAVED"):
             self.assertIn(part, line)
+        self.assertNotIn("|", line)
+        self.assertIn("████······ 210/500",
+                      self.line(100, blocks=True))          # the meter, where the font has blocks
+        self.assertIn("0007 WORDS", self.line(100, word_count=7))   # a tape counter
 
     def test_expected_66_column_console(self):
         line = self.line(66)
-        for part in ("chapter-01", "1234w", "+210", "210/500", "12-01?", "SAVED"):
+        for part in ("chapter-01", "1234 WORDS", "+210", "[####......] 210/500", "SAVED"):
             self.assertIn(part, line)
+        self.assertIn("12-01?", self.line(66, name="notes"))   # the date, when the name leaves room
 
     def test_narrowest_supported_keeps_name_count_goal_and_save_state(self):
         line = self.line(40)
-        for part in ("chapter-01", "1234w", "210/500", "SAVED"):
+        for part in ("chapter-01", "1234W", "210/500", "SAVED"):
             self.assertIn(part, line)
 
     def test_save_state_survives_any_width(self):
@@ -58,7 +64,7 @@ class EditingTests(TempDirCase):
         self.assertEqual(frame.lines()[0].strip(), "Hello deck.")
         self.assertEqual(frame.cursor, (0, 2 + len("Hello deck.")))
         self.assertIn("untitled", frame.lines()[-1])
-        self.assertIn("2w", frame.lines()[-1])
+        self.assertIn("0002 WORDS", frame.lines()[-1])
         self.assertIn("EDITED", frame.lines()[-1])
 
     def test_frames_fit_every_size_in_every_mode(self):
@@ -66,7 +72,8 @@ class EditingTests(TempDirCase):
         type_text(app, "# Title\n\n" + "word " * 400 + "\nlast paragraph")
         openers = (
             (), ("esc",), ("alt+d",), ("alt+d", "tab"), ("alt+h",), ("alt+k",),
-            ("alt+n",), ("alt+g",), ("alt+j",), ("esc", "p"), ("esc", "a"),
+            ("alt+n",), ("alt+g",), ("alt+j",), ("esc", "esc", "p"), ("esc", "a"),
+            ("esc", "esc"), ("esc", "esc", "s"), ("esc", "esc", "n"), ("esc", "esc", "j"),
         )
         for opener in openers:
             keys(app, *opener)
@@ -78,9 +85,7 @@ class EditingTests(TempDirCase):
                 if frame.cursor is not None:
                     self.assertTrue(0 <= frame.cursor[0] < rows, opener)
                     self.assertTrue(0 <= frame.cursor[1] < cols, opener)
-            for _ in range(3):
-                if app.confirm or app.prompt or app.mode != app_module.MODE_EDIT:
-                    keys(app, "esc")
+            to_page(app)
             self.assertEqual(app.mode, app_module.MODE_EDIT)
             self.assertIsNone(app.prompt)
             self.assertIsNone(app.confirm)
@@ -107,6 +112,15 @@ class EditingTests(TempDirCase):
         app = self.make_app()
         for number in range(60):
             type_text(app, "line %d\n" % number)
+        frame = app.render(66, 20)
+        # The line being written is held in the upper two thirds of the page.
+        self.assertEqual(frame.cursor[0], 12)
+        self.assertIn("line 59", frame.lines()[11])
+        self.assertEqual(frame.lines()[13].strip(), "")
+        app.config["typewriter_scroll"] = False             # the old way: the bottom row
+        keys(app, "alt+t")
+        app.render(66, 20)
+        keys(app, "alt+e")
         frame = app.render(66, 20)
         self.assertEqual(frame.cursor[0], 18)
         self.assertIn("line 59", frame.lines()[17])
@@ -146,15 +160,49 @@ class EditingTests(TempDirCase):
         keys(app, "ctrl+a", "ctrl+d", "backspace", "tab")
         self.assertEqual(app.editor.text, "    ne two ")
 
-    def test_headings_are_bold_and_no_colours_are_named(self):
+    def test_headings_are_bold_and_styles_are_names_not_colours(self):
         app = self.make_app()
         type_text(app, "# Chapter\nbody")
         frame = app.render(66, 20)
         self.assertEqual(frame.rows[0][0][1], app_module.BOLD)
         self.assertEqual(frame.rows[1][0][1], app_module.NORMAL)
-        self.assertEqual(frame.rows[-1][0][1], app_module.REVERSE)
-        styles = {style for row in frame.rows for _text, style in row}
-        self.assertTrue(styles <= {"normal", "bold", "dim", "reverse", "bold+reverse"})
+        self.assertEqual(frame.rows[-1][0][1], "trim+reverse")   # the status bar: the second ink
+        known = {"normal", "bold", "dim", "reverse", "bold+reverse",
+                 "trim", "trim+bold", "trim+reverse"}
+        for opener in ((), ("esc",), ("esc",), ("s",), ("i",), ("esc", "esc", "d")):
+            keys(app, *opener)
+            for size in ((66, 20), (40, 12)):
+                styles = {style for row in app.render(*size).rows for _text, style in row}
+                self.assertTrue(styles <= known, styles - known)
+
+    def test_two_ink_schemes_carry_a_second_colour_and_one_ink_schemes_do_not(self):
+        app = self.make_app()
+        self.assertEqual(app.trim, app.ink[:2])              # AMBER: furniture in the text's colour
+        names = [ink[0] for ink in app_module.INKS]
+        self.assertEqual(len(names), len(set(names)))
+        for name, pair in app_module.TRIMS.items():
+            self.assertIn(name, names)
+            for tone in pair:
+                self.assertRegex(tone, "^[0-9a-f]{6}$", name)
+        app._use_ink("IVORY + ORANGE")
+        self.assertEqual(app.ink, ("e6e2d0", "ffffff", "8a877c"))
+        self.assertEqual(app.trim, ("ff8c00", "ffb028"))
+        app._use_ink("PALE BLUE")                            # back to one ink
+        self.assertEqual(app.trim, app.ink[:2])
+
+    def test_menus_are_framed_where_there_is_room(self):
+        app = self.make_app()
+        keys(app, "esc", "esc")
+        lines = screen(app, 66, 20)
+        self.assertTrue(any("┌─ WRITE " in line for line in lines))
+        self.assertTrue(any("┌─ DECK " in line for line in lines))
+        frame = app.render(66, 20)
+        chosen = [row for row in frame.rows if any(style == "trim+reverse" and "RESUME" in text
+                                                   for text, style in row)]
+        self.assertEqual(len(chosen), 1)                     # the selection, in the second ink
+        self.assertFalse(any("┌" in line for line in screen(app, 40, 12)))   # too small: plain
+        app.config["ascii_display"] = True
+        self.assertTrue(any("+- WRITE " in line for line in screen(app, 66, 20)))
 
     def test_control_characters_in_a_file_cannot_reach_the_terminal(self):
         with open(os.path.join(self.root, "odd.md"), "wb") as handle:
@@ -351,37 +399,92 @@ class DocumentTests(TempDirCase):
 
     def test_menu_letters_reach_every_command(self):
         app = self.make_app()
-        keys(app, "esc")
+        keys(app, "esc")                                   # the page menu
         lines = screen(app)
-        self.assertIn("MENU", lines[0])
+        self.assertIn("PAGE MENU", lines[0])
         for key, label, method in app.MENU:
             self.assertTrue(hasattr(app, method))
             self.assertTrue(any(label in line for line in lines), label)
-        keys(app, *(["down"] * 6 + ["up", "enter"]))
+        keys(app, "esc")                                   # out again: HOME
+        self.assertEqual(app.mode, app_module.MODE_HOME)
+        lines = screen(app)
+        self.assertTrue(any("RESUME: UNTITLED" in line for line in lines))
+        for key, label, method in app.HOME[1:] + app.SETUP:
+            self.assertTrue(hasattr(app, method))
+        for key, label, method in app.HOME[1:]:
+            self.assertTrue(any(label in line for line in lines), label)
+        for menu in (app.HOME, app.SETUP, app.MENU, app.BOOK_MENU):
+            letters = [item[0] for item in menu]
+            self.assertEqual(len(letters), len(set(letters)))
+        keys(app, *(["down"] * 5 + ["up", "enter"]))       # NEW ...
+        self.assertIn("NEW:", screen(app)[-1])
+        keys(app, "d")
         self.assertEqual(app.prompt.label, "NEW DOCUMENT")
-        keys(app, "esc", "ctrl+o", "k")
+        keys(app, "esc")
+        self.assertEqual(app.mode, app_module.MODE_HOME)   # cancelled: still HOME
+        keys(app, "s")
+        self.assertIn("SETUP", screen(app)[0])
+        keys(app, "k")
         self.assertEqual(app.mode, app_module.MODE_HELP)
         keys(app, "j", "j", "esc")
-        self.assertEqual(app.mode, app_module.MODE_MENU)   # back one screen
+        self.assertEqual(app.mode, app_module.MODE_SETUP)  # back one screen
         keys(app, "esc")
+        self.assertEqual(app.mode, app_module.MODE_HOME)   # and one more
+        keys(app, "esc")
+        self.assertEqual(app.mode, app_module.MODE_HOME)   # HOME is the top
+        self.assertEqual(app.menu_index, 4)                # and as it was left
+        keys(app, "down", "down", "down", "down", "down", "enter")   # round to RESUME
         self.assertEqual(app.mode, app_module.MODE_EDIT)
+
+    def test_home_at_the_panels_size_carries_the_name(self):
+        app = self.make_app()
+        keys(app, "esc", "esc")
+        lines = screen(app, 66, 20)
+        self.assertIn("PERSONAL WRITING COMPUTER", lines[0])
+        self.assertEqual(sum("\u2588" in line for line in lines), 5)
+        app.config["ascii_display"] = True
+        self.assertTrue(all(line.isascii() for line in screen(app, 66, 20)))
+        self.assertIn("> MAGWRITE", screen(app, 40, 12)[0])   # no room: a plain title
+
+    def test_the_page_menu_key_toggles_and_esc_steps_out(self):
+        app = self.make_app()
+        keys(app, "ctrl+o")
+        self.assertEqual(app.mode, app_module.MODE_MENU)
+        keys(app, "ctrl+o")
+        self.assertEqual(app.mode, app_module.MODE_EDIT)
+        keys(app, "esc", "enter")                          # BACK TO THE PAGE is first
+        self.assertEqual(app.mode, app_module.MODE_EDIT)
+        type_text(app, "words")
+        keys(app, "esc", "esc")                            # going HOME saves
+        self.assertEqual(app.save_state, "SAVED")
+        keys(app, "ctrl+o")
+        self.assertEqual(app.mode, app_module.MODE_MENU)
+
+    def test_terminal_is_a_visit_asked_for_from_home(self):
+        app = self.make_app()
+        type_text(app, "kept")
+        keys(app, "esc", "esc", "t")
+        self.assertTrue(app.shell_request)
+        self.assertIsNone(app.exit_request)                # the deck goes on running
+        self.assertEqual(app.mode, app_module.MODE_HOME)
+        self.assertEqual(self.read("untitled.md"), "kept\n")
 
     def test_ink_is_tried_kept_and_put_back(self):
         app = self.make_app()
         first = app_module.INKS[0]
         self.assertEqual((app.ink_name, app.ink), (first[0], first[1:]))
-        keys(app, "esc", "i")
+        keys(app, "esc", "esc", "s", "i")
         self.assertEqual(app.mode, app_module.MODE_INK)
         self.assertIn("INK COLOUR", screen(app)[0])
         keys(app, "down", "down")                          # tried at once
         self.assertEqual(app.ink, app_module.INKS[2][1:])
         keys(app, "esc")                                   # ESC puts the old one back
         self.assertEqual(app.ink, first[1:])
-        self.assertEqual(app.mode, app_module.MODE_MENU)
+        self.assertEqual(app.mode, app_module.MODE_SETUP)
         keys(app, "i", "down", "enter")                    # ENTER keeps it
         self.assertEqual(app.ink_name, app_module.INKS[1][0])
-        self.assertEqual(app.mode, app_module.MODE_MENU)
-        keys(app, "esc", "ctrl+s")
+        self.assertEqual(app.mode, app_module.MODE_SETUP)
+        keys(app, "esc", "enter", "ctrl+s")
         again = self.make_app()                            # and it is still there next start
         self.assertEqual(again.ink, app_module.INKS[1][1:])
         again.config["ink"] = "NO SUCH INK"
@@ -389,8 +492,7 @@ class DocumentTests(TempDirCase):
         for name, normal, bold, dim in app_module.INKS:
             for tone in (normal, bold, dim):
                 self.assertRegex(tone, "^[0-9a-f]{6}$", name)
-        letters = [item[0] for item in app.MENU] + [item[0] for item in app.BOOK_MENU]
-        self.assertEqual(letters.count("i"), 2)            # one in each menu, no clash
+        self.assertEqual([item[0] for item in app.SETUP].count("i"), 1)
 
     def long_document(self):
         app = self.make_app()
@@ -404,7 +506,7 @@ class DocumentTests(TempDirCase):
         text, cursor = app.editor.text, app.editor.visual_position()
         bottom = screen(app)
         self.assertIsNotNone(app.render(66, 20).cursor)
-        keys(app, "dial-", "dial-", "dial-")                # roll back
+        keys(app, *["dial-"] * 5)                           # roll back
         rolled = screen(app)
         self.assertNotEqual(rolled[:10], bottom[:10])
         self.assertIsNone(app.render(66, 20).cursor)         # the cursor is off the page
@@ -452,7 +554,9 @@ class DocumentTests(TempDirCase):
         self.assertEqual(app.mode, app_module.MODE_EDIT)
         keys(app, "f2", "f1")                                # from a list, the menu
         self.assertEqual(app.mode, app_module.MODE_MENU)
-        keys(app, "f4")                                      # the push chooses: BOOKS is first
+        keys(app, "f4")                                      # the push chooses: BACK TO THE PAGE
+        self.assertEqual(app.mode, app_module.MODE_EDIT)
+        keys(app, "esc", "esc", "dial+", "f4")               # HOME, one click down: BOOKS
         self.assertEqual(app.mode, app_module.MODE_SHELF)
         keys(app, "f1", "f1")
         self.assertEqual(app.mode, app_module.MODE_EDIT)
@@ -471,28 +575,40 @@ class DocumentTests(TempDirCase):
 
     def test_the_strip_leaves_questions_to_the_keyboard(self):
         app = self.make_app()
-        keys(app, "esc", "p")                                # POWER OFF? (Y/N)
+        keys(app, "esc", "esc", "p")                         # POWER OFF? (Y/N)
         self.assertIsNotNone(app.confirm)
         keys(app, "f4", "dial+", "f1", "f2")
         self.assertIsNotNone(app.confirm)                    # still asking
         self.assertIsNone(app.exit_request)
         keys(app, "n")
-        keys(app, "esc", "n")                                # a prompt: NEW DOCUMENT
+        keys(app, "n")
+        self.assertIsNotNone(app.choice)                     # NEW: document, book, entry?
+        keys(app, "f4", "dial+", "f1")
+        self.assertIsNotNone(app.choice)                     # that too is the keyboard's
+        keys(app, "d")                                       # a prompt: NEW DOCUMENT
         type_text(app, "Made by dial")
         keys(app, "f4")                                      # the push is Enter there
         self.assertTrue(os.path.exists(os.path.join(self.root, "Made by dial.md")))
 
     def test_esc_goes_back_one_screen(self):
         app = self.make_app()
-        for letter, mode in (("d", app_module.MODE_DOCS), ("e", app_module.MODE_DOCS),
-                             ("v", app_module.MODE_DOCS), ("h", app_module.MODE_HISTORY),
-                             ("k", app_module.MODE_HELP), ("b", app_module.MODE_SHELF)):
-            keys(app, "esc", "down", "down", letter)
+        # From the page menu: back to the page menu, as it was left.
+        keys(app, "esc", "down", "down", "h")
+        self.assertEqual(app.mode, app_module.MODE_HISTORY)
+        keys(app, "esc")
+        self.assertEqual(app.mode, app_module.MODE_MENU)
+        self.assertEqual(app.menu_index, 2)
+        keys(app, "ctrl+o")
+        self.assertEqual(app.mode, app_module.MODE_EDIT)
+        # From HOME: back to HOME, as it was left.
+        for letter, mode in (("d", app_module.MODE_DOCS), ("j", app_module.MODE_DOCS),
+                             ("b", app_module.MODE_SHELF), ("s", app_module.MODE_SETUP)):
+            keys(app, "esc", "esc", "down", "down", letter)
             self.assertEqual(app.mode, mode, letter)
             keys(app, "esc")
-            self.assertEqual(app.mode, app_module.MODE_MENU, letter)   # the menu it came from
+            self.assertEqual(app.mode, app_module.MODE_HOME, letter)   # the menu it came from
             self.assertEqual(app.menu_index, 2)                        # and where it was left
-            keys(app, "esc")
+            keys(app, "up", "up", "enter")
             self.assertEqual(app.mode, app_module.MODE_EDIT, letter)
         # Opened from the page with a chord, a list goes back to the page.
         for chord in ("alt+d", "alt+h", "alt+k", "alt+l"):
@@ -500,7 +616,7 @@ class DocumentTests(TempDirCase):
             self.assertEqual(app.mode, app_module.MODE_EDIT, chord)
         # Opening something from a list is not going back: the next list
         # opened from the page still returns to the page.
-        keys(app, "esc", "d", "enter")
+        keys(app, "esc", "esc", "d", "enter")
         self.assertEqual(app.mode, app_module.MODE_EDIT)
         keys(app, "alt+d", "esc")
         self.assertEqual(app.mode, app_module.MODE_EDIT)
@@ -584,7 +700,7 @@ class JournalAndDateTests(TempDirCase):
 
     def test_set_date_from_the_menu(self):
         app = self.make_app()
-        keys(app, "esc", "t", "ctrl+u", "9", "enter")
+        keys(app, "esc", "esc", "s", "t", "ctrl+u", "9", "enter")
         self.assertEqual(app.clock.iso(), "2026-12-09")
         self.assertTrue(app.clock.confirmed)
 
@@ -594,7 +710,7 @@ class GoalTests(TempDirCase):
         app = self.make_app()
         type_text(app, "one two three four five")
         line = screen(app, 100, 20)[-1]
-        self.assertIn("5w", line)
+        self.assertIn("0005 WORDS", line)
         self.assertIn("+5 SESSION", line)
         self.assertIn("DAILY", line)
         self.assertIn("5/500", line)
@@ -608,7 +724,7 @@ class GoalTests(TempDirCase):
         self.clock.advance(5)
         app.tick()  # the "GOAL: ..." notice gives the line back
         line = screen(app, 100, 20)[-1]
-        self.assertIn("SESSION [##########] 10/10 *", line)
+        self.assertIn("SESSION " + "█" * 10 + " 10/10 *", line)
         keys(app, "alt+q")
         again = self.make_app()
         self.assertEqual((again.goals.target, again.goals.mode), (10, "session"))
@@ -709,33 +825,35 @@ class EffectsTests(TempDirCase):
 
     def test_every_start_opens_on_the_main_menu(self):
         app = self.start_default(effects=False, start_in_menu=True)
-        self.assertEqual(app.mode, app_module.MODE_MENU)
-        self.assertIn("MENU", screen(app)[0])
-        keys(app, "esc")                                  # ESC goes to the page
+        self.assertEqual(app.mode, app_module.MODE_HOME)
+        self.assertTrue(any("RESUME: UNTITLED" in line for line in screen(app)))
+        keys(app, "esc")                                  # HOME is the top: ESC stays
+        self.assertEqual(app.mode, app_module.MODE_HOME)
+        keys(app, "enter")                                # ENTER resumes the page
         self.assertEqual(app.mode, app_module.MODE_EDIT)
         type_text(app, "still here")
         keys(app, "ctrl+s")
-        again = self.make_app()                           # a clean start: menu
-        self.assertEqual(again.mode, app_module.MODE_MENU)
-        keys(again, "esc")
+        again = self.make_app()                           # a clean start: HOME
+        self.assertEqual(again.mode, app_module.MODE_HOME)
+        keys(again, "enter")
         self.assertEqual(again.editor.text, "still here")
 
     def test_the_menu_start_survives_a_power_cut(self):
         app = self.start_default(effects=False, start_in_menu=True)
-        keys(app, "esc")
+        keys(app, "enter")
         type_text(app, "unsaved words")
         app.tick_until_saved() if hasattr(app, "tick_until_saved") else keys(app, "ctrl+s")
         cut = self.make_app()                             # no shutdown: power lost
-        self.assertEqual(cut.mode, app_module.MODE_MENU)
+        self.assertEqual(cut.mode, app_module.MODE_HOME)
         self.assertTrue(cut.recovered)
-        keys(cut, "esc")
+        keys(cut, "enter")
         self.assertEqual(cut.editor.text, "unsaved words")
 
     def test_a_key_during_the_start_up_text_is_not_a_menu_choice(self):
         app = self.start_default(effects=True, start_in_menu=True)
         self.assertEqual(app.mode, app_module.MODE_BOOT)
-        keys(app, "p")                                    # P is POWER OFF in the menu
-        self.assertEqual(app.mode, app_module.MODE_MENU)
+        keys(app, "p")                                    # P is POWER OFF at HOME
+        self.assertEqual(app.mode, app_module.MODE_HOME)
         self.assertIsNone(app.confirm)
         self.assertIsNone(app.exit_request)
 
@@ -748,11 +866,93 @@ class EffectsTests(TempDirCase):
     def test_typed_out_titles_never_gate_input(self):
         app = self.make_app(effects=True)
         keys(app, "x", "esc")
-        self.assertEqual(screen(app)[0].strip(), "> M")  # "MENU", one cell in
-        keys(app, "n")  # pressed before the title has finished appearing
-        self.assertEqual(app.prompt.label, "NEW DOCUMENT")
+        self.assertEqual(screen(app)[0].strip(), "> P")  # "PAGE MENU", one cell in
+        keys(app, "r")  # pressed before the title has finished appearing
+        self.assertEqual(app.prompt.label, "RENAME TO")
         keys(app, "esc")
         self.assertFalse(app.animating)
+
+
+
+class ExtrasTests(TempDirCase):
+    def goal_app(self, effects=False):
+        app = self.make_app(effects=effects)
+        self.settle(app)
+        keys(app, "alt+g", "ctrl+u")
+        type_text(app, "5 s")
+        keys(app, "enter")
+        self.settle(app, 5)
+        return app
+
+    def test_reaching_the_goal_is_said_once_and_flashes(self):
+        app = self.goal_app()
+        type_text(app, "a b c d ")
+        app.tick()
+        self.assertIsNone(app.message)
+        type_text(app, "e ")
+        app.tick()
+        self.assertIn("GOAL REACHED  0005 WORDS SESSION", screen(app, 66, 20)[-1])
+        self.assertTrue(app.animating)
+        styles = set()
+        for _ in range(6):
+            styles.add(app.render(66, 20).rows[-1][0][1])
+            self.clock.advance(0.2)
+        self.assertEqual(len(styles), 2)
+        self.settle(app, 6)
+        self.assertIsNone(app.message)
+        # Dipping under the goal and back is not news a second time.
+        keys(app, "backspace", "backspace")
+        app.tick()
+        type_text(app, "e ")
+        app.tick()
+        self.assertIsNone(app.message)
+
+    def test_a_goal_already_met_when_it_is_set_says_nothing(self):
+        app = self.make_app()
+        type_text(app, "a b c d e f g ")
+        app.tick()
+        keys(app, "alt+g", "ctrl+u")
+        type_text(app, "5 s")
+        keys(app, "enter")
+        self.settle(app, 5)
+        type_text(app, "h ")
+        app.tick()
+        self.assertIsNone(app.message)
+
+    def test_power_off_collapses_the_picture_then_leaves(self):
+        app = self.make_app(effects=True)
+        self.settle(app, 3)
+        type_text(app, "kept")
+        app.cmd_poweroff()
+        keys(app, "y")
+        self.assertEqual(app.mode, app_module.MODE_OFF)
+        self.assertIsNone(app.exit_request)
+        self.assertEqual(self.read("untitled.md"), "kept\n")
+        def lit(frame):
+            return sum(len(text) for row in frame.rows for text, style in row
+                       if style == "reverse")
+        first = app.render(66, 20)
+        self.assertIsNone(first.cursor)
+        self.assertEqual(len(first.rows), 20)
+        seen = [lit(first)]
+        for _ in range(8):
+            self.clock.advance(0.1)
+            keys(app, "x")          # nothing is listening
+            app.tick()
+            seen.append(lit(app.render(66, 20)))
+        self.assertEqual(seen, sorted(seen, reverse=True))
+        self.assertGreater(seen[0], 66 * 10)
+        self.assertEqual(seen[-1], 0)
+        self.clock.advance(0.2)
+        app.tick()
+        self.assertEqual(app.exit_request, "poweroff")
+        self.assertEqual(self.read("untitled.md"), "kept\n")
+
+    def test_power_off_without_effects_leaves_at_once(self):
+        app = self.make_app()
+        app.cmd_poweroff()
+        keys(app, "y")
+        self.assertEqual(app.exit_request, "poweroff")
 
 
 if __name__ == "__main__":

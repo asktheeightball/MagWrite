@@ -175,11 +175,28 @@ class LoopTests(TempDirCase):
 
     def test_menu_navigation_and_small_terminal(self):
         # The second None ends the burst, so the menu is drawn before the next key.
-        script = ["\x1b", None, None] + [KEY_CODES["KEY_DOWN"]] * 5 + ["\r"] + list("Notes") + ["\r"] + list("x") + ["\x0f", "q"]
+        script = (["\x1b", None, None, "\x1b", None, None] + [KEY_CODES["KEY_DOWN"]] * 4 + ["\r", "d"]
+                  + list("Notes") + ["\r"] + list("x") + ["\x1b", "q"])
         app, curses = self.run_script(script, rows=12, cols=40)
         self.assertEqual(app.exit_request, "shell")
         self.assertEqual(self.read("Notes.md"), "x\n")
-        self.assertTrue(any("MENU" in screen[0] for screen in curses.window.screens))
+        self.assertTrue(any("PAGE MENU" in screen[0] for screen in curses.window.screens))
+        self.assertTrue(any("MAGWRITE" in screen[0] for screen in curses.window.screens))
+
+    def test_terminal_steps_aside_runs_a_shell_and_comes_back(self):
+        import signal
+        ran, said = [], []
+        curses = FakeCurses(self.clock, [], 20, 66)
+        window = curses.initscr()
+        window.clearok = lambda flag: said.append(("clearok", flag))
+        before = signal.getsignal(signal.SIGINT)
+        tui.terminal(curses, window, run=lambda argv, env: ran.append((argv, env)), write=said.append)
+        self.assertEqual(len(ran), 1)
+        self.assertEqual(ran[0][1]["MAGWRITE_DECK"], "1")
+        self.assertNotIn("WRITERDECK_READY_FLAG", ran[0][1])
+        self.assertIn("exit", said[0])
+        self.assertEqual(said[-1], ("clearok", True))
+        self.assertIs(signal.getsignal(signal.SIGINT), before)   # Ctrl+C handed back
 
     def test_the_first_screen_is_announced(self):
         import os
@@ -228,6 +245,32 @@ class LoopTests(TempDirCase):
         self.assertEqual(written, [])
         self.assertTrue(tui.paint_ink(ink, {"TERM": "linux"}, written.append))
         self.assertEqual(written, [b"\x1b]P7ff8c00\x1b]Paff8c00\x1b]Pfffb028\x1b]Pbffb028\x1b]P8964e00"])
+
+    def test_a_second_ink_is_colour_3_and_its_bold_is_11(self):
+        esc = chr(27)
+        self.assertEqual(
+            tui.ink_sequence(("e6e2d0", "ffffff", "8a877c"), ("ff8c00", "ffb028")),
+            esc + "]P7e6e2d0" + esc + "]Pae6e2d0" + esc + "]Pfffffff" + esc + "]Pbffb028"
+            + esc + "]P88a877c" + esc + "]P3ff8c00")
+
+    def test_the_second_ink_is_a_colour_pair_and_its_absence_is_survived(self):
+        class Colours(FakeCurses):
+            def init_pair(self, pair, fg, bg):
+                self.log.append(("init_pair", pair, fg, bg))
+
+            def color_pair(self, pair):
+                return 256 * pair
+
+        curses = Colours(self.clock, [])
+        styles = tui._attributes(curses)
+        self.assertIn(("init_pair", 1, 3, -1), curses.log)
+        self.assertEqual(styles["trim"], 256)
+        self.assertEqual(styles["trim+bold"], 256 | curses.A_BOLD)
+        self.assertEqual(styles["trim+reverse"], 256 | curses.A_REVERSE)
+        self.assertEqual(styles["bold+reverse"], curses.A_REVERSE)   # see _attributes
+        plain = tui._attributes(FakeCurses(self.clock, []))          # no colours to be had
+        self.assertEqual(plain["trim+reverse"], curses.A_REVERSE)
+        self.assertEqual(plain["trim+bold"], curses.A_BOLD)
 
     def test_dial_clicks_become_key_names(self):
         import struct
@@ -310,6 +353,40 @@ class LoopTests(TempDirCase):
         with self.assertRaises(RuntimeError):
             tui.run(app, curses)
         self.assertEqual(curses.log[-1], "endwin")
+
+
+class CursorShapeTests(unittest.TestCase):
+    class Curses:
+        error = Exception
+
+        def __init__(self, refuse=()):
+            self.asked = []
+            self.refuse = refuse
+
+        def curs_set(self, shape):
+            self.asked.append(shape)
+            if shape in self.refuse:
+                raise self.error("no such cursor")
+
+    class Window:
+        def erase(self): pass
+        def addstr(self, *args): pass
+        def move(self, *args): pass
+        def refresh(self): pass
+
+    def frame(self):
+        from writerdeck.ui import Frame
+        return Frame([[("x", "normal")]], (0, 0))
+
+    def test_the_page_cursor_is_a_block_when_asked(self):
+        curses = self.Curses()
+        tui.draw(curses, self.Window(), self.frame(), {}, 2)
+        self.assertEqual(curses.asked, [2])
+
+    def test_a_terminal_with_no_block_cursor_gets_the_plain_one(self):
+        curses = self.Curses(refuse=(2,))
+        tui.draw(curses, self.Window(), self.frame(), {}, 2)
+        self.assertEqual(curses.asked, [2, 1])
 
 
 if __name__ == "__main__":

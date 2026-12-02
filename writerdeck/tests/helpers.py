@@ -73,5 +73,17 @@ def keys(app, *names):
         app.key(name)
 
 
+def to_page(app):
+    """Leave whatever is showing and stand on the page: ESC out of questions
+    and lists, ENTER at HOME (where ESC goes no further)."""
+    for _ in range(8):
+        if app.confirm or app.choice or app.prompt:
+            app.key("esc")
+        elif app.mode == "home":
+            app.cmd_resume()        # (ENTER, with RESUME selected)
+        elif app.mode != "edit":
+            app.key("esc")
+
+
 def screen(app, cols=66, rows=20):
     return app.render(cols, rows).lines()

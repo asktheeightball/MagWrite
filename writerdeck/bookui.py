@@ -21,12 +21,13 @@ the very start of a chapter it joins the chapter to the one before.
 import datetime
 import re
 
-from . import neohtml, neolib, storage, typo
+from . import goals as goals_module, neohtml, neolib, storage, typo
 from .buffer import Editor
 from .neolib import NeoError
 from .storage import LibraryError
 from .ui import (
-    BOLD, BOLD_REVERSE, DIM, NORMAL, REVERSE, display, fit, fit_status, segments,
+    BOLD, BOLD_REVERSE, DIM, NORMAL, REVERSE, TRIM_REVERSE, display, fit,
+    fit_status, segments,
 )
 
 MODE_SHELF = "shelf"
@@ -61,9 +62,11 @@ BOOK_HELP = (
 
 
 def book_status_line(cols, name, chapter_words, book_words, book_goal, session,
-                     done, target, goal_mode, date_label, save_state, extra=""):
+                     done, target, goal_mode, date_label, save_state, extra="",
+                     blocks=False):
     """The status line while a chapter is open: richest variant that fits."""
-    count = "%dw" % chapter_words
+    words = goals_module.counter(chapter_words) + " WORDS"
+    count = "%dW" % chapter_words
     net = "%+d" % session
     if book_goal > 0:
         percent = "%d%%" % min(999, (book_words * 100) // book_goal)
@@ -71,27 +74,33 @@ def book_status_line(cols, name, chapter_words, book_words, book_goal, session,
         mid_book = "BOOK %d/%d" % (book_words, book_goal)
         short_book = percent
     else:
-        long_book = mid_book = "BOOK %dw" % book_words
+        long_book = mid_book = "BOOK %dW" % book_words
         short_book = ""
     variants = []
     if extra:
+        variants.append([words, mid_book, extra, save_state])
         variants.append([count, mid_book, extra, save_state])
         variants.append([count, extra, save_state])
         variants.append([extra, save_state])
     elif target > 0:
         mark = " *" if done >= target else ""
         ratio = "%d/%d%s" % (done, target, mark)
+        meter = "%s %s" % (goals_module.meter(done, target, 6, blocks), ratio)
         variants.append([
-            count, long_book, net + " SESSION", "%s %s" % (goal_mode.upper(), ratio),
+            words, long_book, net + " SESSION", "%s %s" % (goal_mode.upper(), ratio),
             date_label, save_state,
         ])
+        variants.append([words, long_book, net, meter, save_state])
+        variants.append([words, mid_book, net, meter, save_state])
+        variants.append([words, mid_book, meter, save_state])
         variants.append([count, long_book, net, ratio, save_state])
         variants.append([count, mid_book, net, ratio, save_state])
         variants.append([count, mid_book, ratio, save_state])
         variants.append([(count + " " + short_book).strip(), ratio, save_state])
         variants.append([count, ratio, save_state])
     else:
-        variants.append([count, long_book, net + " SESSION", date_label, save_state])
+        variants.append([words, long_book, net + " SESSION", date_label, save_state])
+        variants.append([words, mid_book, net, save_state])
         variants.append([count, mid_book, net, save_state])
         variants.append([(count + " " + short_book).strip(), save_state])
     variants.append([count, save_state])
@@ -99,11 +108,10 @@ def book_status_line(cols, name, chapter_words, book_words, book_goal, session,
     return fit_status(cols, name, variants, save_state, keep=8 if cols < 60 else 16)
 
 
-def goal_bar(done, goal, width):
+def goal_bar(done, goal, width, blocks=False):
     if goal <= 0 or width < 1:
         return ""
-    filled = min(width, (done * width) // goal)
-    return "[" + "#" * filled + "." * (width - filled) + "]"
+    return goals_module.meter(done, goal, width, blocks)
 
 
 def _plain_before(text):
@@ -248,6 +256,7 @@ class BookMode:
     def _show_chapter(self, book, chapter_id, cursor=None):
         """Put a chapter in the editor. Raises on a read failure."""
         chapter = book.parsed(chapter_id, refresh=True)
+        self.layout.set_indent(self._indent_for(book, chapter_id))
         key = "neo:%s/%s" % (book.id, chapter_id)
         if cursor is None:
             cursor = self.state["cursors"].get(key)
@@ -294,6 +303,7 @@ class BookMode:
 
     def _leave_book(self):
         """Forget the open book (its text is already saved by the caller)."""
+        self.layout.set_indent(None)
         self.book = None
         self.chapter_id = None
         self.chapter = None
@@ -302,6 +312,25 @@ class BookMode:
         self.mark = None
         self.sprint = None
         self.state["book"] = None
+
+    def _indent_for(self, book, chapter_id):
+        """How far the first row of each paragraph of a chapter is set in:
+        prose in the story is indented, as a printed book's is. Poetry, flush
+        paragraphs, scene breaks and what NEO keeps as it is are not."""
+        cells = int(self.config["paragraph_indent"])
+        if cells <= 0 or not book.is_story(chapter_id):
+            return None
+        sigils = book.sigils
+
+        def indent_of(line):
+            if not line:
+                return cells
+            if neohtml.is_scene_break(line, sigils) or neohtml.block_info(line, sigils):
+                return 0
+            info = sigils.info(line[0])
+            return 0 if info and info["kind"] == "para" else cells
+
+        return indent_of
 
     def _book_store_cursor(self):
         self.state["cursors"][self._place_key()] = [self.editor.row, self.editor.column]
@@ -1545,13 +1574,14 @@ class BookMode:
             cols, self._book_heading(), count, total, self.book.word_goal,
             self.goals.session_words(key, total), done, target, self.goals.mode,
             self.clock.label(), self.save_state, self._status_extra(),
+            blocks=not self.config["ascii_display"],
         ), cols)
 
     def _status_extra(self):
         if not self.sprint:
             return ""
         left = max(0, int(self.sprint["until"] - self._mono() + 0.999))
-        return "SPRINT %d:%02d %+d" % (left // 60, left % 60, self._sprint_words())
+        return "TAPE %d:%02d %+d" % (left // 60, left % 60, self._sprint_words())
 
     def _render_book_text(self, cols, body_rows):
         margin = 2 if cols >= 60 else 1
@@ -1565,10 +1595,7 @@ class BookMode:
         ascii_only = bool(self.config["ascii_display"])
         text_rows = max(1, body_rows - 1)
         index, column = editor.visual_position()
-        if index < self.top:
-            self.top = index
-        elif index >= self.top + text_rows:
-            self.top = index - text_rows + 1
+        self._follow(index, text_rows)
         heading = display(self._book_heading().upper())
         title = display(self.book.title)
         if self.read_only:
@@ -1603,8 +1630,9 @@ class BookMode:
             if logical_row not in shown:
                 shown[logical_row] = neohtml.show(line, sigils, ascii_only)
             cells = shown[logical_row][start:end]
-            row = [(pad, NORMAL)] + segments(cells, MARKED if logical_row in marked else LOOKS)
-            used = margin + (end - start)
+            inset = self.layout.indent(line) if start == 0 else 0
+            row = [(pad + " " * inset, NORMAL)] + segments(cells, MARKED if logical_row in marked else LOOKS)
+            used = margin + inset + (end - start)
             if used < cols:
                 row.append((" " * (cols - used), NORMAL))
             body.append(row)
@@ -1624,7 +1652,7 @@ class BookMode:
         for index in range(top, min(len(rows), top + room)):
             text, style = rows[index]
             if index == selected:
-                style = REVERSE
+                style = TRIM_REVERSE
             body.append([(fit(text, cols), style)])
         while len(body) < body_rows - 1:
             body.append([(fit("", cols), NORMAL)])
@@ -1646,7 +1674,7 @@ class BookMode:
             elif row["goal"]:
                 percent = min(999, (row["words"] * 100) // row["goal"])
                 if cols >= 60:
-                    tail = "%dw %s %3d%%" % (row["words"], goal_bar(row["words"], row["goal"], 10), percent)
+                    tail = "%dw %s %3d%%" % (row["words"], goal_bar(row["words"], row["goal"], 10, not self.config["ascii_display"]), percent)
                 else:
                     tail = "%dw %d%%" % (row["words"], percent)
             else:

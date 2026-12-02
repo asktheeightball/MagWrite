@@ -74,14 +74,31 @@ class Goals:
             self.mode = mode
 
 
-def bar(done, target, width):
-    """A fixed-width ASCII progress bar, full once the target is met."""
+BLOCKS = ("\u2588", "\u00b7")      # a tape meter: solid cells, then dots
+ASCII = ("#", ".")
+
+
+def bar(done, target, width, marks=ASCII):
+    """A fixed-width progress bar, full once the target is met."""
     if width < 1:
         return ""
     if target <= 0:
-        return "." * width
+        return marks[1] * width
     filled = min(width, (done * width) // target)
-    return "#" * filled + "." * (width - filled)
+    return marks[0] * filled + marks[1] * (width - filled)
+
+
+def meter(done, target, width, blocks):
+    """The bar as the screen shows it: a tape meter in block characters, or
+    the plain ``[###...]`` where the console font has no blocks."""
+    if blocks:
+        return bar(done, target, width, BLOCKS)
+    return "[" + bar(done, target, width) + "]"
+
+
+def counter(count):
+    """A word count as a tape counter: at least four digits."""
+    return "%04d" % max(0, count)
 
 
 def parse_goal(text):
