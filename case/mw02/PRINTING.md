@@ -83,6 +83,26 @@ all-plates project.
 To change the artwork, its size or its place: `logos.py` (`LID_W`, `LID_C`), then `python logos.py jobs`, run
 `scripts/logo_export.json` in the CAD kernel, `python logos.py collect`, `python plates.py logo`.
 
+## Acrylic door window (optional)
+
+![The door frame, and the frame with its pane](renders/options/door_acrylic.png)
+
+The audio door can be the one printed amber part, or a printed frame with a laser-cut acrylic window. The hinge, the
+pin and the latch are the same either way, so this is a choice between two files for one part.
+
+- Print `manufacturing/print_acrylic/audio_door_acrylic.3mf` (or the `.stl`) in place of `audio_door`: 14 g, about half
+  an hour, outer face down, no supports. Any colour; the sliced file still carries the amber door's settings.
+- Cut `manufacturing/laser/door_pane.svg` (or `.dxf`) from 3 mm (1/8 inch) acrylic: one rectangle, 80.6 x 124.6 mm.
+  Cut on the line. Cast acrylic cuts cleanest. The pocket is 3.2 mm deep, so sheet from 2.7 to 3.2 mm fits.
+- Lay the frame inside face up, run a thin line of clear glue on the 2 mm ledge, drop the pane in, weight it until set.
+  Use clear epoxy, UV resin or canopy glue. Not superglue: its fumes fog acrylic.
+- The printed door's four pads are gone with its window. If the player rattles behind the door, stick four 1 mm felt
+  or silicone dots on the inside of the pane near its corners.
+
+Not checked in the CAD kernel's interference run (the frame is the checked door with its middle removed, so it cannot
+touch anything the door did not). Not printed or cut yet. To change the pane thickness: `PANE_T` in `doorpane.py`, then
+`python doorpane.py jobs`, run `scripts/door_acrylic_export.json` in the kernel, `python doorpane.py collect`.
+
 ## Supports
 
 Only these parts need supports, all "normal, from the build plate only"; none has to come out of a closed space.

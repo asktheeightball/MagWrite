@@ -68,6 +68,8 @@ not in git: rebuild from `scripts/full.json`), `manufacturing/step/` (the assemb
 AMS, already sliced; plate list in `manufacturing/PLATES.md`; not in git, `python plates.py` remakes it),
 `manufacturing/MW02_logo_parts.3mf` (optional: the lid's display half and the name plate with the heritage logo inlaid;
 print these two INSTEAD of the plain ones; see "Logo version" in `PRINTING.md`; `python plates.py logo` remakes it),
+`manufacturing/print_acrylic/` and `manufacturing/laser/door_pane.svg` (optional: the audio door as a printed frame with a
+laser-cut 3 mm acrylic window; see "Acrylic door window" in `PRINTING.md`),
 `manufacturing/print/` (print-oriented STL), `manufacturing/sliced/` (one Bambu Studio project per part, not in git:
 `python slice.py` remakes them).
 
