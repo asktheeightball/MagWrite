@@ -26,6 +26,13 @@ How it is done, with Bambu Studio 02.09.02.62 from the command line (three runs 
    deliverable. It is read back and checked: every part once, on a plate, nothing outside, one filament per plate
    (two on the base plates), not tipped, per-object settings present, the stripe at the right layers in the G-code.
 
+Option plates. After the plates of the 47 parts come OPTIONS, one object each, named "OPTION ..." (every plate has a
+name, its plater_name): the two logo objects, made as for "logo" below and merged into the project with ids of their
+own, and the acrylic door frame, a plain STL. The logo plates mix filaments within a layer, and the prime tower is one
+switch for the whole project, so it is ON in the project: it then also stands on the two base plates, and each tower
+is put where its plate has room (wipe_tower_x / _y, one value per plate). The arranger is shown each base half with a
+strip beside it so that this room exists. Read "switched off" in step 2 as: off while arranging.
+
 logo: manufacturing/print_logo holds, for lid_display and name_plate, a body with 0.6 mm pockets in its first layers
 and the inlay pieces that fill them, all in one frame. One run with --assemble makes ONE object of all the STLs, parts
 where the files had them and each part with its filament. That object is split in the 3mf into one object per group,
@@ -62,19 +69,69 @@ LOGO_OUT = os.path.join(MAN, "MW02_logo_parts.3mf")
 LOGO_HEAD = "## Logo version"
 LOGO = {"lid_display": (("lid_display_logo", 1), ("lid_display_logo__orange", 2), ("lid_display_logo__dark", 4)),     # plain part: (STL, filament), body first
         "name_plate": (("name_plate_logo", 1), ("name_plate_logo__dark", 4))}
+ACRYLIC = "audio_door_acrylic"               # the door frame for a laser-cut pane (doorpane.py): one plain STL, ivory
+ACRYLIC_STL = os.path.join(MAN, "print_acrylic", ACRYLIC + ".stl")
+# option plates, after the 47 parts: (object, the part it replaces, plate label). Print one INSTEAD of the plain part.
+OPTIONS = (("lid_display_logo", "lid_display", "OPTION logo lid (AMS) - replaces lid_display"),
+           ("name_plate_logo", "name_plate", "OPTION logo name plate (AMS) - replaces name_plate"),
+           (ACRYLIC, "audio_door", "OPTION acrylic door frame - replaces audio_door"))
+OPTION_OF = {o: plain for o, plain, _label in OPTIONS}
+OFF = 1000                                  # added to the logo objects' ids when they are merged into the project
+TOWER = (35.5, 35.5, 3.4, 3.4)              # room kept for a prime tower (x, y), and where its corner goes inside that room: a tower
+                                            # put at (x, y) was seen to cover x - 3.2 to x + 31, the same in y (plate_N.json, wipe_tower)
+TOWER_ROOM = 36.0                           # strip the arranger is made to leave beside a base half for its tower; with 40 it no longer places the halves
+BED = (5.0, 5.0, 251.0, 251.0)              # where a tower's room may lie
+CORNER = (0.0, 0.0, 18.0, 28.0)             # the X1's cut-off corner at the front left
 STRIDE = 256.0 * 1.2                        # Bambu Studio's plate grid: plate i is at (column, -row) * STRIDE
 
 
 def filament_of(pid):
+    if pid in OPTION_OF:                    # the object's own filament; a logo object's inlay parts carry theirs
+        return 1
     colour = PARTS[pid][3]
     return 1 if pid in S.COLOUR_PARTS else [c for c, _hex in FILAMENTS].index(colour) + 1
 
 
 def object_settings(pid):
     """What differs per part, with the keys slice.OVERRIDES uses. The project's process has the 'every part' keys."""
+    if pid == ACRYLIC:                      # a frame: no supports, and not the solid infill of the translucent door
+        return dict(S.OVERRIDES["supports " + S.S_NONE])
+    pid = OPTION_OF.get(pid, pid)
     out = dict(S.OVERRIDES["supports " + PARTS[pid][4]])
     out.update(S.OVERRIDES.get(pid, {}))
     return out
+
+
+def filaments_of(pid):
+    """Every filament the object prints with."""
+    return sorted({f for _stl, f in LOGO[OPTION_OF[pid]]}) if pid in OPTION_OF and pid != ACRYLIC else [filament_of(pid)]
+
+
+def bare(name):
+    return name[:-4] if name.endswith(".stl") else name
+
+
+def turned_box(path, t):
+    """(x0, y0, x1, y1) of an STL turned as the 3mf transform t turns it, about its own origin: an object's frame is its STL's."""
+    data = open(path, "rb").read()
+    pts = {(x, y) for tri in struct.iter_unpack("<12fH", data[84:]) for x, y in (tri[3:5], tri[6:8], tri[9:11])}
+    xs = [t[0] * x + t[3] * y for x, y in pts]
+    ys = [t[1] * x + t[4] * y for x, y in pts]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def tower_spot(boxes, gap=0.0, step=0.5):
+    """Corner for a prime tower on a plate holding these boxes (x0, y0, x1, y1), as far back and right as there is room; None if there is none."""
+    w, h, dx, dy = TOWER
+    y = BED[3] - h
+    while y >= BED[1]:
+        x = BED[2] - w
+        while x >= BED[0]:
+            if all(x + w <= b[0] - gap or x >= b[2] + gap or y + h <= b[1] - gap or y >= b[3] + gap for b in list(boxes) + [CORNER]):
+                return x + dx, y + dy
+            x -= step
+        y -= step
+    return None
 
 
 def origin(i, n):
@@ -128,7 +185,8 @@ def read_project(path):
         custom = z.read("Metadata/custom_gcode_per_layer.xml").decode("utf-8") if "Metadata/custom_gcode_per_layer.xml" in names else ""
     objects = {}
     for o in cfg.findall("object"):
-        objects[o.get("id")] = {"id": meta(o, "name")[:-4], "extruder": int(meta(o, "extruder")), "plates": [],
+        objects[o.get("id")] = {"id": bare(meta(o, "name")), "extruder": int(meta(o, "extruder")), "plates": [],
+                                "parts": [(bare(meta(q, "name")), int(meta(q, "extruder") or meta(o, "extruder"))) for q in o.findall("part")],
                                 "settings": {m.get("key"): m.get("value") for m in o.findall("metadata") if m.get("key") not in (None, "name", "extruder")}}
     for oid, t in items:
         objects[oid].setdefault("transforms", []).append([float(v) for v in t.split()])
@@ -139,7 +197,7 @@ def read_project(path):
         ids = [meta(i, "object_id") for i in p.findall("model_instance")]
         for oid in ids:
             objects[oid]["plates"].append(n)
-        plates.append({"objects": ids, "info": None, "custom": []})
+        plates.append({"objects": ids, "info": None, "custom": [], "name": meta(p, "plater_name") or ""})
     for p in info.findall("plate") if info is not None else []:
         plates[int(meta(p, "index")) - 1]["info"] = p
     for n, layers in re.findall(r'<plate_info id="(\d+)"\s*/>(.*?)</plate>', custom, re.S):
@@ -155,13 +213,15 @@ def stripe_layers(stock):
     return [(round(h["z"] + cc["layer_height"], 4), f) for h, f in zip(cc["heights"], (STRIPE, 1))]
 
 
-def padded(pid, folder):
-    """A copy of the part's STL with a slab one layer thick under it, PAD wider all round: what the arranger is shown."""
+def padded(pid, folder, pad=PAD, room=0.0):
+    """A copy of the part's STL with a slab one layer thick under it, pad wider than the part all round: what the arranger is shown.
+    With room, the slab also reaches that far out past the part's longer side: a place the arranger keeps free for a prime tower."""
     data = open(os.path.join(SRC, pid + ".stl"), "rb").read()
     v = [t[3:12] for t in struct.iter_unpack("<12fH", data[84:])]
     lo = [min(min(t[i::3]) for t in v) for i in range(3)]
     hi = [max(max(t[i::3]) for t in v) for i in range(3)]
-    c = [(x, y, z) for z in (lo[2], lo[2] + 0.2) for y in (lo[1] - PAD, hi[1] + PAD) for x in (lo[0] - PAD, hi[0] + PAD)]
+    wide = hi[0] - lo[0] >= hi[1] - lo[1]
+    c = [(x, y, z) for z in (lo[2], lo[2] + 0.2) for y in (lo[1] - pad, hi[1] + pad + (room if wide else 0)) for x in (lo[0] - pad, hi[0] + pad + (0 if wide else room))]
     faces = ((0, 2, 1), (1, 2, 3), (4, 5, 6), (5, 7, 6), (0, 1, 4), (1, 5, 4), (2, 6, 3), (3, 6, 7), (0, 4, 2), (2, 4, 6), (1, 3, 5), (3, 7, 5))
     path = os.path.join(folder, pid + ".stl")
     with open(path, "wb") as fh:
@@ -171,30 +231,80 @@ def padded(pid, folder):
     return path
 
 
-def rewrite(layout, container, target, stock):
-    """Step 2 of the module text: the container's objects at the layout's places, as the project that is to be validated."""
+def plate_label(n, ids, size):
+    big = max(ids, key=lambda p: size[p][0] * size[p][1] * size[p][2])
+    stripe = " + %s stripe" % FILAMENTS[STRIPE - 1][0] if set(ids) & set(S.COLOUR_PARTS) else ""
+    return "%02d %s%s - %s%s" % (n, FILAMENTS[filament_of(big) - 1][0], stripe, big, " +%d" % (len(ids) - 1) if len(ids) > 1 else "")
+
+
+def rewrite(layout, container, target, stock, logo3mf):
+    """Step 2 of the module text: the container's objects at the layout's places, then the option plates, as the project that is to be validated."""
     lay_plates, lay = read_project(layout)
     plates, objects = read_project(container)
     by_id = {o["id"]: oid for oid, o in objects.items()}
     where = {o["id"]: o for o in lay.values()}
-    if sorted(by_id) != sorted(where) or any(len(o["plates"]) != 1 for o in where.values()):
+    if sorted(p for p in by_id if p != ACRYLIC) != sorted(where) or any(len(o["plates"]) != 1 for o in where.values()):
         raise SystemExit("the arranger left parts off the plates: %s" % sorted(p for p, o in where.items() if len(o["plates"]) != 1))
-    size = {p: S.stl_facts(os.path.join(SRC, p + ".stl"))[0] for p in by_id}
+    size = {p: S.stl_facts(os.path.join(SRC, p + ".stl"))[0] for p in where}
     groups = [[lay[o]["id"] for o in p["objects"]] for p in lay_plates]
+    fmt = lambda t: " ".join("%.9g" % v for v in t)
 
     def rank(i):                            # ivory first with the biggest shell first, then orange, amber, black
         return (min(filament_of(p) for p in groups[i]), -max(size[p][0] * size[p][1] * size[p][2] for p in groups[i]), i)
     order = sorted((i for i in range(len(groups)) if groups[i]), key=rank)
-    place = {}
+    total = len(order) + len(OPTIONS)
+    place, boxes, names = {}, {}, {}        # boxes: plate -> what stands on it, plate coordinates, supports' room included
     for new, old in enumerate(order):
-        (ax, ay), (bx, by) = origin(old, len(groups)), origin(new, len(order))
+        (ax, ay), (bx, by) = origin(old, len(groups)), origin(new, total)
+        names[new + 1] = plate_label(new + 1, groups[old], size)
         for pid in groups[old]:
             t = list(where[pid]["transforms"][0])
-            t[9], t[10] = t[9] - ax + bx, t[10] - ay + by
-            place[by_id[pid]] = " ".join("%.9g" % v for v in t)
+            cx, cy = t[9] - ax, t[10] - ay
+            t[9], t[10] = cx + bx, cy + by
+            place[by_id[pid]] = fmt(t)
+            m = PAD if PARTS[pid][4] == S_PLATE else 0.0
+            x0, y0, x1, y1 = turned_box(os.path.join(SRC, pid + ".stl"), t)
+            boxes.setdefault(new + 1, []).append((cx + x0 - m, cy + y0 - m, cx + x1 + m, cy + y1 + m))
+    logo_at = {}                            # logo object -> (plate, x, y of its corner): a logo object's frame is its body STL's
+    for k, (name, plain, label) in enumerate(OPTIONS):
+        n = len(order) + k + 1
+        bx, by = origin(n - 1, total)
+        names[n] = label
+        lo, hi = stl_box(ACRYLIC_STL if name == ACRYLIC else os.path.join(LOGO_SRC, name + ".stl"))
+        sx, sy = hi[0] - lo[0], hi[1] - lo[1]
+        if name == ACRYLIC:
+            t = [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, bx + 128.0 - sx / 2 - lo[0], by + 128.0 - sy / 2 - lo[1], 0.0]   # an object's frame is its STL's
+            place[by_id[name]] = fmt(t)
+            boxes[n] = [(128 - sx / 2, 128 - sy / 2, 128 + sx / 2, 128 + sy / 2)]
+        else:                               # the lid nearly fills the plate: it goes to the front, the tower behind it
+            x0, y0 = 128 - sx / 2, (12.0 if sy > 150 else 128 - sy / 2)
+            m = PAD if PARTS[plain][4] == S_PLATE else 0.0
+            boxes[n] = [(x0 - m, y0 - m, x0 + sx + m, y0 + sy + m)]
+            logo_at[name] = (n, x0 + bx, y0 + by)
+    towers = {}
+    for n in sorted(boxes):
+        ids = groups[order[n - 1]] if n <= len(order) else []
+        if (n > len(order) and OPTIONS[n - len(order) - 1][0] != ACRYLIC) or set(ids) & set(S.COLOUR_PARTS):
+            towers[n] = tower_spot(boxes[n])
+            if towers[n] is None:
+                raise SystemExit("plate %d: no room for a prime tower beside %s" % (n, ", ".join(ids) or names[n]))
 
     def move(m):
         return m.group(0).replace(m.group(2), place[m.group(1)])
+
+    with zipfile.ZipFile(logo3mf) as lz:
+        lmodel = lz.read("3D/3dmodel.model").decode("utf-8")
+        lcfg = ET.fromstring(lz.read("Metadata/model_settings.config"))
+        lfiles = {n: lz.read(n).decode("utf-8") for n in lz.namelist() if n.startswith("3D/Objects/")}
+    uu = lambda text: re.sub(r'(p:UUID=")([0-9a-f]{2})', r"\1ff", text)                # the container has the same UUIDs
+    ren = lambda text: re.sub(r'(<object id="|objectid=")(\d+)', lambda m: m.group(1) + str(int(m.group(2)) + OFF), text)
+    blocks = re.findall(r'[ \t]*<object id="\d+" p:UUID="[^"]+"[^>]*>\s*<components>.*?</components>\s*</object>\n?', lmodel, re.S)
+    lobjects = "".join(ren(uu(b)).replace('p:path="/3D/Objects/', 'p:path="/3D/Objects/logo_') for b in blocks)
+    lnames = {o.get("id"): meta(o, "name") for o in lcfg.findall("object")}
+    if sorted(lnames.values()) != sorted(logo_at) or len(blocks) != len(logo_at):
+        raise SystemExit("the logo project holds %s" % sorted(lnames.values()))
+    litems = "".join('  <item objectid="%d" p:UUID="ff%06x-b1ec-4553-aec9-835e5b724bb4" transform="1 0 0 0 1 0 0 0 1 %.9g %.9g 0" printable="1"/>\n'
+                     % (int(oid) + OFF, int(oid) + OFF, logo_at[name][1], logo_at[name][2]) for oid, name in lnames.items())
 
     changes = stripe_layers(stock)
     custom = ['<?xml version="1.0" encoding="utf-8"?>', "<custom_gcodes_per_layer>"]
@@ -212,41 +322,74 @@ def rewrite(layout, container, target, stock):
             cfg.remove(p)
             for i in p.findall("model_instance"):
                 p.remove(i)
-        for new, old in enumerate(order, 1):
+        for k, o in enumerate(lcfg.findall("object")):      # the logo objects, as python plates.py logo makes them, with ids of their own
+            name = meta(o, "name")
+            o.set("id", str(int(o.get("id")) + OFF))
+            for q in o.findall("part"):
+                q.set("id", str(int(q.get("id")) + OFF))
+            cfg.insert(at, o)
+            at += 1
+            i = copy.deepcopy(next(iter(instance.values())))
+            meta(i, "object_id", o.get("id"))
+            meta(i, "identify_id", str(90000 + k))
+            instance[name] = i
+        for n in range(1, total + 1):
             p = copy.deepcopy(old_plates[0])
-            meta(p, "plater_id", str(new))
+            meta(p, "plater_id", str(n))
+            meta(p, "plater_name", names[n])
             for key, name in (("gcode_file", ""), ("thumbnail_file", "Metadata/plate_%d.png"), ("thumbnail_no_light_file", "Metadata/plate_no_light_%d.png"),
                               ("top_file", "Metadata/top_%d.png"), ("pick_file", "Metadata/pick_%d.png")):
-                meta(p, key, name % new if name else "")
-            p.extend(instance[by_id[pid]] for pid in groups[old])
-            cfg.insert(at + new - 1, p)
-            ids = groups[old]
+                meta(p, key, name % n if name else "")
+            if n > len(order):
+                name = OPTIONS[n - len(order) - 1][0]
+                p.append(instance[by_id[name]] if name == ACRYLIC else instance[name])
+                cfg.insert(at + n - 1, p)
+                continue
+            ids = groups[order[n - 1]]
+            p.extend(instance[by_id[pid]] for pid in ids)
+            cfg.insert(at + n - 1, p)
             if set(ids) & set(S.COLOUR_PARTS):
                 tall = [i for i in ids if i not in S.COLOUR_PARTS and size[i][2] > S.COLOUR_Z[0] + 1e-6]
                 if tall:
-                    raise SystemExit("plate %d: %s would get the base's stripe too" % (new, ", ".join(tall)))
-                custom += ["<plate>", '<plate_info id="%d"/>' % new]
+                    raise SystemExit("plate %d: %s would get the base's stripe too" % (n, ", ".join(tall)))
+                custom += ["<plate>", '<plate_info id="%d"/>' % n]
                 custom += ['<layer top_z="%g" type="2" extruder="%d" color="%s" extra="" gcode="tool_change"/>' % (z_, f, FILAMENTS[f - 1][1]) for z_, f in changes]
                 custom += ['<mode value="MultiAsSingle"/>', "</plate>"]
         for name in z.namelist():
             if name == "Metadata/model_settings.config":
                 out.writestr(name, '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(cfg, encoding="unicode"))
             elif name == "3D/3dmodel.model":
-                out.writestr(name, re.sub(r'<item objectid="(\d+)"[^>]*?transform="([^"]+)"', move, z.read(name).decode("utf-8")))
+                model = re.sub(r'<item objectid="(\d+)"[^>]*?transform="([^"]+)"', move, z.read(name).decode("utf-8"))
+                out.writestr(name, model.replace(" </resources>", lobjects + " </resources>").replace(" </build>", litems + " </build>"))
+            elif name == "3D/_rels/3dmodel.model.rels":
+                rels = "".join(' <Relationship Target="/3D/Objects/logo_%s" Id="rel-logo-%d" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/>\n'
+                               % (os.path.basename(f), k) for k, f in enumerate(sorted(lfiles), 1))
+                out.writestr(name, z.read(name).decode("utf-8").replace("</Relationships>", rels + "</Relationships>"))
             elif name == "_rels/.rels":                                 # only the model: the pictures it names are not here
                 out.writestr(name, re.sub(r'<Relationship (?![^>]*3dmodel)[^>]*/>', "", z.read(name).decode("utf-8")))
-            elif name.startswith("3D/") or name in ("[Content_Types].xml", "Metadata/cut_information.xml", "Metadata/project_settings.config"):
+            elif name == "Metadata/project_settings.config":            # the tower, on: the logo plates mix filaments within a layer
+                ps = json.loads(z.read(name))
+                ps["enable_prime_tower"] = "1"
+                dflt = (float(ps["wipe_tower_x"][0]), float(ps["wipe_tower_y"][0]))
+                ps["wipe_tower_x"] = ["%.3f" % towers.get(n, dflt)[0] for n in range(1, total + 1)]
+                ps["wipe_tower_y"] = ["%.3f" % towers.get(n, dflt)[1] for n in range(1, total + 1)]
+                out.writestr(name, json.dumps(ps, indent=4))
+            elif name.startswith("3D/") or name in ("[Content_Types].xml", "Metadata/cut_information.xml"):
                 out.writestr(name, z.read(name))
+        for f, text in lfiles.items():
+            out.writestr("3D/Objects/logo_" + os.path.basename(f), ren(uu(text)))
         out.writestr("Metadata/custom_gcode_per_layer.xml", "\n".join(custom + ["</custom_gcodes_per_layer>", ""]))
+    return towers
 
 
-def check(path, result, stock):
+def check(path, result, stock, towers):
     """Read the sliced project back. Returns (table rows, problems)."""
     plates, objects = read_project(path)
     bad = []
     ids = sorted(o["id"] for o in objects.values())
-    if ids != sorted(PARTS):
-        bad.append("parts in the file are not the %d of manufacture.PARTS: %s" % (len(PARTS), sorted(set(ids) ^ set(PARTS))))
+    want_ids = sorted(list(PARTS) + [o for o, _p, _l in OPTIONS])
+    if ids != want_ids:
+        bad.append("objects in the file are not the %d parts and %d options: %s" % (len(PARTS), len(OPTIONS), sorted(set(ids) ^ set(want_ids))))
     for o in objects.values():
         pid, t = o["id"], o.get("transforms", [])
         if len(o["plates"]) != 1 or len(t) != 1:
@@ -257,6 +400,8 @@ def check(path, result, stock):
             bad.append("%s is tipped or scaled" % pid)
         if o["extruder"] != filament_of(pid):
             bad.append("%s has filament %d" % (pid, o["extruder"]))
+        if pid in OPTION_OF and pid != ACRYLIC and o["parts"] != list(LOGO[OPTION_OF[pid]]):
+            bad.append("%s: parts and filaments are %s" % (pid, o["parts"]))
         wrong = {k: o["settings"].get(k) for k, v in object_settings(pid).items() if not S.same(o["settings"].get(k, ""), v)}
         if wrong:
             bad.append("%s: per-object settings not as asked: %s" % (pid, wrong))
@@ -264,15 +409,21 @@ def check(path, result, stock):
     rows, changes = [], stripe_layers(stock)
     with zipfile.ZipFile(path) as z:
         names = z.namelist()
+        project = json.loads(z.read("Metadata/project_settings.config"))
         for n, p in enumerate(plates, 1):
             ids = [objects[o]["id"] for o in p["objects"]]
             info = p["info"]
-            used = sorted({objects[o]["extruder"] for o in p["objects"]})
+            option = [i for i in ids if i in OPTION_OF]
+            used = sorted({f for o in p["objects"] for f in filaments_of(objects[o]["id"])})
             base = sorted(set(ids) & set(S.COLOUR_PARTS))
             row = {"plate": n, "parts": ids, "colour": " + ".join(FILAMENTS[f - 1][0] for f in used) + (", %s stripe on %s" % (FILAMENTS[STRIPE - 1][0], ", ".join(base)) if base else ""),
-                   "grams": None, "seconds": None, "filaments": {}}
+                   "grams": None, "seconds": None, "filaments": {}, "name": p["name"], "option": OPTION_OF[option[0]] if option else None}
             rows.append(row)
-            if len(used) != 1:
+            if not p["name"]:
+                bad.append("plate %d has no name" % n)
+            if option and len(ids) != 1:
+                bad.append("plate %d: an option shares its plate: %s" % (n, ids))
+            if len(used) != 1 and not option:
                 bad.append("plate %d holds filaments %s" % (n, used))
             if info is None or "Metadata/plate_%d.gcode" % n not in names:
                 bad.append("plate %d was not sliced" % n)
@@ -282,14 +433,28 @@ def check(path, result, stock):
             row["supports"] = meta(info, "support_used") == "true"
             row["warnings"] = ["%s (%s)" % (w.get("msg"), w.get("error_code")) for w in info.findall("warning")]
             row["warnings"] += [w.strip() for w in str(sliced.get(n, {}).get("warning_message") or "").splitlines() if w.strip()]
+            row["tool_changes"] = sliced.get(n, {}).get("filament_change_times")
             if meta(info, "outside") != "false":
                 bad.append("plate %d has an object outside the plate" % n)
-            if sorted(o.get("name")[:-4] for o in info.findall("object")) != sorted(ids):
+            if sorted(bare(o.get("name")) for o in info.findall("object")) != sorted(ids):
                 bad.append("plate %d: slice_info lists other objects than the plate" % n)
             if sorted(row["filaments"]) != sorted(set(used) | ({STRIPE} if base else set())):
                 bad.append("plate %d prints with filaments %s" % (n, sorted(row["filaments"])))
             if p["custom"] != (changes if base else []):
                 bad.append("plate %d: filament changes by layer are %s" % (n, p["custom"]))
+            if n in towers:                 # the tower stands where it was put
+                at = (float(project["wipe_tower_x"][n - 1]), float(project["wipe_tower_y"][n - 1])) if len(project["wipe_tower_x"]) >= n else None
+                if at is None or max(abs(at[0] - towers[n][0]), abs(at[1] - towers[n][1])) > 0.01:
+                    bad.append("plate %d: the prime tower is at %s, it was put at %s" % (n, at, towers[n]))
+            if len(used) > 1:               # a logo object: every inlay in the first layer, at the size of its STL
+                seen = first_layer(z.open("Metadata/plate_%d.gcode" % n))
+                for stl, f in LOGO[row["option"]][1:]:
+                    lo, hi = stl_box(os.path.join(LOGO_SRC, stl + ".stl"))
+                    b = seen.get(f)
+                    if b is None:
+                        bad.append("plate %d: no %s extrusion for %s in the first layer" % (n, FILAMENTS[f - 1][0], stl))
+                    elif max(abs(a - c) for a, c in zip(sorted((b[2] - b[0], b[3] - b[1])), sorted((hi[0] - lo[0], hi[1] - lo[1])))) > 1.5:
+                        bad.append("plate %d: %s is %.1f x %.1f mm in the first layer, the STL is %.1f x %.1f" % (n, stl, b[2] - b[0], b[3] - b[1], hi[0] - lo[0], hi[1] - lo[1]))
             if base:                        # where the G-code really changes filament: the layer that ends at Z, and the tool
                 at, found = None, []
                 for ln in z.open("Metadata/plate_%d.gcode" % n):
@@ -308,34 +473,48 @@ def check(path, result, stock):
 def write_table(rows, bad, command):
     old = S.load(os.path.join(MAN, "slicer_results.json")) or {}
     parts = old.get("parts") or {}
+    main_rows, opt_rows = [r for r in rows if not r["option"]], [r for r in rows if r["option"]]
     g1, s1 = sum(v.get("grams") or 0 for k, v in parts.items() if k in PARTS), sum(v.get("seconds") or 0 for k, v in parts.items() if k in PARTS)
-    g, s, n = sum(r["grams"] or 0 for r in rows), sum(r["seconds"] or 0 for r in rows), sum(len(r["parts"]) for r in rows)
-    L = ["# MW-02 print plates", "",
-         "Generated by `python plates.py` from `manufacturing/MW02_all_plates.3mf` itself (read back after Bambu Studio sliced it). Do not edit by hand.", "",
-         "%s, %s, %s, %s, 0.2 mm layers." % (old.get("slicer", "Bambu Studio"), S.PRINTER, "Bambu PLA Basic", S.BED_TYPE), "",
-         "| Plate | Colour | Parts | Filament | Print time |", "|---|---|---|---|---|"]
-    for r in rows:
+    g, s, n = sum(r["grams"] or 0 for r in main_rows), sum(r["seconds"] or 0 for r in main_rows), sum(len(r["parts"]) for r in main_rows)
+
+    def line(r):
         grams = "%.2f g" % r["grams"] if r["grams"] is not None else "not sliced"
         if len(r["filaments"]) > 1:
             grams += " (" + ", ".join("%.2f g %s" % (v, FILAMENTS[k - 1][0]) for k, v in sorted(r["filaments"].items())) + ")"
-        L.append("| %d | %s | %s | %s | %s |" % (r["plate"], r["colour"], ", ".join(r["parts"]), grams, S.hm(r["seconds"]) if r["seconds"] else "not sliced"))
-    L += ["| **Total** | | **%d parts on %d plates** | **%.2f g** | **%s** |" % (n, len(rows), g, S.hm(s)), "",
-          "Per filament: " + ", ".join("%s %.2f g" % (c, sum(r["filaments"].get(i, 0) for r in rows)) for i, (c, _h) in enumerate(FILAMENTS, 1)) + ".", "",
+        return "| %d | %s | %s | %s | %s | %s |" % (r["plate"], r["name"], r["colour"], ", ".join(r["parts"]), grams, S.hm(r["seconds"]) if r["seconds"] else "not sliced")
+    L = ["# MW-02 print plates", "",
+         "Generated by `python plates.py` from `manufacturing/MW02_all_plates.3mf` itself (read back after Bambu Studio sliced it). Do not edit by hand.", "",
+         "%s, %s, %s, %s, 0.2 mm layers." % (old.get("slicer", "Bambu Studio"), S.PRINTER, "Bambu PLA Basic", S.BED_TYPE), "",
+         "The label is the plate's name in Bambu Studio. Plates %d to %d are the whole machine; plates %d to %d are options, each printed INSTEAD of one plain part."
+         % (main_rows[0]["plate"], main_rows[-1]["plate"], opt_rows[0]["plate"], opt_rows[-1]["plate"]), "",
+         "| Plate | Label | Colour | Parts | Filament | Print time |", "|---|---|---|---|---|---|"]
+    L += [line(r) for r in main_rows]
+    L += ["| **Total** | | | **%d parts on %d plates** | **%.2f g** | **%s** |" % (n, len(main_rows), g, S.hm(s)), "",
+          "Per filament: " + ", ".join("%s %.2f g" % (c, sum(r["filaments"].get(i, 0) for r in main_rows)) for i, (c, _h) in enumerate(FILAMENTS, 1)) + ".", "",
+          "### Option plates", "",
+          "Not in the total above. Print one in place of the plain part it names, and leave that plain part out of its plate (right-click it in Bambu Studio, untick Printable, slice the plate again).", "",
+          "| Plate | Label | Colour | Parts | Filament | Print time |", "|---|---|---|---|---|---|"]
+    L += [line(r) for r in opt_rows]
+    L += ["", "The two logo plates mix filaments within their first three layers, so they print a small prime tower and change filament by AMS ("
+          + ", ".join("plate %d: %s changes" % (r["plate"], r.get("tool_changes")) for r in opt_rows if len(r["filaments"]) > 1)
+          + "). The acrylic door frame takes the laser-cut pane of `laser/door_pane.svg`.", "",
           "Compared with slicing every part alone (`slicer_results.json`, %d parts): %.2f g and %s there, %.2f g and %s here. "
           "That is %+.2f g and %s %s: every job has about 7 minutes of start sequence and 0.33 g of purge, and here there are %d jobs, not %d."
-          % (len([k for k in parts if k in PARTS]), g1, S.hm(s1), g, S.hm(s), g - g1, S.hm(abs(s - s1)), "less" if s < s1 else "more", len(rows), len([k for k in parts if k in PARTS])), ""]
+          % (len([k for k in parts if k in PARTS]), g1, S.hm(s1), g, S.hm(s), g - g1, S.hm(abs(s - s1)), "less" if s < s1 else "more", len(main_rows), len([k for k in parts if k in PARTS])), ""]
     notes = ["plate %d: %s" % (r["plate"], w) for r in rows for w in r.get("warnings", [])]
-    L += ["Checks on the file: " + ("all passed (every part once and on a plate, nothing outside a plate, one filament per plate apart from the stripe, "
-                                    "print orientation kept, per-object support and infill settings present, stripe changes in the G-code at the right layers)."
+    L += ["Checks on the file: " + ("all passed (every part and option once and on a plate, every plate named, nothing outside a plate, one filament per plate apart from the stripe "
+                                    "and the logo options, print orientation kept, per-object support and infill settings present, stripe changes in the G-code at the right layers, "
+                                    "prime towers where they were put, every logo inlay in the first layer at the size of its STL)."
                                     if not bad else "FAILED: " + "; ".join(bad)), ""]
     L += ["Slicer warnings: " + ("none." if not notes else "; ".join(notes)), "",
           "Validation command: `%s`" % command, "",
           "## How to use it", "",
-          "1. Open `MW02_all_plates.3mf` in Bambu Studio; it is already sliced, one plate per print job.",
+          "1. Open `MW02_all_plates.3mf` in Bambu Studio; it is already sliced, one plate per print job, and every plate carries its label.",
           "2. Load the AMS: slot 1 ivory PLA, slot 2 orange PLA, slot 3 translucent amber PLA, slot 4 black.",
-          "3. The plates with base_l and base_r change to orange for the layers between %g and %g mm and back to ivory, on their own, so both slots must be loaded for those plates." % S.COLOUR_Z,
-          "4. The feet (last plate) are better in TPU if you have it: change filament 4 to a TPU profile and slice that plate again.",
-          "5. Look at the layer preview of every plate before printing: nobody has looked at these toolpaths yet.", ""]
+          "3. The plates with base_l and base_r change to orange for the layers between %g and %g mm and back to ivory, on their own, so both slots must be loaded for those plates. They print a small prime tower." % S.COLOUR_Z,
+          "4. The feet are better in TPU if you have it: change filament 4 to a TPU profile and slice that plate again. The logo options use filament 4 as black PLA, so do that only after the logo plates are printed, or not at all if you print them.",
+          "5. Plates labelled OPTION are alternatives, not extra parts: see the table above.",
+          "6. Look at the layer preview of every plate before printing: nobody has looked at these toolpaths yet.", ""]
     write_md("\n".join(L), logo_section())
 
 
@@ -566,25 +745,33 @@ def main(argv):
     if missing:
         raise SystemExit("no STL in %s for: %s" % (SRC, ", ".join(missing)))
     work = tempfile.mkdtemp(prefix="mw02_plates_")
-    stock = profiles(work, dict(S.OVERRIDES["every part"], **S.OVERRIDES["supports " + S.S_NONE], **NO_TOWER))   # supports are switched on per object
+    stock = profiles(work, dict(S.OVERRIDES["every part"], **S.OVERRIDES["supports " + S.S_NONE], **NO_TOWER))   # supports are switched on per object, the tower in rewrite()
 
     ids = list(PARTS)
     real = [os.path.join(SRC, p + ".stl") for p in ids]
+    logo_files = [os.path.join(LOGO_SRC, stl + ".stl") for group in LOGO.values() for stl, _f in group]
+    missing = [f for f in logo_files + [ACRYLIC_STL] if not os.path.isfile(f)]
+    if missing:
+        raise SystemExit("no file %s (python logos.py, python doorpane.py)" % ", ".join(missing))
     low = {p for p in ids if PARTS[p][3] == FILAMENTS[0][0] and S.stl_facts(os.path.join(SRC, p + ".stl"))[0][2] <= S.COLOUR_Z[0] + 1e-6}
     os.mkdir(os.path.join(work, "padded"))
-    shown = [padded(p, os.path.join(work, "padded")) if PARTS[p][4] == S_PLATE else f for p, f in zip(ids, real)]
+    pad = lambda p: PAD if PARTS[p][4] == S_PLATE else 0.0
+    shown = [padded(p, os.path.join(work, "padded"), pad(p), TOWER_ROOM if p in S.COLOUR_PARTS else 0.0) if pad(p) or p in S.COLOUR_PARTS else f for p, f in zip(ids, real)]
     print("arranging %d parts ..." % len(ids))
     studio(work, "layout.3mf", (shown, [ARRANGE_ONLY if p in low or p in S.COLOUR_PARTS else filament_of(p) for p in ids]), filaments=5)
-    studio(work, "container.3mf", (real, [filament_of(p) for p in ids]), filaments=4)
-    rewrite(os.path.join(work, "layout.3mf"), os.path.join(work, "container.3mf"), os.path.join(work, "MW02_all_plates.3mf"), stock)
+    studio(work, "container.3mf", (real + [ACRYLIC_STL], [filament_of(p) for p in ids] + [filament_of(ACRYLIC)]), filaments=4)
+    print("assembling the logo objects ...")
+    studio(work, "assembled.3mf", (logo_files, [f for group in LOGO.values() for _stl, f in group]), filaments=len(FILAMENTS), extra=("--assemble",))
+    split_assembly(os.path.join(work, "assembled.3mf"), os.path.join(work, "logo.3mf"))
+    towers = rewrite(os.path.join(work, "layout.3mf"), os.path.join(work, "container.3mf"), os.path.join(work, "MW02_all_plates.3mf"), stock, os.path.join(work, "logo.3mf"))
     print("slicing the project ...")
     cmd, result = studio(work, "MW02_all_plates_sliced.3mf", [os.path.join(work, "MW02_all_plates.3mf")], extra=("--slice", "0"))
     final = os.path.join(work, "MW02_all_plates_sliced.3mf")
-    rows, bad = check(final, result, stock)
+    rows, bad = check(final, result, stock, towers)
     shutil.copyfile(final, OUT)
     write_table(rows, bad, subprocess.list2cmdline(cmd).replace(work, "<work>"))
     for r in rows:
-        print("%2d  %-42s %8s g %8s  %s" % (r["plate"], r["colour"], r["grams"], S.hm(r["seconds"] or 0), ", ".join(r["parts"])))
+        print("%2d  %-52s %8s g %8s  %s" % (r["plate"], r["name"], r["grams"], S.hm(r["seconds"] or 0), ", ".join(r["parts"])))
     for b in bad:
         print("FAILED: " + b)
     print("%s\n%s" % (OUT, TABLE))

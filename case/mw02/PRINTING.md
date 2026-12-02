@@ -63,7 +63,8 @@ with ivory.
 ![The two logo parts, bed face as you will see it on the finished machine](renders/options/logo_first_layer.png)
 
 Plain or with the logo is a choice between two files for two parts; nothing else changes and the parts are the same
-shape. `manufacturing/MW02_logo_parts.3mf` holds `lid_display_logo` (the heritage badge, 146 x 63 mm, on the lid's
+shape. The all-plates project carries both as its plates "OPTION logo lid" and "OPTION logo name plate"; the same two
+are also alone in `manufacturing/MW02_logo_parts.3mf`, which holds `lid_display_logo` (the heritage badge, 146 x 63 mm, on the lid's
 back) and `name_plate_logo` (the wordmark, 86 mm wide). If you print these, skip `lid_display` and `name_plate` in the
 all-plates project.
 
@@ -90,7 +91,8 @@ To change the artwork, its size or its place: `logos.py` (`LID_W`, `LID_C`), the
 The audio door can be the one printed amber part, or a printed frame with a laser-cut acrylic window. The hinge, the
 pin and the latch are the same either way, so this is a choice between two files for one part.
 
-- Print `manufacturing/print_acrylic/audio_door_acrylic.3mf` (or the `.stl`) in place of `audio_door`: 14 g, about half
+- Print the plate "OPTION acrylic door frame" of the all-plates project (ivory, 13 g), or
+  `manufacturing/print_acrylic/audio_door_acrylic.3mf` (or the `.stl`), in place of `audio_door`: 14 g, about half
   an hour, outer face down, no supports. Any colour; the sliced file still carries the amber door's settings.
 - Cut `manufacturing/laser/door_pane.svg` (or `.dxf`) from 3 mm (1/8 inch) acrylic: one rectangle, 80.6 x 124.6 mm.
   Cut on the line. Cast acrylic cuts cleanest. The pocket is 3.2 mm deep, so sheet from 2.7 to 3.2 mm fits.

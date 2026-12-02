@@ -64,8 +64,8 @@ What may be printed today, before any measurement: everything except `base_l`, `
 
 Pictures: `renders/final/` (26 views and sections, and a dimensioned drawing). CAD: `out/mw02_wp002.sc` (native,
 not in git: rebuild from `scripts/full.json`), `manufacturing/step/` (the assembly and every part as STEP),
-`manufacturing/MW02_all_plates.3mf` (ONE Bambu Studio project with all 47 parts on 11 single-colour plates for the
-AMS, already sliced; plate list in `manufacturing/PLATES.md`; not in git, `python plates.py` remakes it),
+`manufacturing/MW02_all_plates.3mf` (ONE Bambu Studio project with all 47 parts on 11 labelled plates for the
+AMS, plus three labelled OPTION plates: the logo lid, the logo name plate and the acrylic door frame; already sliced; plate list in `manufacturing/PLATES.md`; not in git, `python plates.py` remakes it),
 `manufacturing/MW02_logo_parts.3mf` (optional: the lid's display half and the name plate with the heritage logo inlaid;
 print these two INSTEAD of the plain ones; see "Logo version" in `PRINTING.md`; `python plates.py logo` remakes it),
 `manufacturing/print_acrylic/` and `manufacturing/laser/door_pane.svg` (optional: the audio door as a printed frame with a
