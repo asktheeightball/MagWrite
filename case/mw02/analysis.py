@@ -83,13 +83,13 @@ class Config:
         self.player, self.keyboard, self.bank, self.cartridge = player, keyboard, bank, cartridge
         self.lid, self.bar, self.door_open = float(lid), bar, door_open
         self.label = label or (f"{player if player != 'none' else 'no player'}, keyboard {'in' if keyboard else 'out'}, "
-                               f"bank {bank if cartridge else 'cartridge out'}, lid {lid:g}, bar {'out' if bar else 'stowed'}"
+                               f"bank {bank if cartridge else 'cartridge out'}, lid {lid:g}"
                                + (", door open" if door_open else ""))
 
 
 BANK_G = {"registry": V["bank_mass"], "light": 110.0, "none": 0.0}
 DOOR = set(door.DOOR_SET)
-BAR = set(stab.RAIL_SET)
+BAR = set()                  # nothing slides out any more; Config.bar is kept only so old calls still read
 CART = set(power.CARTRIDGE_SET)
 
 
@@ -159,13 +159,12 @@ def hull(points):
     return lower[:-1] + upper[:-1]
 
 
-def support(bar_out):
-    """What actually touches the desk: the two front feet (14 mm discs) and the rear bar's underside."""
-    dy = V["rail_travel"] if bar_out else 0.0
-    pts = [(6.0, g.BAR_Y0 + dy), (W - 6.0, g.BAR_Y0 + dy), (6.0, D + dy), (W - 6.0, D + dy)]
+def support(bar_out=False):
+    """What actually touches the desk: the four feet (14 mm discs)."""
     r = stab.FOOT_D / 2
-    for cx in (stab.FOOT_X, W - stab.FOOT_X):
-        pts += [(cx + r * math.cos(math.radians(a)), stab.FOOT_Y + r * math.sin(math.radians(a))) for a in range(0, 360, 15)]
+    pts = []
+    for cx, cy, _ in stab.FEET.values():
+        pts += [(cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))) for a in range(0, 360, 15)]
     return hull(pts)
 
 
@@ -264,35 +263,12 @@ def run():
                        pivot_bearing_MPa=round(f_rib / ear_area, 2), allowable_MPa=V["print_sy"],
                        load="lid weight on the stop plus abuse_push at the lid's top edge")
 
-    # ---- stabilizer rails (printed)
-    i_full, s_full = stab.rail_section()
-    a, e = stab.CANTILEVER, stab.ENGAGED
-    rail = {}
-    for label, c in (("R4, keyboard in, %d g bank" % V["bank_mass"], Config(lid=A_OPEN, bar=True)),
-                     ("R4, keyboard out, no bank", Config(keyboard=False, bank="none", lid=A_OPEN, bar=True))):
-        m, _ = mass_cg(rows, c)
-        r_each = m / 1000.0 * G / 2                       # at the point of tipping the whole weight stands on the bar
-        mom = r_each * a
-        area = stab.RW * (stab.Z_FB - stab.Z_RB) + stab.FW * stab.FT
-        defl = r_each * a * a * (a + e) / (3 * V["print_E"] * i_full)
-        roof = r_each * (1 + a / e)
-        rail[label] = dict(mass_g=round(m, 1), load_per_rail_N=round(r_each, 2), moment_Nmm=round(mom, 1), stress_MPa=round(mom / s_full, 2),
-                           deflection_mm=round(defl, 2), deflection_with_guide_play_mm=round(defl + 2 * V["rail_z_clr"] * a / e, 2), foot_gap_mm=FH,
-                           shear_MPa=round(1.5 * roof / area, 2), roof_reaction_N=round(roof, 1), gib_reaction_N=round(r_each * a / e, 1),
-                           roof_bearing_MPa=round(roof / (stab.FW * 3.0), 2),
-                           safety_on_strength=round(V["print_sy"] / (mom / s_full), 1),
-                           one_rail_takes_all=dict(stress_MPa=round(2 * mom / s_full, 2), deflection_mm=round(2 * defl, 2),
-                                                   note="diagonal tip: if the deflection exceeds the foot gap the base's rear corner touches the desk first"))
-    out["stabilizer"] = dict(section_I_mm4=round(i_full, 1), section_S_mm3=round(s_full, 1), cantilever_mm=round(a, 1), engaged_mm=round(e, 1),
-                             material="printed PLA", E_MPa=V["print_E"], cases=rail,
-                             note="Load case: machine on the point of tipping backward, all its weight on the deployed bar. Transient, not sustained.")
-
     # ---- stability
     stability = []
     for player in ("r4", "echo", "none"):
         for kb in (True, False):
             for bank in ("registry", "light", "none"):
-                for bar in (False, True):
+                for bar in (False,):
                     for ang in (0.0, V["det_a2"], V["det_a3"], A_OPEN):
                         c = Config(player=player, keyboard=kb, bank=bank, lid=ang, bar=bar)
                         m, cg = mass_cg(rows, c)
@@ -300,13 +276,12 @@ def run():
                         marg = edge_margins(support(bar), cg[0], cg[1])
                         ty, tz = turn_lid(g.YF, g.ZA, ang)                # the lid's top front edge
                         h = tz + FH                                       # its height above the desk
-                        rear_y = D + (V["rail_travel"] if bar else 0.0)
+                        rear_y = D
                         row = dict(config=c.label, mass_g=round(m, 1), cg=[round(v, 1) for v in cg],
                                    margin_mm={k: round(v, 1) for k, v in marg.items()}, stable=min(marg.values()) > 0)
                         if ang > 0:
                             _, zs = turn_lid(g.LCD_CY, g.ZC, ang)             # centre of either screen (LCD and R4 sit at the same height in the lid)
                             row["push_back_at_screen_centre_N"] = round(wgt * marg["rear"] / (zs + FH), 2)
-                            row["rear_margin_if_bar_bears_on_its_front_edge_mm"] = round(marg["rear"] - V["bar_depth"], 1)
                             row["push_back_at_lid_top_N"] = round(wgt * marg["rear"] / h, 2)
                             row["push_sideways_at_lid_top_N"] = round(wgt * min(marg["left"], marg["right"]) / h, 2)
                             row["press_down_at_lid_top_N"] = round(wgt * marg["rear"] / (ty - rear_y), 2) if ty > rear_y + 1 else None
@@ -316,15 +291,12 @@ def run():
     # door open: only the door and its window move
     shut, opened = mass_cg(rows, Config(lid=A_OPEN, bar=True)), mass_cg(rows, Config(lid=A_OPEN, bar=True, door_open=True))
     out["door_open_cg_shift_mm"] = [round(opened[1][i] - shut[1][i], 2) for i in range(3)]
-    out["stabilizer_detent"] = dict(nominal=stab.detent_numbers(), low_friction=stab.detent_numbers(mu=0.15), high_friction=stab.detent_numbers(mu=0.40),
-                                    note="pull_out: force on the bar to leave the stowed detent; push_in: force to push it back from deployed. "
-                                         "Compare push_in with the largest friction force the desk can put on the bar, desk_mu x weight.")
-    interlock = [r for r in stability if "keyboard out" in r["config"] and "bar stowed" in r["config"] and "lid 0" not in r["config"]]
+    interlock = [r for r in stability if "keyboard out" in r["config"] and "lid 0" not in r["config"]]
     out["stability_notes"] = dict(
-        support="two 14 mm front feet and the rear bar's underside; margins are distances from the centre of gravity to the edges of that polygon",
-        interlock="there is no interlock: keyboard out with the lid open and the bar stowed CAN occur and is the least stable state; the rule of use is bar out before the keyboard comes out",
-        contact_uncertainty="feet: 14 mm discs, taken at their full edge. Bar: taken at its rear edge; if a warped bar bears on its front edge "
-                            "instead, every rear margin is bar_depth (8 mm) smaller: see rear_margin_if_bar_bears_on_its_front_edge_mm",
+        support="four 14 mm feet; margins are distances from the centre of gravity to the edges of that polygon",
+        interlock="there is no stabilizer: with the lid fully open the machine tips back under a light push at the top of the lid, least of all with the keyboard out. "
+                  "Rule of use: open the lid to a detent short of the stop on a desk, and hold the base when the keyboard is out",
+        contact_uncertainty="feet: 14 mm discs, taken at their full edge",
         touch="a press on either screen acts at push_back_at_screen_centre_N; a firm touch is 1 to 2 N (assumption, not measured)",
         rows_excluded_by_interlock=len(interlock), desk_mu=V["desk_mu"])
 
@@ -384,9 +356,6 @@ def summary(o):
     print(f"  to open from shut: {h['open_from_shut_Nm']} N.m = {h['force_at_front_edge_to_open_N']} N at the front edge")
     s = o["stop"]
     print(f"  stop: {s['rib_force_N']} N on {s['rib_area_mm2']} mm2 = {s['rib_bearing_MPa']} MPa; pivots {s['pivot_bearing_MPa']} MPa")
-    for k, v in o["stabilizer"]["cases"].items():
-        print(f"  rail ({k}): {v['load_per_rail_N']} N, {v['stress_MPa']} MPa, {v['deflection_mm']} mm (+play {v['deflection_with_guide_play_mm']}), "
-              f"safety {v['safety_on_strength']}; one rail alone {v['one_rail_takes_all']['deflection_mm']} mm")
     bad = [r for r in o["stability"] if not r["stable"]]
     print(f"  stability: {len(o['stability'])} configurations, {len(bad)} statically unstable")
     for r in bad[:12]:

@@ -103,7 +103,7 @@ REG = [
     ("knob_d", 23.0, "EST", "jog dial diameter (no encoder selected)"),
     ("knob_h", 6.0, "EST", "jog dial thickness; it sits flush in the strip, 0.6 proud like the buttons"),
     ("chamf", 5.0, "ASM", "design decision: corner chamfer"),
-    ("foot_h", 5.0, "ASM", "design decision: feet under the base (the floor vents need the air gap); the rear rail's slides live in this gap"),
+    ("foot_h", 7.4, "ASM", "design decision: four fixed feet under the base (the floor vents need the air gap). 7.4 makes the keel under the seam 7.0 thick, so an M3 x 10 from the floor threads straight into it"),
     ("rail_travel", 55.0, "ASM", "design decision: slide-out rear bar: how far it pulls back from stowed"),
     ("door_open", 95.0, "ASM", "design decision: audio door stop angle"),
     ("eps", 1.0, "ASM", "design decision: overcut"),

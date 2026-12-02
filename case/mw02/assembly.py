@@ -103,13 +103,11 @@ def check_unknown_targets():
 
 
 def check_strap_slot():
-    """The slot for the keyboard's strap loop (left pocket wall) must leave the DATA shutter groove its wall, keep the floor
-    skin over the left stabilizer rail's slot, and miss every screw, pilot, insert and nut by 1.5 mm or more."""
-    import eng_stab as stab
+    """The slot for the keyboard's strap loop (left pocket wall) must leave the side wall 5 mm, stay above the floor,
+    and miss every screw, pilot and nut by 1.5 mm or more."""
     depth, y0, y1 = g.LOOP_SLOT
     lo, hi = (g.KX0 - depth, y0, g.FLOOR), (g.KX0 + g.E, y1, g.ZC + g.E)
-    assert lo[0] - g.S_GROOVE1 >= 5.0, ("strap-loop slot to the DATA shutter groove", lo[0] - g.S_GROOVE1)
-    assert lo[2] - stab.Z_ROOF >= g.V["rail_roof"] - 1e-6 and lo[2] >= 2.0, "strap-loop slot must not reach the rail slot under the floor"
+    assert lo[0] >= 5.0 and lo[2] >= 2.0, ("strap-loop slot: side wall left outside it, floor left under it", lo)
     assert g.LOOP_OUT + 1.0 <= depth and y0 >= g.FINGER[1], "slot depth: the loop plus the pocket's clearance; slot inside the cheek"
     r, m = 3.2, 1.5                                  # envelope radius (an M3 nut's corner, a 6.4 countersink) and margin
     for f in ec.FAST:

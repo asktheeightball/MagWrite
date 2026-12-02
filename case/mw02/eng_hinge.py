@@ -1,7 +1,7 @@
 """Main hinge (finding B05): bolt pivots, printed detents, the ear and spine fixings, and the opening stop.
 
-Nothing is bought but two M5 screws with nyloc nuts and M3 screws. Per side, from the outer face inward:
-  button head (in a counterbore of the outer tower leaf) | leaf | EAR | leaf | captive nyloc nut
+Nothing is bought but two M5 x 25 socket cap screws with flange nuts and M3 screws. Per side, from the outer face inward:
+  cap head (in a counterbore of the outer tower leaf) | leaf | EAR | leaf | captive flange nut
 The screw is the pivot. Tightening it squeezes the two faces of the ear and sets the drag, but drag is not what
 holds the lid: a printed pawl under each ribbed barrel drops into notches at the shut position, at three
 viewing angles and at the stop. A pawl is unloaded whenever it sits in a notch, so nothing creeps while the
@@ -14,8 +14,9 @@ import generate as g
 from registry import V
 
 AY, AZ, W, E = g.AY, g.AZ, g.W, g.E
-CB = V["m5_btn_h"] + 0.25                                              # counterbore depth: the head sits just below the face
-assert abs(CB - (V["hinge_leaf_out"] - V["hinge_under_head"])) < 1e-6, "outer leaf = counterbore + plastic under the head"
+CB = V["m5_cap_h"] + 0.25                                              # counterbore depth: the socket cap head sits just below the face
+UNDER_HEAD = V["hinge_leaf_out"] - CB                                 # plastic left under the head (6.0 with the old button head)
+assert UNDER_HEAD >= 3.5 and V["m5_cbore_d"] >= V["m5_cap_d"] + 1.0, "outer leaf: plastic under the cap head, and room round it"
 NUT_X = g.TL - (V["m5_nut_h"] + 0.4)                                  # nut pocket floor, measured from the outer face
 R = V["hinge_r"]
 ZT = (g.ZC - 1.0) - AZ                                                # base_rail's top face, relative to the axis
@@ -40,8 +41,10 @@ def stack(nm):
     x0, x1 = sorted((X(NUT_X), X(g.TL + E)))
     af = V["m5_nut_af"] + 0.3
     ec.cut("base", ec.box("base", x0, x1, AY - af / 2, AY + af / 2, AZ - 4.9, AZ + 4.9, f"hinge_{nm}_nut_pocket"))
+    # the nut is a flange nut, hex end first: a round recess at the pocket's mouth takes its flange
+    ec.cut("base", ec.cyl("base", [X(g.TL - 1.5), AY, AZ], ax, V["m5_flange_d"] + 0.6, 1.5 + E, f"hinge_{nm}_flange_recess"))
     b = f"HW_hinge_scr_{nm}"
-    ec.PROX[b] = lambda: (ec.cyl(b, [X(CB - V["m5_btn_h"]), AY, AZ], ax, V["m5_btn_d"], V["m5_btn_h"], b + "_head", None)
+    ec.PROX[b] = lambda: (ec.cyl(b, [X(CB - V["m5_cap_h"]), AY, AZ], ax, V["m5_cap_d"], V["m5_cap_h"], b + "_head", None)
                           + [g.cyl(b, *ec._cylargs([X(CB - E), AY, AZ], ax, 5.0, V["m5_len"] + E), b + "_shank", "join")])
     n = f"HW_hinge_nut_{nm}"
     nx = sorted((X(NUT_X + 0.2), X(NUT_X + 0.2 + V["m5_nut_h"])))
@@ -49,9 +52,12 @@ def stack(nm):
                           + [g.cyl(n, [nx[0] - E, AY, AZ], 5.0, V["m5_nut_h"] + 2 * E, "X", n + "_bore", "cut")])
     for h in (b, n):
         ec.COL[h] = ec.STEEL
-    ec.FAST.append(dict(id=f"hinge_{nm}", type="N", size="M5", length=V["m5_len"], head="btn", insert="DIN 985 M5 nyloc nut", pos=[xo, AY, AZ],
+    ec.FAST.append(dict(id=f"hinge_{nm}", type="N", size="M5", length=V["m5_len"], head="cap", insert="M5 flange nut", pos=[xo, AY, AZ],
                         axis=ax, through=["base", f"hinge_ear_{nm}"], into=n, engage=V["m5_nut_h"], step="clamshell",
-                        note="hinge pivot; tighten until the lid moves with a light drag, no further"))
+                        note="hinge pivot; tighten until the lid moves with a light drag, no further. The nut does not lock: check it now and then"))
+
+
+EAR_SINK = 4.0
 
 
 def ear_screws(nm):
@@ -59,23 +65,26 @@ def ear_screws(nm):
     lid = "lid_display" if nm == "l" else "lid_audio"
     grip = V["hinge_leaf_out"] + V["ear_t"] + 2 * V["ear_gap"]          # ear pocket's inner wall
     for i, y in enumerate((g.LY1 - 10.5, g.LY1 - 3.5)):
-        ec.joint_p(f"ear_{nm}{i+1}", [xo, y, g.ZC + 10.0], ax, [lid, f"hinge_ear_{nm}"], lid, grip, 20.0, lid=True,
+        # M3 x 16: the head sits EAR_SINK down a counterbore in the lid's side, so the thread beyond the ear is what the x 20 had
+        ec.cut(lid, ec.cyl(lid, [X(-E), y, g.ZC + 10.0], ax, 6.6, EAR_SINK + E, f"fear_{nm}{i+1}_counterbore"))
+        ec.joint_p(f"ear_{nm}{i+1}", [X(EAR_SINK), y, g.ZC + 10.0], ax, [lid, f"hinge_ear_{nm}"], lid, grip - EAR_SINK, 16.0, lid=True,
                    step="clamshell", note="pins the hinge ear in its pocket; loaded in shear")
 
 
 def spine_screws():
     """M3 along +Y from inside the lid cavities into the spine and barrel webs."""
     z = g.ZC + 10.0
-    plan = [("sp1", 34.0, "hinge_barrel_l", 139.0, 14.0, 20.0), ("sp2", 62.0, "hinge_barrel_l", 139.0, 14.0, 20.0),
-            ("sp3", 130.0, "lid_spine", 139.0, 14.0, 20.0), ("sp4", g.SX, "lid_spine", 141.0, 12.0, 20.0),
-            ("sp5", 212.0, "lid_spine", g.BAY_Y1 + 18.0, 0.0, 8.0), ("sp6", 240.0, "hinge_barrel_r", g.BAY_Y1 + 18.0, 0.0, 8.0),
-            ("sp7", 262.0, "hinge_barrel_r", g.BAY_Y1 + 18.0, 0.0, 8.0)]
+    # two stock lengths only: M3 x 16 at the bottom of a counterbore on the display side, M3 x 10 through the thin wall of the plug well
+    plan = [("sp1", 34.0, "hinge_barrel_l", 139.0, 18.0, 16.0), ("sp2", 62.0, "hinge_barrel_l", 139.0, 18.0, 16.0),
+            ("sp3", 130.0, "lid_spine", 139.0, 18.0, 16.0), ("sp4", g.SX, "lid_spine", 141.0, 16.0, 16.0),
+            ("sp5", 212.0, "lid_spine", g.BAY_Y1 + 18.0, 0.0, 10.0), ("sp6", 240.0, "hinge_barrel_r", g.BAY_Y1 + 18.0, 0.0, 10.0),
+            ("sp7", 262.0, "hinge_barrel_r", g.BAY_Y1 + 18.0, 0.0, 10.0)]
     for fid, x, part, yface, cbore, length in plan:
         lid = "lid_display" if x < g.LS else "lid_audio"
         seat = yface + cbore                                           # head seat, at the bottom of a counterbore
         if cbore:
             ec.cut(lid, ec.cyl(lid, [x, yface - E, z], "+Y", 6.5, cbore + E, f"f{fid}_counterbore"))
-        ec.joint_p(fid, [x, seat, z], "+Y", [lid], part, g.LY1 - seat, length, head="btn", lid=True, step="lid",
+        ec.joint_p(fid, [x, seat, z], "+Y", [lid], part, g.LY1 - seat, length, lid=True, step="lid",
                    note="spine or barrel web to the lid heel")
 
 
@@ -125,8 +134,8 @@ def detents():
         ec.cut("base_rail", ec.box("base_rail", x0, x1, AY - PAWL_HW - 0.2, AY + PAWL_HW + 0.2, AZ + zb, AZ + ZT + E, f"pawl_pocket_{nm}"))
         ec.cut("base_rail", ec.box("base_rail", min(fin0, fin1) - 0.15, max(fin0, fin1), AY - PAWL_HW - 0.2, AY + PAWL_HW + 0.2,
                                    AZ + zb - 1.0, AZ + zb + E, f"pawl_relief_{nm}"))
-        ec.joint_i(f"pawl_{nm}", [(root0 + root1) / 2, AY, AZ + ZT], "-Z", [pawl], "base_rail", PAWL_T, 10.0, step="base",
-                   note="detent pawl root to base_rail; the pawl is a wear part")
+        ec.joint_p(f"pawl_{nm}", [(root0 + root1) / 2, AY, AZ + ZT], "-Z", [pawl], "base_rail", PAWL_T, 10.0, step="base",
+                   note="detent pawl root to base_rail; the pawl is a wear part", extra=1.5)      # the pilot runs out of the rail's underside
 
 
 def pawl_numbers(mu=None, e=None):

@@ -15,13 +15,13 @@
   "transit": false
  },
  {
-  "name": "closed, shutters open, cables in",
+  "name": "closed, cables in",
   "lid_angle": 0.0,
   "transit": false
  },
  {
-  "name": "closed, bar out",
-  "lid_angle": 0.0,
+  "name": "open 115",
+  "lid_angle": 115.0,
   "transit": false
  }
 ]

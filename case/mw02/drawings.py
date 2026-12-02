@@ -113,17 +113,14 @@ def main():
     lid = [turn(0, g.ZC), turn(g.LY1, g.ZC), turn(g.LY1, g.ZA), turn(0, g.ZA)]
     S.append('<path d="M' + " L".join(f"{x:.1f} {y:.1f}" for x, y in lid) + ' Z" class="p"/>')
     S.append(f'<circle cx="{qx+g.AY:.1f}" cy="{Zq(g.AZ):.1f}" r="{V["hinge_r"]}" class="p"/>')
-    bar0 = qx + g.BAR_Y0 + V["rail_travel"]
-    rect(bar0, Zq(g.BAR_Z1), V["bar_depth"], g.BAR_Z1 + FH, "sh")
-    rect(qx + stab.RAIL_Y0 + V["rail_travel"], Zq(stab.Z_FT), V["rail_len"], stab.Z_FT - stab.Z_RB, "sh")
+    rect(qx + D - 14, Zq(0), 14, FH, "sh")                     # rear foot
     rect(qx + 5, Zq(0), 14, FH, "sh")
     S.append(f'<path d="M{qx-20} {Zq(-FH):.1f} H{qx+D+90}" class="c"/>')
     text(qx + D + 92, Zq(-FH) + 2, "desk", "dt", "start")
     top = min(y for _, y in lid)
-    rear = max(max(x for x, _ in lid), bar0 + V["bar_depth"])
+    rear = max(x for x, _ in lid)
     vdim(qx - 10, top, Zq(-FH), f"{Zq(-FH) - top:.0f} open height (outline)")
     hdim(qx, rear, Zq(-FH) + 16, f"{rear - qx:.0f} open depth (outline)")
-    hdim(qx + D, bar0 + V["bar_depth"], Zq(-FH) + 30, f"bar out {V['rail_travel']:.0f}")
     text(qx + g.AY + 12, Zq(g.AZ) + 2, f"hinge axis: {g.AZ + FH:.0f} above the desk; detents at " + ", ".join(f"{a:.0f}" for a in hinge.DET_ANGLES[1:]), "dt", "start")
     env = None
     vp = os.path.join(g.HERE, "validation.json")
@@ -139,7 +136,7 @@ def main():
     nx, ny = 40, 470
     notes = [f"Parting plane Z {g.ZC:.0f}; hinge axis Y {g.AY:.0f}, Z {g.AZ:.0f}; feet {FH:.0f} under Z 0.",
              f"Lid: {V['lid_t_lcd']:.0f} thick. Opens to {V['open_angle']:.0f} deg onto a stop rib {hinge.STOP_ARM:.2f} behind the axis.",
-             f"Stabilizer: printed T rails {V['rail_w']:.1f} wide x {stab.Z_FT - stab.Z_RB:.1f} deep, travel {V['rail_travel']:.0f}.",
+             "Four fixed feet, one M3 x 10 each; no stabilizer.",
              f"Cable guide slot {V['ffc_slot']:.1f} wide, static bend R {V['ffc_guide_r']:.0f}; free span {cab.cg.CABLE:.2f} across the axis.",
              f"Fasteners: M3 only (ISO 10642 / ISO 7380), pilot {V['m3_pilot']:.1f}, clearance {V['m3_clear']:.1f}; two M5 x {V['m5_len']:.0f} hinge pivots.",
              "Dimensions are nominal CAD values. Tolerances: FDM, +/- 0.3 unless a coupon says otherwise.",

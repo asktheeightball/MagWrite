@@ -2,6 +2,11 @@
 
 **Status: CAD PROTOTYPE READY - OWNER MEASUREMENTS / CRITICAL TESTS REQUIRED**
 
+**2026-12-02: simple-kit revision.** The stabilizer bar, port shutters, heat-set inserts, perfboard and breakout boards are gone;
+the build guide for this revision is `docs/SIMPLE_BUILD.md`. Sections below, `docs/ASSEMBLY.md`, `docs/ELECTRICAL.md`, `PRINTING.md`
+and the pictures in `renders/` still describe the earlier design wherever they mention those parts. The generated tables
+(`BOM.csv`, `docs/tables/`, `manufacturing/PLATES.md`) are current.
+
 The design is simplified, built in CAD, checked for fit and interference, exported and sliced. Nothing has been
 measured on the real hardware, printed, assembled or powered. The next status, READY FOR FIRST PROTOTYPE PRINT,
 needs the measurements and the three test pieces below. PHYSICAL PROTOTYPE VALIDATED needs the machine built.

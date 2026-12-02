@@ -1,4 +1,9 @@
-"""Display and control cables through the hinge (finding B03). Geometry maths is in eng_cable_geom.py.
+"""Display cable and control wires through the hinge (finding B03). Geometry maths is in eng_cable_geom.py.
+
+Since 2026-12-02 the second ("auxiliary") flat cable and its two breakout boards are gone: the controls are wired with
+plain jumper wires, about ten of them side by side on top of the display cable. Wherever this file says "auxiliary" or
+"both cables" below, read "the control wires"; the stand-in bodies still show them as a second thin sheet.
+
 
 Base side: a slotted post on base_rail guides both FFCs from the hinge axis down, round one static bend and out
 of base_rail's FRONT face into the hollow name plate. The front half of the guide is a removable cover (two M3
@@ -39,8 +44,10 @@ CLAMP_Y = (150.0, 156.0)               # where the name plate's rib presses the 
 RAMP_Y = (156.5, 164.5)                # between base_rail and the clamp the pair comes down from the guide's height to the deck
 DSI_X = g.PX1 - 3.05                   # the Pi's DSI connector (top entry), and the cable's width along Y there
 DSI_Y = (g.PY1 - V["pi_dsi_y"] - V["ffc_w"] / 2, g.PY1 - V["pi_dsi_y"] + V["ffc_w"] / 2)
-AUX_Y = (133.0, 149.0)                 # the auxiliary cable folds here and runs right, to its breakout
-AUX_BOARD = (126.5, 158.5, 130.5, 151.5, g.DECK_Z1 + 0.05)    # breakout board: x0, x1, y0, y1, underside (it lies on deck_bank)
+WIRE_T = 1.5                           # the control wires (jumper wires, side by side on top of the display cable): thickest allowed
+CLAMP_GAP = V["ffc_t"] + WIRE_T - 0.3  # under the name plate's rib: display cable plus wires, squeezed a little
+GPIO_DROP = 60.0                       # from the deck opening down and along to the Pi's GPIO header (allowance, not a route)
+assert V["ffc_slot"] >= V["ffc_t"] + WIRE_T + 0.5, "the hinge guide's slot takes the display cable and the wires"
 WEDGE_SLOPE = math.tan(math.radians(5.0))
 FLARE = 0.8                            # chamfer on each lip of the guide's slot
 FLEX_R0 = 2.0 + FLARE + 0.3            # the flexing span's stand-in starts here (from the axis): just past the flare
@@ -98,8 +105,8 @@ def base_side():
     ec.NEW["ffc_cover"] = make
     ec.COL["ffc_cover"] = g.CHAR
     for i, x in enumerate((SLX0 - EAR / 2, SLX1 + EAR / 2)):
-        ec.joint_i(f"ffccover{i+1}", [x, AY + (YF + EAR_Y1) / 2, AZ + ZT], "-Z", ["ffc_cover"], "base_rail", ZT - z0, 10.0, step="cables",
-                   note="cable guide cover to base_rail; fitted before the lid goes on its hinge", kind="short")
+        ec.joint_p(f"ffccover{i+1}", [x, AY + (YF + EAR_Y1) / 2, AZ + ZT], "-Z", ["ffc_cover"], "base_rail", ZT - z0, 10.0, step="cables",
+                   note="cable guide cover to base_rail; fitted before the lid goes on its hinge", extra=1.5)   # the pilot runs out of the rail's underside
 
 
 def lid_side():
@@ -164,21 +171,10 @@ def proxies(zc):
         c.append(g.add(b, CX0, CX1, DSI_Y[0], DSI_Y[1], f1 - 0.02, f2, b + "_dsi_fold"))                # 45 deg fold, turns left
         c.append(g.add(b, DSI_X - 0.15, CX0 + 0.5, DSI_Y[0], DSI_Y[1], f0, f1, b + "_dsi_cross"))
         c.append(g.add(b, DSI_X - 0.15, DSI_X + 0.15, DSI_Y[0], DSI_Y[1], g.PZ1 + 5.6, f0 + 0.05, b + "_dsi_drop"))   # down into the Pi's connector
-        c.append(g.add(b, CX0, CX1, AUX_Y[0], CLAMP_Y[0], f2 - 0.02, f2 + t1, b + "_aux_run"))          # auxiliary: over the display cable's fold
-        c.append(g.add(b, CX0, CX1, AUX_Y[0], AUX_Y[1], f2 + t1 - 0.02, f2 + 2 * t1, b + "_aux_fold"))  # 45 deg fold, turns right
-        c.append(g.add(b, CX1 - 0.5, AUX_BOARD[0] - 2.0, AUX_Y[0], AUX_Y[1], f2, f2 + t1, b + "_aux_cross"))   # its last 8 mm rise into the breakout's socket
+        # the control wires leave the clamp with the display cable and go down the same deck opening to the GPIO header (not drawn)
         return c
     ec.PROX["PROXY_ffc_base"] = base_run
     ec.COL["PROXY_ffc_base"] = "#e8e8e8"
-
-    def breakout():
-        b = "PROXY_aux_breakout_base"
-        x0, x1, y0, y1, zb = AUX_BOARD
-        c = ec.box(b, x0, x1, y0, y1, zb, zb + 1.6, b + "_board", None)
-        c.append(g.add(b, x0, x0 + 6.0, y0 + 1.0, y1 - 1.0, zb + 1.6 - E, zb + 4.1, b + "_connector"))
-        return c
-    ec.PROX["PROXY_aux_breakout_base"] = breakout
-    ec.COL["PROXY_aux_breakout_base"] = "#2f6f4a"
 
     def lid_run():
         import eng_lcd as lcd                       # the DSI socket is on the LCD's rear; its position is an estimate
@@ -216,7 +212,7 @@ def lengths():
     dsi_base = (ZLAY - (g.PZ1 + 5.5) - r) + math.pi / 2 * r + (xm - DSI_X - r) + (RAMP_Y[0] - sum(DSI_Y) / 2) + ramp + (AY + YF - RAMP_Y[1])
     zr = lcd.ZT + lcd.BAR_T + 0.6
     dsi_lid = (clamp_y - 138.2) + (zr - zc) + (138.2 - lcd.DSI_Y) + (xm - lcd.DSI_X) + (zr - (lcd.ZP + 5.5))
-    aux_base = (AUX_BOARD[0] - xm) + (RAMP_Y[0] - sum(AUX_Y) / 2) + ramp + (AY + YF - RAMP_Y[1])
+    aux_base = dsi_base + GPIO_DROP                              # the wires follow the display cable, then go on to the GPIO header
     zra = zr + 1.2
     aux_lid = (clamp_y - 138.2) + (zra - zc) + (138.2 - 123.5) + (ctrl.SX - 9.5 - xm)
     ins = 5.0                                                   # contacts inside each socket
@@ -225,7 +221,7 @@ def lengths():
                 display=dict(mark_at_seat_mouth=round(dsi_base + hinge + mouth, 0), base_side=round(dsi_base, 1), lid_side=round(dsi_lid, 1),
                              route_total=round(dsi_base + hinge + dsi_lid + 2 * ins, 0), cable_to_buy=300),
                 auxiliary=dict(mark_at_seat_mouth=round(aux_base + hinge + mouth, 0), base_side=round(aux_base, 1), lid_side=round(aux_lid, 1),
-                               route_total=round(aux_base + hinge + aux_lid + 2 * ins, 0), cable_to_buy=250))
+                               route_total=round(aux_base + hinge + aux_lid + 2 * ins, 0), cable_to_buy=10 * round((aux_base + hinge + aux_lid + 60.0) / 10)))
 
 
 def build():

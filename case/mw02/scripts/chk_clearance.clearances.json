@@ -5,7 +5,7 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 1,
-  "n_against": 65
+  "n_against": 56
  },
  {
   "label": "keyboard to the shut lid's skirt (sideways)",
@@ -49,7 +49,7 @@
    "PROXY_ffc_base"
   ],
   "n_bodies": 1,
-  "n_against": 17
+  "n_against": 15
  },
  {
   "label": "power bank to cartridge and deck",
@@ -57,37 +57,17 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 1,
-  "n_against": 13
- },
- {
-  "label": "shutters to their tracks, grooves and panels",
-  "need": 0.15,
-  "limit": 6.0,
-  "contact": [],
-  "n_bodies": 2,
-  "n_against": 15
- },
- {
-  "label": "stabilizer rails to gibs and floor slots, stowed",
-  "need": 0.15,
-  "limit": 6.0,
-  "contact": [
-   "rail_guide_l",
-   "rail_guide_r"
-  ],
-  "n_bodies": 2,
-  "n_against": 13
+  "n_against": 11
  },
  {
   "label": "screws and nuts to bought hardware",
   "need": 0.15,
   "limit": 6.0,
   "contact": [
-   "PROXY_lcd",
-   "PROXY_ctrl_board"
+   "PROXY_lcd"
   ],
-  "n_bodies": 83,
-  "n_against": 8
+  "n_bodies": 57,
+  "n_against": 7
  },
  {
   "label": "shut lid to name plate, decks, rear rail and cable post",
@@ -95,7 +75,7 @@
   "limit": 6.0,
   "contact": [],
   "n_bodies": 5,
-  "n_against": 18
+  "n_against": 19
  },
  {
   "label": "cable in the guide to guide walls and cover",
@@ -117,23 +97,12 @@
   "n_against": 4
  },
  {
-  "label": "native plugs to openings, track plates and each other",
+  "label": "native plugs to openings, windows and each other",
   "need": 0.5,
   "limit": 6.0,
   "contact": [],
   "n_bodies": 7,
-  "n_against": 18
- },
- {
-  "label": "stabilizer rails to gibs and floor slots, deployed",
-  "need": 0.15,
-  "limit": 6.0,
-  "contact": [
-   "rail_guide_l",
-   "rail_guide_r"
-  ],
-  "n_bodies": 2,
-  "n_against": 13
+  "n_against": 12
  },
  {
   "label": "flexing cable to hinge, chamber and guide, lid 0",

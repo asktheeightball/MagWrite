@@ -18,7 +18,7 @@
   ]
  },
  {
-  "measure": "open, bar stowed",
+  "measure": "open",
   "hidden": [
    "PROXY_echo_mini",
    "PROXY_ffc_flex_000",
@@ -36,25 +36,7 @@
   ]
  },
  {
-  "measure": "open, bar out",
-  "hidden": [
-   "PROXY_echo_mini",
-   "PROXY_ffc_flex_000",
-   "PROXY_ffc_flex_030",
-   "PROXY_ffc_flex_060",
-   "PROXY_ffc_flex_090",
-   "PROXY_plug_av",
-   "PROXY_plug_eth",
-   "PROXY_plug_hdmi",
-   "PROXY_plug_musb_ext",
-   "PROXY_plug_usb1a",
-   "PROXY_plug_usb2a",
-   "PROXY_plug_usb2b",
-   "insert_echo"
-  ]
- },
- {
-  "measure": "open, bar out, door open",
+  "measure": "open, door open",
   "hidden": [
    "PROXY_echo_mini",
    "PROXY_ffc_flex_000",

@@ -105,18 +105,9 @@ def coupons(bodies):
         ex.append(C("solid.box", length=af, width=V["nut_m3_e"] + 0.4, height=V["nut_m3_h"] + 0.4, corner=[x - af / 2, 69 - (V["nut_m3_e"] + 0.4) / 2, 6.0 - V["nut_m3_h"] - 0.4],
                     operation="cut", targets=[nb], name=f"cpT2_nut_pocket{i}"))
         ex.append(C("solid.cylinder", diameter=V["m3_clear"], height=6.0 + 2 * E, base=[x, 69, -E], axis="Z", operation="cut", targets=[nb], name=f"cpT2_nut_bore{i}"))
-    for i, d in enumerate((3.9, 4.0, 4.1)):                 # heat-set insert holes, 6.5 deep, in the thread block's free end
-        ex.append(C("solid.cylinder", diameter=d, height=6.5 + E, base=[478 + 8.0 * i, 12, 5.5], axis="Z", operation="cut", targets=[blk], name=f"cpT2_insert_hole{i}"))
-        ex.append(C("solid.box", length=d, width=0.6, height=0.6, corner=[478 + 8.0 * i - d / 2, 2, 11.5], operation="cut", targets=[blk], name=f"cpT2_insert_mark{i}"))
-    out["T2"] = dict(title="Screw joints: M3 pilot holes 2.5 to 2.9 (upright and lying), hex nut pockets 5.7 / 5.9 / 6.1, insert holes 3.9 / 4.0 / 4.1",
+    out["T2"] = dict(title="Screw joints: M3 pilot holes 2.5 to 2.9 (upright and lying), hex nut pockets 5.7 / 5.9 / 6.1",
                      parts=[("cpT2_thread_block", [blk], None, "+Z"), ("cpT2_nut_block", [nb], None, "+Z")], extra=ex,
-                     hardware="a few M3 x 10 screws, three M3 hex nuts and three M3 heat-set inserts")
-    # ---------------------------------------------------------------- T3: stabilizer slide, right side
-    parts = [("cpT3_floor", ["base", "base_plinth", "base_stripe"], (255, W, 30, g.D, -1, 8), "+Z"),
-             ("cpT3_bar", ["rear_bar"], (255, W, 0, 300, -10, 20), "+Z"),
-             ("cpT3_rail_real", ["rail_r"], None, "-Z"), ("cpT3_guide_real", ["rail_guide_r"], None, "+Z")]
-    out["T3"] = dict(title="Stabilizer slide: rail in its guide and floor slot, click at stowed and deployed, stop, bar joint (right side)",
-                     parts=parts, extra=[], hardware="2 x M3 x 10 csk; 3 x M3 x 6 csk + 3 hex nuts; 2 x M3 x 8 csk")
+                     hardware="a few M3 x 10 screws and three M3 hex nuts")
     return out
 
 

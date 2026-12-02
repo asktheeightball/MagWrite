@@ -38,7 +38,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\door_c3d1cdafdc\\audio_door_acrylic.stl",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-73564-34c74c30\\door_a026d34ef2\\audio_door_acrylic.stl",
    "bodies": [
     "audio_door"
    ]
@@ -47,7 +47,7 @@
  {
   "command": "export",
   "params": {
-   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\door_c3d1cdafdc\\audio_door_acrylic.step",
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-73564-34c74c30\\door_a026d34ef2\\audio_door_acrylic.step",
    "bodies": [
     "audio_door"
    ]

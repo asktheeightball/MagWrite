@@ -1,100 +1,64 @@
-"""Native I/O (findings M02, M03): screwed track plates, shutters with real stops and detents, and plug stand-ins.
+"""Native I/O (findings M02, M03): open windows over the Pi's sockets, and plug stand-ins.
 
-The track plates and the shutters themselves are generate.py bodies; this module adds what makes them mechanisms.
-Each track plate is held by one M3 screw in each ear. Stops: the thumb slot in each track plate is exactly
-grip + travel long. Detents: a low bump on each shutter's outer face drops into a dimple in the track plate at both
-ends of travel; in between, the whole shutter gives way within its groove clearance (no sprung strips).
+There are no shutters and no track plates any more (owner, 2026-12-02: simple). Each group of sockets looks out through
+a plain window in the base wall; behind it the recess ("garage") that used to hide parked plugs is simply room for them.
 """
 import eng_common as ec
 import generate as g
 from registry import V
 
 E, D = g.E, g.D
-TR_REAR, TR_SIDE = 61.0, 57.0                    # shutter travel: +X for POWER/AUX, -Y for DATA/NETWORK
-Z0, Z1 = g.TRK_Z0 + 0.2, 27.8
-SIDE_Z1 = 30.8
-EAR = 8.0
-EAR_Z0 = g.STRIPE_Z + 0.4                        # the ears and their seats stay in the base's ivory layer
-SCREW_Z = 15.5                                   # one screw per ear, mid-height
+REAR_WIN_Z = (5.5, 21.0)                         # POWER / AUX window, as the old track plate had it
+SIDE_WIN_Z = (8.5, 27.0)                         # DATA / NETWORK window; its top is the recess's roof, so they bridge as one
 PLUG_SET = []                                    # bodies shown only in the "cables connected" states
 
 
-def tracks():
-    # ---- POWER / AUX (rear face). Ears run past the shutter's travel and screw into solid wall.
-    xl, xr = g.RW0 - 1.8, g.RW1 + 63.8
-    for nm, a, e in (("l", xl - EAR, xl), ("r", xr, xr + EAR)):
-        ec.join("track_rear", g.add("track_rear", a - (0 if nm == "l" else E), e + (E if nm == "l" else 0), g.R_GROOVE1, D, EAR_Z0, Z1, f"track_rear_ear_{nm}"))
-        ec.cut("base", ec.box("base", a - 0.2, e + 0.2, g.R_GROOVE1, D + E, EAR_Z0 - 0.2, 28.0, f"track_rear_ear_seat_{nm}"))
-        ec.joint_i(f"trk_r{nm}1", [(a + e) / 2, D, SCREW_Z], "-Y", ["track_rear"], "base", V["track_lip"], 6.0, kind="short",
-                   step="io", note="POWER/AUX track plate to the rear wall")
-    # ---- DATA / NETWORK (left face)
-    yf, yr = g.SW0 - 59.3, g.SW1 + 1.8
-    for nm, a, e in (("f", yf - EAR, yf), ("r", yr, yr + EAR)):
-        ec.join("track_side", g.add("track_side", 0, g.S_LIP, a - (0 if nm == "f" else E), e + (E if nm == "f" else 0), EAR_Z0, SIDE_Z1, f"track_side_ear_{nm}"))
-        ec.cut("base", ec.box("base", -E, g.S_LIP, a - 0.2, e + 0.2, EAR_Z0 - 0.2, 31.0, f"track_side_ear_seat_{nm}"))
-        ec.joint_i(f"trk_s{nm}1", [0.0, (a + e) / 2, SCREW_Z], "+X", ["track_side"], "base", V["track_lip"], 6.0, kind="short",
-                   step="io", note="DATA/NETWORK track plate to the left wall")
+def _mullion():
+    """X range of the post left standing between the A/V and HDMI plugs."""
+    xa = g.PX1 - V["pi_jack_x"] + V["plug_jack_d"] / 2                 # A/V plug's edge
+    xb = g.PX1 - V["pi_hdmi_x"] - V["plug_hdmi_w"] / 2                 # HDMI plug's edge
+    assert xb - xa >= 6.0, "no room for a post between the two plugs"
+    x0 = (xa + xb) / 2 - 1.5
+    return x0, x0 + 3.0
 
 
-BUMP_H = 0.35                                    # detent bump, proud of the shutter's outer face
-DIMPLE_DEPTH = 0.5
-GROOVE_PLAY = 0.4                                # groove width less shutter thickness (0.2 a side as drawn)
-assert BUMP_H <= GROOVE_PLAY - 0.05, "between the dimples the shutter must be able to give way inside its groove"
-
-
-def detents():
-    """Friction / bump retention: one low bump on each shutter's outer face, two dimples in its track plate (shut, open).
-
-    Nothing is cut into the shutters. Between the dimples the 0.35 mm bump rides on the track plate and the whole 2 mm
-    shutter gives way: it shifts and bows inward within its 0.4 mm groove clearance, which is also what makes it drag a
-    little and stay where it is put. At either end of travel the bump drops into a 0.5 mm dimple."""
-    # rear shutter: bump near its top edge, hidden behind the track's top frame (the window stops at Z 21)
-    y1 = g.R_GROOVE1 - 0.2                                                # the shutter's outer face
-    xb, zb_r = g.RW0 + 15.5, 25.6                                         # bump and dimple centre (where the old strip's bump was)
-    assert zb_r - 1.0 > 21.0 + 1.0 and zb_r + 1.0 < Z1, "rear bump lies behind the track's frame"
-    ec.join("shutter_rear", g.add("shutter_rear", xb - 1.0, xb + 1.0, y1 - 0.3, y1 + BUMP_H, zb_r - 1.0, zb_r + 1.0, "shutter_rear_bump"))
-    for k, dx in enumerate((0.0, TR_REAR)):
-        ec.cut("track_rear", ec.cyl("track_rear", [xb + dx, g.R_GROOVE1 - E, zb_r], "+Y", 3.4, DIMPLE_DEPTH + E, f"track_rear_dimple{k+1}"))
-    # side shutter: bump near its bottom edge, behind the track's bottom frame (the window starts at Z 8.5)
-    x0 = g.S_LIP + 0.2                                                    # the shutter's outer face
-    yb, zb_s = g.SW1 - 19.5, 6.4
-    assert zb_s + 1.0 < 8.5 - 1.0 and zb_s - 1.0 > 4.3, "side bump lies behind the track's frame"
-    ec.join("shutter_side", g.add("shutter_side", x0 - BUMP_H, x0 + 0.3, yb - 1.0, yb + 1.0, zb_s - 1.0, zb_s + 1.0, "shutter_side_bump"))
-    for k, dy in enumerate((0.0, -TR_SIDE)):
-        ec.cut("track_side", ec.cyl("track_side", [g.S_LIP + E, yb + dy, zb_s], "-X", 3.4, DIMPLE_DEPTH + E, f"track_side_dimple{k+1}"))
+def windows():
+    z0, z1 = REAR_WIN_Z
+    m0, m1 = _mullion()
+    for i, (a, e) in enumerate(((g.RW0, m0), (m1, g.RW1))):            # two openings: the post between them halves the bridge
+        ec.cut("base", ec.box("base", a, e, g.R_GROOVE0 - E, D + E, z0, z1, f"rear_window{i+1}"))
+    z0, z1 = SIDE_WIN_Z
+    ec.cut("base", ec.box("base", -E, g.S_GROOVE1 + E, g.SW0, g.SW1, z0, z1, "side_window"))
 
 
 def garage_partition():
-    """A 3 mm wall across the POWER / AUX garage, midway between the A/V and HDMI plugs. It props the garage's 1 mm roof and
+    """A 3 mm wall across the POWER / AUX recess, midway between the A/V and HDMI plugs. It props the recess's roof and
     base_rail above it, right under the left detent pawl's tip, where the rail otherwise spans 125 mm."""
-    xa = g.PX1 - V["pi_jack_x"] + V["plug_jack_d"] / 2                 # A/V plug's edge
-    xb = g.PX1 - V["pi_hdmi_x"] - V["plug_hdmi_w"] / 2                 # HDMI plug's edge
-    x0 = (xa + xb) / 2 - 1.5
-    assert xb - xa >= 6.0, "no room for a wall between the two plugs"
-    # it stops 1.2 mm short of the shutter's groove: that leaves the shutter its clearance
-    ec.join("base", ec.box("base", x0, x0 + 3.0, g.R_PANEL1 + 0.3, g.R_GROOVE0 - 1.2, 4.5, 27.5, "garage_partition", "join"))
+    x0, x1 = _mullion()
+    # it runs into the rear wall, where it is the post between the two window openings
+    ec.join("base", ec.box("base", x0, x1, g.R_PANEL1 + 0.3, g.R_GROOVE0 + E, 4.5, 27.5, "garage_partition", "join"))
 
 
 def usb_room():
     """1.5 mm more room beside the USB stack nearest the keyboard: a 16 mm overmould had 0.5 mm to the garage's front wall."""
     y0, y1 = g.SW0 - 1.5, g.SW0 + E
     z0, z1 = g.PZ1 + 4.6 - V["plug_usb_h"] / 2 - 1.5, g.PZ1 + 12.4 + V["plug_usb_h"] / 2 + 1.5
-    ec.cut("base", ec.box("base", g.S_GROOVE1 - E, g.S_PANEL0 + E, y0, y1, z0, z1, "usb_plug_room"))
-    ec.cut("track_side", g.cut("track_side", -E, g.S_LIP + E, y0, y1, z0, z1, "track_side_usb_plug_room"))
+    ec.cut("base", ec.box("base", -E, g.S_PANEL0 + E, y0, y1, z0, z1, "usb_plug_room"))
 
 
 def finger_notch():
     """Room above the Ethernet jack for a finger on the plug's release tab (tab side to be confirmed on the board)."""
     y = g.PY1 - V["pi_eth_y"]
-    for b in ("track_side", "base"):
-        ec.cut(b, ec.box(b, -E, g.S_PANEL0, y - 9.0, y + 9.0, 26.0, 33.0, f"eth_tab_notch_{b}"))
+    ec.cut("base", ec.box("base", -E, g.S_PANEL0, y - 9.0, y + 9.0, 26.0, 33.0, "eth_tab_notch_base"))
 
 
 def sd_hatch_screw():
     sdy = g.PY1 - V["pi_sd_y"]
     x, y = g.PX1 + 2.5, sdy + 14.5
     ec.join("sd_hatch", g.add("sd_hatch", x - 4.0, x + 4.0, sdy + 10.2 - E, y + 4.0, -2.0, 0.0, "sd_hatch_ear"))
-    ec.join("base", ec.box("base", x - 5.0, x + 5.0, y - 4.0, y + 5.0, g.FLOOR - 0.5, g.FLOOR + 4.5, "sd_hatch_boss", "join"))      # clear of the hatch opening
+    # one body, not split by colour layer: its top 1.5 mm would be an island of the stripe layer, which the kernel names
+    # "base_stripe (n)" and the nut slot's cut then misses (2026-12-02). It is inside the machine; its colour does not show.
+    ec.join("base_plinth", g.add("base_plinth", x - 5.0, x + 5.0, y - 4.0, y + 5.0, g.FLOOR - 0.5, g.FLOOR + 4.5, "sd_hatch_boss"))      # clear of the hatch opening
     # undone at every card change, so it runs in a steel nut, not in plastic: the nut slides into the boss from behind
     ec.joint_n("sdhatch", [x, y, -2.0], "+Z", ["sd_hatch"], "base", 6.0, 10.0, slot_dir="+Y", slot_len=3.0, step="service",
                note="microSD hatch; the one screw to undo to change the card")
@@ -140,8 +104,7 @@ def plugs():
 
 
 def build():
-    tracks()
-    detents()
+    windows()
     finger_notch()
     usb_room()
     garage_partition()

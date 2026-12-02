@@ -289,17 +289,13 @@ def base():
         c.append(cut(b, e0 - 0.2, e1 + 0.2, AY - 9, D + E, ZC - 1, AZ + 9, f"ear_slot_{nm}"))
     # bank cartridge opening, right wall
     c += bcut(BKX1 - E, W + E, RY0 + 0.5, BKY1 - 0.4, FLOOR, DECK_Z0, "bank_door")
-    # POWER / AUX: panel slot, garage, captive shutter groove, window, thumb slot
+    # POWER / AUX: panel slot and garage; the open window through the rear wall is cut in eng_io (no shutters since 2026-12-02)
     c += bcut(RW0 - 4, PX1 + 0.5 + E, R_PANEL0, R_PANEL1, FLOOR, DECK_Z0, "rear_panel_slot")
     c += bcut(RW0, RW1, R_PANEL1 - E, R_GROOVE0 + E, 5, 27, "rear_garage")
-    c += bcut(RW0 - 2, RW1 + 64, R_GROOVE0, R_GROOVE1, 4, 28, "rear_groove")
-    c += bcut(RW0 - 2, RW1 + 64, R_GROOVE1 - E, D + E, TRK_Z0, 28, "rear_track_seat")
     c += bcut(PX1 - 4, PX1 + 1.5, R_PANEL1 + 1.5, BKY1, 8, 18, "pigtail_notch")
     # DATA / NETWORK
     c += bcut(S_PANEL0, S_PANEL1 + E, RY0 + 0.5, PY1 + 0.5, FLOOR, DECK_Z0, "side_panel_slot")
     c += bcut(S_GROOVE1 - E, S_PANEL0 + E, SW0, SW1, 5, 27, "side_garage")
-    c += bcut(S_LIP, S_GROOVE1, SW0 - 59.5, SW1 + 2, 4, 28, "side_groove")
-    c += bcut(-E, S_LIP, SW0 - 59.5, SW1 + 2, TRK_Z0, 31, "side_track_seat")
     # keyboard: finger recesses, placed from the pocket's side walls and (in Y) from its rear
     fw, fy0, fy1, fz = FINGER
     c += bcut(KX0 - fw, KX0 + E, fy0, fy1, fz, ZC + E, "finger_l")
@@ -319,7 +315,6 @@ def base():
     sdy = PY1 - V["pi_sd_y"]
     c += bcut(PX1 - 5.5, PX1 + 16.5, sdy - 10.5, sdy + 10.5, -E, FLOOR + E, "sd_opening")
     c += slats(P, 34, PY0 + 6, PY1 - 6, -E, FLOOR + E, 8, "floor_vent")      # starts clear of the left rail tray
-    c += bcut(5.7, W - 5.7, BAR_Y0 - 0.3, D + E, -E, BAR_Z1 + 0.2, "rear_bar_seat")
     # front latch seat (the latch itself rides on the lid)
     c += bcut(131.7, 164.3, YF - E, YF + 1.7, 8.5, V["lip_h"] + E, "front_latch_seat")      # 2.5 mm under the strap for a fingernail
     c += bcut(SX - 9, SX + 9, KY1 - E, RY0 + E, ZC - 1.2, ZC + E, "button_relief")   # third button closes over the divider
@@ -361,43 +356,6 @@ def io_side():
     for nm, yc, hw, h in (("eth", PY1 - V["pi_eth_y"], 8.5, V["pi_eth_h"]), ("usb1", PY1 - V["pi_usb1_y"], 7.75, V["pi_usb_h"]),
                           ("usb2", PY1 - V["pi_usb2_y"], 7.75, V["pi_usb_h"])):       # 15.5 wide, as the proven MakerWorld 2B/3B snap case has them (docs/REFERENCES.md)
         c.append(cut(b, S_PANEL0 - E, S_PANEL1 + E, yc - hw, yc + hw, PZ1 - 0.5, PZ1 + h + 0.5, "io_side_" + nm))
-    return c
-
-
-TRK_Z0 = 2.6     # the track plates start just above the rear bar's seat
-
-
-def track_rear():
-    """POWER / AUX track: the outer lip of the shutter groove, as a flat plate that screws on. Prints flat."""
-    b = "track_rear"
-    c = [box(b, RW0 - 1.8, RW1 + 63.8, R_GROOVE1, D, TRK_Z0 + 0.2, 27.8, "track_rear_blank")]
-    c.append(cut(b, RW0, RW1, R_GROOVE1 - E, D + E, 5.5, 21, "track_rear_window"))
-    c.append(cut(b, RW0 + 1.7, RW0 + 8.3 + 61.0, R_GROOVE1 - E, D + E, 13, 19, "track_rear_thumb_slot"))   # grip + travel: its ends are the stops
-    return c
-
-
-def track_side():
-    """DATA / NETWORK track, same idea."""
-    b = "track_side"
-    c = [box(b, 0, S_LIP, SW0 - 59.3, SW1 + 1.8, TRK_Z0 + 0.2, 30.8, "track_side_blank")]
-    c.append(cut(b, -E, S_LIP + E, SW0, SW1, 8.5, 26.5, "track_side_window"))
-    c.append(cut(b, -E, S_LIP + E, SW1 - 8.3 - 57.0, SW1 - 1.7, 13, 19, "track_side_thumb_slot"))
-    return c
-
-
-def shutter_rear():
-    b = "shutter_rear"
-    c = [box(b, RW0 - 1, RW1 + 1, R_GROOVE0 + 0.2, R_GROOVE1 - 0.2, 4.3, 27.7, "shutter_rear_blank")]
-    for i in range(3):
-        c.append(add(b, RW0 + 2 + 2.3 * i, RW0 + 3.4 + 2.3 * i, R_GROOVE1 - 0.7, D + 0.4, 13.5, 18.5, f"shutter_rear_rib{i+1}"))
-    return c
-
-
-def shutter_side():
-    b = "shutter_side"
-    c = [box(b, S_LIP + 0.2, S_GROOVE1 - 0.2, SW0 - 1, SW1 + 1, 4.3, 27.7, "shutter_side_blank")]
-    for i in range(3):
-        c.append(add(b, -0.4, S_LIP + 0.7, SW1 - 8 + 2.3 * i, SW1 - 6.6 + 2.3 * i, 13.5, 18.5, f"shutter_side_rib{i+1}"))
     return c
 
 
@@ -593,45 +551,6 @@ def foot(nm, x):
     return [cyl(f"foot_{nm}", [x, YF + 12, -V["foot_h"]], 12.0, V["foot_h"], "Z", f"foot_{nm}_blank")]
 
 
-SUPPORT_Y = D - 4.0          # centre of the rear bar, stowed
-
-
-def rear_bar():
-    """Full-width bar under the rear edge. Stowed it is the rear foot; pulled straight back on its two
-    rails it is the outrigger that stops the open lid tipping the machine."""
-    b = "rear_bar"
-    c = [box(b, 6, W - 6, BAR_Y0, D, -V["foot_h"], BAR_Z1, "rear_bar_blank")]
-    c.append(cut(b, XS - 15, XS + 15, D - 1, D + E, -2.5, 0, "bar_accent_groove"))
-    return c
-
-
-def accent_bar():
-    return [box("accent_bar", XS - 15, XS + 15, D - 1, D, -2.5, 0, "accent_bar_blank")]
-
-
-def rail(nm):
-    """T-section slide in the 4 mm foot gap; bolts to the bar."""
-    b = f"rail_{nm}"
-    cx = RAIL_CX[nm]
-    c = [box(b, cx - 5, cx + 5, 70, BAR_Y0, -3.8, -0.2, b + "_core")]
-    c.append(add(b, cx - 9, cx + 9, 70, BAR_Y0, -1.8, -0.2, b + "_flange"))
-    return c
-
-
-def rail_guide(nm, side):
-    """One of the two keeper strips that hold a rail's flange up against the floor."""
-    b = f"guide_{nm}{'a' if side < 0 else 'b'}"
-    cx = RAIL_CX[nm]
-    o0, o1 = sorted((cx + side * 9.3, cx + side * 13.0))
-    u0, u1 = sorted((cx + side * 5.3, cx + side * 9.3))
-    c = [box(b, o0, o1, 128, BAR_Y0 - 0.5, -3.6, 0, b + "_side")]
-    c.append(add(b, u0, u1, 128, BAR_Y0 - 0.5, -3.6, -2.1, b + "_lip"))
-    return c
-
-
-RAIL_SET = ["rear_bar", "accent_bar", "rail_l", "rail_r"]
-
-
 def door_latch():
     return [box("door_latch", DOOR_GAP_X + 1.2, DOOR_X0 - 0.8, 61, 89, ZC + 0.2, ZC + 3.5, "latch_blank")]
 
@@ -800,7 +719,7 @@ def plug_proxies():
 
 PRINTED = {
     "base": base, "base_rail": base_rail, "deck_pi": deck_pi, "deck_bank": deck_bank, "io_rear": io_rear,
-    "io_side": io_side, "shutter_rear": shutter_rear, "shutter_side": shutter_side, "bank_carrier": bank_carrier,
+    "io_side": io_side, "bank_carrier": bank_carrier,
     "bank_pull": bank_pull, "sd_hatch": sd_hatch, "name_plate": name_plate,
     "lid_display": lid_display, "lid_audio": lid_audio, "lid_spine": lid_spine,
     "hinge_barrel_l": lambda: hinge_barrel("l"), "hinge_barrel_r": lambda: hinge_barrel("r"), "lcd_bezel": lcd_bezel,
@@ -809,10 +728,7 @@ PRINTED = {
     "button4": lambda: button(4, 124), "audio_door": audio_door, "door_latch": door_latch, "front_latch": front_latch,
     "insert_r4": insert_r4, "insert_echo": insert_echo,
     "foot_l": lambda: foot("l", 20.0), "foot_r": lambda: foot("r", W - 20.0),
-    "rear_bar": rear_bar, "accent_bar": accent_bar, "rail_l": lambda: rail("l"), "rail_r": lambda: rail("r"),
-    "guide_la": lambda: rail_guide("l", -1), "guide_lb": lambda: rail_guide("l", 1),
-    "guide_ra": lambda: rail_guide("r", -1), "guide_rb": lambda: rail_guide("r", 1),
-    "door_bezel": door_bezel, "track_rear": track_rear, "track_side": track_side,
+    "door_bezel": door_bezel,
     "hinge_ear_l": lambda: hinge_ear("l"), "hinge_ear_r": lambda: hinge_ear("r"),
 }
 PROXIES = {

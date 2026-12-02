@@ -51,7 +51,7 @@ def registry_table():
 def fasteners():
     m = meta()
     kind = {"P": "screw cuts its own thread in a printed pilot hole", "N": "screw into a steel nut held in a printed pocket or slot",
-            "I": "screw into a brass heat-set insert melted into the printed part (joints opened in service)", "F": "length of 1.75 mm filament used as a hinge pin"}
+            "F": "length of 1.75 mm filament used as a hinge pin"}
     lines = ["# Fasteners", "", f"Generated from `scripts/meta.json`, geometry revision `{m['geometry_rev']}`. {len(m['fasteners'])} entries.", "",
              "| Type | Meaning |", "|---|---|"] + [f"| {k} | {v} |" for k, v in kind.items()] + [
              "", "Position is the point on the face the head sits against (mm, model frame); axis is the direction the screw points.", "",
@@ -62,8 +62,7 @@ def fasteners():
                      f"{f['engage']:g} | {pos} | {f['axis']} | {f.get('step', '')} | {f.get('note', '')} |")
     short = [f for f in m["fasteners"] if f["type"] == "P" and f["engage"] < 5]
     lines += ["", f"Type P joints with less than 5 mm of thread ({len(short)}): " + ", ".join(f"`{f['id']}` {f['engage']:g}" for f in short) + ".",
-              "They are held to that by what is behind them (the cartridge bay behind the rear track ears, the latch bore behind the side track ears,",
-              "the keyboard button boss). Test piece T2 shows what a short thread holds."]
+              "Test piece T2 shows what a short thread holds."]
     w(os.path.join(TAB, "FASTENERS.md"), "\n".join(lines))
 
 
@@ -72,7 +71,7 @@ def cable():
     lines = ["# Cables through the hinge", "", "Generated from `eng_cable.py` and `eng_cable_geom.py`. All lengths in mm, along the designed route.", "",
              "| | Display cable | Auxiliary cable |", "|---|---|---|"]
     for k, label in (("cable_to_buy", "Cable to buy (15-way, 1.0 mm pitch FFC)"), ("route_total", "Route, socket to socket"),
-                     ("base_side", "Base side, socket or breakout to base_rail's front face"), ("lid_side", "Lid side, clamp to socket or breakout"),
+                     ("base_side", "Base side, socket or header to base_rail's front face"), ("lid_side", "Lid side, clamp to socket or switch tray"),
                      ("mark_at_seat_mouth", "MARK: from the stiffener edge at the base end")):
         lines.append(f"| {label} | {c['display'][k]:g} | {c['auxiliary'][k]:g} |")
     lines += ["", "The mark goes level with the mouth of the clamp seat, where the seat opens into the display cavity (assembly step 20).",
@@ -150,7 +149,7 @@ def stability():
     if o["geometry_rev"] != meta()["geometry_rev"]:
         return
     lines = ["# Stability", "", f"Generated from `validation.json`, geometry revision `{o['geometry_rev']}`. Masses: {o['mass_basis']}.", "",
-             "Margins are the distance from the centre of gravity to each edge of the support polygon (two front feet, rear bar). Forces are what",
+             "Margins are the distance from the centre of gravity to each edge of the support polygon (the four feet). Forces are what",
              "it takes at the lid's top edge to start tipping; 'slides at' is where the feet let go first (friction " + f"{o['stability_notes']['desk_mu']:g}).", "",
              "| Configuration | Mass g | Rear | Front | Left | Right | Push back at lid top N | at screen centre N | Push sideways N | Press down N | Slides at N |",
              "|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -159,7 +158,7 @@ def stability():
         f = lambda k: "-" if r.get(k) is None else f"{r[k]:g}"
         lines.append(f"| {r['config']} | {r['mass_g']:.0f} | {m['rear']:g} | {m['front']:g} | {m['left']:g} | {m['right']:g} | {f('push_back_at_lid_top_N')} | "
                      f"{f('push_back_at_screen_centre_N')} | {f('push_sideways_at_lid_top_N')} | {f('press_down_at_lid_top_N')} | {f('slides_first_at_N')} |")
-    lines += ["", "Rows with the keyboard out and the bar stowed CAN occur (there is no interlock): pull the bar out before the keyboard comes out."]
+    lines += ["", "There is no stabilizer any more: on a desk, open the lid to a detent short of the stop, and hold the base when the keyboard is out."]
     w(os.path.join(TAB, "STABILITY.md"), "\n".join(lines))
 
 

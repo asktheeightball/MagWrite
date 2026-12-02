@@ -1,21 +1,11 @@
 [
  {
-  "name": "open 115, bar out, latches open, keyboard out",
+  "name": "open 115, cables in",
   "lid_angle": 115.0,
   "transit": false
  },
  {
-  "name": "open 115, bar out, cartridge out",
-  "lid_angle": 115.0,
-  "transit": false
- },
- {
-  "name": "open 115, bar out, shutters open, cables in",
-  "lid_angle": 115.0,
-  "transit": false
- },
- {
-  "name": "open 60, bar out",
+  "name": "open 60",
   "lid_angle": 60.0,
   "transit": true
  }

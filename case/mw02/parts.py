@@ -18,16 +18,15 @@ from registry import V
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DENSITY = {"steel": 7.85, "petg": 1.27}     # g/cm3, handbook values
-NUT_MASS = {"HW_nut_": (0.38, "DIN 934 M3 nut, handbook"), "HW_hinge_nut_": (1.3, "DIN 985 M5 nyloc nut, handbook")}
+NUT_MASS = {"HW_nut_": (0.38, "DIN 934 M3 nut, handbook"), "HW_hinge_nut_": (1.6, "M5 flange nut, estimated")}
 PROXY_MASS = {"PROXY_th40": "kb_mass", "PROXY_pi2b": "pi_mass", "PROXY_lcd": "lcd_mass", "PROXY_hiby_r4": "r4_mass",
               "PROXY_echo_mini": "echo_mass", "PROXY_power_bank": "bank_mass"}
 # small bought parts with no registry row: (grams, why)
 PROXY_FIXED = {"PROXY_microsd": (0.3, "typical"), "PROXY_nano_receiver": (2.0, "typical"), "PROXY_ra_microusb": (8.0, "plug and 150 mm lead, typical"),
-               "PROXY_encoder": (4.0, "typical"), "PROXY_ctrl_board": (5.0, "perfboard, estimated"), "PROXY_led": (0.2, "typical"),
-               "PROXY_aux_breakout_lid": (3.0, "typical"), "PROXY_aux_breakout_base": (3.0, "typical"),
+               "PROXY_encoder": (4.0, "typical"), "PROXY_led": (0.2, "typical"),
                "PROXY_bank_lead": (15.0, "short USB lead, typical"),
                "PROXY_ffc_base": (2.0, "both cables' base-side runs, typical for 15-way FFC"), "PROXY_ffc_lid": (1.5, "display cable in the lid, typical"),
-               "PROXY_ffc_aux_lid": (1.0, "auxiliary cable in the lid, typical")}
+               "PROXY_ffc_aux_lid": (6.0, "control wires in the lid, estimated")}
 CONFIG = [  # (pattern, configuration it belongs to); everything else is in every configuration
     (r"^(insert_r4|PROXY_hiby_r4)$", "player:r4"),
     (r"^(insert_echo|PROXY_echo_mini)$", "player:echo"),

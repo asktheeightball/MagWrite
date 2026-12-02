@@ -20,7 +20,6 @@ import eng_door as door
 import eng_hinge as hinge
 import eng_io as io
 import eng_power as power
-import eng_stab as stab
 import generate as g
 from registry import V
 
@@ -46,7 +45,6 @@ FLEX = {a: f"PROXY_ffc_flex_{a:03d}" for a in cab.FLEX_ANGLES}
 PLUGS = expand(io.PLUG_SET)
 LEAD = expand(["PROXY_ra_microusb"])                    # the internal power lead's plug, in the Pi's socket
 DOOR = expand(door.DOOR_SET)
-BAR = expand(stab.RAIL_SET)
 CART = expand(power.CARTRIDGE_SET)
 KB = expand(["PROXY_th40"])
 
@@ -120,17 +118,15 @@ def static_states():
         ("closed", dict()),
         ("closed, Echo Mini", dict(player="echo")),
         ("closed, no player", dict(player="none")),
-        ("closed, shutters open, cables in", dict(shutters=True, plugs=True)),
-        ("closed, bar out", dict(bar=True)),
-        (f"open {A:g}, bar out", dict(lid=A, bar=True)),
-        (f"open {A:g}, bar stowed", dict(lid=A)),
-        (f"open {A:g}, bar out, door open, R4", dict(lid=A, bar=True, door=door.OPEN)),
-        (f"open {A:g}, bar out, door open, Echo Mini", dict(lid=A, bar=True, door=door.OPEN, player="echo")),
-        (f"open {A:g}, bar out, door open, bay empty", dict(lid=A, bar=True, door=door.OPEN, player="none")),
-        (f"open {A:g}, bar out, latches open, keyboard out", dict(lid=A, bar=True, latch=dock.OPEN_DEG, kb=(0, -80, 60))),
-        (f"open {A:g}, bar out, cartridge out", dict(lid=A, bar=True, cart=190.0)),
-        (f"open {A:g}, bar out, shutters open, cables in", dict(lid=A, bar=True, shutters=True, plugs=True)),
-        ("open 60, bar out", dict(lid=60.0, bar=True)),
+        ("closed, cables in", dict(plugs=True)),
+        (f"open {A:g}", dict(lid=A)),
+        (f"open {A:g}, door open, R4", dict(lid=A, door=door.OPEN)),
+        (f"open {A:g}, door open, Echo Mini", dict(lid=A, door=door.OPEN, player="echo")),
+        (f"open {A:g}, door open, bay empty", dict(lid=A, door=door.OPEN, player="none")),
+        (f"open {A:g}, latches open, keyboard out", dict(lid=A, latch=dock.OPEN_DEG, kb=(0, -80, 60))),
+        (f"open {A:g}, cartridge out", dict(lid=A, cart=190.0)),
+        (f"open {A:g}, cables in", dict(lid=A, plugs=True)),
+        ("open 60", dict(lid=60.0)),
     ]
     files = []
     for i in range(0, len(table), 5):
@@ -138,11 +134,6 @@ def static_states():
         for label, st in table[i:i + 5]:
             n0 = len(s.undo)
             s.show(player=st.get("player", "r4"), lid_angle=st.get("lid", 0.0), plugs=st.get("plugs", False), hide=["PROXY_th40"] if st.get("kb") is False else ())
-            if st.get("bar"):
-                s.move(BAR, translate=[0, V["rail_travel"], 0], tag="bar")
-            if st.get("shutters"):
-                s.move(expand(["shutter_rear"]), translate=[io.TR_REAR, 0, 0], tag="shr")
-                s.move(expand(["shutter_side"]), translate=[0, -io.TR_SIDE, 0], tag="shs")
             if st.get("cart"):
                 s.move(CART, translate=[st["cart"], 0, 0], tag="cart")
             if st.get("latch"):
@@ -166,7 +157,6 @@ def sweeps():
     # lid: every 5 degrees to 1 degree past the stop; the cable's flex stand-ins are checked separately at their own angles
     s = Script("sweep_lid")
     s.show(lid_angle=-1)
-    s.move(BAR, translate=[0, V["rail_travel"], 0], tag="bar")
     step, a = 5.0, 0.0
     while a < A - 1e-6:
         d = min(step, A - a)
@@ -198,16 +188,9 @@ def sweeps():
             s.move(DOOR, axis=_lid_axis(), angle=door.SIGN * 10.0, origin=_lid_point(door.PIVOT), tag="door")
             s.check(f"door {10 * (k + 1)}, {player}", lid_angle=A)
         files.append((s.name, s.finish()))
-    # stabilizer bar, shutters, cartridge: sampled along their travel
+    # power bank cartridge: sampled along its travel
     s = Script("sweep_slides")
     s.show(plugs=False)
-    for k in range(5):
-        s.move(BAR, translate=[0, V["rail_travel"] / 5, 0], tag="bar")
-        s.check(f"bar {V['rail_travel'] / 5 * (k + 1):g} mm", transit=k < 4)
-    for k in range(4):
-        s.move(expand(["shutter_rear"]), translate=[io.TR_REAR / 4, 0, 0], tag="shr")
-        s.move(expand(["shutter_side"]), translate=[0, -io.TR_SIDE / 4, 0], tag="shs")
-        s.check(f"shutters {25 * (k + 1)} % open", transit=k < 3)
     for k in range(8):
         s.move(CART, translate=[25.0, 0, 0], tag="cart")
         s.check(f"cartridge {25 * (k + 1)} mm out", transit=True)
@@ -215,11 +198,10 @@ def sweeps():
     # keyboard: latches in steps, then the keyboard straight up and out
     s = Script("sweep_keyboard")
     s.show(lid_angle=A)
-    s.move(BAR, translate=[0, V["rail_travel"], 0], tag="bar")
     s.lid(A)
     for k in range(4):
         s.latches(dock.OPEN_DEG / 4)
-        s.check(f"lid open, bar out, latches {dock.OPEN_DEG / 4 * (k + 1):g} deg", lid_angle=A)
+        s.check(f"lid open, latches {dock.OPEN_DEG / 4 * (k + 1):g} deg", lid_angle=A)
     for k in range(6):
         s.move(KB, translate=[0, 0, 8.0], tag="kb")
         s.check(f"lid open, keyboard lifted {8 * (k + 1)} mm", lid_angle=A)
@@ -238,7 +220,6 @@ def audio_and_keys():
     for player, body, ins in (("r4", "PROXY_hiby_r4", "insert_r4"), ("echo", "PROXY_echo_mini", "insert_echo")):
         s = Script(f"sweep_audio_{player}")
         s.show(player=player, lid_angle=A)
-        s.move(BAR, translate=[0, V["rail_travel"], 0], tag="bar")
         s.lid(A)
         s.move(DOOR, axis=_lid_axis(), angle=door.SIGN * door.OPEN, origin=_lid_point(door.PIVOT), tag="door")
         s.check(f"{player}: door open {door.OPEN:g}", lid_angle=A)
@@ -270,12 +251,9 @@ def audio_and_keys():
 def envelope():
     """Closed and open envelopes from the kernel's own bounding boxes (finding N01)."""
     s = Script("envelope")
-    for label, st in (("closed", dict()), ("open, bar stowed", dict(lid=A)), ("open, bar out", dict(lid=A, bar=True)),
-                      ("open, bar out, door open", dict(lid=A, bar=True, door=door.OPEN))):
+    for label, st in (("closed", dict()), ("open", dict(lid=A)), ("open, door open", dict(lid=A, door=door.OPEN))):
         n0 = len(s.undo)
         s.show(lid_angle=st.get("lid", 0.0))
-        if st.get("bar"):
-            s.move(BAR, translate=[0, V["rail_travel"], 0], tag="bar")
         if st.get("door"):
             s.door(st["door"])
         if st.get("lid"):
@@ -292,7 +270,7 @@ def clearances():
     base = ["base", "base_plinth", "base_stripe"]
     lid_printed = [b for b in asm.lid_bodies() if not b.startswith(("PROXY_", "HW_"))]
     screws = [b for b in asm.all_bodies() if b.startswith(("HW_scr_", "HW_nut_", "HW_hinge_"))]
-    bought = ["PROXY_th40", "PROXY_pi2b", "PROXY_lcd", "PROXY_hiby_r4", "PROXY_power_bank", "PROXY_microsd", "PROXY_ctrl_board", "PROXY_encoder"]
+    bought = ["PROXY_th40", "PROXY_pi2b", "PROXY_lcd", "PROXY_hiby_r4", "PROXY_power_bank", "PROXY_microsd", "PROXY_encoder"]
     s = Script("clearance")
     s.show()
     # ---- shut, everything in
@@ -308,33 +286,18 @@ def clearances():
             base + ["deck_pi", "io_rear", "io_side", "sd_hatch", "PROXY_ffc_base", "PROXY_ra_microusb"], 0.15,
             contact=["base", "PROXY_ra_microusb", "PROXY_ffc_base"])      # standoffs under it; the power plug and the display cable are plugged into it
     s.clear("power bank to cartridge and deck", ["PROXY_power_bank"], ["bank_carrier", "deck_bank"] + base, 0.3)
-    s.clear("shutters to their tracks, grooves and panels", ["shutter_rear", "shutter_side"], ["track_rear", "track_side", "io_rear", "io_side"] + base, 0.15)
-    s.clear("stabilizer rails to gibs and floor slots, stowed", ["rail_l", "rail_r"], ["rail_guide_l", "rail_guide_r"] + base, 0.15,
-            contact=["rail_guide_l", "rail_guide_r"])             # the detent bump sits in its notch
     s.clear("screws and nuts to bought hardware", screws, bought, 0.15,
-            contact=["PROXY_lcd", "PROXY_ctrl_board"])          # the LCD's own pillar screws, the control board's two screws. Keel screw heads sit 0.2 under the keyboard
+            contact=["PROXY_lcd"])                              # the LCD's own pillar screws. Keel screw heads sit 0.2 under the keyboard
     s.clear("shut lid to name plate, decks, rear rail and cable post", ["name_plate", "deck_pi", "deck_bank", "base_rail", "ffc_cover"], lid_printed, 0.5)
     s.clear("cable in the guide to guide walls and cover", ["PROXY_ffc_base"], ["base_rail", "ffc_cover", "name_plate", "deck_pi", "deck_bank"], 0.0,
             contact=["name_plate", "deck_pi"])                  # held between the name plate's rib and the deck
     # ---- Echo Mini in place of the R4
     s.show(player="echo")
     s.clear("Echo Mini to door, window pads and insert", ["PROXY_echo_mini"], ["audio_door", "insert_echo", "lid_audio", "door_bezel"], 0.15)
-    # ---- shutters open, every native plug in
+    # ---- every native plug in
     s.show(plugs=True)
-    s.move(expand(["shutter_rear"]), translate=[io.TR_REAR, 0, 0], tag="shr")
-    s.move(expand(["shutter_side"]), translate=[0, -io.TR_SIDE, 0], tag="shs")
-    s.clear("native plugs to openings, track plates and each other", io.PLUG_SET,
-            ["io_rear", "io_side", "track_rear", "track_side", "shutter_rear", "shutter_side", "PROXY_nano_receiver"] + base + io.PLUG_SET, 0.5)
-    back = list(s.undo)
-    s.do += back
-    s.undo.clear()
-    # ---- bar out
-    s.show()
-    s.move(BAR, translate=[0, V["rail_travel"], 0], tag="bar")
-    s.clear("stabilizer rails to gibs and floor slots, deployed", ["rail_l", "rail_r"], ["rail_guide_l", "rail_guide_r"] + base, 0.15,
-            contact=["rail_guide_l", "rail_guide_r"])             # the stop lug stands 0.3 from the inner gib; contact there is the stop
-    s.do += list(s.undo)
-    s.undo.clear()
+    s.clear("native plugs to openings, windows and each other", io.PLUG_SET,
+            ["io_rear", "io_side", "PROXY_nano_receiver"] + base + io.PLUG_SET, 0.5)
     # ---- the flexing cable at each modelled lid angle
     for a in cab.FLEX_ANGLES:
         s.show(lid_angle=a)

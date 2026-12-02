@@ -1,5 +1,5 @@
 {
- "geometry_rev": "c3d1cdafdc",
+ "geometry_rev": "a026d34ef2",
  "pieces": {
   "cpT1_base": {
    "size": [
@@ -14,7 +14,7 @@
    "fits": true,
    "needs_excluded_corner": false,
    "up": "+Z",
-   "triangles": 33832
+   "triangles": 30086
   },
   "cpT1_rail": {
    "size": [
@@ -29,7 +29,7 @@
    "fits": true,
    "needs_excluded_corner": false,
    "up": "+Z",
-   "triangles": 15846
+   "triangles": 18254
   },
   "cpT1_lid": {
    "size": [
@@ -44,7 +44,7 @@
    "fits": true,
    "needs_excluded_corner": false,
    "up": "-Z",
-   "triangles": 23948
+   "triangles": 43288
   },
   "cpT1_spine": {
    "size": [
@@ -59,7 +59,7 @@
    "fits": true,
    "needs_excluded_corner": false,
    "up": "+Y",
-   "triangles": 11312
+   "triangles": 11118
   },
   "cpT1_barrel_real": {
    "size": [
@@ -74,7 +74,7 @@
    "fits": true,
    "needs_excluded_corner": false,
    "up": "+X",
-   "triangles": 23874
+   "triangles": 23880
   },
   "cpT1_ear_real": {
    "size": [
@@ -89,7 +89,7 @@
    "fits": true,
    "needs_excluded_corner": false,
    "up": "+X",
-   "triangles": 12150
+   "triangles": 12152
   },
   "cpT1_pawl_real": {
    "size": [
@@ -109,17 +109,17 @@
   "cpT1_cover_real": {
    "size": [
     34.0,
-    11.28,
-    14.28
+    10.88,
+    13.7
    ],
    "footprint_with_brim": [
     44.0,
-    21.3
+    20.9
    ],
    "fits": true,
    "needs_excluded_corner": false,
    "up": "+Z",
-   "triangles": 13282
+   "triangles": 12824
   },
   "cpT2_thread_block": {
    "size": [
@@ -134,7 +134,7 @@
    "fits": true,
    "needs_excluded_corner": false,
    "up": "+Z",
-   "triangles": 25570
+   "triangles": 20772
   },
   "cpT2_nut_block": {
    "size": [
@@ -150,66 +150,6 @@
    "needs_excluded_corner": false,
    "up": "+Z",
    "triangles": 4346
-  },
-  "cpT3_floor": {
-   "size": [
-    41.0,
-    153.0,
-    8.0
-   ],
-   "footprint_with_brim": [
-    51.0,
-    163.0
-   ],
-   "fits": true,
-   "needs_excluded_corner": false,
-   "up": "+Z",
-   "triangles": 8296
-  },
-  "cpT3_bar": {
-   "size": [
-    35.0,
-    8.0,
-    9.8
-   ],
-   "footprint_with_brim": [
-    45.0,
-    18.0
-   ],
-   "fits": true,
-   "needs_excluded_corner": false,
-   "up": "+Z",
-   "triangles": 5008
-  },
-  "cpT3_rail_real": {
-   "size": [
-    17.7,
-    136.0,
-    6.2
-   ],
-   "footprint_with_brim": [
-    27.7,
-    146.0
-   ],
-   "fits": true,
-   "needs_excluded_corner": false,
-   "up": "-Z",
-   "triangles": 3472
-  },
-  "cpT3_guide_real": {
-   "size": [
-    31.3,
-    136.5,
-    4.6
-   ],
-   "footprint_with_brim": [
-    41.3,
-    146.5
-   ],
-   "fits": true,
-   "needs_excluded_corner": false,
-   "up": "+Z",
-   "triangles": 4226
   }
  }
 }

@@ -1,26 +1,26 @@
 [
  {
-  "name": "open 115, bar out",
+  "name": "open 115, door open, R4",
   "lid_angle": 115.0,
   "transit": false
  },
  {
-  "name": "open 115, bar stowed",
+  "name": "open 115, door open, Echo Mini",
   "lid_angle": 115.0,
   "transit": false
  },
  {
-  "name": "open 115, bar out, door open, R4",
+  "name": "open 115, door open, bay empty",
   "lid_angle": 115.0,
   "transit": false
  },
  {
-  "name": "open 115, bar out, door open, Echo Mini",
+  "name": "open 115, latches open, keyboard out",
   "lid_angle": 115.0,
   "transit": false
  },
  {
-  "name": "open 115, bar out, door open, bay empty",
+  "name": "open 115, cartridge out",
   "lid_angle": 115.0,
   "transit": false
  }

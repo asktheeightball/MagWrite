@@ -1,6 +1,6 @@
 {
- "geometry_rev": "c3d1cdafdc",
- "dir": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-80648-21af30b8\\coupons_c3d1cdafdc",
+ "geometry_rev": "a026d34ef2",
+ "dir": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-73564-34c74c30\\coupons_a026d34ef2",
  "coupons": {
   "T1": {
    "title": "Hinge and display cable: pivot, detent pawl, stop, ear fixing, cable guide and cover (left end, with a jig cheek as the second pivot)",
@@ -15,9 +15,7 @@
       "base_stripe (1)",
       "base_stripe (2)",
       "base_stripe (3)",
-      "base_stripe (4)",
-      "base_stripe (5)",
-      "base_stripe (8)"
+      "base_stripe (6)"
      ],
      "up": "+Z"
     },
@@ -74,8 +72,8 @@
    "steps": 46
   },
   "T2": {
-   "title": "Screw joints: M3 pilot holes 2.5 to 2.9 (upright and lying), hex nut pockets 5.7 / 5.9 / 6.1, insert holes 3.9 / 4.0 / 4.1",
-   "hardware": "a few M3 x 10 screws, three M3 hex nuts and three M3 heat-set inserts",
+   "title": "Screw joints: M3 pilot holes 2.5 to 2.9 (upright and lying), hex nut pockets 5.7 / 5.9 / 6.1",
+   "hardware": "a few M3 x 10 screws and three M3 hex nuts",
    "parts": [
     {
      "id": "cpT2_thread_block",
@@ -92,43 +90,7 @@
      "up": "+Z"
     }
    ],
-   "steps": 35
-  },
-  "T3": {
-   "title": "Stabilizer slide: rail in its guide and floor slot, click at stowed and deployed, stop, bar joint (right side)",
-   "hardware": "2 x M3 x 10 csk; 3 x M3 x 6 csk + 3 hex nuts; 2 x M3 x 8 csk",
-   "parts": [
-    {
-     "id": "cpT3_floor",
-     "bodies": [
-      "base_plinth",
-      "base_stripe (2)"
-     ],
-     "up": "+Z"
-    },
-    {
-     "id": "cpT3_bar",
-     "bodies": [
-      "rear_bar"
-     ],
-     "up": "+Z"
-    },
-    {
-     "id": "cpT3_rail_real",
-     "bodies": [
-      "rail_r"
-     ],
-     "up": "-Z"
-    },
-    {
-     "id": "cpT3_guide_real",
-     "bodies": [
-      "rail_guide_r"
-     ],
-     "up": "+Z"
-    }
-   ],
-   "steps": 22
+   "steps": 29
   }
  }
 }

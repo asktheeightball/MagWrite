@@ -40,18 +40,15 @@ def lid_set():
 def exploded(s):
     """Parts moved apart along Z (and the cartridge and bar along their own travel), lid lifted and opened."""
     up = lambda names, dz, tag: s.move(st.expand(names), translate=[0, 0, dz], tag=tag)
-    s.move(st.BAR, translate=[0, 70, -30], tag="bar")
-    s.move(st.expand(["rail_guide_l", "rail_guide_r", "base_keel", "foot_l", "foot_r", "sd_hatch",
-                      ] + [b for b in st.ALL if b.startswith(("HW_scr_guide", "HW_nut_guide", "HW_scr_gib", "HW_nut_gib", "HW_scr_foot", "HW_nut_keel", "HW_scr_sdhatch"))]),
+    s.move(st.expand(["base_keel", "foot_l", "foot_r", "foot_rl", "foot_rr", "sd_hatch",
+                      ] + [b for b in st.ALL if b.startswith(("HW_scr_foot", "HW_scr_sdhatch"))]),
            translate=[0, 0, -30], tag="under")
     s.move(st.CART, translate=[110, 0, 0], tag="cart")
     s.move(st.KB, translate=[0, -40, 70], tag="kb")
     up(["PROXY_pi2b", "PROXY_microsd", "io_rear", "io_side", "PROXY_ra_microusb", "PROXY_nano_receiver"], 25, "pi")
-    up(["deck_pi", "deck_bank", "PROXY_aux_breakout_base"], 55, "deck")
+    up(["deck_pi", "deck_bank"], 55, "deck")
     up(["base_rail", "hinge_pawl_l", "hinge_pawl_r", "ffc_cover", "PROXY_ffc_base"] + [b for b in st.ALL if b.startswith(("HW_scr_rail", "HW_scr_pawl", "HW_scr_ffccover"))], 75, "rail")
     up(["name_plate"] + [b for b in st.ALL if b.startswith("HW_scr_plate")], 95, "plate")
-    s.move(st.expand(["track_rear", "shutter_rear"]) + [b for b in st.ALL if b.startswith("HW_scr_trk_r")], translate=[0, 35, 0], tag="trr")
-    s.move(st.expand(["track_side", "shutter_side"]) + [b for b in st.ALL if b.startswith("HW_scr_trk_s")], translate=[-35, 0, 0], tag="trs")
     s.move(st.LID, translate=[0, 30, 120], tag="lidup")
     s.move(st.LID, axis=[-1, 0, 0], angle=A, origin=[0, g.AY + 30, g.AZ + 120], tag="lidopen")
 
@@ -61,29 +58,27 @@ def views():
 
     def add(name, title, camera, **state):
         v.append(dict(name=name, title=title, camera=camera, state=state))
-    o = dict(lid=A, bar=True)
+    o = dict(lid=A)
     add("01_front_three_quarter", "Open, front three-quarter", cam([W / 2, 140.0, 72.0], -0.62, 0.42, 800), **o)
-    add("02_rear_three_quarter", "Open, rear three-quarter, bar out", cam(OPEN_MID, PI + 0.62, 0.38, 760), **o)
+    add("02_rear_three_quarter", "Open, rear three-quarter", cam(OPEN_MID, PI + 0.62, 0.38, 760), **o)
     add("03_front_ortho", "Open, true front", cam([W / 2, 0, 108], 0.0, 0.0, 345, 0.0), **o)
     add("04_side_ortho", "Open, true side (from the right)", cam([W, 133, 108], -PI / 2, 0.0, 345, 0.0), **o)
     add("05_top", "Open, top view", cam([W / 2, 133, 0], 0.0, PI / 2 - 0.001, 400, 0.0), **o)
     add("06_closed", "Closed clamshell", cam(MID, -0.62, 0.42, 620))
     add("07_closed_side_ortho", "Closed, side profile (from the right)", cam([W, D / 2, 32], -PI / 2, 0.0, 180, 0.0))
-    add("08_door_open_r4", "Audio door open, HiBy R4", cam([230, 120, 110], -0.35, 0.3, 430), lid=A, bar=True, door=door.OPEN)
-    add("09_door_open_echo", "Audio door open, Snowsky Echo Mini", cam([230, 120, 110], -0.35, 0.3, 430), lid=A, bar=True, door=door.OPEN, player="echo")
-    add("10_bay_empty", "Audio compartment empty, door open", cam([230, 120, 110], -0.35, 0.3, 430), lid=A, bar=True, door=door.OPEN, player="none")
-    add("11_keyboard_removed", "Keyboard out (latches open, bar out)", cam(OPEN_MID, -0.45, 0.6, 720), lid=A, bar=True, latch=dock.OPEN_DEG, kb=(0, -90, 70))
-    add("12_cartridge_removed", "Power-bank cartridge drawn", cam([W, 140, 30], -1.05, 0.35, 620), lid=A, bar=True, cart=190.0)
-    add("13_shutters_closed", "Both shutters shut (rear-left corner)", cam([40, D, 20], PI - 0.75, 0.25, 420))
-    add("14_shutters_open", "Both shutters open", cam([40, D, 20], PI - 0.75, 0.25, 420), shutters=True)
-    add("15_cables_connected", "Native cables connected", cam([40, D, 20], PI - 0.75, 0.3, 520), shutters=True, plugs=True, lid=A, bar=True)
-    add("16_bar_stowed", "Stabilizer stowed (rear, low)", cam([W / 2, D, 0], PI + 0.5, 0.12, 620), lid=A)
-    add("17_bar_deployed", "Stabilizer deployed", cam([W / 2, D + 30, 0], PI + 0.5, 0.12, 660), lid=A, bar=True)
+    add("08_door_open_r4", "Audio door open, HiBy R4", cam([230, 120, 110], -0.35, 0.3, 430), lid=A, door=door.OPEN)
+    add("09_door_open_echo", "Audio door open, Snowsky Echo Mini", cam([230, 120, 110], -0.35, 0.3, 430), lid=A, door=door.OPEN, player="echo")
+    add("10_bay_empty", "Audio compartment empty, door open", cam([230, 120, 110], -0.35, 0.3, 430), lid=A, door=door.OPEN, player="none")
+    add("11_keyboard_removed", "Keyboard out (latches open)", cam(OPEN_MID, -0.45, 0.6, 720), lid=A, latch=dock.OPEN_DEG, kb=(0, -90, 70))
+    add("12_cartridge_removed", "Power-bank cartridge drawn", cam([W, 140, 30], -1.05, 0.35, 620), lid=A, cart=190.0)
+    add("13_ports", "Port windows (rear-left corner)", cam([40, D, 20], PI - 0.75, 0.25, 420))
+    add("15_cables_connected", "Native cables connected", cam([40, D, 20], PI - 0.75, 0.3, 520), plugs=True, lid=A)
+    add("16_underside", "Underside: four feet and the keel", cam([W / 2, D / 2, 0], 0.4, -0.9, 620))
     add("18_internal_layout", "Internal layout: lid, decks, name plate and keyboard hidden", cam([W / 2, D / 2, 0], 0.0, PI / 2 - 0.001, 280, 0.0),
         hide=["deck_pi", "deck_bank", "name_plate", "PROXY_th40", "base_rail"] + ["LID"])
-    add("19_hinge_detail", "Main hinge, left end: tower, ear, barrel, pawl (lid at 100)", cam([45, g.AY, g.AZ], PI - 0.9, 0.25, 210), lid=100.0, bar=True,
+    add("19_hinge_detail", "Main hinge, left end: tower, ear, barrel, pawl (lid at 100)", cam([45, g.AY, g.AZ], PI - 0.9, 0.25, 210), lid=100.0,
         hide=["lid_display", "lcd_bezel", "PROXY_lcd"])
-    add("20_cable_detail", "Display cable through the hinge (lid at 60, shells cut away)", cam([110, g.AY - 10, g.AZ - 4], -PI / 2 + 0.25, 0.12, 190), lid=60.0, bar=True,
+    add("20_cable_detail", "Display cable through the hinge (lid at 60, shells cut away)", cam([110, g.AY - 10, g.AZ - 4], -PI / 2 + 0.25, 0.12, 190), lid=60.0,
         hide=["name_plate", "lid_audio", "hinge_barrel_r", "audio_door", "door_bezel", "door_latch", "insert_r4", "PROXY_hiby_r4", "deck_bank",
               "bank_carrier", "PROXY_power_bank", "lcd_bezel"], section=dict(origin=[118.5, 0, 0], normal=[1, 0, 0]))
     add("21_fasteners", "Every screw and nut, printed parts hidden", cam(MID, -0.62, 0.5, 620), only_hardware=True)
@@ -92,7 +87,7 @@ def views():
     add("25a_section_centre", "Section at X = 77 (through the LCD and the Pi)", cam([77, D / 2, 32], -PI / 2, 0.0, 180, 0.0), section=dict(origin=[77, 0, 0], normal=[1, 0, 0]))
     add("25b_section_bay", "Section at X = 240 (through the audio bay and the cartridge)", cam([240, D / 2, 32], -PI / 2, 0.0, 180, 0.0),
         section=dict(origin=[240, 0, 0], normal=[1, 0, 0]))
-    add("25c_section_hinge_open", "Section at X = 109 with the lid on its stop (cable guide)", cam([109, 133, 108], -PI / 2, 0.0, 360, 0.0), lid=A, bar=True,
+    add("25c_section_hinge_open", "Section at X = 109 with the lid on its stop (cable guide)", cam([109, 133, 108], -PI / 2, 0.0, 360, 0.0), lid=A,
         section=dict(origin=[109.1, 0, 0], normal=[1, 0, 0]))
     return v
 
@@ -116,11 +111,6 @@ def write():
         if e.get("explode"):
             exploded(s)
         else:
-            if e.get("bar"):
-                s.move(st.BAR, translate=[0, V["rail_travel"], 0], tag="bar")
-            if e.get("shutters"):
-                s.move(st.expand(["shutter_rear"]), translate=[io.TR_REAR, 0, 0], tag="shr")
-                s.move(st.expand(["shutter_side"]), translate=[0, -io.TR_SIDE, 0], tag="shs")
             if e.get("cart"):
                 s.move(st.CART, translate=[e["cart"], 0, 0], tag="cart")
             if e.get("latch"):

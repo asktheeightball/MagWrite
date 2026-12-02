@@ -23,6 +23,9 @@ REG_ENG = [
     ("m5_clear", 5.3, "TOL", "clearance and pivot bore for the M5 hinge screw"),
     ("m5_btn_d", 9.5, "ASM", "stock size: ISO 7380 M5 button head diameter"),
     ("m5_btn_h", 2.75, "ASM", "stock size: ISO 7380 M5 button head height"),
+    ("m5_cap_d", 8.5, "ASM", "stock size: M5 socket cap screw head diameter (owned: PartPicker HW-271)"),
+    ("m5_cap_h", 5.0, "ASM", "stock size: M5 socket cap screw head height"),
+    ("m5_flange_d", 11.8, "ASM", "stock size: M5 flange nut, flange diameter (owned: PartPicker HW-274); 8 across flats, 5 high like the nyloc it replaces"),
     ("m5_len", 25.0, "ASM", "design decision: hinge screw length under the head"),
     ("m5_nut_af", 8.0, "ASM", "stock size: DIN 985 M5 nyloc nut, across flats"),
     ("m5_nut_h", 5.0, "ASM", "stock size: DIN 985 M5 nyloc nut, height"),
@@ -74,7 +77,7 @@ REG_ENG = [
     ("ffc_guide_r", 6.0, "ASM", "design decision: static bend radius inside the base guide"),
     ("ffc_exit_z", -14.0, "ASM", "design decision: height, relative to the hinge axis, at which the cable leaves base_rail's front face into the name plate"),
     ("ffc_stiff", 15.0, "MFR", "Wurth WR-FFC: stiffened end, 10 mm tape plus 5 mm contacts; it cannot be bent or threaded round a curve"),
-    ("ffc_slot", 1.6, "TOL", "guide slot width for two stacked cables"),
+    ("ffc_slot", 2.4, "TOL", "guide slot width: the display cable and a flat row of control wires (jumper wires, up to 1.5 thick)"),
     ("ffc_blade", 1.6, "ASM", "design decision: guide wall each side of the slot"),
     ("ffc_r_min", 5.0, "ASM", "design limit: smallest allowed radius in the flexing span (no maker figure found yet)"),
     # ---------------------------------------------------------------- LCD mounting (M07)
@@ -93,7 +96,7 @@ REG_ENG = [
     ("enc_flat", 1.5, "EST", "same: D-shaft ('half shaft') type, flat at this distance from the axis (6.0 mm shaft cut to 4.5)"),
     ("enc_flat_l", 7.0, "EST", "same: length of the flat from the shaft tip"),
     ("knob_bore_d", 6.05, "TOL", "dial bore as drawn: a light push fit on the 6.0 mm shaft once printed (holes print small); ream with a 6 mm drill if tight"),
-    ("tact_h", 5.0, "EST", "6 x 6 mm through-hole tact switch: overall height with actuator (buy the 5.0 mm type)"),
+    ("tact_h", 9.0, "EST", "6 x 6 x 9 mm through-hole tact switch (owned: PartPicker HW-036): overall height with actuator"),
     # ---------------------------------------------------------------- plug envelopes (M02): typical overmoulds, not measured
     ("plug_usb_w", 16.0, "EST", "USB-A plug overmould width"),
     ("plug_usb_h", 7.6, "EST", "USB-A plug overmould thickness (two stacked plugs must both fit)"),

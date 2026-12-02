@@ -2,7 +2,8 @@
 
 One turn button (picture-frame style) sits in a well in each cheek, inside the finger recess. Its arm reaches
 3.5 mm over the keyboard's case border; turned 60 degrees toward the FRONT it is clear and the keyboard lifts out.
-Each button turns on a boss that is part of the base and is held by one M3 x 16 button-head screw:
+Each button turns on a boss that is part of the base and is held by one M3 x 16 button-head screw (the black screw kit,
+PartPicker HW-164: a countersunk head cannot do this job, it would wedge the spigot apart):
 
     well floor (ZK) -> boss, 6.6 dia, up inside the hub's 7.0 bore to 0.3 under the hub's top web
                     -> spigot, 4.4 dia, up through the web's 4.8 hole, ending PLAY (0.2) above the hub's top
@@ -16,7 +17,6 @@ There is no interlock with the rear bar any more, and nothing from this module i
 import math
 
 import eng_common as ec
-import eng_io as io
 import generate as g
 from registry import V
 
@@ -83,11 +83,7 @@ assert _fz < ZK, "the arm swings above the finger recess's floor"
 assert (g.KX0 - _fw - SOFF + ARM_HW * math.sin(math.radians(OPEN_DEG))) / math.cos(math.radians(OPEN_DEG)) < WELL_D / 2, "arm root leaves the well"
 # strap-loop slot (left cheek): the well stops short of it, and the open arm is on the other side of the axis
 assert SY + WELL_D / 2 <= g.LOOP_SLOT[1] - 1.0 and SWING < 0, "the button must stay ahead of the strap-loop slot and open away from it"
-# DATA shutter (left cheek): the well's floor is above the track plate, its ear and seat (top at Z 31) and the groove (Z 28);
-# the pilot passes 2 mm or more inboard of the groove and ends above the ear's insert
-assert ZK >= io.SIDE_Z1 + 0.2 + 2.0, "well floor to the DATA track seat below it"
-assert SOFF - V["m3_pilot"] / 2 - g.S_GROOVE1 >= 2.0, "pilot to the DATA shutter groove"
-assert Z_SEAT - SCREW_L - 1.0 >= io.SCREW_Z + ec.INS_HOLE / 2 + 2.0, "pilot to the DATA track ear's insert"
+# DATA / NETWORK window (left cheek): it ends at Y 162 and Z 27, well behind and below the button; nothing to check here
 
 
 def release_deg():
