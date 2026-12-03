@@ -75,10 +75,15 @@ LOGO = {"lid_display": (("lid_display_logo", 1), ("lid_display_logo__orange", 2)
         "name_plate": (("name_plate_logo", 1), ("name_plate_logo__dark", 4))}
 ACRYLIC = "audio_door_acrylic"               # the door frame for a laser-cut pane (doorpane.py): one plain STL, ivory
 ACRYLIC_STL = os.path.join(MAN, "print_acrylic", ACRYLIC + ".stl")
+KANO = "kano_tray"                          # riser tray for the Kano keyboard (kanotray.py): one plain STL holding both halves, ivory
+KANO_STL = os.path.join(MAN, "print_options", KANO + ".stl")
+PLAIN = {ACRYLIC: ACRYLIC_STL, KANO: KANO_STL}       # options that are one plain STL (the others are logo objects)
+EXTRA = "nothing (an extra part)"           # what the Kano tray replaces
 # option plates, after the 47 parts: (object, the part it replaces, plate label). Print one INSTEAD of the plain part.
 OPTIONS = (("lid_display_logo", "lid_display", "OPTION logo lid (AMS) - replaces lid_display"),
            ("name_plate_logo", "name_plate", "OPTION logo name plate (AMS) - replaces name_plate"),
-           (ACRYLIC, "audio_door", "OPTION acrylic door frame - replaces audio_door"))
+           (ACRYLIC, "audio_door", "OPTION acrylic door frame - replaces audio_door"),
+           (KANO, EXTRA, "OPTION Kano keyboard tray, both halves - an extra, replaces nothing"))
 OPTION_OF = {o: plain for o, plain, _label in OPTIONS}
 OFF = 1000                                  # added to the logo objects' ids when they are merged into the project
 TOWER = (35.5, 35.5, 3.4, 3.4)              # room kept for a prime tower (x, y), and where its corner goes inside that room: a tower
@@ -98,7 +103,7 @@ def filament_of(pid):
 
 def object_settings(pid):
     """What differs per part, with the keys slice.OVERRIDES uses. The project's process has the 'every part' keys."""
-    if pid == ACRYLIC:                      # a frame: no supports, and not the solid infill of the translucent door
+    if pid in PLAIN:                        # no supports, and not the solid infill of the translucent door
         return dict(S.OVERRIDES["supports " + S.S_NONE])
     pid = OPTION_OF.get(pid, pid)
     out = dict(S.OVERRIDES["supports " + PARTS[pid][4]])
@@ -108,7 +113,7 @@ def object_settings(pid):
 
 def filaments_of(pid):
     """Every filament the object prints with."""
-    return sorted({f for _stl, f in LOGO[OPTION_OF[pid]]}) if pid in OPTION_OF and pid != ACRYLIC else [filament_of(pid)]
+    return sorted({f for _stl, f in LOGO[OPTION_OF[pid]]}) if pid in OPTION_OF and pid not in PLAIN else [filament_of(pid)]
 
 
 def bare(name):
@@ -247,7 +252,7 @@ def rewrite(layout, container, target, stock, logo3mf):
     plates, objects = read_project(container)
     by_id = {o["id"]: oid for oid, o in objects.items()}
     where = {o["id"]: o for o in lay.values()}
-    if sorted(p for p in by_id if p != ACRYLIC) != sorted(where) or any(len(o["plates"]) != 1 for o in where.values()):
+    if sorted(p for p in by_id if p not in PLAIN) != sorted(where) or any(len(o["plates"]) != 1 for o in where.values()):
         raise SystemExit("the arranger left parts off the plates: %s" % sorted(p for p, o in where.items() if len(o["plates"]) != 1))
     size = {p: S.stl_facts(os.path.join(SRC, p + ".stl"))[0] for p in where}
     groups = [[lay[o]["id"] for o in p["objects"]] for p in lay_plates]
@@ -274,9 +279,9 @@ def rewrite(layout, container, target, stock, logo3mf):
         n = len(order) + k + 1
         bx, by = origin(n - 1, total)
         names[n] = label
-        lo, hi = stl_box(ACRYLIC_STL if name == ACRYLIC else os.path.join(LOGO_SRC, name + ".stl"))
+        lo, hi = stl_box(PLAIN[name] if name in PLAIN else os.path.join(LOGO_SRC, name + ".stl"))
         sx, sy = hi[0] - lo[0], hi[1] - lo[1]
-        if name == ACRYLIC:
+        if name in PLAIN:
             t = [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, bx + 128.0 - sx / 2 - lo[0], by + 128.0 - sy / 2 - lo[1], 0.0]   # an object's frame is its STL's
             place[by_id[name]] = fmt(t)
             boxes[n] = [(128 - sx / 2, 128 - sy / 2, 128 + sx / 2, 128 + sy / 2)]
@@ -288,7 +293,7 @@ def rewrite(layout, container, target, stock, logo3mf):
     towers = {}
     for n in sorted(boxes):
         ids = groups[order[n - 1]] if n <= len(order) else []
-        if (n > len(order) and OPTIONS[n - len(order) - 1][0] != ACRYLIC) or set(ids) & set(S.COLOUR_PARTS):
+        if (n > len(order) and OPTIONS[n - len(order) - 1][0] not in PLAIN) or set(ids) & set(S.COLOUR_PARTS):
             towers[n] = tower_spot(boxes[n])
             if towers[n] is None:
                 raise SystemExit("plate %d: no room for a prime tower beside %s" % (n, ", ".join(ids) or names[n]))
@@ -346,7 +351,7 @@ def rewrite(layout, container, target, stock, logo3mf):
                 meta(p, key, name % n if name else "")
             if n > len(order):
                 name = OPTIONS[n - len(order) - 1][0]
-                p.append(instance[by_id[name]] if name == ACRYLIC else instance[name])
+                p.append(instance[by_id[name]] if name in PLAIN else instance[name])
                 cfg.insert(at + n - 1, p)
                 continue
             ids = groups[order[n - 1]]
@@ -405,7 +410,7 @@ def check(path, result, stock, towers):
             bad.append("%s is tipped or scaled" % pid)
         if o["extruder"] != filament_of(pid):
             bad.append("%s has filament %d" % (pid, o["extruder"]))
-        if pid in OPTION_OF and pid != ACRYLIC and o["parts"] != list(LOGO[OPTION_OF[pid]]):
+        if pid in OPTION_OF and pid not in PLAIN and o["parts"] != list(LOGO[OPTION_OF[pid]]):
             bad.append("%s: parts and filaments are %s" % (pid, o["parts"]))
         wrong = {k: o["settings"].get(k) for k, v in object_settings(pid).items() if not S.same(o["settings"].get(k, ""), v)}
         if wrong:
@@ -490,7 +495,7 @@ def write_table(rows, bad, command):
     L = ["# MW-02 print plates", "",
          "Generated by `python plates.py` from `manufacturing/MW02_all_plates.3mf` itself (read back after Bambu Studio sliced it). Do not edit by hand.", "",
          "%s, %s, %s, %s, 0.2 mm layers." % (old.get("slicer", "Bambu Studio"), S.PRINTER, "Bambu PETG Basic (ivory), Generic PETG (orange) and Bambu PLA Basic (amber, black)", S.BED_TYPE), "",
-         "The label is the plate's name in Bambu Studio. Plates %d to %d are the whole machine; plates %d to %d are options, each printed INSTEAD of one plain part."
+         "The label is the plate's name in Bambu Studio. Plates %d to %d are the whole machine; plates %d to %d are options: each is printed INSTEAD of one plain part, except the Kano keyboard tray, which is an extra part."
          % (main_rows[0]["plate"], main_rows[-1]["plate"], opt_rows[0]["plate"], opt_rows[-1]["plate"]), "",
          "| Plate | Label | Colour | Parts | Filament | Print time |", "|---|---|---|---|---|---|"]
     L += [line(r) for r in main_rows]
@@ -502,7 +507,8 @@ def write_table(rows, bad, command):
     L += [line(r) for r in opt_rows]
     L += ["", "The two logo plates mix filaments within their first three layers, so they print a small prime tower and change filament by AMS ("
           + ", ".join("plate %d: %s changes" % (r["plate"], r.get("tool_changes")) for r in opt_rows if len(r["filaments"]) > 1)
-          + "). The acrylic door frame takes the laser-cut pane of `laser/door_pane.svg`.", "",
+          + "). The acrylic door frame takes the laser-cut pane of `laser/door_pane.svg`. The Kano keyboard tray is two identical halves that lie side by side "
+          "in the keyboard pocket under the turn buttons; the Kano keyboard (PartPicker HW-003) lies in their recess. Take them out to dock the TH40.", "",
           "Compared with slicing every part alone (`slicer_results.json`, %d parts): %.2f g and %s there, %.2f g and %s here. "
           "That is %+.2f g and %s %s: every job has about 7 minutes of start sequence and 0.33 g of purge, and here there are %d jobs, not %d."
           % (len([k for k in parts if k in PARTS]), g1, S.hm(s1), g, S.hm(s), g - g1, S.hm(abs(s - s1)), "less" if s < s1 else "more", len(main_rows), len([k for k in parts if k in PARTS])), ""]
@@ -518,7 +524,7 @@ def write_table(rows, bad, command):
           "2. Load the AMS: slot 1 ivory PETG, slot 2 orange PETG, slot 3 translucent amber PLA, slot 4 black PLA. The file is sliced for Bambu PETG Basic in slot 1 and Generic PETG in slot 2: with another make, pick its profile for that filament and slice again.",
           "3. The plates with base_l and base_r change to orange for the layers between %g and %g mm and back to ivory, on their own, so both slots must be loaded for those plates. They print a small prime tower." % S.COLOUR_Z,
           "4. The four feet print in ivory with the shell. Filament 4 (black) is used only by the two logo option plates.",
-          "5. Plates labelled OPTION are alternatives, not extra parts: see the table above.",
+          "5. Plates labelled OPTION are alternatives (the Kano tray: an extra), not part of the machine: see the table above.",
           "6. Look at the layer preview of every plate before printing: nobody has looked at these toolpaths yet.", ""]
     write_md("\n".join(L), logo_section())
 
@@ -755,9 +761,9 @@ def main(argv):
     ids = list(PARTS)
     real = [os.path.join(SRC, p + ".stl") for p in ids]
     logo_files = [os.path.join(LOGO_SRC, stl + ".stl") for group in LOGO.values() for stl, _f in group]
-    missing = [f for f in logo_files + [ACRYLIC_STL] if not os.path.isfile(f)]
+    missing = [f for f in logo_files + list(PLAIN.values()) if not os.path.isfile(f)]
     if missing:
-        raise SystemExit("no file %s (python logos.py, python doorpane.py)" % ", ".join(missing))
+        raise SystemExit("no file %s (python logos.py, python doorpane.py, python kanotray.py)" % ", ".join(missing))
     low = {p for p in ids if PARTS[p][3] == FILAMENTS[0][0] and S.stl_facts(os.path.join(SRC, p + ".stl"))[0][2] <= S.COLOUR_Z[0] + 1e-6}
     os.mkdir(os.path.join(work, "padded"))
     pad = lambda p: PAD if PARTS[p][4] == S_PLATE else 0.0
@@ -765,7 +771,7 @@ def main(argv):
     print("arranging %d parts ..." % len(ids))
     studio(work, "layout.3mf", (shown, [ARRANGE_ONLY if p in low or p in S.COLOUR_PARTS else filament_of(p) for p in ids]), filaments=5,
            one_profile=True)      # the layout is geometry only: PLA in every slot. With PETG slots the arranger no longer places the base halves
-    studio(work, "container.3mf", (real + [ACRYLIC_STL], [filament_of(p) for p in ids] + [filament_of(ACRYLIC)]), filaments=4)
+    studio(work, "container.3mf", (real + list(PLAIN.values()), [filament_of(p) for p in ids] + [filament_of(o) for o in PLAIN]), filaments=4)
     print("assembling the logo objects ...")
     studio(work, "assembled.3mf", (logo_files, [f for group in LOGO.values() for _stl, f in group]), filaments=len(FILAMENTS), extra=("--assemble",))
     split_assembly(os.path.join(work, "assembled.3mf"), os.path.join(work, "logo.3mf"))

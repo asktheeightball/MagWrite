@@ -116,6 +116,20 @@ The LED pin is a suggestion; any free GPIO does. Each wire has to be about 320 m
 There is no pull-out bar any more. With the lid on its stop the machine tips backward under a light push at the top of
 the lid (`docs/tables/STABILITY.md`). Use a click-stop short of fully open, and hold the base when the keyboard is out.
 
+## Option: the Kano keyboard
+
+The Kano wireless keyboard with trackpad (PartPicker HW-003, 250 x 87 x 17.3 mm) is smaller and much thinner than the
+TH40. `kano_tray` (plate 13, "OPTION Kano keyboard tray") is a riser that makes it fit: two identical halves, 168 g and
+about 4 hours for the pair. Nothing in the case changes.
+
+1. Lay the two halves side by side in the keyboard pocket, open ends together in the middle, and turn both turn buttons
+   over their rims.
+2. Lay the Kano in the recess. Nothing clamps it: the recess is 8 mm deep and the closed lid is 2.7 mm above it.
+3. Plug the Kano's USB dongle into the Pi.
+
+To dock the TH40 again, lift the halves out. The Kano's size is from its manual, not measured, and the base is about
+180 g lighter with the Kano and tray than with the TH40, so it tips a little more easily.
+
 ## Not settled yet
 
 - **Encoder.** The mount is drawn for a bare EC11 with a threaded bushing and a 15 mm D-shaft. The module bought

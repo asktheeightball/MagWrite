@@ -1,0 +1,215 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 130.0,
+   "width": 101.0,
+   "height": 31.0,
+   "corner": [
+    0,
+    0,
+    0
+   ],
+   "name": "kano_tray_blank",
+   "body_name": "kano_tray"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 126.5,
+   "width": 88.0,
+   "height": 9.0,
+   "corner": [
+    4.5,
+    6.5,
+    23.0
+   ],
+   "name": "kano_recess",
+   "operation": "cut",
+   "targets": [
+    "kano_tray"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 16.0,
+   "width": 8.5,
+   "height": 9.0,
+   "corner": [
+    115.0,
+    -1.0,
+    23.0
+   ],
+   "name": "kano_finger_gap_front",
+   "operation": "cut",
+   "targets": [
+    "kano_tray"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 16.0,
+   "width": 8.5,
+   "height": 9.0,
+   "corner": [
+    115.0,
+    93.5,
+    23.0
+   ],
+   "name": "kano_finger_gap_rear",
+   "operation": "cut",
+   "targets": [
+    "kano_tray"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 38.8333,
+   "width": 42.5,
+   "height": 25.0,
+   "corner": [
+    4.5,
+    6.5,
+    -1.0
+   ],
+   "name": "kano_cell_11",
+   "operation": "cut",
+   "targets": [
+    "kano_tray"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 38.8333,
+   "width": 42.5,
+   "height": 25.0,
+   "corner": [
+    4.5,
+    52.0,
+    -1.0
+   ],
+   "name": "kano_cell_12",
+   "operation": "cut",
+   "targets": [
+    "kano_tray"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 38.8333,
+   "width": 42.5,
+   "height": 25.0,
+   "corner": [
+    46.3333,
+    6.5,
+    -1.0
+   ],
+   "name": "kano_cell_21",
+   "operation": "cut",
+   "targets": [
+    "kano_tray"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 38.8333,
+   "width": 42.5,
+   "height": 25.0,
+   "corner": [
+    46.3333,
+    52.0,
+    -1.0
+   ],
+   "name": "kano_cell_22",
+   "operation": "cut",
+   "targets": [
+    "kano_tray"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 38.8333,
+   "width": 42.5,
+   "height": 25.0,
+   "corner": [
+    88.1666,
+    6.5,
+    -1.0
+   ],
+   "name": "kano_cell_31",
+   "operation": "cut",
+   "targets": [
+    "kano_tray"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 38.8333,
+   "width": 42.5,
+   "height": 25.0,
+   "corner": [
+    88.1666,
+    52.0,
+    -1.0
+   ],
+   "name": "kano_cell_32",
+   "operation": "cut",
+   "targets": [
+    "kano_tray"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:/Users/jesse/AppData/Local/Temp/solidcraft-mcp-73564-34c74c30\\kano_a026d34ef2\\kano_tray.stl",
+   "bodies": [
+    "kano_tray"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:/Users/jesse/AppData/Local/Temp/solidcraft-mcp-73564-34c74c30\\kano_a026d34ef2\\kano_tray.step",
+   "bodies": [
+    "kano_tray"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.0,
+   "width": 1.0,
+   "height": 1.0,
+   "corner": [
+    0,
+    0,
+    0
+   ],
+   "operation": "cut",
+   "targets": [
+    "THIS_BODY_DOES_NOT_EXIST"
+   ],
+   "name": "deliberate_failure_to_roll_the_kano_tray_back"
+  }
+ }
+]
