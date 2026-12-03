@@ -462,6 +462,19 @@ class DocumentTests(TempDirCase):
         self.assertRegex(screen(app, 66, 20)[4], r"IT IS [A-Z]+DAY \d+ [A-Z]+ \d{4}\.")
         app.goals.target = 500
         self.assertIn("0 OF 500  ", screen(app, 66, 20)[8])
+
+    def test_home_writes_a_journal_entrys_date_as_it_writes_todays(self):
+        app = self.make_app()
+        app.lib.write(app.lib.journal_id("2026-12-02"), "dear diary")
+        app._open(app.lib.journal_id("2026-12-02"))
+        keys(app, "esc", "esc")
+        lines = screen(app, 66, 20)
+        self.assertIn("LAST ENTRY   JOURNAL, WEDNESDAY 2 DECEMBER 2026", lines[6])
+        self.assertTrue(lines[12].startswith(" > [ENTER  RESUME: JOURNAL, WEDNESDAY 2 DECEMBER 2026]"))
+        app.lib.write("journal/notes.md", "not a date")
+        app._open("journal/notes.md")
+        keys(app, "esc", "esc")
+        self.assertIn("LAST ENTRY   NOTES", screen(app, 66, 20)[6])
         app.config["ascii_display"] = True
         self.assertTrue(all(line.isascii() for line in screen(app, 66, 20)))
         self.assertIn("> MAGWRITE", screen(app, 40, 12)[0])   # no room: a plain title

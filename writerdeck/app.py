@@ -30,6 +30,7 @@ size. While a book is open ``self.book`` is set and ``self.doc_id`` is
 are where a chapter differs from a Markdown document.
 """
 
+import datetime
 import os
 import time
 import traceback
@@ -1874,7 +1875,7 @@ class App(bookui.BookMode):
     def _menu_label(self, item):
         key, label = item[0], item[1]
         if item[2] == "cmd_resume" and self.mode == MODE_HOME:
-            title = self.book.title if self.book is not None else self._current_title()
+            title = self.book.title if self.book is not None else self._home_title()
             label = "RESUME: " + display(title).upper()
         return " %s  %s" % ("ENTER" if key == "enter" else key.upper() + "    ", label)
 
@@ -1915,6 +1916,24 @@ class App(bookui.BookMode):
     DAYS = ("MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY")
     MONTHS = ("JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY",
               "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER")
+
+    def _spoken(self, day):
+        """A date as HOME says it: THURSDAY 3 DECEMBER 2026."""
+        return "%s %d %s %d" % (
+            self.DAYS[day.weekday()], day.day, self.MONTHS[day.month - 1], day.year)
+
+    def _home_title(self):
+        """What is open, as HOME names it. A journal entry is filed under
+        its date as 2026-12-03; here it is said the way the greeting says
+        today's, so the screen has one way of writing a date."""
+        title = display(self._current_title()).upper()
+        if self.book is None and storage.section_of(self.doc_id) == storage.SECTION_JOURNAL:
+            try:
+                day = datetime.date.fromisoformat(storage.title_of(self.doc_id))
+            except ValueError:
+                return title
+            return "JOURNAL, " + self._spoken(day)
+        return title
 
     def _render_terminal(self, cols, body_rows, left, right, chosen):
         """The menu as the deck's own terminal: a header strip, at HOME a
@@ -1987,8 +2006,7 @@ class App(bookui.BookMode):
         room = cols - len(ready) - len(date)
         if clock.confirmed:
             day = clock.today()
-            greeting = "WELCOME BACK. IT IS %s %d %s %d." % (
-                self.DAYS[day.weekday()], day.day, self.MONTHS[day.month - 1], day.year)
+            greeting = "WELCOME BACK. IT IS %s." % self._spoken(day)
         else:
             greeting = "WELCOME BACK. THE DATE IS NOT CONFIRMED."
         if self.config["effects"]:
@@ -2004,7 +2022,7 @@ class App(bookui.BookMode):
         else:
             progress = [("%d WORDS" % done, NORMAL)]
         by_session = self.goals.mode == goals_module.MODE_SESSION
-        title = display(self._current_title()).upper()
+        title = self._home_title()
         return [
             [(ready, NORMAL), (date, DIM), (fit(session, room), BOLD if self.recovered else DIM)],
             blank,
