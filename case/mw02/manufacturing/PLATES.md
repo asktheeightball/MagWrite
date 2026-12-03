@@ -35,7 +35,7 @@ Not in the total above. Print one in place of the plain part it names, and leave
 | 15 | OPTION side-deck MagTag cartridge - an extra, UNMEASURED device | ivory | insert_magtag | 80.71 g | 2h27m |
 | 16 | OPTION side-deck Playdate cartridge - an extra, UNMEASURED device | ivory | insert_playdate | 77.44 g | 2h21m |
 | 17 | OPTION side-deck Xteink cartridge - an extra, UNMEASURED device | ivory | insert_xteink | 80.52 g | 2h28m |
-| 18 | OPTION side-deck MacroPad cartridge - an extra, sized from the maker's CAD model | ivory | insert_macropad | 65.65 g | 1h47m |
+| 18 | OPTION side-deck MacroPad cartridge - an extra, sized from the maker's CAD model | ivory | insert_macropad | 67.06 g | 1h47m |
 
 The two logo plates mix filaments within their first three layers, so they print a small prime tower and change filament by AMS (plate 10: 6 changes, plate 11: 3 changes). The acrylic door frame takes the laser-cut pane of `laser/door_pane.svg`. The Kano keyboard tray is two identical halves that lie side by side in the keyboard pocket under the turn buttons; the Kano keyboard (PartPicker HW-003) lies in their recess. Take them out to dock the TH40. The side-deck cartridges go in the audio bay in place of a player's insert (same lugs and tab); the MagTag, Playdate and Xteink ones are drawn from published sizes, so measure each device before printing its cartridge; the MacroPad one is sized from Adafruit's CAD model of the kit, so check it against the board before printing.
 

@@ -1007,7 +1007,7 @@
  {
   "command": "solid.box",
   "params": {
-   "length": 13.85,
+   "length": 7.0,
    "width": 18.0,
    "height": 19.3,
    "corner": [
