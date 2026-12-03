@@ -778,7 +778,7 @@ def main(argv):
     pad = pad_of
     shown = [padded(p, os.path.join(work, "padded"), pad(p), TOWER_ROOM if p in S.COLOUR_PARTS else 0.0) if pad(p) or p in S.COLOUR_PARTS else f for p, f in zip(ids, real)]
     print("arranging %d parts ..." % len(ids))
-    studio(work, "layout.3mf", (shown, [ARRANGE_ONLY if p in low or p in S.COLOUR_PARTS else filament_of(p) for p in ids]), filaments=5,
+    studio(work, "layout.3mf", (shown, [ARRANGE_ONLY if p in S.COLOUR_PARTS else filament_of(p) for p in ids]), filaments=5,
            one_profile=True)      # the layout is geometry only: PLA in every slot. With PETG slots the arranger no longer places the base halves
     studio(work, "container.3mf", (real + list(PLAIN.values()), [filament_of(p) for p in ids] + [filament_of(o) for o in PLAIN]), filaments=4)
     print("assembling the logo objects ...")
