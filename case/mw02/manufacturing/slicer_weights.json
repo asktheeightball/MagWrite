@@ -1,8 +1,8 @@
 {
  "geometry_rev": "a026d34ef2",
  "grams": {
-  "base_l": 171.99,
-  "base_r": 158.15,
+  "base_l": 177.73,
+  "base_r": 161.56,
   "base_rail": 29.64,
   "base_keel": 15.74,
   "deck_pi": 16.44,
@@ -22,8 +22,8 @@
   "hinge_pawl_l": 1.12,
   "hinge_pawl_r": 1.11,
   "ffc_cover": 1.78,
-  "lid_display": 236.87,
-  "lid_audio": 150.17,
+  "lid_display": 237.83,
+  "lid_audio": 150.98,
   "lid_spine": 23.23,
   "hinge_barrel_l": 8.39,
   "hinge_barrel_r": 8.97,
@@ -40,11 +40,11 @@
   "door_bezel": 6.81,
   "door_latch": 1.8,
   "insert_r4": 38.41,
-  "insert_echo": 63.3
+  "insert_echo": 62.6
  },
  "part_grams": {
   "base_l": 171.28,
-  "base_r": 157.41,
+  "base_r": 158.1,
   "base_rail": 29.31,
   "base_keel": 15.41,
   "deck_pi": 16.11,

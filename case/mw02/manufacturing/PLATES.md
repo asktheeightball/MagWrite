@@ -9,7 +9,7 @@ The label is the plate's name in Bambu Studio. Plates 1 to 10 are the whole mach
 | Plate | Label | Colour | Parts | Filament | Print time |
 |---|---|---|---|---|---|
 | 1 | 01 ivory - lid_display +8 | ivory | lid_display, hinge_barrel_r, hinge_barrel_l, base_rail, io_rear, front_latch, sd_hatch, foot_rr, foot_rl | 294.34 g | 9h03m |
-| 2 | 02 ivory + orange stripe - base_r +9 | ivory, orange stripe on base_r | base_r, io_side, switch_tray, dial_carrier, key_strip, hinge_ear_l, hinge_ear_r, knob, hinge_pawl_l, hinge_pawl_r | 181.10 g (175.07 g ivory, 6.03 g orange) | 5h26m |
+| 2 | 02 ivory + orange stripe - base_r +9 | ivory, orange stripe on base_r | base_r, io_side, switch_tray, dial_carrier, key_strip, hinge_ear_l, hinge_ear_r, knob, hinge_pawl_l, hinge_pawl_r | 181.10 g (175.07 g ivory, 6.03 g orange) | 5h25m |
 | 3 | 03 ivory + orange stripe - base_l | ivory, orange stripe on base_l | base_l | 180.87 g (173.74 g ivory, 7.13 g orange) | 5h38m |
 | 4 | 04 ivory - lid_audio +5 | ivory | lid_audio, insert_echo, deck_pi, ffc_cover, foot_r, foot_l | 233.05 g | 8h13m |
 | 5 | 05 ivory - bank_carrier +3 | ivory | bank_carrier, insert_r4, lid_spine, name_plate | 130.95 g | 3h30m |
@@ -40,7 +40,7 @@ Not in the total above. Print one in place of the plain part it names, and leave
 
 The two logo plates mix filaments within their first three layers, so they print a small prime tower and change filament by AMS (plate 11: 6 changes, plate 12: 3 changes). The acrylic door frame takes the laser-cut pane of `laser/door_pane.svg`. The Kano keyboard tray is two identical halves that lie side by side in the keyboard pocket under the turn buttons; the Kano keyboard (PartPicker HW-003) lies in their recess. Take them out to dock the TH40. The side-deck cartridges go in the audio bay in place of a player's insert (same lugs and tab); the MagTag, Playdate, Xteink and MacroPad ones are drawn from published sizes, so measure each device before printing its cartridge.
 
-Compared with slicing every part alone (`slicer_results.json`, 40 parts): 1138.68 g and 40h18m there, 1147.59 g and 35h49m here. That is +8.91 g and 4h29m less: every job has about 7 minutes of start sequence and 0.33 g of purge, and here there are 10 jobs, not 40.
+Compared with slicing every part alone (`slicer_results.json`, 40 parts): 1148.90 g and 42h03m there, 1147.59 g and 35h49m here. That is -1.31 g and 6h14m less: every job has about 7 minutes of start sequence and 0.33 g of purge, and here there are 10 jobs, not 40.
 
 Checks on the file: all passed (every part and option once and on a plate, every plate named, nothing outside a plate, one filament per plate apart from the stripe and the logo options, print orientation kept, per-object support and infill settings present, stripe changes in the G-code at the right layers, prime towers where they were put, every logo inlay in the first layer at the size of its STL).
 

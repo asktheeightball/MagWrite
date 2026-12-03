@@ -9,7 +9,7 @@
  },
  "masses": {
   "as carried: R4, keyboard, 150 g bank": {
-   "mass_g": 2231.2,
+   "mass_g": 2231.9,
    "cg": [
     156.2,
     89.3,
@@ -17,7 +17,7 @@
    ]
   },
   "as carried: Echo Mini, keyboard, 150 g bank": {
-   "mass_g": 2064.9,
+   "mass_g": 2065.6,
    "cg": [
     149.4,
     89.6,
@@ -25,7 +25,7 @@
    ]
   },
   "case and electronics only: no player, no keyboard, no bank": {
-   "mass_g": 1312.1,
+   "mass_g": 1312.8,
    "cg": [
     138.8,
     100.8,
@@ -33,7 +33,7 @@
    ]
   },
   "lightest usable: Echo Mini, keyboard out, cartridge out": {
-   "mass_g": 1349.2,
+   "mass_g": 1349.9,
    "cg": [
     142.5,
     96.1,
@@ -41,7 +41,7 @@
    ]
   }
  },
- "printed_g_with_r4_insert": 1059.5,
+ "printed_g_with_r4_insert": 1060.2,
  "hardware_g": 55.7,
  "heaviest_printed": [
   [
@@ -49,7 +49,7 @@
    "lid_display"
   ],
   [
-   176.6,
+   176.9,
    "base"
   ],
   [
@@ -57,7 +57,7 @@
    "lid_audio"
   ],
   [
-   140.4,
+   140.7,
    "base_plinth"
   ],
   [
@@ -309,7 +309,7 @@
  "stability": [
   {
    "config": "r4, keyboard in, bank registry, lid 0",
-   "mass_g": 2231.2,
+   "mass_g": 2231.9,
    "cg": [
     156.2,
     89.3,
@@ -325,7 +325,7 @@
   },
   {
    "config": "r4, keyboard in, bank registry, lid 85",
-   "mass_g": 2231.2,
+   "mass_g": 2231.9,
    "cg": [
     156.2,
     128.1,
@@ -338,15 +338,15 @@
     "rear": 54.9
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 7.56,
-   "push_back_at_lid_top_N": 4.97,
+   "push_back_at_screen_centre_N": 7.57,
+   "push_back_at_lid_top_N": 4.98,
    "push_sideways_at_lid_top_N": 12.29,
    "press_down_at_lid_top_N": null,
    "slides_first_at_N": 5.47
   },
   {
    "config": "r4, keyboard in, bank registry, lid 100",
-   "mass_g": 2231.2,
+   "mass_g": 2231.9,
    "cg": [
     156.2,
     138.6,
@@ -362,12 +362,12 @@
    "push_back_at_screen_centre_N": 6.08,
    "push_back_at_lid_top_N": 4.15,
    "push_sideways_at_lid_top_N": 12.26,
-   "press_down_at_lid_top_N": 22.2,
+   "press_down_at_lid_top_N": 22.21,
    "slides_first_at_N": 5.47
   },
   {
    "config": "r4, keyboard in, bank registry, lid 115",
-   "mass_g": 2231.2,
+   "mass_g": 2231.9,
    "cg": [
     156.2,
     148.5,
@@ -380,7 +380,7 @@
     "rear": 34.5
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 4.9,
+   "push_back_at_screen_centre_N": 4.91,
    "push_back_at_lid_top_N": 3.52,
    "push_sideways_at_lid_top_N": 12.75,
    "press_down_at_lid_top_N": 8.72,
@@ -388,11 +388,11 @@
   },
   {
    "config": "r4, keyboard in, bank light, lid 0",
-   "mass_g": 2191.2,
+   "mass_g": 2191.9,
    "cg": [
     155.7,
     88.5,
-    37.1
+    37.0
    ],
    "margin_mm": {
     "left": 152.2,
@@ -404,11 +404,11 @@
   },
   {
    "config": "r4, keyboard in, bank light, lid 85",
-   "mass_g": 2191.2,
+   "mass_g": 2191.9,
    "cg": [
     155.7,
     127.9,
-    76.1
+    76.0
    ],
    "margin_mm": {
     "left": 150.2,
@@ -421,15 +421,15 @@
    "push_back_at_lid_top_N": 4.9,
    "push_sideways_at_lid_top_N": 12.12,
    "press_down_at_lid_top_N": null,
-   "slides_first_at_N": 5.37
+   "slides_first_at_N": 5.38
   },
   {
    "config": "r4, keyboard in, bank light, lid 100",
-   "mass_g": 2191.2,
+   "mass_g": 2191.9,
    "cg": [
     155.7,
     138.6,
-    75.1
+    75.0
    ],
    "margin_mm": {
     "left": 143.7,
@@ -441,12 +441,12 @@
    "push_back_at_screen_centre_N": 5.97,
    "push_back_at_lid_top_N": 4.08,
    "push_sideways_at_lid_top_N": 12.08,
-   "press_down_at_lid_top_N": 21.79,
-   "slides_first_at_N": 5.37
+   "press_down_at_lid_top_N": 21.81,
+   "slides_first_at_N": 5.38
   },
   {
    "config": "r4, keyboard in, bank light, lid 115",
-   "mass_g": 2191.2,
+   "mass_g": 2191.9,
    "cg": [
     155.7,
     148.7,
@@ -462,16 +462,16 @@
    "push_back_at_screen_centre_N": 4.79,
    "push_back_at_lid_top_N": 3.44,
    "push_sideways_at_lid_top_N": 12.55,
-   "press_down_at_lid_top_N": 8.51,
-   "slides_first_at_N": 5.37
+   "press_down_at_lid_top_N": 8.52,
+   "slides_first_at_N": 5.38
   },
   {
    "config": "r4, keyboard in, bank none, lid 0",
-   "mass_g": 2081.2,
+   "mass_g": 2081.9,
    "cg": [
     154.1,
     85.9,
-    38.5
+    38.4
    ],
    "margin_mm": {
     "left": 150.7,
@@ -483,7 +483,7 @@
   },
   {
    "config": "r4, keyboard in, bank none, lid 85",
-   "mass_g": 2081.2,
+   "mass_g": 2081.9,
    "cg": [
     154.1,
     127.4,
@@ -496,15 +496,15 @@
     "rear": 55.6
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 7.14,
+   "push_back_at_screen_centre_N": 7.15,
    "push_back_at_lid_top_N": 4.7,
-   "push_sideways_at_lid_top_N": 11.64,
+   "push_sideways_at_lid_top_N": 11.65,
    "press_down_at_lid_top_N": null,
-   "slides_first_at_N": 5.1
+   "slides_first_at_N": 5.11
   },
   {
    "config": "r4, keyboard in, bank none, lid 100",
-   "mass_g": 2081.2,
+   "mass_g": 2081.9,
    "cg": [
     154.1,
     138.7,
@@ -517,15 +517,15 @@
     "rear": 44.3
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 5.66,
+   "push_back_at_screen_centre_N": 5.67,
    "push_back_at_lid_top_N": 3.87,
    "push_sideways_at_lid_top_N": 11.58,
-   "press_down_at_lid_top_N": 20.68,
-   "slides_first_at_N": 5.1
+   "press_down_at_lid_top_N": 20.69,
+   "slides_first_at_N": 5.11
   },
   {
    "config": "r4, keyboard in, bank none, lid 115",
-   "mass_g": 2081.2,
+   "mass_g": 2081.9,
    "cg": [
     154.1,
     149.3,
@@ -542,11 +542,11 @@
    "push_back_at_lid_top_N": 3.21,
    "push_sideways_at_lid_top_N": 12.01,
    "press_down_at_lid_top_N": 7.95,
-   "slides_first_at_N": 5.1
+   "slides_first_at_N": 5.11
   },
   {
    "config": "r4, keyboard out, bank registry, lid 0",
-   "mass_g": 1731.2,
+   "mass_g": 1731.9,
    "cg": [
     158.7,
     100.5,
@@ -562,11 +562,11 @@
   },
   {
    "config": "r4, keyboard out, bank registry, lid 85",
-   "mass_g": 1731.2,
+   "mass_g": 1731.9,
    "cg": [
     158.7,
     150.5,
-    89.9
+    89.8
    ],
    "margin_mm": {
     "left": 138.8,
@@ -575,15 +575,15 @@
     "rear": 32.5
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 3.47,
-   "push_back_at_lid_top_N": 2.28,
+   "push_back_at_screen_centre_N": 3.48,
+   "push_back_at_lid_top_N": 2.29,
    "push_sideways_at_lid_top_N": 8.57,
    "press_down_at_lid_top_N": null,
    "slides_first_at_N": 4.25
   },
   {
    "config": "r4, keyboard out, bank registry, lid 100",
-   "mass_g": 1731.2,
+   "mass_g": 1731.9,
    "cg": [
     158.7,
     164.0,
@@ -592,40 +592,40 @@
    "margin_mm": {
     "left": 130.6,
     "front": 163.0,
-    "right": 113.6,
+    "right": 113.7,
     "rear": 19.0
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 2.01,
+   "push_back_at_screen_centre_N": 2.02,
    "push_back_at_lid_top_N": 1.38,
    "push_sideways_at_lid_top_N": 8.25,
-   "press_down_at_lid_top_N": 7.36,
+   "press_down_at_lid_top_N": 7.37,
    "slides_first_at_N": 4.25
   },
   {
    "config": "r4, keyboard out, bank registry, lid 115",
-   "mass_g": 1731.2,
+   "mass_g": 1731.9,
    "cg": [
     158.7,
-    176.8,
-    83.9
+    176.7,
+    83.8
    ],
    "margin_mm": {
     "left": 122.8,
-    "front": 175.8,
+    "front": 175.7,
     "right": 105.9,
-    "rear": 6.2
+    "rear": 6.3
    },
    "stable": true,
    "push_back_at_screen_centre_N": 0.69,
-   "push_back_at_lid_top_N": 0.49,
-   "push_sideways_at_lid_top_N": 8.37,
-   "press_down_at_lid_top_N": 1.22,
+   "push_back_at_lid_top_N": 0.5,
+   "push_sideways_at_lid_top_N": 8.38,
+   "press_down_at_lid_top_N": 1.23,
    "slides_first_at_N": 4.25
   },
   {
    "config": "r4, keyboard out, bank light, lid 0",
-   "mass_g": 1691.2,
+   "mass_g": 1691.9,
    "cg": [
     158.0,
     99.7,
@@ -641,7 +641,7 @@
   },
   {
    "config": "r4, keyboard out, bank light, lid 85",
-   "mass_g": 1691.2,
+   "mass_g": 1691.9,
    "cg": [
     158.0,
     150.8,
@@ -656,34 +656,34 @@
    "stable": true,
    "push_back_at_screen_centre_N": 3.36,
    "push_back_at_lid_top_N": 2.21,
-   "push_sideways_at_lid_top_N": 8.39,
+   "push_sideways_at_lid_top_N": 8.4,
    "press_down_at_lid_top_N": null,
    "slides_first_at_N": 4.15
   },
   {
    "config": "r4, keyboard out, bank light, lid 100",
-   "mass_g": 1691.2,
+   "mass_g": 1691.9,
    "cg": [
     158.0,
-    164.7,
+    164.6,
     90.4
    ],
    "margin_mm": {
     "left": 129.7,
-    "front": 163.7,
+    "front": 163.6,
     "right": 113.8,
-    "rear": 18.3
+    "rear": 18.4
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 1.9,
+   "push_back_at_screen_centre_N": 1.91,
    "push_back_at_lid_top_N": 1.3,
    "push_sideways_at_lid_top_N": 8.07,
-   "press_down_at_lid_top_N": 6.95,
+   "press_down_at_lid_top_N": 6.96,
    "slides_first_at_N": 4.15
   },
   {
    "config": "r4, keyboard out, bank light, lid 115",
-   "mass_g": 1691.2,
+   "mass_g": 1691.9,
    "cg": [
     158.0,
     177.7,
@@ -692,19 +692,19 @@
    "margin_mm": {
     "left": 121.8,
     "front": 176.7,
-    "right": 105.8,
+    "right": 105.9,
     "rear": 5.3
    },
    "stable": true,
    "push_back_at_screen_centre_N": 0.57,
    "push_back_at_lid_top_N": 0.41,
    "push_sideways_at_lid_top_N": 8.18,
-   "press_down_at_lid_top_N": 1.01,
+   "press_down_at_lid_top_N": 1.02,
    "slides_first_at_N": 4.15
   },
   {
    "config": "r4, keyboard out, bank none, lid 0",
-   "mass_g": 1581.2,
+   "mass_g": 1581.9,
    "cg": [
     156.1,
     97.0,
@@ -720,49 +720,49 @@
   },
   {
    "config": "r4, keyboard out, bank none, lid 85",
-   "mass_g": 1581.2,
+   "mass_g": 1581.9,
    "cg": [
     156.1,
-    151.8,
-    97.4
+    151.7,
+    97.3
    ],
    "margin_mm": {
     "left": 136.0,
-    "front": 150.8,
+    "front": 150.7,
     "right": 123.2,
-    "rear": 31.2
+    "rear": 31.3
    },
    "stable": true,
    "push_back_at_screen_centre_N": 3.05,
    "push_back_at_lid_top_N": 2.01,
-   "push_sideways_at_lid_top_N": 7.91,
+   "push_sideways_at_lid_top_N": 7.92,
    "press_down_at_lid_top_N": null,
    "slides_first_at_N": 3.88
   },
   {
    "config": "r4, keyboard out, bank none, lid 100",
-   "mass_g": 1581.2,
+   "mass_g": 1581.9,
    "cg": [
     156.1,
-    166.6,
+    166.5,
     96.0
    ],
    "margin_mm": {
     "left": 127.0,
-    "front": 165.6,
+    "front": 165.5,
     "right": 114.2,
-    "rear": 16.4
+    "rear": 16.5
    },
    "stable": true,
    "push_back_at_screen_centre_N": 1.6,
    "push_back_at_lid_top_N": 1.09,
    "push_sideways_at_lid_top_N": 7.57,
-   "press_down_at_lid_top_N": 5.83,
+   "press_down_at_lid_top_N": 5.84,
    "slides_first_at_N": 3.88
   },
   {
    "config": "r4, keyboard out, bank none, lid 115",
-   "mass_g": 1581.2,
+   "mass_g": 1581.9,
    "cg": [
     156.1,
     180.5,
@@ -775,15 +775,15 @@
     "rear": 2.5
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 0.25,
+   "push_back_at_screen_centre_N": 0.26,
    "push_back_at_lid_top_N": 0.18,
-   "push_sideways_at_lid_top_N": 7.63,
-   "press_down_at_lid_top_N": 0.45,
+   "push_sideways_at_lid_top_N": 7.64,
+   "press_down_at_lid_top_N": 0.46,
    "slides_first_at_N": 3.88
   },
   {
    "config": "echo, keyboard in, bank registry, lid 0",
-   "mass_g": 2064.9,
+   "mass_g": 2065.6,
    "cg": [
     149.4,
     89.6,
@@ -799,7 +799,7 @@
   },
   {
    "config": "echo, keyboard in, bank registry, lid 85",
-   "mass_g": 2064.9,
+   "mass_g": 2065.6,
    "cg": [
     149.4,
     124.4,
@@ -816,32 +816,32 @@
    "push_back_at_lid_top_N": 4.92,
    "push_sideways_at_lid_top_N": 11.95,
    "press_down_at_lid_top_N": null,
-   "slides_first_at_N": 5.06
+   "slides_first_at_N": 5.07
   },
   {
    "config": "echo, keyboard in, bank registry, lid 100",
-   "mass_g": 2064.9,
+   "mass_g": 2065.6,
    "cg": [
     149.4,
-    133.9,
+    133.8,
     68.6
    ],
    "margin_mm": {
     "left": 141.6,
-    "front": 132.9,
+    "front": 132.8,
     "right": 139.4,
-    "rear": 49.1
+    "rear": 49.2
    },
    "stable": true,
    "push_back_at_screen_centre_N": 6.23,
-   "push_back_at_lid_top_N": 4.25,
-   "push_sideways_at_lid_top_N": 12.06,
-   "press_down_at_lid_top_N": 22.75,
-   "slides_first_at_N": 5.06
+   "push_back_at_lid_top_N": 4.26,
+   "push_sideways_at_lid_top_N": 12.07,
+   "press_down_at_lid_top_N": 22.76,
+   "slides_first_at_N": 5.07
   },
   {
    "config": "echo, keyboard in, bank registry, lid 115",
-   "mass_g": 2064.9,
+   "mass_g": 2065.6,
    "cg": [
     149.4,
     142.8,
@@ -856,13 +856,13 @@
    "stable": true,
    "push_back_at_screen_centre_N": 5.29,
    "push_back_at_lid_top_N": 3.79,
-   "push_sideways_at_lid_top_N": 12.63,
+   "push_sideways_at_lid_top_N": 12.64,
    "press_down_at_lid_top_N": 9.4,
-   "slides_first_at_N": 5.06
+   "slides_first_at_N": 5.07
   },
   {
    "config": "echo, keyboard in, bank light, lid 0",
-   "mass_g": 2024.9,
+   "mass_g": 2025.6,
    "cg": [
     148.7,
     88.6,
@@ -878,11 +878,11 @@
   },
   {
    "config": "echo, keyboard in, bank light, lid 85",
-   "mass_g": 2024.9,
+   "mass_g": 2025.6,
    "cg": [
     148.7,
     124.1,
-    70.6
+    70.5
    ],
    "margin_mm": {
     "left": 144.6,
@@ -891,7 +891,7 @@
     "rear": 58.9
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 7.36,
+   "push_back_at_screen_centre_N": 7.37,
    "push_back_at_lid_top_N": 4.84,
    "push_sideways_at_lid_top_N": 11.78,
    "press_down_at_lid_top_N": null,
@@ -899,7 +899,7 @@
   },
   {
    "config": "echo, keyboard in, bank light, lid 100",
-   "mass_g": 2024.9,
+   "mass_g": 2025.6,
    "cg": [
     148.7,
     133.8,
@@ -914,13 +914,13 @@
    "stable": true,
    "push_back_at_screen_centre_N": 6.12,
    "push_back_at_lid_top_N": 4.18,
-   "push_sideways_at_lid_top_N": 11.88,
-   "press_down_at_lid_top_N": 22.34,
+   "push_sideways_at_lid_top_N": 11.89,
+   "press_down_at_lid_top_N": 22.35,
    "slides_first_at_N": 4.97
   },
   {
    "config": "echo, keyboard in, bank light, lid 115",
-   "mass_g": 2024.9,
+   "mass_g": 2025.6,
    "cg": [
     148.7,
     142.9,
@@ -929,19 +929,19 @@
    "margin_mm": {
     "left": 135.5,
     "front": 141.9,
-    "right": 134.4,
+    "right": 134.5,
     "rear": 40.1
    },
    "stable": true,
    "push_back_at_screen_centre_N": 5.17,
    "push_back_at_lid_top_N": 3.71,
    "push_sideways_at_lid_top_N": 12.44,
-   "press_down_at_lid_top_N": 9.19,
+   "press_down_at_lid_top_N": 9.2,
    "slides_first_at_N": 4.97
   },
   {
    "config": "echo, keyboard in, bank none, lid 0",
-   "mass_g": 1914.9,
+   "mass_g": 1915.6,
    "cg": [
     146.5,
     85.8,
@@ -957,7 +957,7 @@
   },
   {
    "config": "echo, keyboard in, bank none, lid 85",
-   "mass_g": 1914.9,
+   "mass_g": 1915.6,
    "cg": [
     146.5,
     123.3,
@@ -978,7 +978,7 @@
   },
   {
    "config": "echo, keyboard in, bank none, lid 100",
-   "mass_g": 1914.9,
+   "mass_g": 1915.6,
    "cg": [
     146.5,
     133.6,
@@ -991,15 +991,15 @@
     "rear": 49.4
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 5.81,
+   "push_back_at_screen_centre_N": 5.82,
    "push_back_at_lid_top_N": 3.97,
    "push_sideways_at_lid_top_N": 11.2,
-   "press_down_at_lid_top_N": 21.22,
+   "press_down_at_lid_top_N": 21.23,
    "slides_first_at_N": 4.7
   },
   {
    "config": "echo, keyboard in, bank none, lid 115",
-   "mass_g": 1914.9,
+   "mass_g": 1915.6,
    "cg": [
     146.5,
     143.2,
@@ -1012,7 +1012,7 @@
     "rear": 39.8
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 4.85,
+   "push_back_at_screen_centre_N": 4.86,
    "push_back_at_lid_top_N": 3.48,
    "push_sideways_at_lid_top_N": 11.69,
    "press_down_at_lid_top_N": 8.63,
@@ -1020,7 +1020,7 @@
   },
   {
    "config": "echo, keyboard out, bank registry, lid 0",
-   "mass_g": 1564.9,
+   "mass_g": 1565.6,
    "cg": [
     149.9,
     102.1,
@@ -1036,7 +1036,7 @@
   },
   {
    "config": "echo, keyboard out, bank registry, lid 85",
-   "mass_g": 1564.9,
+   "mass_g": 1565.6,
    "cg": [
     149.9,
     148.0,
@@ -1057,7 +1057,7 @@
   },
   {
    "config": "echo, keyboard out, bank registry, lid 100",
-   "mass_g": 1564.9,
+   "mass_g": 1565.6,
    "cg": [
     149.9,
     160.5,
@@ -1070,36 +1070,36 @@
     "rear": 22.5
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 2.16,
+   "push_back_at_screen_centre_N": 2.17,
    "push_back_at_lid_top_N": 1.48,
-   "push_sideways_at_lid_top_N": 8.05,
-   "press_down_at_lid_top_N": 7.9,
+   "push_sideways_at_lid_top_N": 8.06,
+   "press_down_at_lid_top_N": 7.91,
    "slides_first_at_N": 3.84
   },
   {
    "config": "echo, keyboard out, bank registry, lid 115",
-   "mass_g": 1564.9,
+   "mass_g": 1565.6,
    "cg": [
     149.9,
-    172.3,
+    172.2,
     78.8
    ],
    "margin_mm": {
-    "left": 118.6,
-    "front": 171.3,
+    "left": 118.7,
+    "front": 171.2,
     "right": 115.6,
-    "rear": 10.7
+    "rear": 10.8
    },
    "stable": true,
    "push_back_at_screen_centre_N": 1.07,
    "push_back_at_lid_top_N": 0.77,
-   "push_sideways_at_lid_top_N": 8.26,
-   "press_down_at_lid_top_N": 1.9,
+   "push_sideways_at_lid_top_N": 8.27,
+   "press_down_at_lid_top_N": 1.91,
    "slides_first_at_N": 3.84
   },
   {
    "config": "echo, keyboard out, bank light, lid 0",
-   "mass_g": 1524.9,
+   "mass_g": 1525.6,
    "cg": [
     149.0,
     101.1,
@@ -1115,7 +1115,7 @@
   },
   {
    "config": "echo, keyboard out, bank light, lid 85",
-   "mass_g": 1524.9,
+   "mass_g": 1525.6,
    "cg": [
     149.0,
     148.2,
@@ -1128,7 +1128,7 @@
     "rear": 34.8
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 3.27,
+   "push_back_at_screen_centre_N": 3.28,
    "push_back_at_lid_top_N": 2.15,
    "push_sideways_at_lid_top_N": 8.11,
    "press_down_at_lid_top_N": null,
@@ -1136,7 +1136,7 @@
   },
   {
    "config": "echo, keyboard out, bank light, lid 100",
-   "mass_g": 1524.9,
+   "mass_g": 1525.6,
    "cg": [
     149.0,
     161.1,
@@ -1145,40 +1145,40 @@
    "margin_mm": {
     "left": 124.7,
     "front": 160.1,
-    "right": 123.1,
+    "right": 123.2,
     "rear": 21.9
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 2.05,
+   "push_back_at_screen_centre_N": 2.06,
    "push_back_at_lid_top_N": 1.4,
-   "push_sideways_at_lid_top_N": 7.87,
-   "press_down_at_lid_top_N": 7.49,
+   "push_sideways_at_lid_top_N": 7.88,
+   "press_down_at_lid_top_N": 7.51,
    "slides_first_at_N": 3.74
   },
   {
    "config": "echo, keyboard out, bank light, lid 115",
-   "mass_g": 1524.9,
+   "mass_g": 1525.6,
    "cg": [
     149.0,
-    173.2,
+    173.1,
     80.6
    ],
    "margin_mm": {
     "left": 117.3,
-    "front": 172.2,
+    "front": 172.1,
     "right": 115.8,
-    "rear": 9.8
+    "rear": 9.9
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 0.95,
-   "push_back_at_lid_top_N": 0.68,
-   "push_sideways_at_lid_top_N": 8.06,
-   "press_down_at_lid_top_N": 1.69,
+   "push_back_at_screen_centre_N": 0.96,
+   "push_back_at_lid_top_N": 0.69,
+   "push_sideways_at_lid_top_N": 8.07,
+   "press_down_at_lid_top_N": 1.7,
    "slides_first_at_N": 3.74
   },
   {
    "config": "echo, keyboard out, bank none, lid 0",
-   "mass_g": 1414.9,
+   "mass_g": 1415.6,
    "cg": [
     146.1,
     98.3,
@@ -1194,7 +1194,7 @@
   },
   {
    "config": "echo, keyboard out, bank none, lid 85",
-   "mass_g": 1414.9,
+   "mass_g": 1415.6,
    "cg": [
     146.1,
     149.1,
@@ -1203,19 +1203,19 @@
    "margin_mm": {
     "left": 129.7,
     "front": 148.1,
-    "right": 132.7,
+    "right": 132.8,
     "rear": 33.9
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 2.96,
+   "push_back_at_screen_centre_N": 2.97,
    "push_back_at_lid_top_N": 1.95,
-   "push_sideways_at_lid_top_N": 7.45,
+   "push_sideways_at_lid_top_N": 7.46,
    "press_down_at_lid_top_N": null,
    "slides_first_at_N": 3.47
   },
   {
    "config": "echo, keyboard out, bank none, lid 100",
-   "mass_g": 1414.9,
+   "mass_g": 1415.6,
    "cg": [
     146.1,
     162.9,
@@ -1230,17 +1230,17 @@
    "stable": true,
    "push_back_at_screen_centre_N": 1.75,
    "push_back_at_lid_top_N": 1.19,
-   "push_sideways_at_lid_top_N": 7.19,
-   "press_down_at_lid_top_N": 6.37,
+   "push_sideways_at_lid_top_N": 7.2,
+   "press_down_at_lid_top_N": 6.39,
    "slides_first_at_N": 3.47
   },
   {
    "config": "echo, keyboard out, bank none, lid 115",
-   "mass_g": 1414.9,
+   "mass_g": 1415.6,
    "cg": [
     146.1,
     175.9,
-    86.1
+    86.0
    ],
    "margin_mm": {
     "left": 113.4,
@@ -1252,12 +1252,12 @@
    "push_back_at_screen_centre_N": 0.64,
    "push_back_at_lid_top_N": 0.46,
    "push_sideways_at_lid_top_N": 7.33,
-   "press_down_at_lid_top_N": 1.13,
+   "press_down_at_lid_top_N": 1.14,
    "slides_first_at_N": 3.47
   },
   {
    "config": "no player, keyboard in, bank registry, lid 0",
-   "mass_g": 1962.1,
+   "mass_g": 1962.8,
    "cg": [
     144.7,
     90.8,
@@ -1273,7 +1273,7 @@
   },
   {
    "config": "no player, keyboard in, bank registry, lid 85",
-   "mass_g": 1962.1,
+   "mass_g": 1962.8,
    "cg": [
     144.7,
     121.9,
@@ -1294,7 +1294,7 @@
   },
   {
    "config": "no player, keyboard in, bank registry, lid 100",
-   "mass_g": 1962.1,
+   "mass_g": 1962.8,
    "cg": [
     144.7,
     130.4,
@@ -1309,13 +1309,13 @@
    "stable": true,
    "push_back_at_screen_centre_N": 6.34,
    "push_back_at_lid_top_N": 4.33,
-   "push_sideways_at_lid_top_N": 11.51,
-   "press_down_at_lid_top_N": 23.14,
+   "push_sideways_at_lid_top_N": 11.52,
+   "press_down_at_lid_top_N": 23.15,
    "slides_first_at_N": 4.81
   },
   {
    "config": "no player, keyboard in, bank registry, lid 115",
-   "mass_g": 1962.1,
+   "mass_g": 1962.8,
    "cg": [
     144.7,
     138.4,
@@ -1328,15 +1328,15 @@
     "rear": 44.6
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 5.57,
+   "push_back_at_screen_centre_N": 5.58,
    "push_back_at_lid_top_N": 4.0,
    "push_sideways_at_lid_top_N": 12.11,
-   "press_down_at_lid_top_N": 9.9,
+   "press_down_at_lid_top_N": 9.91,
    "slides_first_at_N": 4.81
   },
   {
    "config": "no player, keyboard in, bank light, lid 0",
-   "mass_g": 1922.1,
+   "mass_g": 1922.8,
    "cg": [
     143.8,
     89.8,
@@ -1352,7 +1352,7 @@
   },
   {
    "config": "no player, keyboard in, bank light, lid 85",
-   "mass_g": 1922.1,
+   "mass_g": 1922.8,
    "cg": [
     143.8,
     121.6,
@@ -1365,15 +1365,15 @@
     "rear": 61.4
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 7.29,
+   "push_back_at_screen_centre_N": 7.3,
    "push_back_at_lid_top_N": 4.8,
    "push_sideways_at_lid_top_N": 10.91,
    "press_down_at_lid_top_N": null,
-   "slides_first_at_N": 4.71
+   "slides_first_at_N": 4.72
   },
   {
    "config": "no player, keyboard in, bank light, lid 100",
-   "mass_g": 1922.1,
+   "mass_g": 1922.8,
    "cg": [
     143.8,
     130.2,
@@ -1389,16 +1389,16 @@
    "push_back_at_screen_centre_N": 6.23,
    "push_back_at_lid_top_N": 4.25,
    "push_sideways_at_lid_top_N": 11.23,
-   "press_down_at_lid_top_N": 22.73,
-   "slides_first_at_N": 4.71
+   "press_down_at_lid_top_N": 22.74,
+   "slides_first_at_N": 4.72
   },
   {
    "config": "no player, keyboard in, bank light, lid 115",
-   "mass_g": 1922.1,
+   "mass_g": 1922.8,
    "cg": [
     143.8,
     138.4,
-    62.0
+    61.9
    ],
    "margin_mm": {
     "left": 134.4,
@@ -1408,14 +1408,14 @@
    },
    "stable": true,
    "push_back_at_screen_centre_N": 5.46,
-   "push_back_at_lid_top_N": 3.91,
-   "push_sideways_at_lid_top_N": 11.8,
+   "push_back_at_lid_top_N": 3.92,
+   "push_sideways_at_lid_top_N": 11.81,
    "press_down_at_lid_top_N": 9.7,
-   "slides_first_at_N": 4.71
+   "slides_first_at_N": 4.72
   },
   {
    "config": "no player, keyboard in, bank none, lid 0",
-   "mass_g": 1812.1,
+   "mass_g": 1812.8,
    "cg": [
     141.3,
     86.9,
@@ -1431,7 +1431,7 @@
   },
   {
    "config": "no player, keyboard in, bank none, lid 85",
-   "mass_g": 1812.1,
+   "mass_g": 1812.8,
    "cg": [
     141.3,
     120.6,
@@ -1444,15 +1444,15 @@
     "rear": 62.4
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 6.98,
+   "push_back_at_screen_centre_N": 6.99,
    "push_back_at_lid_top_N": 4.59,
    "push_sideways_at_lid_top_N": 10.1,
    "press_down_at_lid_top_N": null,
-   "slides_first_at_N": 4.44
+   "slides_first_at_N": 4.45
   },
   {
    "config": "no player, keyboard in, bank none, lid 100",
-   "mass_g": 1812.1,
+   "mass_g": 1812.8,
    "cg": [
     141.3,
     129.8,
@@ -1468,12 +1468,12 @@
    "push_back_at_screen_centre_N": 5.92,
    "push_back_at_lid_top_N": 4.04,
    "push_sideways_at_lid_top_N": 10.41,
-   "press_down_at_lid_top_N": 21.61,
-   "slides_first_at_N": 4.44
+   "press_down_at_lid_top_N": 21.63,
+   "slides_first_at_N": 4.45
   },
   {
    "config": "no player, keyboard in, bank none, lid 115",
-   "mass_g": 1812.1,
+   "mass_g": 1812.8,
    "cg": [
     141.3,
     138.5,
@@ -1488,13 +1488,13 @@
    "stable": true,
    "push_back_at_screen_centre_N": 5.14,
    "push_back_at_lid_top_N": 3.69,
-   "push_sideways_at_lid_top_N": 10.95,
-   "press_down_at_lid_top_N": 9.13,
-   "slides_first_at_N": 4.44
+   "push_sideways_at_lid_top_N": 10.96,
+   "press_down_at_lid_top_N": 9.14,
+   "slides_first_at_N": 4.45
   },
   {
    "config": "no player, keyboard out, bank registry, lid 0",
-   "mass_g": 1462.1,
+   "mass_g": 1462.8,
    "cg": [
     143.6,
     104.6,
@@ -1510,20 +1510,20 @@
   },
   {
    "config": "no player, keyboard out, bank registry, lid 85",
-   "mass_g": 1462.1,
+   "mass_g": 1462.8,
    "cg": [
     143.6,
     146.3,
     78.7
    ],
    "margin_mm": {
-    "left": 129.4,
+    "left": 129.5,
     "front": 145.3,
     "right": 136.4,
     "rear": 36.7
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 3.31,
+   "push_back_at_screen_centre_N": 3.32,
    "push_back_at_lid_top_N": 2.18,
    "push_sideways_at_lid_top_N": 7.69,
    "press_down_at_lid_top_N": null,
@@ -1531,7 +1531,7 @@
   },
   {
    "config": "no player, keyboard out, bank registry, lid 100",
-   "mass_g": 1462.1,
+   "mass_g": 1462.8,
    "cg": [
     143.6,
     157.7,
@@ -1540,44 +1540,44 @@
    "margin_mm": {
     "left": 122.5,
     "front": 156.7,
-    "right": 129.4,
+    "right": 129.5,
     "rear": 25.3
    },
    "stable": true,
    "push_back_at_screen_centre_N": 2.27,
    "push_back_at_lid_top_N": 1.55,
    "push_sideways_at_lid_top_N": 7.51,
-   "press_down_at_lid_top_N": 8.29,
+   "press_down_at_lid_top_N": 8.31,
    "slides_first_at_N": 3.59
   },
   {
    "config": "no player, keyboard out, bank registry, lid 115",
-   "mass_g": 1462.1,
+   "mass_g": 1462.8,
    "cg": [
     143.6,
-    168.5,
+    168.4,
     73.8
    ],
    "margin_mm": {
     "left": 116.0,
-    "front": 167.5,
+    "front": 167.4,
     "right": 122.9,
-    "rear": 14.5
+    "rear": 14.6
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 1.35,
+   "push_back_at_screen_centre_N": 1.36,
    "push_back_at_lid_top_N": 0.97,
-   "push_sideways_at_lid_top_N": 7.74,
+   "push_sideways_at_lid_top_N": 7.75,
    "press_down_at_lid_top_N": 2.41,
    "slides_first_at_N": 3.59
   },
   {
    "config": "no player, keyboard out, bank light, lid 0",
-   "mass_g": 1422.1,
+   "mass_g": 1422.8,
    "cg": [
     142.4,
     103.6,
-    37.5
+    37.4
    ],
    "margin_mm": {
     "left": 138.7,
@@ -1589,7 +1589,7 @@
   },
   {
    "config": "no player, keyboard out, bank light, lid 85",
-   "mass_g": 1422.1,
+   "mass_g": 1422.8,
    "cg": [
     142.4,
     146.5,
@@ -1602,36 +1602,36 @@
     "rear": 36.5
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 3.2,
+   "push_back_at_screen_centre_N": 3.21,
    "push_back_at_lid_top_N": 2.11,
-   "push_sideways_at_lid_top_N": 7.41,
+   "push_sideways_at_lid_top_N": 7.42,
    "press_down_at_lid_top_N": null,
    "slides_first_at_N": 3.49
   },
   {
    "config": "no player, keyboard out, bank light, lid 100",
-   "mass_g": 1422.1,
+   "mass_g": 1422.8,
    "cg": [
     142.4,
-    158.3,
+    158.2,
     79.6
    ],
    "margin_mm": {
     "left": 121.2,
-    "front": 157.3,
+    "front": 157.2,
     "right": 130.1,
-    "rear": 24.7
+    "rear": 24.8
    },
    "stable": true,
    "push_back_at_screen_centre_N": 2.16,
-   "push_back_at_lid_top_N": 1.47,
+   "push_back_at_lid_top_N": 1.48,
    "push_sideways_at_lid_top_N": 7.23,
-   "press_down_at_lid_top_N": 7.89,
+   "press_down_at_lid_top_N": 7.9,
    "slides_first_at_N": 3.49
   },
   {
    "config": "no player, keyboard out, bank light, lid 115",
-   "mass_g": 1422.1,
+   "mass_g": 1422.8,
    "cg": [
     142.4,
     169.3,
@@ -1647,12 +1647,12 @@
    "push_back_at_screen_centre_N": 1.24,
    "push_back_at_lid_top_N": 0.89,
    "push_sideways_at_lid_top_N": 7.44,
-   "press_down_at_lid_top_N": 2.2,
+   "press_down_at_lid_top_N": 2.21,
    "slides_first_at_N": 3.49
   },
   {
    "config": "no player, keyboard out, bank none, lid 0",
-   "mass_g": 1312.1,
+   "mass_g": 1312.8,
    "cg": [
     138.8,
     100.8,
@@ -1668,7 +1668,7 @@
   },
   {
    "config": "no player, keyboard out, bank none, lid 85",
-   "mass_g": 1312.1,
+   "mass_g": 1312.8,
    "cg": [
     138.8,
     147.3,
@@ -1681,15 +1681,15 @@
     "rear": 35.7
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 2.89,
-   "push_back_at_lid_top_N": 1.9,
+   "push_back_at_screen_centre_N": 2.9,
+   "push_back_at_lid_top_N": 1.91,
    "push_sideways_at_lid_top_N": 6.66,
    "press_down_at_lid_top_N": null,
    "slides_first_at_N": 3.22
   },
   {
    "config": "no player, keyboard out, bank none, lid 100",
-   "mass_g": 1312.1,
+   "mass_g": 1312.8,
    "cg": [
     138.8,
     160.0,
@@ -1702,30 +1702,30 @@
     "rear": 23.0
    },
    "stable": true,
-   "push_back_at_screen_centre_N": 1.85,
+   "push_back_at_screen_centre_N": 1.86,
    "push_back_at_lid_top_N": 1.27,
    "push_sideways_at_lid_top_N": 6.45,
-   "press_down_at_lid_top_N": 6.77,
+   "press_down_at_lid_top_N": 6.78,
    "slides_first_at_N": 3.22
   },
   {
    "config": "no player, keyboard out, bank none, lid 115",
-   "mass_g": 1312.1,
+   "mass_g": 1312.8,
    "cg": [
     138.8,
-    172.0,
+    171.9,
     81.1
    ],
    "margin_mm": {
     "left": 110.0,
-    "front": 171.0,
+    "front": 170.9,
     "right": 124.6,
-    "rear": 11.0
+    "rear": 11.1
    },
    "stable": true,
    "push_back_at_screen_centre_N": 0.92,
    "push_back_at_lid_top_N": 0.66,
-   "push_sideways_at_lid_top_N": 6.59,
+   "push_sideways_at_lid_top_N": 6.6,
    "press_down_at_lid_top_N": 1.64,
    "slides_first_at_N": 3.22
   }
