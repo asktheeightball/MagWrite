@@ -190,19 +190,25 @@ class EditingTests(TempDirCase):
         app._use_ink("PALE BLUE")                            # back to one ink
         self.assertEqual(app.trim, app.ink[:2])
 
-    def test_menus_are_framed_where_there_is_room(self):
+    def test_menus_are_a_bracketed_list_where_there_is_room(self):
         app = self.make_app()
         keys(app, "esc", "esc")
         lines = screen(app, 66, 20)
-        self.assertTrue(any("┌─ WRITE " in line for line in lines))
-        self.assertTrue(any("┌─ DECK " in line for line in lines))
+        self.assertTrue(any(line.startswith(" > [ENTER  RESUME: UNTITLED]") for line in lines))
+        self.assertTrue(any(" > [B  BOOKS]" in line and "> [X  EXPORT TO USB STICK]" in line
+                            for line in lines))
+        self.assertTrue(all(len(line) == 66 for line in lines))
         frame = app.render(66, 20)
         chosen = [row for row in frame.rows if any(style == "trim+reverse" and "RESUME" in text
                                                    for text, style in row)]
         self.assertEqual(len(chosen), 1)                     # the selection, in the second ink
-        self.assertFalse(any("┌" in line for line in screen(app, 40, 12)))   # too small: plain
-        app.config["ascii_display"] = True
-        self.assertTrue(any("+- WRITE " in line for line in screen(app, 66, 20)))
+        self.assertFalse(any("[" in line for line in screen(app, 40, 12)[:-1]))   # too small: plain
+        keys(app, "enter", "esc")                            # the page menu, under its headings
+        lines = screen(app, 66, 20)
+        self.assertIn("PAGE MENU", lines[0])
+        self.assertTrue(any("THIS DOCUMENT" in line for line in lines))
+        self.assertTrue(any(" > [ENTER  BACK TO THE PAGE]" in line for line in lines))
+        self.assertIn(" ESC  BACK", lines[-2])
 
     def test_control_characters_in_a_file_cannot_reach_the_terminal(self):
         with open(os.path.join(self.root, "odd.md"), "wb") as handle:
@@ -440,8 +446,22 @@ class DocumentTests(TempDirCase):
         app = self.make_app()
         keys(app, "esc", "esc")
         lines = screen(app, 66, 20)
-        self.assertIn("PERSONAL WRITING COMPUTER", lines[0])
-        self.assertEqual(sum("\u2588" in line for line in lines), 5)
+        self.assertIn("MW-02   MAGWRITE UNIFIED WRITING SYSTEM", lines[0])
+        self.assertTrue(lines[0].rstrip().endswith("MUWS " + app_module.__version__))
+        self.assertIn("SYSTEM READY    DATE UNCONFIRMED    LAST SESSION OK", lines[2])
+        self.assertIn("WELCOME BACK. THE DATE IS NOT CONFIRMED.", lines[4])
+        self.assertIn("LAST ENTRY   UNTITLED", lines[6])
+        self.assertIn("ON FILE      0 WORDS", lines[7])
+        self.assertIn("WHERE WERE WE?", lines[10])
+        self.assertNotIn("ESC", lines[-2])                    # HOME is the top: nowhere to go back to
+        app.recovered = True                                  # said here, in bold, not on the bottom row
+        row = app.render(66, 20).rows[2]
+        self.assertIn(("LAST SESSION RECOVERED", "bold"), [(text.strip(), style) for text, style in row])
+        app.recovered = False
+        app.clock.confirm()
+        self.assertRegex(screen(app, 66, 20)[4], r"IT IS [A-Z]+DAY \d+ [A-Z]+ \d{4}\.")
+        app.goals.target = 500
+        self.assertIn("0 OF 500  ", screen(app, 66, 20)[8])
         app.config["ascii_display"] = True
         self.assertTrue(all(line.isascii() for line in screen(app, 66, 20)))
         self.assertIn("> MAGWRITE", screen(app, 40, 12)[0])   # no room: a plain title
@@ -805,10 +825,10 @@ class EffectsTests(TempDirCase):
         self.assertEqual(first[0].strip(), "")
         self.clock.advance(0.05)
         partial = screen(app)[0].strip()
-        self.assertTrue("MAGWRITE WRITERDECK".startswith(partial) and partial)
+        self.assertTrue("MAGWRITE UNIFIED WRITING SYSTEM".startswith(partial) and partial)
         self.clock.advance(5)
         full = screen(app)
-        self.assertIn("MAGWRITE WRITERDECK", full[0])
+        self.assertIn("MAGWRITE UNIFIED WRITING SYSTEM", full[0])
         self.assertTrue(any("UNCONFIRMED" in line for line in full))
         self.assertTrue(any("> untitled" in line for line in full))
         app.tick()
@@ -866,7 +886,7 @@ class EffectsTests(TempDirCase):
     def test_typed_out_titles_never_gate_input(self):
         app = self.make_app(effects=True)
         keys(app, "x", "esc")
-        self.assertEqual(screen(app)[0].strip(), "> P")  # "PAGE MENU", one cell in
+        self.assertEqual(screen(app)[0].split(), ["MW-02", "P", "MUWS", "0.1"])  # "PAGE MENU", one cell in
         keys(app, "r")  # pressed before the title has finished appearing
         self.assertEqual(app.prompt.label, "RENAME TO")
         keys(app, "esc")

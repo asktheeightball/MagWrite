@@ -342,8 +342,8 @@ class LoopTests(TempDirCase):
     def test_boot_animation_runs_and_ends_on_its_own(self):
         app, curses = self.run_script([None] * 80 + ["\x1b", "q"], effects=True)
         firsts = [screen[0].strip() for screen in curses.window.screens]
-        self.assertIn("MAGWRITE WRITERDECK 0.1", firsts)
-        self.assertTrue(any(f and f != "MAGWRITE WRITERDECK 0.1" and "MAGWRITE".startswith(f[:8]) for f in firsts))
+        self.assertIn("MAGWRITE UNIFIED WRITING SYSTEM 0.1", firsts)
+        self.assertTrue(any(f and f != "MAGWRITE UNIFIED WRITING SYSTEM 0.1" and "MAGWRITE".startswith(f[:8]) for f in firsts))
         self.assertEqual(app.exit_request, "shell")
 
     def test_terminal_is_restored_when_the_loop_raises(self):

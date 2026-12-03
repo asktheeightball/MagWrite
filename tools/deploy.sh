@@ -52,4 +52,14 @@ $SSH "$HOST" "sudo MAGWRITE_BOOTSTRAP=1 bash $D/apply.sh; sync; cat $D/apply.log
 if [ "$1" = "--reboot" ]; then
   echo "== restarting the Pi"
   $SSH "$HOST" "sudo systemctl reboot" || true
+  # The restart wipes the mark left above (/run is in memory), and the
+  # writing shell reads it once, as it starts. So wait for the Pi, set the
+  # clock again, and start the shell afresh: it then believes the date.
+  echo "== waiting for the Pi to come back"
+  sleep 15
+  for try in $(seq 1 40); do
+    $SSH -o ConnectTimeout=5 "$HOST" true 2>/dev/null && break
+    sleep 3
+  done
+  $SSH "$HOST" "sudo date -u -s @$(date -u +%s) > /dev/null && sudo mkdir -p /run/magwrite && sudo touch /run/magwrite/clock-set && sudo systemctl restart getty@tty1 && date"
 fi

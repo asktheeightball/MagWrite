@@ -40,9 +40,9 @@ from .deckclock import DeckClock
 from .neolib import NeoError
 from .storage import Library, LibraryError
 from .ui import (
-    BOLD, BOLD_REVERSE, DIM, MARK_WIDTH, NORMAL, REVERSE, TRIM, TRIM_BOLD,
+    BOLD, BOLD_REVERSE, DIM, NORMAL, REVERSE, TRIM, TRIM_BOLD,
     TRIM_REVERSE, Choice, Confirm, Frame, Message, Prompt, display, fit,
-    fit_status, panel, wordmark,
+    fit_status,
 )
 from .wrap import Layout
 
@@ -401,7 +401,7 @@ class App(bookui.BookMode):
     def _boot_text(self):
         count = sum(len(self.lib.list(section)) for section in storage.SECTIONS[:2])
         lines = [
-            ("MAGWRITE WRITERDECK " + __version__, BOLD),
+            ("MAGWRITE UNIFIED WRITING SYSTEM " + __version__, BOLD),
             ("", NORMAL),
             ("STORAGE ........ OK  %d DOCUMENT%s" % (count, "" if count == 1 else "S"), NORMAL),
         ]
@@ -438,7 +438,8 @@ class App(bookui.BookMode):
         self.mode_since = self._mono()
         if self.config["start_in_menu"]:
             self.cmd_home()
-        if self.recovered and not self.message:
+        # HOME says it in its report line; only a start on the page needs telling.
+        if self.recovered and not self.message and self.mode != MODE_HOME:
             note = "POWER WAS LOST - RECOVERED TO LAST AUTOSAVE"
             if self.recovery_notes:
                 note += " - " + self.recovery_notes[0]
@@ -1882,7 +1883,7 @@ class App(bookui.BookMode):
         chosen = menu[self.menu_index] if menu else None
         left, right = self._menu_columns()
         wide = cols // 2 if right else cols
-        framed = self._render_framed(cols, body_rows, left, right, chosen)
+        framed = self._render_terminal(cols, body_rows, left, right, chosen)
         if framed:
             return framed
         columns = []
@@ -1895,7 +1896,7 @@ class App(bookui.BookMode):
                 for item in items:
                     lines.append((self._menu_label(item), TRIM_REVERSE if item is chosen else NORMAL))
             columns.append(lines)
-        body = self._menu_head(cols, body_rows, max(len(lines) for lines in columns))
+        body = [self._title(self.MENU_TITLES[self.mode], cols)]
         for row in range(max(len(lines) for lines in columns)):
             cells = []
             for index, lines in enumerate(columns):
@@ -1910,59 +1911,123 @@ class App(bookui.BookMode):
         body.append([(fit(" " + self.MENU_HINTS[self.mode], cols), DIM)])
         return body[:body_rows]
 
-    def _render_framed(self, cols, body_rows, left, right, chosen):
-        """The menu as framed panels, or None where the screen is too small
-        for them (the plain columns are drawn instead)."""
+    SYSTEM_NAME = "MAGWRITE UNIFIED WRITING SYSTEM"     # MUWS, said "muse"
+    DAYS = ("MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY")
+    MONTHS = ("JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY",
+              "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER")
+
+    def _render_terminal(self, cols, body_rows, left, right, chosen):
+        """The menu as the deck's own terminal: a header strip, at HOME a
+        short report and a question, then the items as a bracketed list.
+        None where the screen is too small (the plain columns are drawn)."""
         if cols < 60:
             return None
-        wide = cols // 2 if right else min(cols, 44)
-        ascii_only = bool(self.config["ascii_display"])
-        columns = []
-        for groups, width in ((left, wide), (right, cols - wide)):
-            lines = []
-            for heading, items in groups:
-                pairs = []
-                for item in items:
-                    label = self._menu_label(item).strip()
-                    key, _, text = label.partition("  ")
-                    pairs.append((key.strip(), text.strip()))
-                at = items.index(chosen) if chosen in items else None
-                for row in panel(heading, pairs, width - 2, at, ascii_only):
-                    lines.append([(" ", NORMAL)] + row + [(" ", NORMAL)])
-            columns.append((lines, width))
-        tall = max(len(lines) for lines, _ in columns)
-        body = self._menu_head(cols, body_rows, tall)
-        if len(body) + tall + 1 > body_rows:
-            return None
-        for row in range(tall):
+        blank = [(fit("", cols), NORMAL)]
+        first = [item for _, items in left for item in items]
+        second = [item for _, items in right for item in items]
+        body = self._menu_head(cols)
+        if self.mode == MODE_HOME:
+            body += self._report(cols)
+            body.append([self._entry(first[0], cols, chosen, " ")])
+            first = first[1:]
+        wide = cols // 2 + 1
+        if self.mode != MODE_HOME:
+            heads = fit(" " + left[0][0], wide) + (right[0][0] if right else "")
+            body += [blank, [(fit(heads, cols), DIM)]]
+        for row in range(max(len(first), len(second))):
             cells = []
-            for lines, width in columns:
-                if not width:
-                    continue
-                cells += lines[row] if row < len(lines) else [(fit("", width), NORMAL)]
-            used = sum(len(text) for text, _ in cells)
-            if used < cols:
-                cells.append((" " * (cols - used), NORMAL))
+            for items, width, lead in ((first, wide, " "), (second, cols - wide, "")):
+                if row < len(items):
+                    cells.append(self._entry(items[row], width, chosen, lead))
+                else:
+                    cells.append((fit("", width), NORMAL))
             body.append(cells)
+        if len(body) + 2 > body_rows:
+            return None
         while len(body) < body_rows - 1:
-            body.append([(fit("", cols), NORMAL)])
-        body.append([(fit(" " + self.MENU_HINTS[self.mode], cols), DIM)])
+            body.append(blank)
+        body.append(self._key_strip(cols))
         return body
 
-    def _menu_head(self, cols, body_rows, needed):
-        """The rows above a menu's items. HOME carries the deck's name in
-        block letters when the screen has the room for it."""
-        if self.mode != MODE_HOME or cols < MARK_WIDTH + 3 or body_rows < needed + 11:
-            return [self._title(self.MENU_TITLES[self.mode], cols)]
-        left, right = " PERSONAL WRITING COMPUTER", "MW-02 "
-        head = [[(fit(left, cols - len(right)), DIM), (right, DIM)], [(fit("", cols), NORMAL)]]
-        pad = " " * ((cols - MARK_WIDTH) // 2)
-        for row in wordmark(bool(self.config["ascii_display"])):
-            used = len(pad) + sum(len(text) for text, _ in row)
-            head.append([(pad, NORMAL)] + row + [(" " * (cols - used), NORMAL)])
-        head.append([(fit(" " + "/ " * ((cols - 2) // 2), cols), TRIM)])
-        head.append([(fit("", cols), NORMAL)])
-        return head
+    def _menu_head(self, cols):
+        """The strip across the top of a menu, and the rule under it."""
+        tag, right = " MW-02 ", "MUWS %s " % __version__     # the machine, then its system
+        name = self.SYSTEM_NAME if self.mode == MODE_HOME else self.MENU_TITLES[self.mode]
+        if self.config["effects"]:
+            name = name[:int((self._mono() - self.mode_since) * TYPE_CPS) + 1]
+        rule = "-" if self.config["ascii_display"] else "─"
+        return [
+            [(tag, REVERSE), (fit("  " + name, cols - len(tag) - len(right)), TRIM), (right, DIM)],
+            [(rule * cols, DIM)],
+        ]
+
+    def _entry(self, item, width, chosen, lead):
+        """One menu item as ``> [KEY  LABEL]``, cut to ``width`` with the
+        bracket kept."""
+        key, _, label = self._menu_label(item).strip().partition("  ")
+        head = "%s> [%s  " % (lead, key.strip())
+        label = label.strip()[:max(1, width - len(head) - 1)]
+        return (fit(head + label + "]", width), TRIM_REVERSE if item is chosen else NORMAL)
+
+    def _report(self, cols):
+        """HOME's ten rows above the list: what the deck knows, said plainly."""
+        blank = [(fit("", cols), NORMAL)]
+        clock = self.clock
+
+        def line(label, cells):
+            row = [(fit(" " + label, 14), DIM)] + cells
+            used = sum(len(text) for text, _ in row)
+            if used > cols:
+                return [(fit("".join(text for text, _ in row), cols), NORMAL)]
+            return row + [(" " * (cols - used), NORMAL)]
+
+        ready = " SYSTEM READY    "
+        date = "DATE %s    " % ("OK" if clock.confirmed else "UNCONFIRMED")
+        session = "LAST SESSION %s" % ("RECOVERED" if self.recovered else "OK")
+        room = cols - len(ready) - len(date)
+        if clock.confirmed:
+            day = clock.today()
+            greeting = "WELCOME BACK. IT IS %s %d %s %d." % (
+                self.DAYS[day.weekday()], day.day, self.MONTHS[day.month - 1], day.year)
+        else:
+            greeting = "WELCOME BACK. THE DATE IS NOT CONFIRMED."
+        if self.config["effects"]:
+            greeting = greeting[:int((self._mono() - self.mode_since) * TYPE_CPS) + 1]
+        if self.book is not None:
+            count, key = self._book_words(), self._goal_key()
+        else:
+            count, key = self.word_count(), self.doc_id
+        done, target = self.goals.progress(clock.iso(), key, count)
+        if target:
+            meter = goals_module.meter(done, target, 18, not self.config["ascii_display"])
+            progress = [("%d OF %d  " % (done, target), NORMAL), (meter, TRIM)]
+        else:
+            progress = [("%d WORDS" % done, NORMAL)]
+        by_session = self.goals.mode == goals_module.MODE_SESSION
+        title = display(self._current_title()).upper()
+        return [
+            [(ready, NORMAL), (date, DIM), (fit(session, room), BOLD if self.recovered else DIM)],
+            blank,
+            [(fit(" " + greeting, cols), NORMAL)],
+            blank,
+            line("LAST ENTRY", [(title[:cols - 15], TRIM)]),
+            line("ON FILE", [("{:,} WORDS".format(count), NORMAL)]),
+            line("SESSION" if by_session else "TODAY", progress),
+            blank,
+            [(fit(" WHERE WERE WE?", cols), NORMAL)],
+            blank,
+        ]
+
+    def _key_strip(self, cols):
+        """The last row of a menu: its keys, as keycaps."""
+        keys = [("ENTER", "SELECT"), ("A-Z", "JUMP")]
+        if self.mode != MODE_HOME:
+            keys.append(("ESC", "BACK"))
+        row = []
+        for cap, does in keys:
+            row += [(" %s " % cap, REVERSE), (" %s   " % does, DIM)]
+        used = sum(len(text) for text, _ in row)
+        return row + [(" " * max(0, cols - used), NORMAL)]
 
     def _render_docs(self, cols, body_rows):
         names = []
