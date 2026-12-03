@@ -452,6 +452,510 @@
  {
   "command": "solid.box",
   "params": {
+   "length": 85.4,
+   "width": 134.4,
+   "height": 19.8,
+   "corner": [
+    197.8,
+    9.3,
+    51.5
+   ],
+   "name": "insert_playdate_blank",
+   "body_name": "insert_playdate"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 78.0,
+   "width": 76.0,
+   "height": 10.7,
+   "corner": [
+    201.5,
+    38.5,
+    50.5
+   ],
+   "name": "insert_playdate_pocket",
+   "operation": "cut",
+   "targets": [
+    "insert_playdate"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 5.7,
+   "width": 74.0,
+   "height": 10.7,
+   "corner": [
+    278.5,
+    39.5,
+    50.5
+   ],
+   "name": "insert_playdate_notch1",
+   "operation": "cut",
+   "targets": [
+    "insert_playdate"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 30.0,
+   "width": 31.2,
+   "height": 10.7,
+   "corner": [
+    225.5,
+    113.5,
+    50.5
+   ],
+   "name": "insert_playdate_notch2",
+   "operation": "cut",
+   "targets": [
+    "insert_playdate"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 4.0,
+   "width": 3.1,
+   "height": 3.0,
+   "corner": [
+    198.3,
+    142.7,
+    66.3
+   ],
+   "name": "insert_playdate_lug1",
+   "operation": "join",
+   "targets": [
+    "insert_playdate"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 4.0,
+   "width": 3.1,
+   "height": 3.0,
+   "corner": [
+    274.2,
+    142.7,
+    66.3
+   ],
+   "name": "insert_playdate_lug2",
+   "operation": "join",
+   "targets": [
+    "insert_playdate"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": 196.8,
+   "name": "sk_insert_playdate_tip_relief"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     144.7,
+     66.1
+    ],
+    [
+     143.4,
+     66.1
+    ],
+    [
+     140.1,
+     50.5
+    ],
+    [
+     144.7,
+     50.5
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_insert_playdate_tip_relief",
+   "distance": 87.39999999999998,
+   "name": "insert_playdate_tip_relief",
+   "operation": "cut",
+   "targets": [
+    "insert_playdate"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 0.6,
+   "width": 3.4,
+   "height": 17.0,
+   "corner": [
+    204.9,
+    8.3,
+    50.5
+   ],
+   "name": "insert_playdate_tab_slot1",
+   "operation": "cut",
+   "targets": [
+    "insert_playdate"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 0.6,
+   "width": 3.4,
+   "height": 17.0,
+   "corner": [
+    215.5,
+    8.3,
+    50.5
+   ],
+   "name": "insert_playdate_tab_slot2",
+   "operation": "cut",
+   "targets": [
+    "insert_playdate"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 6.0,
+   "width": 1.8,
+   "height": 2.5,
+   "corner": [
+    207.5,
+    8.5,
+    53.0
+   ],
+   "name": "insert_playdate_tab_bump",
+   "operation": "join",
+   "targets": [
+    "insert_playdate"
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "insert_playdate",
+   "distance": 0.6,
+   "tangent_chain": false,
+   "name": "insert_playdate_tab_bump_ramp",
+   "edges": [
+    [
+     210.5,
+     8.5,
+     55.5
+    ]
+   ]
+  }
+ },
+ {
+  "command": "measure",
+  "params": {
+   "body": "insert_playdate",
+   "summary": true
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:/Users/jesse/AppData/Local/Temp/solidcraft-mcp-73564-34c74c30\\sidedeck_a026d34ef2\\insert_playdate.stl",
+   "bodies": [
+    "insert_playdate"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:/Users/jesse/AppData/Local/Temp/solidcraft-mcp-73564-34c74c30\\sidedeck_a026d34ef2\\insert_playdate.step",
+   "bodies": [
+    "insert_playdate"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 85.4,
+   "width": 134.4,
+   "height": 19.8,
+   "corner": [
+    197.8,
+    9.3,
+    51.5
+   ],
+   "name": "insert_xteink_blank",
+   "body_name": "insert_xteink"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 71.0,
+   "width": 116.0,
+   "height": 7.7,
+   "corner": [
+    205.0,
+    18.5,
+    50.5
+   ],
+   "name": "insert_xteink_pocket",
+   "operation": "cut",
+   "targets": [
+    "insert_xteink"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 9.2,
+   "width": 40.0,
+   "height": 7.7,
+   "corner": [
+    275.0,
+    56.5,
+    50.5
+   ],
+   "name": "insert_xteink_notch1",
+   "operation": "cut",
+   "targets": [
+    "insert_xteink"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 30.0,
+   "width": 11.2,
+   "height": 7.7,
+   "corner": [
+    225.5,
+    133.5,
+    50.5
+   ],
+   "name": "insert_xteink_notch2",
+   "operation": "cut",
+   "targets": [
+    "insert_xteink"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 4.0,
+   "width": 3.1,
+   "height": 3.0,
+   "corner": [
+    198.3,
+    142.7,
+    66.3
+   ],
+   "name": "insert_xteink_lug1",
+   "operation": "join",
+   "targets": [
+    "insert_xteink"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 4.0,
+   "width": 3.1,
+   "height": 3.0,
+   "corner": [
+    274.2,
+    142.7,
+    66.3
+   ],
+   "name": "insert_xteink_lug2",
+   "operation": "join",
+   "targets": [
+    "insert_xteink"
+   ]
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "YZ",
+   "offset": 196.8,
+   "name": "sk_insert_xteink_tip_relief"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     144.7,
+     66.1
+    ],
+    [
+     143.4,
+     66.1
+    ],
+    [
+     140.1,
+     50.5
+    ],
+    [
+     144.7,
+     50.5
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.solve",
+  "params": {}
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_insert_xteink_tip_relief",
+   "distance": 87.39999999999998,
+   "name": "insert_xteink_tip_relief",
+   "operation": "cut",
+   "targets": [
+    "insert_xteink"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 0.6,
+   "width": 3.4,
+   "height": 17.0,
+   "corner": [
+    204.9,
+    8.3,
+    50.5
+   ],
+   "name": "insert_xteink_tab_slot1",
+   "operation": "cut",
+   "targets": [
+    "insert_xteink"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 0.6,
+   "width": 3.4,
+   "height": 17.0,
+   "corner": [
+    215.5,
+    8.3,
+    50.5
+   ],
+   "name": "insert_xteink_tab_slot2",
+   "operation": "cut",
+   "targets": [
+    "insert_xteink"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 6.0,
+   "width": 1.8,
+   "height": 2.5,
+   "corner": [
+    207.5,
+    8.5,
+    53.0
+   ],
+   "name": "insert_xteink_tab_bump",
+   "operation": "join",
+   "targets": [
+    "insert_xteink"
+   ]
+  }
+ },
+ {
+  "command": "solid.chamfer",
+  "params": {
+   "body": "insert_xteink",
+   "distance": 0.6,
+   "tangent_chain": false,
+   "name": "insert_xteink_tab_bump_ramp",
+   "edges": [
+    [
+     210.5,
+     8.5,
+     55.5
+    ]
+   ]
+  }
+ },
+ {
+  "command": "measure",
+  "params": {
+   "body": "insert_xteink",
+   "summary": true
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:/Users/jesse/AppData/Local/Temp/solidcraft-mcp-73564-34c74c30\\sidedeck_a026d34ef2\\insert_xteink.stl",
+   "bodies": [
+    "insert_xteink"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:/Users/jesse/AppData/Local/Temp/solidcraft-mcp-73564-34c74c30\\sidedeck_a026d34ef2\\insert_xteink.step",
+   "bodies": [
+    "insert_xteink"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
    "length": 1.0,
    "width": 1.0,
    "height": 1.0,

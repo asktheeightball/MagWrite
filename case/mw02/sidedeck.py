@@ -37,6 +37,13 @@ INSERTS = {
                           note="Adafruit MagTag (PartPicker HW-013), landscape, screen to the door; published 80 x 53 x 9.3 mm. "
                                "LiPo in the cavity behind it. The notch in the wall is for a fingertip on the board's short edge, not for a plug: "
                                "an 80 mm board leaves no room for one in an 86 mm bay, so it charges out of the bay."),
+    "insert_playdate": dict(device=(76.0, 74.0, 9.0), clr=1.0, notches=(("+X", -37.0, 37.0), ("+Y", -15.0, 15.0)),
+                            note="Panic Playdate (PartPicker HW-205), published 76 x 74 x 9 mm. The whole crank side is open, to lift it out by; "
+                                 "the crank cannot be turned in the bay (the open door stands beside it). The channel toward the hinge end is for a "
+                                 "USB-C or headphone lead into the plug well."),
+    "insert_xteink": dict(device=(69.0, 114.0, 6.0), clr=1.0, notches=(("+X", -20.0, 20.0), ("+Y", -15.0, 15.0)),
+                          note="Xteink e-ink reader (not in PartPicker), about 114 x 69 x 6 mm from the handoff; upright. Side notch for a fingertip, "
+                               "channel toward the hinge end for a USB-C lead."),
 }
 
 
