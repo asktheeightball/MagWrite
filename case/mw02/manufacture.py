@@ -83,6 +83,11 @@ PARTS = {
 }
 OPTIONAL = {}        # none: the control electronics are fitted as standard (owner, 2026-12-01), so the two dummy parts are gone
 SPLIT = {"base_l": ("x_max", g.XS), "base_r": ("x_min", g.XS)}
+# Cutting the base in two can leave a layer body in several lumps, and the kernel then makes NEW bodies ("base_stripe (7)")
+# that no list written beforehand names. They were left out of base_r until 2026-12-02: a 2 mm slot under the rear wall,
+# which the slicer filled with supports (found on the owner's first print). So: run the cut alone first (a rollback batch),
+# read created_bodies in its reply, and write them here per revision. volume_check() fails if a part's STL lacks material.
+CUT_EXTRA_FILE = os.path.join(HERE, "scripts", "export_cut_extra.json")      # {"geometry_rev": ..., "base_r": ["base_stripe (7)"], "base_l": []}
 UP = {"+Z": ((1, 0, 0), (0, 1, 0), (0, 0, 1)), "-Z": ((1, 0, 0), (0, -1, 0), (0, 0, -1)),
       "+Y": ((1, 0, 0), (0, 0, -1), (0, 1, 0)), "-Y": ((1, 0, 0), (0, 0, 1), (0, -1, 0)),
       "+X": ((0, 0, -1), (0, 1, 0), (1, 0, 0)), "-X": ((0, 0, 1), (0, 1, 0), (-1, 0, 0))}
@@ -133,6 +138,9 @@ def jobs():
             bs = [b for b in bs if (box[b][0] < x - 0.01 if side == "x_max" else box[b][1] > x + 0.01)]
             cmds = [g.C("solid.box", length=x1 - x0, width=2000.0, height=2000.0, corner=[x0, -1000.0, -1000.0], operation="cut",
                         targets=bs, name=f"export_cut_{pid}")]
+            extra = json.load(open(CUT_EXTRA_FILE, encoding="utf-8")) if os.path.exists(CUT_EXTRA_FILE) else {}
+            assert extra.get("geometry_rev") == rev and pid in extra, f"{CUT_EXTRA_FILE}: no entry for {pid} at revision {rev} (see CUT_EXTRA_FILE in manufacture.py)"
+            bs = bs + list(extra[pid])                                      # the lumps the cut itself creates
             cmds.append(g.C("export", path=os.path.join(tdir, pid + ".stl"), bodies=bs))
             cmds.append(g.C("export", path=os.path.join(tdir, pid + ".step"), bodies=bs))
             cmds.append(g.C("export", path=os.path.join(tdir, pid + ".3mf"), bodies=bs))
@@ -203,6 +211,35 @@ def collect():
         n += 1
     missing = [pid for pid in PARTS if not os.path.exists(os.path.join(OUT, "stl_assembly_frame", pid + ".stl"))]
     print(f"{n} files collected from {src}; parts with no STL: {missing or 'none'}")
+    bad = volume_check()
+    print("volume check, every part's STL against its bodies: " + ("passed" if not bad else "FAILED: " + "; ".join(bad)))
+    assert not bad, "an exported part lacks material"
+
+
+def stl_volume(path):
+    v = 0.0
+    for t in read_stl(path):
+        (ax, ay, az), (bx, by, bz), (cx, cy, cz) = t[0:3], t[3:6], t[6:9]
+        v += ax * (by * cz - bz * cy) - ay * (bx * cz - bz * cx) + az * (bx * cy - by * cx)
+    return v / 6.0
+
+
+def volume_check(tol=0.004):
+    """Every part's exported STL holds the material of its bodies as the kernel measured them (PARTS.csv). A lump left out
+    of an export shows here. The two base halves are checked together. Returns the list of failures."""
+    import csv
+    vol = {r["body"]: float(r["volume_mm3"]) for r in csv.DictReader(open(os.path.join(HERE, "PARTS.csv"), encoding="utf-8"))}
+    src, bad, done = os.path.join(OUT, "stl_assembly_frame"), [], set()
+    for pid, (names, *_r) in PARTS.items():
+        group = [q for q in PARTS if PARTS[q][0] == names] if pid in SPLIT else [pid]
+        if pid in done:
+            continue
+        done.update(group)
+        want = sum(vol[b] for b in expand(names, list(vol)))
+        have = sum(stl_volume(os.path.join(src, q + ".stl")) for q in group)
+        if abs(have - want) > max(tol * want, 2.0):
+            bad.append("%s: STL %.0f mm3, bodies %.0f mm3 (%+.0f)" % (" + ".join(group), have, want, have - want))
+    return bad
 
 
 def turn(tris, up, yaw=0):

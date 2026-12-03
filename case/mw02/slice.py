@@ -71,9 +71,8 @@ TIMEOUT = 900
 # changes on top of the stock process; brim stays on the profile's default
 OVERRIDES = {
     "every part": {"wall_loops": "4", "sparse_infill_density": "25%", "sparse_infill_pattern": "gyroid"},
-    # support_expansion: a support 1 mm narrower all round. The auto supports put a needle into every 3 mm blind hole of the
-    # base; a dot of first layer does not hold on the plate, the nozzle drags it and plate 2 failed on that (2026-12-02)
-    "supports " + S_PLATE: {"enable_support": "1", "support_type": "normal(auto)", "support_on_build_plate_only": "1", "support_expansion": "-1.0"},
+    # (normal supports with support_expansion -1.0 were used until 2026-12-02: they fused to the base halves)
+    "supports " + S_PLATE: {"enable_support": "1", "support_type": "tree(auto)", "support_on_build_plate_only": "1"},   # tree only: the owner's first print (base halves, 2026-12-02) could not be freed of normal supports
     "supports " + S_NONE: {"enable_support": "0"},
     "audio_door": {"sparse_infill_density": "100%", "sparse_infill_pattern": "zig-zag"},
 }

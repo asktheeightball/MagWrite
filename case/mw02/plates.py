@@ -66,7 +66,9 @@ SLOT_PROFILE = (PETG, PETG2, PLA, PLA)        # project filaments 1 to 4
 FILAMENTS = (("ivory", "#E4D9BD"), ("orange", "#D2601A"), ("translucent amber", "#C8741C"), ("black", "#101010"))   # project filaments 1 to 4
 STRIPE = 2                                  # the filament of the base's stripe
 ARRANGE_ONLY = 5                            # stand-in filament that keeps the stripe plates apart while arranging
-PAD = 5.0                                   # mm kept clear around a part that prints with supports
+PAD = 10.0                                  # mm kept clear around a part that prints with supports
+PAD_BASE = 5.0                              # the base halves: with more, the arranger no longer places them beside their tower's strip
+pad_of = lambda pid: 0.0 if PARTS[pid][4] != S_PLATE else PAD_BASE if pid in S.COLOUR_PARTS else PAD   # tree supports spread wider than the part
 NO_TOWER = {"enable_prime_tower": "0"}      # see the module text
 LOGO_SRC = os.path.join(MAN, "print_logo")
 LOGO_OUT = os.path.join(MAN, "MW02_logo_parts.3mf")
@@ -277,7 +279,7 @@ def rewrite(layout, container, target, stock, logo3mf):
             cx, cy = t[9] - ax, t[10] - ay
             t[9], t[10] = cx + bx, cy + by
             place[by_id[pid]] = fmt(t)
-            m = PAD if PARTS[pid][4] == S_PLATE else 0.0
+            m = pad_of(pid)
             x0, y0, x1, y1 = turned_box(os.path.join(SRC, pid + ".stl"), t)
             boxes.setdefault(new + 1, []).append((cx + x0 - m, cy + y0 - m, cx + x1 + m, cy + y1 + m))
     logo_at = {}                            # logo object -> (plate, x, y of its corner): a logo object's frame is its body STL's
@@ -293,7 +295,7 @@ def rewrite(layout, container, target, stock, logo3mf):
             boxes[n] = [(128 - sx / 2, 128 - sy / 2, 128 + sx / 2, 128 + sy / 2)]
         else:                               # the lid nearly fills the plate: it goes to the front, the tower behind it
             x0, y0 = 128 - sx / 2, (12.0 if sy > 150 else 128 - sy / 2)
-            m = PAD if PARTS[plain][4] == S_PLATE else 0.0
+            m = pad_of(plain)
             boxes[n] = [(x0 - m, y0 - m, x0 + sx + m, y0 + sy + m)]
             logo_at[name] = (n, x0 + bx, y0 + by)
     towers = {}
@@ -773,7 +775,7 @@ def main(argv):
         raise SystemExit("no file %s (python logos.py, python doorpane.py, python kanotray.py, python sidedeck.py)" % ", ".join(missing))
     low = {p for p in ids if PARTS[p][3] == FILAMENTS[0][0] and S.stl_facts(os.path.join(SRC, p + ".stl"))[0][2] <= S.COLOUR_Z[0] + 1e-6}
     os.mkdir(os.path.join(work, "padded"))
-    pad = lambda p: PAD if PARTS[p][4] == S_PLATE else 0.0
+    pad = pad_of
     shown = [padded(p, os.path.join(work, "padded"), pad(p), TOWER_ROOM if p in S.COLOUR_PARTS else 0.0) if pad(p) or p in S.COLOUR_PARTS else f for p, f in zip(ids, real)]
     print("arranging %d parts ..." % len(ids))
     studio(work, "layout.3mf", (shown, [ARRANGE_ONLY if p in low or p in S.COLOUR_PARTS else filament_of(p) for p in ids]), filaments=5,
