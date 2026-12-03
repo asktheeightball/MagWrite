@@ -971,12 +971,12 @@
  {
   "command": "solid.box",
   "params": {
-   "length": 61.5,
-   "width": 106.0,
+   "length": 61.7,
+   "width": 106.2,
    "height": 19.3,
    "corner": [
-    209.75,
-    13.8,
+    209.65,
+    13.7,
     50.5
    ],
    "name": "insert_macropad_pocket",
@@ -990,14 +990,32 @@
   "command": "solid.box",
   "params": {
    "length": 18.0,
-   "width": 25.9,
+   "width": 25.8,
    "height": 19.3,
    "corner": [
     231.5,
-    118.8,
+    118.9,
     50.5
    ],
    "name": "insert_macropad_notch1",
+   "operation": "cut",
+   "targets": [
+    "insert_macropad"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 13.85,
+   "width": 18.0,
+   "height": 19.3,
+   "corner": [
+    270.35,
+    93.8,
+    50.5
+   ],
+   "name": "insert_macropad_notch2",
    "operation": "cut",
    "targets": [
     "insert_macropad"

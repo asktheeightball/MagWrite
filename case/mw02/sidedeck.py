@@ -11,7 +11,7 @@ It prints like insert_r4: back on the plate, no supports.
 pocket() is the general one: a device L x W x T lying flat behind the door, with notches through the insert's walls
 and an optional cavity behind the device. A cartridge is one entry in INSERTS.
 
-Device sizes here are PUBLISHED figures, not measurements. Measure before printing.
+Device sizes here are PUBLISHED figures, not measurements (the MacroPad: from the maker's CAD model). Measure before printing.
 """
 import json
 import os
@@ -44,11 +44,16 @@ INSERTS = {
     "insert_xteink": dict(device=(69.0, 114.0, 6.0), clr=1.0, notches=(("+X", -20.0, 20.0), ("+Y", -15.0, 15.0)),
                           note="Xteink e-ink reader (not in PartPicker), about 114 x 69 x 6 mm from the handoff; upright. Side notch for a fingertip, "
                                "channel toward the hinge end for a USB-C lead."),
-    "insert_macropad": dict(device=(59.5, 104.0, 17.6), clr=1.0, shift=(0.0, round(bay.OY0 + TAB_KEEP + 53.5 - bay.CY, 3)), notches=(("+Y", -9.0, 9.0),),
-                            note="Adafruit MacroPad RP2040 (product 5100), published 104 x 59.5 x 29 mm. Fitted with its USB-C end toward the hinge "
-                                 "(the pad turned half a turn; its firmware can rotate keys and display), plug and lead in the channel to the plug "
-                                 "well. The pocket is as deep as the bay allows (18.3 mm): keys and knob still stand in the door's space and about "
-                                 "level with the lid's face, so the door stays open and the pad comes out before the lid is shut."),
+    "insert_macropad": dict(device=(59.7, 104.2, 17.6), clr=1.0, shift=(0.0, round(bay.OY0 + TAB_KEEP + 53.5 - bay.CY, 3)),
+                            notches=(("+Y", -9.0, 9.0), ("+X", 27.0, 45.0)),
+                            note="Adafruit MacroPad RP2040 (product 5100, kit 5128). Sizes from Adafruit's own CAD model of the kit, not from the "
+                                 "owner's board: board 59.69 x 104.14 mm, 15.6 mm from the bottom plate's screw heads to the key plate's top, USB-C "
+                                 "in the middle of one short end and 1.1 mm proud of it, reset button 1.06 mm proud of one long edge. Fitted with "
+                                 "its USB-C end toward the hinge (the pad turned half a turn; its firmware can rotate keys and display), plug and "
+                                 "lead in the channel to the plug well. The side notch is for the reset button and the STEMMA QT socket. The pocket "
+                                 "is as deep as the bay allows (18.3 mm): the key plate lies 2.7 mm below the insert's face, the switch stems stand "
+                                 "7.8 mm above it and the encoder shaft 19 mm, keycaps and knob more, so the door stays open and the pad comes out "
+                                 "before the lid is shut."),
 }
 
 
