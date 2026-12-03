@@ -44,35 +44,41 @@ INSERTS = {
     "insert_xteink": dict(device=(69.0, 114.0, 6.0), clr=1.0, notches=(("+X", -20.0, 20.0), ("+Y", -15.0, 15.0)),
                           note="Xteink e-ink reader (not in PartPicker), about 114 x 69 x 6 mm from the handoff; upright. Side notch for a fingertip, "
                                "channel toward the hinge end for a USB-C lead."),
+    "insert_macropad": dict(device=(59.5, 104.0, 17.6), clr=1.0, shift=(0.0, round(bay.OY0 + TAB_KEEP + 53.5 - bay.CY, 3)), notches=(("+Y", -9.0, 9.0),),
+                            note="Adafruit MacroPad RP2040 (product 5100), published 104 x 59.5 x 29 mm. Fitted with its USB-C end toward the hinge "
+                                 "(the pad turned half a turn; its firmware can rotate keys and display), plug and lead in the channel to the plug "
+                                 "well. The pocket is as deep as the bay allows (18.3 mm): keys and knob still stand in the door's space and about "
+                                 "level with the lid's face, so the door stays open and the pad comes out before the lid is shut."),
 }
 
 
-def pocket(name, device=None, clr=1.0, notches=(), cavity=None, note=""):
+def pocket(name, device=None, clr=1.0, notches=(), cavity=None, shift=(0.0, 0.0), note=""):
     b = name
     c = [g.box(b, bay.OX0, bay.OX1, bay.OY0, bay.OY1, bay.Z0, bay.Z1, b + "_blank")]
     vol = (bay.OX1 - bay.OX0) * (bay.OY1 - bay.OY0) * DEPTH
     if device:
         sx, sy, t = device
-        x0, x1, y0, y1 = bay.CX - sx / 2 - clr, bay.CX + sx / 2 + clr, bay.CY - sy / 2 - clr, bay.CY + sy / 2 + clr
+        cx, cy = bay.CX + shift[0], bay.CY + shift[1]             # the device's centre
+        x0, x1, y0, y1 = cx - sx / 2 - clr, cx + sx / 2 + clr, cy - sy / 2 - clr, cy + sy / 2 + clr
         zp = bay.Z0 + SET_BACK + t + 0.4                       # pocket floor
         assert x0 - bay.OX0 >= WALL_MIN and bay.OX1 - x1 >= WALL_MIN, (name, "walls beside the pocket", x0 - bay.OX0)
         assert y0 - bay.OY0 >= TAB_KEEP and bay.OY1 - y1 >= bay.RELIEF + 1.0, (name, "pocket too near the tab or the lugs' end")
-        assert bay.Z1 - zp >= BACK_MIN, (name, "device too thick for the bay")
+        assert bay.Z1 - zp >= BACK_MIN - 1e-9, (name, "device too thick for the bay")
         c.append(g.cut(b, x0, x1, y0, y1, bay.Z0 - E, zp, b + "_pocket"))
         for i, (wall, a0, a1) in enumerate(notches):
             if wall in ("+X", "-X"):
-                assert y0 <= bay.CY + a0 < bay.CY + a1 <= y1
+                assert y0 <= cy + a0 < cy + a1 <= y1
                 nx = (x1 - E, bay.OX1 + E) if wall == "+X" else (bay.OX0 - E, x0 + E)
-                c.append(g.cut(b, nx[0], nx[1], bay.CY + a0, bay.CY + a1, bay.Z0 - E, zp, f"{b}_notch{i+1}"))
+                c.append(g.cut(b, nx[0], nx[1], cy + a0, cy + a1, bay.Z0 - E, zp, f"{b}_notch{i+1}"))
             else:
-                assert wall == "+Y" and x0 <= bay.CX + a0 < bay.CX + a1 <= x1, (name, "only the lugs' end (+Y, toward the plug well) may be notched: the tab is in the other")
-                assert bay.CX + a0 >= bay.LUGS[0][1] + 2.0 and bay.CX + a1 <= bay.LUGS[1][0] - 2.0, (name, "notch too near a lug")
-                c.append(g.cut(b, bay.CX + a0, bay.CX + a1, y1 - E, bay.OY1 + E, bay.Z0 - E, zp, f"{b}_notch{i+1}"))
+                assert wall == "+Y" and x0 <= cx + a0 < cx + a1 <= x1, (name, "only the lugs' end (+Y, toward the plug well) may be notched: the tab is in the other")
+                assert cx + a0 >= bay.LUGS[0][1] + 2.0 and cx + a1 <= bay.LUGS[1][0] - 2.0, (name, "notch too near a lug")
+                c.append(g.cut(b, cx + a0, cx + a1, y1 - E, bay.OY1 + E, bay.Z0 - E, zp, f"{b}_notch{i+1}"))
         if cavity:
             kx, ky, kd = cavity
             assert kx <= sx - 6.0 and ky <= sy - 6.0, (name, "the device needs a shelf to lie on round the cavity")
             assert bay.Z1 - (zp + kd) >= BACK_MIN - 1e-9, (name, "cavity too deep", bay.Z1 - zp - BACK_MIN)
-            c.append(g.cut(b, bay.CX - kx / 2, bay.CX + kx / 2, bay.CY - ky / 2, bay.CY + ky / 2, zp - E, zp + kd, b + "_cavity"))
+            c.append(g.cut(b, cx - kx / 2, cx + kx / 2, cy - ky / 2, cy + ky / 2, zp - E, zp + kd, b + "_cavity"))
     return bay._retention(b, c)
 
 

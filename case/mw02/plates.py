@@ -77,7 +77,7 @@ ACRYLIC = "audio_door_acrylic"               # the door frame for a laser-cut pa
 ACRYLIC_STL = os.path.join(MAN, "print_acrylic", ACRYLIC + ".stl")
 KANO = "kano_tray"                          # riser tray for the Kano keyboard (kanotray.py): one plain STL holding both halves, ivory
 KANO_STL = os.path.join(MAN, "print_options", KANO + ".stl")
-DECK = ("insert_blank", "insert_magtag", "insert_playdate", "insert_xteink")     # side-deck cartridges for the audio bay (sidedeck.py): plain STLs, ivory
+DECK = ("insert_blank", "insert_magtag", "insert_playdate", "insert_xteink", "insert_macropad")     # side-deck cartridges for the audio bay (sidedeck.py): plain STLs, ivory
 PLAIN = dict({ACRYLIC: ACRYLIC_STL, KANO: KANO_STL}, **{d: os.path.join(MAN, "print_options", d + ".stl") for d in DECK})       # options that are one plain STL (the others are logo objects)
 EXTRA = "nothing (an extra part)"           # what the Kano tray replaces
 # option plates, after the 47 parts: (object, the part it replaces, plate label). Print one INSTEAD of the plain part.
@@ -88,7 +88,8 @@ OPTIONS = (("lid_display_logo", "lid_display", "OPTION logo lid (AMS) - replaces
            ("insert_blank", EXTRA, "OPTION side-deck blank cartridge - an extra, for an empty bay"),
            ("insert_magtag", EXTRA, "OPTION side-deck MagTag cartridge - an extra, UNMEASURED device"),
            ("insert_playdate", EXTRA, "OPTION side-deck Playdate cartridge - an extra, UNMEASURED device"),
-           ("insert_xteink", EXTRA, "OPTION side-deck Xteink cartridge - an extra, UNMEASURED device"))
+           ("insert_xteink", EXTRA, "OPTION side-deck Xteink cartridge - an extra, UNMEASURED device"),
+           ("insert_macropad", EXTRA, "OPTION side-deck MacroPad cartridge - an extra, UNMEASURED device"))
 OPTION_OF = {o: plain for o, plain, _label in OPTIONS}
 OFF = 1000                                  # added to the logo objects' ids when they are merged into the project
 TOWER = (35.5, 35.5, 3.4, 3.4)              # room kept for a prime tower (x, y), and where its corner goes inside that room: a tower
@@ -514,7 +515,7 @@ def write_table(rows, bad, command):
           + ", ".join("plate %d: %s changes" % (r["plate"], r.get("tool_changes")) for r in opt_rows if len(r["filaments"]) > 1)
           + "). The acrylic door frame takes the laser-cut pane of `laser/door_pane.svg`. The Kano keyboard tray is two identical halves that lie side by side "
           "in the keyboard pocket under the turn buttons; the Kano keyboard (PartPicker HW-003) lies in their recess. Take them out to dock the TH40. The side-deck cartridges go in the audio bay in place of a player's insert "
-          "(same lugs and tab); the MagTag, Playdate and Xteink ones are drawn from published sizes, so measure each device before printing its cartridge.", "",
+          "(same lugs and tab); the MagTag, Playdate, Xteink and MacroPad ones are drawn from published sizes, so measure each device before printing its cartridge.", "",
           "Compared with slicing every part alone (`slicer_results.json`, %d parts): %.2f g and %s there, %.2f g and %s here. "
           "That is %+.2f g and %s %s: every job has about 7 minutes of start sequence and 0.33 g of purge, and here there are %d jobs, not %d."
           % (len([k for k in parts if k in PARTS]), g1, S.hm(s1), g, S.hm(s), g - g1, S.hm(abs(s - s1)), "less" if s < s1 else "more", len(main_rows), len([k for k in parts if k in PARTS])), ""]
