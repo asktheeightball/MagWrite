@@ -173,7 +173,9 @@ def joint_p(fid, p, axis, through, into, grip, length, head="csk", lid=False, st
                      axis=axis, through=list(through), into=into, engage=round(eng, 2), step=step, note=note))
 
 
-INSERTS = {"std": dict(length=5.7, name="M3 heat-set insert, about 5.7 long and 4.6 outside (owner's kit HW-162, to be measured)"),
+# "std": the owner measured the kit's M3 inserts on 2026-12-04: 6, 8 and 10 long, all 4.2 outside. The 6 mm one is used. The hole stays as drawn for 5.7
+# (4.0 across, 6.5 deep, a 3.3 mm hole for the screw beyond it): 0.2 mm of bite on the knurls and 0.5 mm under the insert, so no reprint
+INSERTS = {"std": dict(length=5.7, name="M3 heat-set insert, 6 long and 4.2 outside (owner's kit HW-162)"),
            "short": dict(length=3.0, name="M3 heat-set insert, 3.0 long, 4.6 outside (CNC Kitchen short)")}
 INS_HOLE = 4.0          # printed hole for both (the makers' figure); 1.6 mm of wall round it at least
 

@@ -23,7 +23,7 @@ MAXB = eng_power.MAX_BANK
 FIELDS = ["id", "group", "description", "qty", "specification", "material", "supplier_or_reference", "compatibility", "status", "assembly_step"]
 STD = {"csk": "ISO 10642 (DIN 7991) hex socket countersunk", "btn": "ISO 7380 hex socket button head", "cap": "DIN 912 hex socket cap"}
 # where each fastener comes from in the owner's inventory (PartPicker HW ids; checked 2026-12-02)
-OWNED = {"M3 heat-set insert, about 5.7 long and 4.6 outside (owner's kit HW-162, to be measured)": "owned: HW-162 kit (measure one first)",
+OWNED = {"M3 heat-set insert, 6 long and 4.2 outside (owner's kit HW-162)": "owned: HW-162 kit, the 6 mm long one",
          ("M3", 10.0, "csk"): "owned: HW-272 (6 packs; count the pieces)", ("M3", 16.0, "csk"): "owned: HW-273 (20)",
          ("M3", 16.0, "btn"): "owned: black screw kit HW-164", ("M3", 8.0, "btn"): "owned: black screw kit HW-164",
          ("M5", 25.0, "cap"): "owned: HW-271 (10)", "M5 flange nut": "owned: HW-274 (5)", "DIN 934 M3 hex nut": "owned: HW-275 (20)"}
