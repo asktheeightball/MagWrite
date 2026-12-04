@@ -1,19 +1,132 @@
 {
- "geometry_rev": "a026d34ef2",
- "stale_checks": [],
+ "geometry_rev": "8ee28b5f8d",
+ "stale_checks": [
+  "chk_cable_flex",
+  "chk_keys",
+  "chk_sweep_audio_echo",
+  "chk_sweep_audio_r4",
+  "chk_sweep_door_echo",
+  "chk_sweep_door_r4",
+  "chk_sweep_keyboard",
+  "chk_sweep_slides"
+ ],
  "rows": [
   {
    "state": "cable at lid 0",
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       8.0,
+       49.0
+      ],
+      [
+       21.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       8.0,
+       49.0
+      ],
+      [
+       133.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       142.0,
+       49.0
+      ],
+      [
+       21.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       142.0,
+       49.0
+      ],
+      [
+       133.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.1,
+       7.3,
+       49.0
+      ],
+      [
+       157.2,
+       10.3,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       142.7,
+       49.0
+      ],
+      [
+       177.2,
+       145.7,
+       56.5
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_cable_flex",
    "geometry_rev": "a026d34ef2"
   },
@@ -22,14 +135,118 @@
    "checked": 123,
    "reported": 49,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
+    "UNEXPLAINED": 6,
     "detent in transit": 2
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       27.9,
+       131.7
+      ],
+      [
+       21.5,
+       34.2,
+       139.7
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       27.9,
+       131.7
+      ],
+      [
+       133.5,
+       34.2,
+       139.7
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       143.9,
+       64.7
+      ],
+      [
+       21.5,
+       150.3,
+       72.7
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       143.9,
+       64.7
+      ],
+      [
+       133.5,
+       149.7,
+       72.4
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.1,
+       27.3,
+       132.0
+      ],
+      [
+       157.2,
+       33.6,
+       140.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       144.5,
+       64.3
+      ],
+      [
+       177.2,
+       150.9,
+       72.3
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_cable_flex",
    "geometry_rev": "a026d34ef2"
   },
@@ -38,14 +255,118 @@
    "checked": 123,
    "reported": 49,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
+    "UNEXPLAINED": 6,
     "detent in transit": 2
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       87.2,
+       193.5
+      ],
+      [
+       21.5,
+       95.2,
+       199.9
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       87.2,
+       193.5
+      ],
+      [
+       133.5,
+       95.2,
+       199.9
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       154.2,
+       77.5
+      ],
+      [
+       21.5,
+       162.2,
+       83.8
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       154.2,
+       77.5
+      ],
+      [
+       133.5,
+       161.9,
+       83.3
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.1,
+       86.8,
+       194.1
+      ],
+      [
+       157.2,
+       94.8,
+       200.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       154.5,
+       76.9
+      ],
+      [
+       177.2,
+       162.5,
+       83.2
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_cable_flex",
    "geometry_rev": "a026d34ef2"
   },
@@ -54,14 +375,118 @@
    "checked": 123,
    "reported": 49,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
+    "UNEXPLAINED": 6,
     "detent in transit": 2
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       170.0,
+       218.0
+      ],
+      [
+       21.5,
+       177.5,
+       221.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       170.0,
+       218.0
+      ],
+      [
+       133.5,
+       177.5,
+       221.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       170.0,
+       84.0
+      ],
+      [
+       21.5,
+       177.5,
+       87.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       170.0,
+       84.0
+      ],
+      [
+       133.5,
+       177.5,
+       87.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.1,
+       170.0,
+       218.7
+      ],
+      [
+       157.2,
+       177.5,
+       221.7
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       170.0,
+       83.3
+      ],
+      [
+       177.2,
+       177.5,
+       86.3
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_cable_flex",
    "geometry_rev": "a026d34ef2"
   },
@@ -70,13 +495,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_cable_flex",
    "geometry_rev": "a026d34ef2"
   },
@@ -85,23 +614,127 @@
    "checked": 123,
    "reported": 51,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
+    "UNEXPLAINED": 6,
     "switch travel": 4
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       8.0,
+       49.0
+      ],
+      [
+       21.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       8.0,
+       49.0
+      ],
+      [
+       133.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       142.0,
+       49.0
+      ],
+      [
+       21.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       142.0,
+       49.0
+      ],
+      [
+       133.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       7.3,
+       49.0
+      ],
+      [
+       157.2,
+       10.3,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       142.7,
+       49.0
+      ],
+      [
+       177.2,
+       145.7,
+       56.5
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_keys",
    "geometry_rev": "a026d34ef2"
   },
   {
    "state": "closed",
-   "checked": 123,
-   "reported": 47,
+   "checked": 129,
+   "reported": 41,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41
    },
    "unexplained": [],
    "unchecked": [],
@@ -109,14 +742,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static1",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "closed, Echo Mini",
-   "checked": 123,
-   "reported": 47,
+   "checked": 129,
+   "reported": 41,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41
    },
    "unexplained": [],
    "unchecked": [],
@@ -124,14 +757,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static1",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "closed, no player",
-   "checked": 121,
-   "reported": 47,
+   "checked": 127,
+   "reported": 41,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41
    },
    "unexplained": [],
    "unchecked": [],
@@ -139,14 +772,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static1",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "closed, cables in",
-   "checked": 129,
-   "reported": 47,
+   "checked": 135,
+   "reported": 41,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41
    },
    "unexplained": [],
    "unchecked": [],
@@ -154,14 +787,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static1",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "open 115",
-   "checked": 123,
-   "reported": 47,
+   "checked": 129,
+   "reported": 41,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41
    },
    "unexplained": [],
    "unchecked": [],
@@ -169,14 +802,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static1",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "open 115, door open, R4",
-   "checked": 123,
-   "reported": 47,
+   "checked": 129,
+   "reported": 41,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41
    },
    "unexplained": [],
    "unchecked": [],
@@ -184,14 +817,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static2",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "open 115, door open, Echo Mini",
-   "checked": 123,
-   "reported": 47,
+   "checked": 129,
+   "reported": 41,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41
    },
    "unexplained": [],
    "unchecked": [],
@@ -199,14 +832,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static2",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "open 115, door open, bay empty",
-   "checked": 121,
-   "reported": 47,
+   "checked": 127,
+   "reported": 41,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41
    },
    "unexplained": [],
    "unchecked": [],
@@ -214,14 +847,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static2",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "open 115, latches open, keyboard out",
-   "checked": 123,
-   "reported": 47,
+   "checked": 129,
+   "reported": 41,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41
    },
    "unexplained": [],
    "unchecked": [],
@@ -229,14 +862,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static2",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "open 115, cartridge out",
-   "checked": 123,
-   "reported": 47,
+   "checked": 129,
+   "reported": 41,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41
    },
    "unexplained": [],
    "unchecked": [],
@@ -244,14 +877,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static2",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "open 115, cables in",
-   "checked": 129,
-   "reported": 47,
+   "checked": 135,
+   "reported": 41,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41
    },
    "unexplained": [],
    "unchecked": [],
@@ -259,14 +892,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static3",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "open 60",
-   "checked": 123,
-   "reported": 49,
+   "checked": 129,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -275,20 +908,124 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_static3",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "echo: door open 90",
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -297,13 +1034,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -312,13 +1153,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -327,13 +1272,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -342,13 +1391,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -357,13 +1510,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -372,13 +1629,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -387,13 +1748,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -402,13 +1867,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -417,13 +1986,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -432,13 +2105,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -447,13 +2224,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -462,13 +2343,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -477,13 +2462,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -492,13 +2581,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -507,13 +2700,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -522,13 +2819,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -537,13 +2938,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -552,13 +3057,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -567,13 +3176,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -582,13 +3295,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -597,13 +3414,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -612,13 +3533,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -627,13 +3652,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_audio_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -642,13 +3771,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -657,13 +3890,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -672,13 +4009,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -687,13 +4128,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -702,13 +4247,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -717,13 +4366,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -732,13 +4485,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -747,13 +4604,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -762,13 +4723,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_echo",
    "geometry_rev": "a026d34ef2"
   },
@@ -777,13 +4842,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -792,13 +4961,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -807,13 +5080,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -822,13 +5199,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -837,13 +5318,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -852,13 +5437,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -867,13 +5556,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -882,13 +5675,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -897,13 +5794,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.2,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_door_r4",
    "geometry_rev": "a026d34ef2"
   },
@@ -912,13 +5913,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_keyboard",
    "geometry_rev": "a026d34ef2"
   },
@@ -927,13 +6032,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_keyboard",
    "geometry_rev": "a026d34ef2"
   },
@@ -942,13 +6151,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_keyboard",
    "geometry_rev": "a026d34ef2"
   },
@@ -957,13 +6270,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_keyboard",
    "geometry_rev": "a026d34ef2"
   },
@@ -972,13 +6389,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_keyboard",
    "geometry_rev": "a026d34ef2"
   },
@@ -987,13 +6508,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_keyboard",
    "geometry_rev": "a026d34ef2"
   },
@@ -1002,13 +6627,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_keyboard",
    "geometry_rev": "a026d34ef2"
   },
@@ -1017,13 +6746,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_keyboard",
    "geometry_rev": "a026d34ef2"
   },
@@ -1032,13 +6865,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_keyboard",
    "geometry_rev": "a026d34ef2"
   },
@@ -1047,22 +6984,126 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       239.8,
+       201.6
+      ],
+      [
+       21.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       239.8,
+       201.6
+      ],
+      [
+       133.5,
+       247.8,
+       207.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       183.1,
+       80.1
+      ],
+      [
+       21.5,
+       191.2,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       183.1,
+       80.7
+      ],
+      [
+       133.5,
+       191.0,
+       86.0
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       240.1,
+       202.2
+      ],
+      [
+       157.2,
+       248.1,
+       208.1
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       182.9,
+       79.5
+      ],
+      [
+       177.2,
+       190.9,
+       85.4
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_keyboard",
    "geometry_rev": "a026d34ef2"
   },
   {
    "state": "lid 5",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1071,14 +7112,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 10",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1087,14 +7128,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 15",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1103,14 +7144,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 20",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1119,14 +7160,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 25",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1135,14 +7176,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 30",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1151,14 +7192,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 35",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1167,14 +7208,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 40",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1183,14 +7224,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 45",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1199,14 +7240,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 50",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1215,14 +7256,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 55",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1231,14 +7272,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 60",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1247,14 +7288,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 65",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1263,14 +7304,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 70",
-   "checked": 122,
-   "reported": 47,
+   "checked": 128,
+   "reported": 41,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41
    },
    "unexplained": [],
    "unchecked": [],
@@ -1278,14 +7319,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 75",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1294,14 +7335,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 80",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1310,14 +7351,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 85",
-   "checked": 122,
-   "reported": 47,
+   "checked": 128,
+   "reported": 41,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41
    },
    "unexplained": [],
    "unchecked": [],
@@ -1325,14 +7366,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 90",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1341,14 +7382,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 95",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1357,14 +7398,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 100",
-   "checked": 122,
-   "reported": 47,
+   "checked": 128,
+   "reported": 41,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41
    },
    "unexplained": [],
    "unchecked": [],
@@ -1372,14 +7413,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 105",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1388,14 +7429,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 110",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "detent in transit": 2
    },
    "unexplained": [],
@@ -1404,14 +7445,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 115",
-   "checked": 122,
-   "reported": 47,
+   "checked": 128,
+   "reported": 41,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41
    },
    "unexplained": [],
    "unchecked": [],
@@ -1419,14 +7460,14 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "lid 116 (1 deg past the stop: the stop rib, and the pawls 1 deg out of their notch, must be the only overlaps)",
-   "checked": 122,
-   "reported": 49,
+   "checked": 128,
+   "reported": 43,
    "by_rule": {
-    "thread forming": 47,
+    "thread forming": 41,
     "designed stop": 2
    },
    "unexplained": [],
@@ -1435,20 +7476,124 @@
    "budget_exceeded": false,
    "passed": true,
    "check": "chk_sweep_lid",
-   "geometry_rev": "a026d34ef2"
+   "geometry_rev": "8ee28b5f8d"
   },
   {
    "state": "cartridge 25 mm out",
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       8.0,
+       49.0
+      ],
+      [
+       21.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       8.0,
+       49.0
+      ],
+      [
+       133.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       142.0,
+       49.0
+      ],
+      [
+       21.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       142.0,
+       49.0
+      ],
+      [
+       133.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       7.3,
+       49.0
+      ],
+      [
+       157.2,
+       10.3,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       142.7,
+       49.0
+      ],
+      [
+       177.2,
+       145.7,
+       56.5
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_slides",
    "geometry_rev": "a026d34ef2"
   },
@@ -1457,13 +7602,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       8.0,
+       49.0
+      ],
+      [
+       21.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       8.0,
+       49.0
+      ],
+      [
+       133.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       142.0,
+       49.0
+      ],
+      [
+       21.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       142.0,
+       49.0
+      ],
+      [
+       133.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       7.3,
+       49.0
+      ],
+      [
+       157.2,
+       10.3,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       142.7,
+       49.0
+      ],
+      [
+       177.2,
+       145.7,
+       56.5
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_slides",
    "geometry_rev": "a026d34ef2"
   },
@@ -1472,13 +7721,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       8.0,
+       49.0
+      ],
+      [
+       21.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       8.0,
+       49.0
+      ],
+      [
+       133.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       142.0,
+       49.0
+      ],
+      [
+       21.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       142.0,
+       49.0
+      ],
+      [
+       133.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       7.3,
+       49.0
+      ],
+      [
+       157.2,
+       10.3,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       142.7,
+       49.0
+      ],
+      [
+       177.2,
+       145.7,
+       56.5
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_slides",
    "geometry_rev": "a026d34ef2"
   },
@@ -1487,13 +7840,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       8.0,
+       49.0
+      ],
+      [
+       21.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       8.0,
+       49.0
+      ],
+      [
+       133.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       142.0,
+       49.0
+      ],
+      [
+       21.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       142.0,
+       49.0
+      ],
+      [
+       133.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       7.3,
+       49.0
+      ],
+      [
+       157.2,
+       10.3,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       142.7,
+       49.0
+      ],
+      [
+       177.2,
+       145.7,
+       56.5
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_slides",
    "geometry_rev": "a026d34ef2"
   },
@@ -1502,13 +7959,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       8.0,
+       49.0
+      ],
+      [
+       21.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       8.0,
+       49.0
+      ],
+      [
+       133.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       142.0,
+       49.0
+      ],
+      [
+       21.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       142.0,
+       49.0
+      ],
+      [
+       133.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       7.3,
+       49.0
+      ],
+      [
+       157.2,
+       10.3,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       142.7,
+       49.0
+      ],
+      [
+       177.2,
+       145.7,
+       56.5
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_slides",
    "geometry_rev": "a026d34ef2"
   },
@@ -1517,13 +8078,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       8.0,
+       49.0
+      ],
+      [
+       21.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       8.0,
+       49.0
+      ],
+      [
+       133.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       142.0,
+       49.0
+      ],
+      [
+       21.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       142.0,
+       49.0
+      ],
+      [
+       133.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       7.3,
+       49.0
+      ],
+      [
+       157.2,
+       10.3,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       142.7,
+       49.0
+      ],
+      [
+       177.2,
+       145.7,
+       56.5
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_slides",
    "geometry_rev": "a026d34ef2"
   },
@@ -1532,13 +8197,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       8.0,
+       49.0
+      ],
+      [
+       21.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       8.0,
+       49.0
+      ],
+      [
+       133.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       142.0,
+       49.0
+      ],
+      [
+       21.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       142.0,
+       49.0
+      ],
+      [
+       133.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       7.3,
+       49.0
+      ],
+      [
+       157.2,
+       10.3,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       142.7,
+       49.0
+      ],
+      [
+       177.2,
+       145.7,
+       56.5
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_slides",
    "geometry_rev": "a026d34ef2"
   },
@@ -1547,13 +8316,117 @@
    "checked": 123,
    "reported": 47,
    "by_rule": {
-    "thread forming": 47
+    "thread forming": 41,
+    "UNEXPLAINED": 6
    },
-   "unexplained": [],
+   "unexplained": [
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       8.0,
+       49.0
+      ],
+      [
+       21.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       130.5,
+       8.0,
+       49.0
+      ],
+      [
+       133.5,
+       11.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel3",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       18.5,
+       142.0,
+       49.0
+      ],
+      [
+       21.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_bezel4",
+     "volume_mm3": 6.718,
+     "bbox": [
+      [
+       130.5,
+       142.0,
+       49.0
+      ],
+      [
+       133.5,
+       145.0,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip1",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       154.2,
+       7.3,
+       49.0
+      ],
+      [
+       157.2,
+       10.3,
+       56.5
+      ]
+     ]
+    },
+    {
+     "a": "lid_display",
+     "b": "HW_scr_strip2",
+     "volume_mm3": 10.073,
+     "bbox": [
+      [
+       174.1,
+       142.7,
+       49.0
+      ],
+      [
+       177.2,
+       145.7,
+       56.5
+      ]
+     ]
+    }
+   ],
    "unchecked": [],
    "truncated": false,
    "budget_exceeded": false,
-   "passed": true,
+   "passed": false,
    "check": "chk_sweep_slides",
    "geometry_rev": "a026d34ef2"
   }
