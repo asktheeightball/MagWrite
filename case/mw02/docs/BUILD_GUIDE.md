@@ -58,15 +58,15 @@ A 2 mm and a 4 mm hex key, a soldering iron (for the switch tray, and with the M
 
 | Plate | Parts | Filament | Time |
 |---|---|---|---|
-| 1 | `lid_display`, `hinge_barrel_r`, `hinge_barrel_l`, `base_rail`, `io_rear`, `switch_tray`, `dial_carrier`, `sd_hatch`, `hinge_pawl_l`, `hinge_pawl_r`, `foot_rr`, `foot_rl`, `foot_r` | 299 g | 9h15m |
-| 2 | `base_r` (ivory with the orange stripe) | 165 g | 4h47m |
-| 3 | `base_l` (ivory with the orange stripe) | 181 g | 5h38m |
-| 4 | `lid_audio`, `insert_echo`, `deck_pi`, `io_side`, `front_latch`, `key_strip`, `hinge_ear_l`, `foot_l` | 240 g | 8h27m |
-| 5 | `bank_carrier`, `insert_r4`, `deck_bank`, `base_keel`, `hinge_ear_r`, `knob`, `ffc_cover` | 134 g | 3h34m |
-| 6 | `lcd_bezel`, `name_plate` | 54 g | 1h39m |
-| 7 | `lid_spine`, `door_bezel` | 30 g | 1h02m |
-| 8 | orange: `door_latch`, `button4`, `kb_latch_r`, `kb_latch_l`, `bank_pull` | 5 g | 20m |
-| 9 | translucent amber: `audio_door` | 40 g | 54m |
+| 1 | `lid_display`, `hinge_barrel_r`, `hinge_barrel_l`, `base_keel`, `io_rear`, `key_strip`, `hinge_ear_l`, `hinge_pawl_l`, `hinge_pawl_r`, `foot_rr` | 280 g | 8h56m |
+| 2 | `base_r` (ivory with the orange stripe) | 165 g | 5h09m |
+| 3 | `base_l` (ivory with the orange stripe) | 181 g | 5h58m |
+| 4 | `lid_audio`, `insert_echo`, `io_side`, `switch_tray`, `sd_hatch`, `foot_rl`, `foot_r` | 223 g | 8h02m |
+| 5 | `bank_carrier`, `insert_r4`, `deck_pi`, `name_plate`, `front_latch`, `hinge_ear_r`, `knob`, `ffc_cover` | 132 g | 4h02m |
+| 6 | `base_rail`, `lid_spine`, `lcd_bezel`, `foot_l` | 89 g | 3h08m |
+| 7 | `door_bezel`, `deck_bank`, `dial_carrier` | 33 g | 1h10m |
+| 8 | orange: `door_latch`, `button4`, `kb_latch_r`, `kb_latch_l`, `bank_pull` | 5 g | 21m |
+| 9 | translucent amber: `audio_door` | 40 g | 1h04m |
 
 Plates 10 to 18 are options (section 7). `manufacturing/PLATES.md` is the full, generated list.
 
