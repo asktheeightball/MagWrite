@@ -54,21 +54,22 @@ A 2 mm and a 4 mm hex key, a soldering iron (for the switch tray, and with the M
 
 ## 2. Print
 
-![The nine plates](build/plates.png)
+![The plates, as first arranged; the table below is current](build/plates.png)
 
 | Plate | Parts | Filament | Time |
 |---|---|---|---|
-| 1 | `lid_display`, `hinge_barrel_r`, `hinge_barrel_l`, `base_keel`, `io_rear`, `key_strip`, `hinge_ear_l`, `hinge_pawl_l`, `hinge_pawl_r`, `foot_rr` | 280 g | 8h56m |
-| 2 | `base_r` (ivory with the orange stripe) | 165 g | 5h09m |
-| 3 | `base_l` (ivory with the orange stripe) | 181 g | 5h58m |
-| 4 | `lid_audio`, `insert_echo`, `io_side`, `switch_tray`, `sd_hatch`, `foot_rl`, `foot_r` | 223 g | 8h02m |
-| 5 | `bank_carrier`, `insert_r4`, `deck_pi`, `name_plate`, `front_latch`, `hinge_ear_r`, `knob`, `ffc_cover` | 132 g | 4h02m |
-| 6 | `base_rail`, `lid_spine`, `lcd_bezel`, `foot_l` | 89 g | 3h08m |
-| 7 | `door_bezel`, `deck_bank`, `dial_carrier` | 33 g | 1h10m |
-| 8 | orange: `door_latch`, `button4`, `kb_latch_r`, `kb_latch_l`, `bank_pull` | 5 g | 21m |
-| 9 | translucent amber: `audio_door` | 40 g | 1h04m |
+| 1 | base build: `base_keel`, `base_rail`, `bank_carrier`, `deck_pi`, `io_rear`, `io_side`, `sd_hatch`, `ffc_cover`, `hinge_pawl_l`, `hinge_pawl_r`, `foot_l`, `foot_r`, `foot_rl`, `foot_rr` | 126 g | 4h04m |
+| 2 | `base_l` (ivory with the orange stripe) | 181 g | 5h58m |
+| 3 | `base_r` (ivory with the orange stripe) | 165 g | 5h09m |
+| 4 | `lid_display`, `hinge_barrel_r`, `hinge_barrel_l`, `switch_tray` | 258 g | 8h10m |
+| 5 | `lid_audio`, `insert_echo`, `front_latch`, `hinge_ear_l`, `hinge_ear_r` | 220 g | 7h54m |
+| 6 | `insert_r4`, `lid_spine`, `name_plate`, `key_strip`, `knob` | 84 g | 2h44m |
+| 7 | `lcd_bezel` | 35 g | 1h15m |
+| 8 | `door_bezel`, `deck_bank`, `dial_carrier` | 33 g | 1h10m |
+| 9 | orange: `door_latch`, `button4`, `kb_latch_r`, `kb_latch_l`, `bank_pull` | 5 g | 21m |
+| 10 | translucent amber: `audio_door` | 40 g | 1h04m |
 
-Plates 10 to 18 are options (section 7). `manufacturing/PLATES.md` is the full, generated list.
+Plates 1, 2, 3, 8 and 9 are everything for the base (assembly steps 1 to 5). Plates 11 to 19 are options (section 7). `manufacturing/PLATES.md` is the full, generated list.
 
 How to print:
 

@@ -69,6 +69,16 @@ STRIPE = 2                                  # the filament of the base's stripe
 ARRANGE_ONLY = 5                            # stand-in filament that keeps the stripe plates apart while arranging
 PAD = 10.0                                  # mm kept clear around a part that prints with supports
 PAD_BASE = 5.0                              # the base halves: with more, the arranger no longer places them beside their tower's strip
+# Plates by build stage (owner, 2026-12-04: "I printed 2, 3 and 7. Now I want to build the base"). The arranger keeps
+# filaments apart, so each group is shown to it as a filament of its own. BASE_BUILD with the two base halves (plates 2, 3)
+# and deck_bank is everything ivory that assembly steps 1 to 5 and the cable cover need.
+BASE_BUILD = ("base_keel", "base_rail", "foot_l", "foot_r", "foot_rl", "foot_rr", "io_rear", "io_side", "deck_pi", "bank_carrier",
+              "sd_hatch", "hinge_pawl_l", "hinge_pawl_r", "ffc_cover")
+PRINTED = ("door_bezel", "deck_bank", "dial_carrier")       # printed already (the plate 7 of that day): kept a plate of their own
+ARRANGE_AS = {p: 4 for p in BASE_BUILD + PRINTED}     # black's slot: no part of the main set is black
+# Two arranger runs, the lid's ivory parts and the plate already printed in the second: asked for ten plates in one run,
+# the arranger heaps the big parts on one plate (seen 2026-12-04 with a sixth and a seventh stand-in filament, and with 4).
+SECOND_RUN = lambda p: filament_of(p) == 1 and p not in BASE_BUILD and p not in S.COLOUR_PARTS
 PAD_FLAT = 4.0                              # parts without supports: plate 5 had parts 1.4 mm from the bed's edge, where the first layer let go (2026-12-04)
 pad_of = lambda pid: PAD_FLAT if PARTS[pid][4] != S_PLATE else PAD_BASE if pid in S.COLOUR_PARTS else PAD   # tree supports spread wider than the part
 NO_TOWER = {"enable_prime_tower": "0"}      # see the module text
@@ -167,7 +177,7 @@ def studio(work, name, inputs, filaments=0, extra=(), one_profile=False):
                 "--load-settings", os.path.join(work, "machine.json") + ";" + os.path.join(work, "process.json"),
                 "--load-filaments", ";".join(os.path.join(work, "filament_%d.json" % (2 if one_profile else i % len(SLOT_PROFILE) + 1)) for i in range(filaments)),
                 "--load-filament-ids", ",".join(str(s) for s in slots),
-                "--filament-colour", ";".join(([h for _c, h in FILAMENTS] + [FILAMENTS[0][1]])[:filaments])]
+                "--filament-colour", ";".join(([h for _c, h in FILAMENTS] + [FILAMENTS[0][1]] * 3)[:filaments])]
     cmd += list(extra) + ["--debug", "2", "--outputdir", work, "--export-3mf", name] + inputs
     for f in ("result.json", name):
         if os.path.exists(os.path.join(work, f)):
@@ -258,23 +268,32 @@ def plate_label(n, ids, size):
 
 def rewrite(layout, container, target, stock, logo3mf):
     """Step 2 of the module text: the container's objects at the layout's places, then the option plates, as the project that is to be validated."""
-    lay_plates, lay = read_project(layout)
+    lay, groups, org = {}, [], []           # the layouts one after another: objects, plates' parts, plates' origins
+    for path in layout:
+        lp, lo = read_project(path)
+        lay.update({(path, k): o for k, o in lo.items()})
+        groups += [[lo[o]["id"] for o in p["objects"]] for p in lp]
+        org += [origin(k, len(lp)) for k in range(len(lp))]
     plates, objects = read_project(container)
     by_id = {o["id"]: oid for oid, o in objects.items()}
     where = {o["id"]: o for o in lay.values()}
     if sorted(p for p in by_id if p not in PLAIN) != sorted(where) or any(len(o["plates"]) != 1 for o in where.values()):
         raise SystemExit("the arranger left parts off the plates: %s" % sorted(p for p, o in where.items() if len(o["plates"]) != 1))
     size = {p: S.stl_facts(os.path.join(SRC, p + ".stl"))[0] for p in where}
-    groups = [[lay[o]["id"] for o in p["objects"]] for p in lay_plates]
     fmt = lambda t: " ".join("%.9g" % v for v in t)
+    if os.environ.get("MW02_SHOW_GROUPS"):
+        for g in groups:
+            print("  arranged together: " + ", ".join(g))
 
     def rank(i):                            # ivory first with the biggest shell first, then orange, amber, black
-        return (min(filament_of(p) for p in groups[i]), -max(size[p][0] * size[p][1] * size[p][2] for p in groups[i]), i)
+        ids = set(groups[i])                # ivory: the base build's plate, the base halves, the lid's plates, the plate already printed
+        stage = 0 if ids & set(BASE_BUILD) else 1 if ids & set(S.COLOUR_PARTS) else 3 if ids & set(PRINTED) else 2
+        return (min(filament_of(p) for p in groups[i]), stage, -max(size[p][0] * size[p][1] * size[p][2] for p in groups[i]), i)
     order = sorted((i for i in range(len(groups)) if groups[i]), key=rank)
     total = len(order) + len(OPTIONS)
     place, boxes, names = {}, {}, {}        # boxes: plate -> what stands on it, plate coordinates, supports' room included
     for new, old in enumerate(order):
-        (ax, ay), (bx, by) = origin(old, len(groups)), origin(new, total)
+        (ax, ay), (bx, by) = org[old], origin(new, total)
         names[new + 1] = plate_label(new + 1, groups[old], size)
         for pid in groups[old]:
             t = list(where[pid]["transforms"][0])
@@ -780,13 +799,16 @@ def main(argv):
     pad = pad_of
     shown = [padded(p, os.path.join(work, "padded"), pad(p), TOWER_ROOM if p in S.COLOUR_PARTS else 0.0) if pad(p) or p in S.COLOUR_PARTS else f for p, f in zip(ids, real)]
     print("arranging %d parts ..." % len(ids))
-    studio(work, "layout.3mf", (shown, [ARRANGE_ONLY if p in S.COLOUR_PARTS else filament_of(p) for p in ids]), filaments=5,
-           one_profile=True)      # the layout is geometry only: PLA in every slot. With PETG slots the arranger no longer places the base halves
+    layouts = []
+    for k, pick in enumerate((lambda p: not SECOND_RUN(p), SECOND_RUN), 1):     # the layout is geometry only: PLA in every slot. With PETG slots the arranger no longer places the base halves
+        part = [(f, ARRANGE_ONLY if p in S.COLOUR_PARTS else ARRANGE_AS.get(p, filament_of(p))) for p, f in zip(ids, shown) if pick(p)]
+        studio(work, "layout%d.3mf" % k, ([f for f, _s in part], [n for _f, n in part]), filaments=5, one_profile=True)
+        layouts.append(os.path.join(work, "layout%d.3mf" % k))
     studio(work, "container.3mf", (real + list(PLAIN.values()), [filament_of(p) for p in ids] + [filament_of(o) for o in PLAIN]), filaments=4)
     print("assembling the logo objects ...")
     studio(work, "assembled.3mf", (logo_files, [f for group in LOGO.values() for _stl, f in group]), filaments=len(FILAMENTS), extra=("--assemble",))
     split_assembly(os.path.join(work, "assembled.3mf"), os.path.join(work, "logo.3mf"))
-    towers = rewrite(os.path.join(work, "layout.3mf"), os.path.join(work, "container.3mf"), os.path.join(work, "MW02_all_plates.3mf"), stock, os.path.join(work, "logo.3mf"))
+    towers = rewrite(layouts, os.path.join(work, "container.3mf"), os.path.join(work, "MW02_all_plates.3mf"), stock, os.path.join(work, "logo.3mf"))
     print("slicing the project ...")
     cmd, result = studio(work, "MW02_all_plates_sliced.3mf", [os.path.join(work, "MW02_all_plates.3mf")], extra=("--slice", "0"))
     final = os.path.join(work, "MW02_all_plates_sliced.3mf")
