@@ -221,6 +221,13 @@ def step06():
            "Step 6: lid shell (lying on its back, inside up, hinge edge nearest)", note=KEY)
 
 
+def inserts():
+    pts = [(20.0, 9.5), (138.0, 9.5), (20.0, 143.5), (138.0, 143.5), (155.65, 8.8), (175.65, 144.2)]
+    render("step06a_inserts.png", old(["lid_display"], flip),
+           [(f"insert {k + 1}", (x, -y, -49.0)) for k, (x, y) in enumerate(pts)] + [("screen cavity", (77, -76, -60))],
+           "Step 6, first: six heat-set inserts in lid_display (inside up)", note="Each dot is a 4.0 mm hole in the ledge the fascia sits on. Melt the insert in flush with the ledge.")
+
+
 def step07():
     render("step07a_cable_guide.png", old(BASE_DONE) + new(["ffc_cover"]),
            [("ffc_cover: 2 x M3 x 10,\nover cable and wires", "ffc_cover"), ("hinge tower: flange nut\ngoes in hex end first", (12, 174, 55.5)), ("hinge tower", (284, 174, 55.5))],
@@ -310,7 +317,7 @@ def wiring():
     fig.savefig(os.path.join(OUT, "wiring.png"), facecolor="white"); plt.close(fig); print("wiring.png")
 
 
-ALL = dict(hero=hero, plates=plates, wiring=wiring, **{f"{i:02d}": globals()[f"step{i:02d}"] for i in range(1, 13)})
+ALL = dict(hero=hero, plates=plates, wiring=wiring, inserts=inserts, **{f"{i:02d}": globals()[f"step{i:02d}"] for i in range(1, 13)})
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)

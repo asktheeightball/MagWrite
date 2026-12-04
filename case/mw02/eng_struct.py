@@ -121,9 +121,10 @@ def lid_seam():
 
 def lcd_bezel_screws():
     z = g.ZC + 0.5
-    for i, (x, y) in enumerate(((20.0, 9.5), (132.0, 9.5), (20.0, 143.5), (132.0, 143.5))):
-        ec.joint_p(f"bezel{i+1}", [x, y, z], "+Z", ["lcd_bezel"], "lid_display", 2.5, 10.0, lid=True, step="lid",
-                   note="LCD bezel to the lid, visible screw")
+    # the right-hand pair is at x 138, not 132: at 132 the rear one ran into the counterbore of spine screw sp3 (x 130, z ZC + 10)
+    for i, (x, y) in enumerate(((20.0, 9.5), (138.0, 9.5), (20.0, 143.5), (138.0, 143.5))):
+        ec.joint_i(f"bezel{i+1}", [x, y, z], "+Z", ["lcd_bezel"], "lid_display", 2.5, 10.0, lid=True, step="lid",
+                   note="LCD bezel to the lid, visible screw; heat-set insert, because the fascia comes off for service (owner, 2026-12-03)")
 
 
 CLASP_PAD = 4.0    # bar across the strap's top, where the two screws are

@@ -39,8 +39,8 @@ def plate():
         ec.cut(b, g.cut(b, SX - 8.2, SX + 8.2, y - 4.7, y + 4.7, ZF - E, ZPB + E, f"strip_key_hole{i+1}"))
     ec.cut(b, g.cut(b, SX - 3, SX + 3, LED_Y - 0.8, LED_Y + 0.8, ZF - E, ZPB + E, "strip_led_window"))
     for i, (dx, y) in enumerate(((-10.0, 8.8), (10.0, 144.2))):          # two, on a diagonal
-        ec.joint_p(f"strip{i+1}", [SX + dx, y, ZF], "+Z", [b], "lid_display", 2.5, 10.0, lid=True, step="controls",
-                   note="strip end of the fascia to the lid, visible screw")
+        ec.joint_i(f"strip{i+1}", [SX + dx, y, ZF], "+Z", [b], "lid_display", 2.5, 10.0, lid=True, step="controls",
+                   note="strip end of the fascia to the lid, visible screw; heat-set insert, as the bezel's four")
 
 
 def dial():

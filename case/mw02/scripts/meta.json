@@ -1,6 +1,6 @@
 {
- "geometry_rev": "a026d34ef2",
- "features": 1048,
+ "geometry_rev": "8ee28b5f8d",
+ "features": 1067,
  "open_angle": 115.0,
  "bodies": [
   "base",
@@ -94,9 +94,13 @@
   "HW_scr_plate2",
   "HW_scr_lidseam1",
   "HW_scr_lidseam2",
+  "HW_ins_bezel1",
   "HW_scr_bezel1",
+  "HW_ins_bezel2",
   "HW_scr_bezel2",
+  "HW_ins_bezel3",
   "HW_scr_bezel3",
+  "HW_ins_bezel4",
   "HW_scr_bezel4",
   "HW_scr_clasp1",
   "HW_nut_clasp1",
@@ -107,7 +111,9 @@
   "HW_scr_dbezel2",
   "PROXY_echo_mini",
   "PROXY_lcd",
+  "HW_ins_strip1",
   "HW_scr_strip1",
+  "HW_ins_strip2",
   "HW_scr_strip2",
   "PROXY_encoder",
   "HW_scr_dial1",
@@ -169,9 +175,13 @@
   "PROXY_ffc_lid",
   "HW_scr_lidseam1",
   "HW_scr_lidseam2",
+  "HW_ins_bezel1",
   "HW_scr_bezel1",
+  "HW_ins_bezel2",
   "HW_scr_bezel2",
+  "HW_ins_bezel3",
   "HW_scr_bezel3",
+  "HW_ins_bezel4",
   "HW_scr_bezel4",
   "HW_scr_clasp1",
   "HW_nut_clasp1",
@@ -180,7 +190,9 @@
   "HW_door_pin",
   "HW_scr_dbezel1",
   "HW_scr_dbezel2",
+  "HW_ins_strip1",
   "HW_scr_strip1",
+  "HW_ins_strip2",
   "HW_scr_strip2",
   "PROXY_encoder",
   "HW_scr_dial1",
@@ -288,9 +300,13 @@
   "HW_scr_plate2": "hardware",
   "HW_scr_lidseam1": "hardware",
   "HW_scr_lidseam2": "hardware",
+  "HW_ins_bezel1": "hardware",
   "HW_scr_bezel1": "hardware",
+  "HW_ins_bezel2": "hardware",
   "HW_scr_bezel2": "hardware",
+  "HW_ins_bezel3": "hardware",
   "HW_scr_bezel3": "hardware",
+  "HW_ins_bezel4": "hardware",
   "HW_scr_bezel4": "hardware",
   "HW_scr_clasp1": "hardware",
   "HW_nut_clasp1": "hardware",
@@ -301,7 +317,9 @@
   "HW_scr_dbezel2": "hardware",
   "PROXY_echo_mini": "proxy",
   "PROXY_lcd": "proxy",
+  "HW_ins_strip1": "hardware",
   "HW_scr_strip1": "hardware",
+  "HW_ins_strip2": "hardware",
   "HW_scr_strip2": "hardware",
   "PROXY_encoder": "proxy",
   "HW_scr_dial1": "hardware",
@@ -1072,11 +1090,11 @@
   },
   {
    "id": "bezel1",
-   "type": "P",
+   "type": "I",
    "size": "M3",
    "length": 10.0,
    "head": "csk",
-   "insert": "-",
+   "insert": "M3 heat-set insert, about 5.7 long and 4.6 outside (owner's kit HW-162, to be measured)",
    "pos": [
     20.0,
     9.5,
@@ -1087,19 +1105,19 @@
     "lcd_bezel"
    ],
    "into": "lid_display",
-   "engage": 7.5,
+   "engage": 5.7,
    "step": "lid",
-   "note": "LCD bezel to the lid, visible screw"
+   "note": "LCD bezel to the lid, visible screw; heat-set insert, because the fascia comes off for service (owner, 2026-12-03)"
   },
   {
    "id": "bezel2",
-   "type": "P",
+   "type": "I",
    "size": "M3",
    "length": 10.0,
    "head": "csk",
-   "insert": "-",
+   "insert": "M3 heat-set insert, about 5.7 long and 4.6 outside (owner's kit HW-162, to be measured)",
    "pos": [
-    132.0,
+    138.0,
     9.5,
     46.5
    ],
@@ -1108,17 +1126,17 @@
     "lcd_bezel"
    ],
    "into": "lid_display",
-   "engage": 7.5,
+   "engage": 5.7,
    "step": "lid",
-   "note": "LCD bezel to the lid, visible screw"
+   "note": "LCD bezel to the lid, visible screw; heat-set insert, because the fascia comes off for service (owner, 2026-12-03)"
   },
   {
    "id": "bezel3",
-   "type": "P",
+   "type": "I",
    "size": "M3",
    "length": 10.0,
    "head": "csk",
-   "insert": "-",
+   "insert": "M3 heat-set insert, about 5.7 long and 4.6 outside (owner's kit HW-162, to be measured)",
    "pos": [
     20.0,
     143.5,
@@ -1129,19 +1147,19 @@
     "lcd_bezel"
    ],
    "into": "lid_display",
-   "engage": 7.5,
+   "engage": 5.7,
    "step": "lid",
-   "note": "LCD bezel to the lid, visible screw"
+   "note": "LCD bezel to the lid, visible screw; heat-set insert, because the fascia comes off for service (owner, 2026-12-03)"
   },
   {
    "id": "bezel4",
-   "type": "P",
+   "type": "I",
    "size": "M3",
    "length": 10.0,
    "head": "csk",
-   "insert": "-",
+   "insert": "M3 heat-set insert, about 5.7 long and 4.6 outside (owner's kit HW-162, to be measured)",
    "pos": [
-    132.0,
+    138.0,
     143.5,
     46.5
    ],
@@ -1150,9 +1168,9 @@
     "lcd_bezel"
    ],
    "into": "lid_display",
-   "engage": 7.5,
+   "engage": 5.7,
    "step": "lid",
-   "note": "LCD bezel to the lid, visible screw"
+   "note": "LCD bezel to the lid, visible screw; heat-set insert, because the fascia comes off for service (owner, 2026-12-03)"
   },
   {
    "id": "clasp1",
@@ -1264,11 +1282,11 @@
   },
   {
    "id": "strip1",
-   "type": "P",
+   "type": "I",
    "size": "M3",
    "length": 10.0,
    "head": "csk",
-   "insert": "-",
+   "insert": "M3 heat-set insert, about 5.7 long and 4.6 outside (owner's kit HW-162, to be measured)",
    "pos": [
     155.65,
     8.8,
@@ -1279,17 +1297,17 @@
     "lcd_bezel"
    ],
    "into": "lid_display",
-   "engage": 7.5,
+   "engage": 5.7,
    "step": "controls",
-   "note": "strip end of the fascia to the lid, visible screw"
+   "note": "strip end of the fascia to the lid, visible screw; heat-set insert, as the bezel's four"
   },
   {
    "id": "strip2",
-   "type": "P",
+   "type": "I",
    "size": "M3",
    "length": 10.0,
    "head": "csk",
-   "insert": "-",
+   "insert": "M3 heat-set insert, about 5.7 long and 4.6 outside (owner's kit HW-162, to be measured)",
    "pos": [
     175.65,
     144.2,
@@ -1300,9 +1318,9 @@
     "lcd_bezel"
    ],
    "into": "lid_display",
-   "engage": 7.5,
+   "engage": 5.7,
    "step": "controls",
-   "note": "strip end of the fascia to the lid, visible screw"
+   "note": "strip end of the fascia to the lid, visible screw; heat-set insert, as the bezel's four"
   },
   {
    "id": "dial1",

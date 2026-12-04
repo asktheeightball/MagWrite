@@ -23,7 +23,8 @@ MAXB = eng_power.MAX_BANK
 FIELDS = ["id", "group", "description", "qty", "specification", "material", "supplier_or_reference", "compatibility", "status", "assembly_step"]
 STD = {"csk": "ISO 10642 (DIN 7991) hex socket countersunk", "btn": "ISO 7380 hex socket button head", "cap": "DIN 912 hex socket cap"}
 # where each fastener comes from in the owner's inventory (PartPicker HW ids; checked 2026-12-02)
-OWNED = {("M3", 10.0, "csk"): "owned: HW-272 (6 packs; count the pieces)", ("M3", 16.0, "csk"): "owned: HW-273 (20)",
+OWNED = {"M3 heat-set insert, about 5.7 long and 4.6 outside (owner's kit HW-162, to be measured)": "owned: HW-162 kit (measure one first)",
+         ("M3", 10.0, "csk"): "owned: HW-272 (6 packs; count the pieces)", ("M3", 16.0, "csk"): "owned: HW-273 (20)",
          ("M3", 16.0, "btn"): "owned: black screw kit HW-164", ("M3", 8.0, "btn"): "owned: black screw kit HW-164",
          ("M5", 25.0, "cap"): "owned: HW-271 (10)", "M5 flange nut": "owned: HW-274 (5)", "DIN 934 M3 hex nut": "owned: HW-275 (20)"}
 
@@ -70,7 +71,7 @@ def rows():
     for k, q in sorted(nuts.items()):
         n += 1
         add(id=f"S{n:02d}", group="buy", description=k, qty=q, specification="brass, printed hole 4.0 mm" if "insert" in k else "standard metric, steel", material="brass" if "insert" in k else "steel",
-            supplier_or_reference="any metric fastener supplier", status=OWNED.get(k, "to buy"), assembly_step="see ASSEMBLY.md")
+            supplier_or_reference="any metric fastener supplier", status=OWNED.get(k, "to buy"), assembly_step="see docs/BUILD_GUIDE.md")
 
     # ---- other purchases: electrical, not mechanical
     buy = [("C01", "Display cable: 15-way 1.0 mm FFC (Raspberry Pi camera / display cable), 60 cm", 1, "the route needs about 300 mm; the spare length folds flat under the name plate",

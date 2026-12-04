@@ -33,6 +33,7 @@ printed, and nobody has assembled the machine from these steps yet. Expect to co
 | 15 | M3 x 16 countersunk | HW-273 (20) |
 | 2 | M3 x 16 button head, black | HW-164 kit (keyboard turn buttons) |
 | 3 | M3 hex nut | HW-275 |
+| 6 | M3 brass heat-set insert, about 5.7 mm long | HW-162 kit (size to confirm, see "Not settled yet") |
 | 2 | M5 x 25 socket cap screw | HW-271 (hinge) |
 | 2 | M5 flange nut | HW-274 (hinge) |
 | 4 | 6 x 6 x 9 mm tact switch | HW-036 |
@@ -49,7 +50,7 @@ Echo Mini) or another cartridge for the bay in the lid.
 
 ### Tools
 
-A 2 mm and a 4 mm hex key, a soldering iron for the switch tray, side cutters, a knife for supports.
+A 2 mm and a 4 mm hex key, a soldering iron (for the switch tray, and with the M3 insert tip from the HW-162 kit for the six inserts), side cutters, a knife for supports.
 
 ## 2. Print
 
@@ -92,8 +93,10 @@ What to know:
 ## 3. Before you start
 
 - Remove all supports. An M3 screw must drop freely through every plain hole it passes through.
-- Every screw cuts its own thread in the plastic. Turn it in slowly and stop when the head is down. It only has to be
-  snug; one more turn strips the thread.
+- Every screw but the fascia's six cuts its own thread in the plastic. Turn it in slowly and stop when the head is down.
+  It only has to be snug; one more turn strips the thread.
+- The six fascia screws run into brass heat-set inserts, because the fascia is the one cover that comes off again for
+  service. They are set in step 6.
 - Three screws use nuts: two on the clasp, one for the microSD hatch. The two M5 hinge screws use flange nuts.
 
 ### Screws, by where they go
@@ -114,7 +117,7 @@ What to know:
 | Clasp on the lid's front | 2 x M3 x 10 and 2 nuts |
 | Hinge pivots | 2 x M5 x 25 and 2 flange nuts |
 | Dial carrier, switch tray | 2 + 2 x M3 x 10 |
-| Fascia (screen bezel and control strip) | 6 x M3 x 10 |
+| Fascia (screen bezel and control strip) | 6 x M3 x 10, into the six heat-set inserts |
 | Audio door bezel | 2 x M3 x 10 |
 
 ## 4. Assembly
@@ -158,7 +161,14 @@ each.
 
 ### Step 6: lid shell
 
-Work with the lid lying on its back, inside up.
+Set the six inserts in `lid_display` first, while it is a loose part and easy to hold. Stand each insert in its 4.0 mm
+hole, narrow end down, and press it in with the hot insert tip (about 245 degC for PETG) until it is nearly flush. Finish
+by pressing it flush with something flat and cold, and let it cool before touching it. Keep it square to the ledge: a
+tilted insert makes the screw bind.
+
+![Step 6, the inserts](build/step06a_inserts.png)
+
+Then work with the lid lying on its back, inside up.
 
 1. Slide the two lid halves together: 2 x M3 x 16 under the door stile.
 2. Spine and barrels against the lid's rear: 4 x M3 x 16 down the deep holes from the screen cavity, 3 x M3 x 10 from the
@@ -192,7 +202,7 @@ fascia, which goes on next.
 ### Step 9: screen and fascia
 
 Plug the display cable into the screen and stand the screen on its posts. Lay the fascia (`lcd_bezel`) over it with the key
-strip and orange key in place: 6 x M3 x 10. Push the knob onto the encoder shaft.
+strip and orange key in place: 6 x M3 x 10 into the inserts. Push the knob onto the encoder shaft.
 
 ![Step 9](build/step09_fascia.png)
 
@@ -305,6 +315,10 @@ the lid shut has not been checked.
 - **Encoder.** The mount is drawn for a bare EC11 with a threaded bushing and a 15 mm D-shaft. The module bought (DFRobot
   SEN0235, HW-269) has not been measured: its board size, whether its bushing is threaded, and its shaft decide whether
   `dial_carrier` and `knob` fit. Measure it before printing those two parts.
+- **Inserts.** The holes are 4.0 mm across and 6.5 mm deep, drawn for an M3 insert about 4.6 mm across its knurls and
+  5.7 mm long. The inserts in the HW-162 kit have not been measured. Measure one before printing `lid_display`: a different
+  diameter needs a different hole. The two inserts at the control strip have 1.2 mm of plastic beside them, against 2.5 mm
+  at the other four and the 1.6 mm the insert makers ask for; set those two gently.
 - **M3 x 10 count.** 33 are needed; the six packs have not been counted.
 - **Wire length.** The jumper wires in the inventory have not been measured against the 320 mm run.
 - **Hinge nuts** do not lock. Check them after the first week of use.

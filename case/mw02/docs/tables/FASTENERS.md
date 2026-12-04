@@ -1,6 +1,6 @@
 # Fasteners
 
-Generated from `scripts/meta.json`, geometry revision `a026d34ef2`. 53 entries.
+Generated from `scripts/meta.json`, geometry revision `8ee28b5f8d`. 53 entries.
 
 | Type | Meaning |
 |---|---|
@@ -47,17 +47,17 @@ Position is the point on the face the head sits against (mm, model frame); axis 
 | `plate2` | P | M3 x 10 | csk | name_plate | deck_bank | 5 | 187, 122, 44 | -Z | cables | name plate to a boss on deck_bank, from above; the last part on before the lid is closed |
 | `lidseam1` | P | M3 x 16 | csk | lid_audio | lid_display | 6.5 | 188.1, 17, 54.5 | +Z | lid | lid halves; head under the door bezel's latch stile |
 | `lidseam2` | P | M3 x 16 | csk | lid_audio | lid_display | 6.5 | 188.1, 136, 54.5 | +Z | lid | lid halves; head under the door bezel's latch stile |
-| `bezel1` | P | M3 x 10 | csk | lcd_bezel | lid_display | 7.5 | 20, 9.5, 46.5 | +Z | lid | LCD bezel to the lid, visible screw |
-| `bezel2` | P | M3 x 10 | csk | lcd_bezel | lid_display | 7.5 | 132, 9.5, 46.5 | +Z | lid | LCD bezel to the lid, visible screw |
-| `bezel3` | P | M3 x 10 | csk | lcd_bezel | lid_display | 7.5 | 20, 143.5, 46.5 | +Z | lid | LCD bezel to the lid, visible screw |
-| `bezel4` | P | M3 x 10 | csk | lcd_bezel | lid_display | 7.5 | 132, 143.5, 46.5 | +Z | lid | LCD bezel to the lid, visible screw |
+| `bezel1` | I | M3 x 10 | csk | lcd_bezel | lid_display | 5.7 | 20, 9.5, 46.5 | +Z | lid | LCD bezel to the lid, visible screw; heat-set insert, because the fascia comes off for service (owner, 2026-12-03) |
+| `bezel2` | I | M3 x 10 | csk | lcd_bezel | lid_display | 5.7 | 138, 9.5, 46.5 | +Z | lid | LCD bezel to the lid, visible screw; heat-set insert, because the fascia comes off for service (owner, 2026-12-03) |
+| `bezel3` | I | M3 x 10 | csk | lcd_bezel | lid_display | 5.7 | 20, 143.5, 46.5 | +Z | lid | LCD bezel to the lid, visible screw; heat-set insert, because the fascia comes off for service (owner, 2026-12-03) |
+| `bezel4` | I | M3 x 10 | csk | lcd_bezel | lid_display | 5.7 | 138, 143.5, 46.5 | +Z | lid | LCD bezel to the lid, visible screw; heat-set insert, because the fascia comes off for service (owner, 2026-12-03) |
 | `clasp1` | N | M3 x 10 | csk | front_latch, lid_display | HW_nut_clasp1 | 2.4 | 138, -8.7, 38.5 | +Y | clamshell | clasp to the lid skirt; nut held from inside the skirt |
 | `clasp2` | N | M3 x 10 | csk | front_latch, lid_display | HW_nut_clasp2 | 2.4 | 158, -8.7, 38.5 | +Y | clamshell | clasp to the lid skirt; nut held from inside the skirt |
 | `door_pin` | F | 1.75 mm filament x 148.3 | bent end | lid_audio, audio_door | HW_door_pin | 0 | 289.2, -3.5, 48.5 | +Y | audio | door hinge pin: a length of printer filament pushed in from the lid's front edge; its end is bent over into a recess |
 | `dbezel1` | P | M3 x 10 | csk | door_bezel | lid_audio | 6 | 188.5, 11.5, 46.5 | +Z | audio | door bezel stile to the lid |
 | `dbezel2` | P | M3 x 10 | csk | door_bezel | lid_audio | 6 | 188.5, 141.5, 46.5 | +Z | audio | door bezel stile to the lid |
-| `strip1` | P | M3 x 10 | csk | lcd_bezel | lid_display | 7.5 | 155.65, 8.8, 46.5 | +Z | controls | strip end of the fascia to the lid, visible screw |
-| `strip2` | P | M3 x 10 | csk | lcd_bezel | lid_display | 7.5 | 175.65, 144.2, 46.5 | +Z | controls | strip end of the fascia to the lid, visible screw |
+| `strip1` | I | M3 x 10 | csk | lcd_bezel | lid_display | 5.7 | 155.65, 8.8, 46.5 | +Z | controls | strip end of the fascia to the lid, visible screw; heat-set insert, as the bezel's four |
+| `strip2` | I | M3 x 10 | csk | lcd_bezel | lid_display | 5.7 | 175.65, 144.2, 46.5 | +Z | controls | strip end of the fascia to the lid, visible screw; heat-set insert, as the bezel's four |
 | `dial1` | P | M3 x 10 | csk | dial_carrier | lid_display | 7.9 | 165.65, 40.5, 58.9 | +Z | controls | dial carrier to a post on the lid's back wall |
 | `dial2` | P | M3 x 10 | csk | dial_carrier | lid_display | 7.9 | 165.65, 63.5, 58.9 | +Z | controls | dial carrier to a post on the lid's back wall |
 | `board1` | P | M3 x 10 | csk | switch_tray | lid_display | 7.9 | 158.65, 72, 59.1 | +Z | controls | switch tray to a post on the lid's back wall |

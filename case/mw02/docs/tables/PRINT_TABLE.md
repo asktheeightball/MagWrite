@@ -1,6 +1,6 @@
 # Print table
 
-Generated from `manufacture.py`, `manufacturing/plate_fit.json`. Geometry revision `a026d34ef2`.
+Generated from `manufacture.py`, `manufacturing/plate_fit.json`. Geometry revision `8ee28b5f8d`.
 
 Up = the model direction that points up on the plate. Size = the part as it lies on the plate (X, Y, Z), from the exported mesh.
 
