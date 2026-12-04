@@ -69,7 +69,8 @@ STRIPE = 2                                  # the filament of the base's stripe
 ARRANGE_ONLY = 5                            # stand-in filament that keeps the stripe plates apart while arranging
 PAD = 10.0                                  # mm kept clear around a part that prints with supports
 PAD_BASE = 5.0                              # the base halves: with more, the arranger no longer places them beside their tower's strip
-pad_of = lambda pid: 0.0 if PARTS[pid][4] != S_PLATE else PAD_BASE if pid in S.COLOUR_PARTS else PAD   # tree supports spread wider than the part
+PAD_FLAT = 4.0                              # parts without supports: plate 5 had parts 1.4 mm from the bed's edge, where the first layer let go (2026-12-04)
+pad_of = lambda pid: PAD_FLAT if PARTS[pid][4] != S_PLATE else PAD_BASE if pid in S.COLOUR_PARTS else PAD   # tree supports spread wider than the part
 NO_TOWER = {"enable_prime_tower": "0"}      # see the module text
 LOGO_SRC = os.path.join(MAN, "print_logo")
 LOGO_OUT = os.path.join(MAN, "MW02_logo_parts.3mf")

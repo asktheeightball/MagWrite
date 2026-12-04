@@ -70,7 +70,9 @@ TIMEOUT = 900
 
 # changes on top of the stock process; brim stays on the profile's default
 OVERRIDES = {
-    "every part": {"wall_loops": "4", "sparse_infill_density": "25%", "sparse_infill_pattern": "gyroid"},
+    # first layer at 30 mm/s (stock: walls 50, fill 105): on 2026-12-04 the owner's plate 5 tore its first layer up in PETG
+    "every part": {"wall_loops": "4", "sparse_infill_density": "25%", "sparse_infill_pattern": "gyroid",
+                   "initial_layer_speed": "30", "initial_layer_infill_speed": "30"},
     # (normal supports with support_expansion -1.0 were used until 2026-12-02: they fused to the base halves)
     "supports " + S_PLATE: {"enable_support": "1", "support_type": "tree(auto)", "support_on_build_plate_only": "1"},   # tree only: the owner's first print (base halves, 2026-12-02) could not be freed of normal supports
     "supports " + S_NONE: {"enable_support": "0"},
