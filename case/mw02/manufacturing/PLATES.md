@@ -27,8 +27,8 @@ Not in the total above. Print one in place of the plain part it names, and leave
 
 | Plate | Label | Colour | Parts | Filament | Print time |
 |---|---|---|---|---|---|
-| 10 | OPTION logo lid (AMS) - replaces lid_display | ivory + orange + black | lid_display_logo | 239.29 g (232.75 g ivory, 2.75 g orange, 3.80 g black) | 7h36m |
-| 11 | OPTION logo name plate (AMS) - replaces name_plate | ivory + black | name_plate_logo | 21.09 g (20.16 g ivory, 0.93 g black) | 49m |
+| 10 | OPTION logo lid (AMS) - replaces lid_display | ivory + orange + black | lid_display_logo | 239.36 g (234.25 g ivory, 2.29 g orange, 2.82 g black) | 7h28m |
+| 11 | OPTION logo name plate (AMS) - replaces name_plate | ivory + black | name_plate_logo | 21.09 g (20.13 g ivory, 0.96 g black) | 48m |
 | 12 | OPTION acrylic door frame - replaces audio_door | ivory | audio_door_acrylic | 12.17 g | 30m |
 | 13 | OPTION Kano keyboard tray, both halves - an extra, replaces nothing | ivory | kano_tray | 168.01 g | 3h52m |
 | 14 | OPTION side-deck blank cartridge - an extra, for an empty bay | ivory | insert_blank | 93.27 g | 2h57m |
@@ -43,7 +43,7 @@ Compared with slicing every part alone (`slicer_results.json`, 40 parts): 1149.0
 
 Checks on the file: all passed (every part and option once and on a plate, every plate named, nothing outside a plate, one filament per plate apart from the stripe and the logo options, print orientation kept, per-object support and infill settings present, stripe changes in the G-code at the right layers, prime towers where they were put, every logo inlay in the first layer at the size of its STL).
 
-Slicer warnings: plate 1: Unsupported overhangs were detected.; plate 1: Model "lid_display.stl" has 7 overhang region(s) that could not get support. Try adjusting the support settings or re-orienting the object.; plate 4: Unsupported overhangs were detected.; plate 4: Model "lid_audio.stl" has 3 overhang region(s) that could not get support. Try adjusting the support settings or re-orienting the object.; plate 10: Unsupported overhangs were detected.; plate 10: Model "lid_display_logo" has 7 overhang region(s) that could not get support. Try adjusting the support settings or re-orienting the object.
+Slicer warnings: plate 1: Unsupported overhangs were detected.; plate 1: Model "lid_display.stl" has 7 overhang region(s) that could not get support. Try adjusting the support settings or re-orienting the object.; plate 4: Unsupported overhangs were detected.; plate 4: Model "lid_audio.stl" has 3 overhang region(s) that could not get support. Try adjusting the support settings or re-orienting the object.; plate 10: Unsupported overhangs were detected.; plate 10: Model "lid_display_logo" has 6 overhang region(s) that could not get support. Try adjusting the support settings or re-orienting the object.
 
 Validation command: `"C:\Program Files\Bambu Studio\bambu-studio.exe" --slice 0 --debug 2 --outputdir <work> --export-3mf MW02_all_plates_sliced.3mf <work>\MW02_all_plates.3mf`
 

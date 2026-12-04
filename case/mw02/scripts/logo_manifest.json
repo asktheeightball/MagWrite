@@ -9,17 +9,17 @@
   "name_plate_logo__dark"
  ],
  "lid_size_mm": [
-  146.0,
-  63.4
+  120.0,
+  53.2
  ],
  "name_plate_size_mm": [
   86.0,
-  6.5
+  6.6
  ],
  "pieces": {
   "lid": {
-   "orange": 23,
-   "dark": 15
+   "orange": 24,
+   "dark": 10
   },
   "name_plate": {
    "orange": 0,
