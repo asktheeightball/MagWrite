@@ -1,5 +1,7 @@
 # MW-02 electrical integration
 
+> **Superseded.** This page describes the earlier design. The current build guide is `BUILD_GUIDE.md`; where the two differ, the guide is right.
+
 Status: design complete on paper. Nothing has been printed, assembled, powered or measured. Every check in
 section 7 is for the owner to run on the first build; the short list for the whole machine is in `TESTS.md`.
 

@@ -1,5 +1,7 @@
 # MW-02 assembly
 
+> **Superseded.** This page describes the earlier design. The current build guide is `BUILD_GUIDE.md`; where the two differ, the guide is right.
+
 Status: nothing has been printed or assembled yet. This procedure is written from the CAD model. The order was checked against
 the fastener table so that every screw can be reached with a hex key at the step where it is driven, but that is reasoning on
 paper, not a build. Expect to correct it the first time through.

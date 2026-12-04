@@ -1,5 +1,7 @@
 # MW-02 printing
 
+> **Superseded.** This page describes the earlier design. The current build guide is `docs/BUILD_GUIDE.md`; where the two differ, the guide is right.
+
 Status: nothing has been printed. Every part has been exported from the CAD, turned into its print orientation,
 checked against the plate and sliced. A part that slices without a warning is not proof that it prints well: the
 slicer drops a wall that is too thin without saying so, and it knows nothing about fit. Nobody has looked at the
