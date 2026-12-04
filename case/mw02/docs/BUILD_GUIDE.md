@@ -23,7 +23,7 @@ printed, and nobody has assembled the machine from these steps yet. Expect to co
 | Ivory PETG (sliced for Bambu PETG Basic) | 1 | 1089 g |
 | Orange PETG (sliced for Generic PETG) | 2 | 18 g |
 | Translucent amber PLA | 3 | 40 g |
-| Black PLA | 4 | only for the two logo options |
+| Black PETG | 4 | only for the two logo options |
 
 ### Hardware, all from the parts inventory (PartPicker)
 

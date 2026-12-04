@@ -11,8 +11,9 @@ step so the server rolls it all back. Both faces print on the bed, so the inlay 
 Artwork: brand/heritage.svg (the owner's traced heritage badge, straight segments only; copied from brand-package/
 05-heritage/master.svg). The lid back carries the whole badge, the name plate its wordmark. The badge was drawn for a
 dark ground: on the ivory case its ground is a black inlay (filament 4, the feet's spool), its cream parts are the
-ivory of the part itself, and its orange prints in the case's orange (filament 2). The tagline and the registered mark
-are too fine for a 0.4 mm nozzle and are left out.
+ivory of the part itself, and its orange prints in the case's orange (filament 2). The tagline's strokes are 0.42 to
+0.51 mm at this size: they are thickened by TAG_FAT a side so a 0.4 mm nozzle draws them. The registered mark (strokes
+of 0.15 mm) is too fine and is left out.
 """
 import json
 import os
@@ -30,6 +31,7 @@ SVG = os.path.join(HERE, "brand", "heritage.svg")
 DEPTH = 0.6
 ORANGE, CREAM = "#E0741F", "#F2E7D6"
 MINW = 0.45                                          # mm: narrower than this a 0.4 mm nozzle will not draw
+TAG_FAT = 0.08                                       # mm added to each side of the tagline's strokes (owner, 2026-12-04: the FULL badge)
 C = g.C
 LID_W, LID_C = 146.0, (84.0, 76.0)                 # badge width and centre on the lid back, model frame
 
@@ -58,14 +60,18 @@ def polys(geom):
 def badge(width):
     """The whole heritage badge for an ivory case, as print colours. The badge was drawn for a dark ground, so its
     ground becomes a black inlay; its cream parts are the case's own ivory left standing; orange stays orange.
-    Features narrower than MINW mm are dropped, and so is the tagline, whose strokes are about that size."""
+    Features narrower than MINW mm are dropped (the registered mark goes that way); the tagline is thickened first."""
     F = fills()
     every = unary_union([q for v in F.values() for q in v])
     u = (every.bounds[2] - every.bounds[0]) / width              # drawing units per mm
     opened = lambda q: q.buffer(-MINW * u / 2, quad_segs=3).buffer(MINW * u / 2, quad_segs=3)
     sil = every.buffer(40, quad_segs=4).buffer(-40, quad_segs=4)       # closes the frame where the slashes break out of it
     sil = unary_union([Polygon(q.exterior) for q in polys(sil)])
-    strip = sorted(F[("04-strip", CREAM)], key=lambda q: -q.area)[:1]  # the MW-02 pill; the rest of the strip is the tagline
+    strip = sorted(F[("04-strip", CREAM)], key=lambda q: -q.area)      # the MW-02 pill first, then the centre of its 0 and the tagline's letters
+    pill = unary_union([Polygon(q.exterior) for q in polys(strip[0])])
+    inside = [q for q in strip[1:] if pill.contains(q.representative_point())]     # the centre of the 0: a path of its own (it was dropped until 2026-12-04)
+    tagline = unary_union([q for q in strip[1:] if not pill.contains(q.representative_point())]).buffer(TAG_FAT * u, quad_segs=2)
+    strip = strip[:1] + inside + [tagline]
     orange = opened(unary_union([q for k, v in F.items() if k[1] == ORANGE for q in v]))
     cream = opened(unary_union(strip + [q for k, v in F.items() if k[1] == CREAM and k[0] != "04-strip" for q in v]))
     dark = opened(sil.difference(cream).difference(orange.buffer(0.01)))

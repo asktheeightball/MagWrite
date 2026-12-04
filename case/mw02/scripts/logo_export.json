@@ -5067,6 +5067,138 @@
    "closed": true,
    "points": [
     [
+     65.772,
+     95.533
+    ],
+    [
+     65.604,
+     95.464
+    ],
+    [
+     64.306,
+     95.494
+    ],
+    [
+     63.966,
+     95.857
+    ],
+    [
+     63.974,
+     96.549
+    ],
+    [
+     64.208,
+     96.988
+    ],
+    [
+     64.802,
+     97.541
+    ],
+    [
+     64.798,
+     98.659
+    ],
+    [
+     64.89,
+     98.848
+    ],
+    [
+     65.247,
+     98.899
+    ],
+    [
+     65.436,
+     98.808
+    ],
+    [
+     65.487,
+     98.659
+    ],
+    [
+     65.487,
+     97.865
+    ],
+    [
+     65.579,
+     97.683
+    ],
+    [
+     65.676,
+     97.643
+    ],
+    [
+     65.871,
+     97.706
+    ],
+    [
+     65.986,
+     97.859
+    ],
+    [
+     66.31,
+     98.825
+    ],
+    [
+     66.483,
+     98.899
+    ],
+    [
+     66.758,
+     98.88
+    ],
+    [
+     66.874,
+     98.779
+    ],
+    [
+     66.888,
+     98.586
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h22",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island22"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h22",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter22"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h23"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
      76.326,
      67.247
     ],
@@ -5116,25 +5248,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h22",
+   "sketch": "sk_logo_lid_1_h23",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island22"
+   "name": "logo_lid_1_island23"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h22",
+   "sketch": "sk_logo_lid_1_h23",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter22"
+   "name": "logo_lid_1_counter23"
   }
  },
  {
@@ -5142,7 +5274,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h23"
+   "name": "sk_logo_lid_1_h24"
   }
  },
  {
@@ -5200,25 +5332,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h23",
+   "sketch": "sk_logo_lid_1_h24",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island23"
+   "name": "logo_lid_1_island24"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h23",
+   "sketch": "sk_logo_lid_1_h24",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter23"
+   "name": "logo_lid_1_counter24"
   }
  },
  {
@@ -5226,7 +5358,167 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h24"
+   "name": "sk_logo_lid_1_h25"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     68.729,
+     95.536
+    ],
+    [
+     68.558,
+     95.464
+    ],
+    [
+     67.088,
+     95.464
+    ],
+    [
+     66.922,
+     95.531
+    ],
+    [
+     66.857,
+     95.76
+    ],
+    [
+     66.919,
+     95.942
+    ],
+    [
+     67.033,
+     96.031
+    ],
+    [
+     68.027,
+     96.047
+    ],
+    [
+     68.257,
+     96.184
+    ],
+    [
+     68.401,
+     96.541
+    ],
+    [
+     68.371,
+     96.744
+    ],
+    [
+     68.188,
+     96.838
+    ],
+    [
+     67.716,
+     96.867
+    ],
+    [
+     67.598,
+     97.017
+    ],
+    [
+     67.623,
+     97.238
+    ],
+    [
+     67.69,
+     97.353
+    ],
+    [
+     67.832,
+     97.417
+    ],
+    [
+     68.625,
+     97.447
+    ],
+    [
+     68.826,
+     97.732
+    ],
+    [
+     68.863,
+     98.087
+    ],
+    [
+     68.789,
+     98.187
+    ],
+    [
+     68.011,
+     98.299
+    ],
+    [
+     67.859,
+     98.374
+    ],
+    [
+     67.8,
+     98.563
+    ],
+    [
+     67.901,
+     98.832
+    ],
+    [
+     68.068,
+     98.899
+    ],
+    [
+     69.615,
+     98.881
+    ],
+    [
+     69.731,
+     98.782
+    ],
+    [
+     69.749,
+     98.592
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h25",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island25"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h25",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter25"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h26"
   }
  },
  {
@@ -5288,25 +5580,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h24",
+   "sketch": "sk_logo_lid_1_h26",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island24"
+   "name": "logo_lid_1_island26"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h24",
+   "sketch": "sk_logo_lid_1_h26",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter24"
+   "name": "logo_lid_1_counter26"
   }
  },
  {
@@ -5314,7 +5606,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h25"
+   "name": "sk_logo_lid_1_h27"
   }
  },
  {
@@ -5323,16 +5615,152 @@
    "closed": true,
    "points": [
     [
-     82.124,
-     81.483
+     71.223,
+     96.201
+    ],
+    [
+     71.305,
+     96.089
+    ],
+    [
+     71.655,
+     96.017
+    ],
+    [
+     71.749,
+     95.928
+    ],
+    [
+     71.774,
+     95.751
+    ],
+    [
+     71.642,
+     95.501
+    ],
+    [
+     69.881,
+     95.464
+    ],
+    [
+     69.667,
+     95.598
+    ],
+    [
+     69.663,
+     95.776
+    ],
+    [
+     69.794,
+     95.99
+    ],
+    [
+     69.949,
+     96.047
+    ],
+    [
+     70.327,
+     96.047
+    ],
+    [
+     70.459,
+     96.09
+    ],
+    [
+     70.541,
+     96.203
+    ],
+    [
+     71.337,
+     98.692
+    ],
+    [
+     71.49,
+     98.87
+    ],
+    [
+     71.768,
+     98.896
+    ],
+    [
+     71.948,
+     98.781
+    ],
+    [
+     71.97,
+     98.616
+    ],
+    [
+     71.219,
+     96.355
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h27",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island27"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h27",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter27"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h28"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     71.058,
+     81.238
+    ],
+    [
+     71.101,
+     81.401
+    ],
+    [
+     71.29,
+     81.493
+    ],
+    [
+     82.071,
+     81.492
     ],
     [
      82.442,
      81.357
     ],
     [
-     82.849,
-     80.94
+     82.817,
+     80.984
     ],
     [
      83.408,
@@ -5351,24 +5779,12 @@
      79.486
     ],
     [
-     72.177,
-     79.49
+     72.206,
+     79.486
     ],
     [
      71.99,
      79.61
-    ],
-    [
-     71.058,
-     81.238
-    ],
-    [
-     71.101,
-     81.401
-    ],
-    [
-     71.29,
-     81.493
     ]
    ]
   }
@@ -5380,25 +5796,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h25",
+   "sketch": "sk_logo_lid_1_h28",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island25"
+   "name": "logo_lid_1_island28"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h25",
+   "sketch": "sk_logo_lid_1_h28",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter25"
+   "name": "logo_lid_1_counter28"
   }
  },
  {
@@ -5406,7 +5822,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h26"
+   "name": "sk_logo_lid_1_h29"
   }
  },
  {
@@ -5644,274 +6060,6 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h26",
-   "distance": 0.8999999999999999,
-   "operation": "join",
-   "targets": [
-    "lid_display"
-   ],
-   "name": "logo_lid_1_island26"
-  }
- },
- {
-  "command": "solid.extrude",
-  "params": {
-   "sketch": "sk_logo_lid_1_h26",
-   "distance": 0.8999999999999999,
-   "operation": "cut",
-   "targets": [
-    "logo_lid_1"
-   ],
-   "name": "logo_lid_1_counter26"
-  }
- },
- {
-  "command": "sketch.create",
-  "params": {
-   "plane": "XY",
-   "offset": 74.1,
-   "name": "sk_logo_lid_1_h27"
-  }
- },
- {
-  "command": "sketch.line",
-  "params": {
-   "closed": true,
-   "points": [
-    [
-     73.901,
-     76.337
-    ],
-    [
-     73.784,
-     76.432
-    ],
-    [
-     72.902,
-     77.811
-    ],
-    [
-     72.808,
-     78.096
-    ],
-    [
-     72.95,
-     78.305
-    ],
-    [
-     84.09,
-     78.32
-    ],
-    [
-     84.282,
-     78.19
-    ],
-    [
-     85.113,
-     76.564
-    ],
-    [
-     85.067,
-     76.405
-    ],
-    [
-     84.881,
-     76.317
-    ]
-   ]
-  }
- },
- {
-  "command": "sketch.finish",
-  "params": {}
- },
- {
-  "command": "solid.extrude",
-  "params": {
-   "sketch": "sk_logo_lid_1_h27",
-   "distance": 0.8999999999999999,
-   "operation": "join",
-   "targets": [
-    "lid_display"
-   ],
-   "name": "logo_lid_1_island27"
-  }
- },
- {
-  "command": "solid.extrude",
-  "params": {
-   "sketch": "sk_logo_lid_1_h27",
-   "distance": 0.8999999999999999,
-   "operation": "cut",
-   "targets": [
-    "logo_lid_1"
-   ],
-   "name": "logo_lid_1_counter27"
-  }
- },
- {
-  "command": "sketch.create",
-  "params": {
-   "plane": "XY",
-   "offset": 74.1,
-   "name": "sk_logo_lid_1_h28"
-  }
- },
- {
-  "command": "sketch.line",
-  "params": {
-   "closed": true,
-   "points": [
-    [
-     74.698,
-     74.645
-    ],
-    [
-     74.592,
-     75.094
-    ],
-    [
-     74.681,
-     75.218
-    ],
-    [
-     74.818,
-     75.26
-    ],
-    [
-     85.714,
-     75.258
-    ],
-    [
-     85.853,
-     75.201
-    ],
-    [
-     86.027,
-     75.012
-    ],
-    [
-     86.776,
-     73.596
-    ],
-    [
-     86.801,
-     73.444
-    ],
-    [
-     86.716,
-     73.303
-    ],
-    [
-     86.57,
-     73.253
-    ],
-    [
-     75.689,
-     73.253
-    ],
-    [
-     75.475,
-     73.373
-    ]
-   ]
-  }
- },
- {
-  "command": "sketch.finish",
-  "params": {}
- },
- {
-  "command": "solid.extrude",
-  "params": {
-   "sketch": "sk_logo_lid_1_h28",
-   "distance": 0.8999999999999999,
-   "operation": "join",
-   "targets": [
-    "lid_display"
-   ],
-   "name": "logo_lid_1_island28"
-  }
- },
- {
-  "command": "solid.extrude",
-  "params": {
-   "sketch": "sk_logo_lid_1_h28",
-   "distance": 0.8999999999999999,
-   "operation": "cut",
-   "targets": [
-    "logo_lid_1"
-   ],
-   "name": "logo_lid_1_counter28"
-  }
- },
- {
-  "command": "sketch.create",
-  "params": {
-   "plane": "XY",
-   "offset": 74.1,
-   "name": "sk_logo_lid_1_h29"
-  }
- },
- {
-  "command": "sketch.line",
-  "params": {
-   "closed": true,
-   "points": [
-    [
-     88.494,
-     70.331
-    ],
-    [
-     88.447,
-     70.172
-    ],
-    [
-     88.261,
-     70.084
-    ],
-    [
-     77.39,
-     70.084
-    ],
-    [
-     77.168,
-     70.218
-    ],
-    [
-     76.363,
-     71.749
-    ],
-    [
-     76.338,
-     71.901
-    ],
-    [
-     76.424,
-     72.042
-    ],
-    [
-     76.569,
-     72.091
-    ],
-    [
-     87.441,
-     72.091
-    ],
-    [
-     87.662,
-     71.957
-    ]
-   ]
-  }
- },
- {
-  "command": "sketch.finish",
-  "params": {}
- },
- {
-  "command": "solid.extrude",
-  "params": {
    "sketch": "sk_logo_lid_1_h29",
    "distance": 0.8999999999999999,
    "operation": "join",
@@ -5939,6 +6087,506 @@
    "plane": "XY",
    "offset": 74.1,
    "name": "sk_logo_lid_1_h30"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     74.848,
+     95.58
+    ],
+    [
+     74.708,
+     95.477
+    ],
+    [
+     74.372,
+     95.467
+    ],
+    [
+     74.221,
+     95.543
+    ],
+    [
+     74.165,
+     95.689
+    ],
+    [
+     74.926,
+     97.739
+    ],
+    [
+     74.923,
+     98.145
+    ],
+    [
+     74.683,
+     98.317
+    ],
+    [
+     74.458,
+     98.267
+    ],
+    [
+     74.012,
+     97.862
+    ],
+    [
+     73.263,
+     95.58
+    ],
+    [
+     73.123,
+     95.477
+    ],
+    [
+     72.81,
+     95.464
+    ],
+    [
+     72.673,
+     95.507
+    ],
+    [
+     72.584,
+     95.634
+    ],
+    [
+     72.59,
+     95.778
+    ],
+    [
+     73.461,
+     98.188
+    ],
+    [
+     74.173,
+     98.832
+    ],
+    [
+     74.354,
+     98.899
+    ],
+    [
+     75.195,
+     98.86
+    ],
+    [
+     75.547,
+     98.6
+    ],
+    [
+     75.625,
+     98.442
+    ],
+    [
+     75.614,
+     97.812
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h30",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island30"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h30",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter30"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h31"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     85.113,
+     76.564
+    ],
+    [
+     85.067,
+     76.405
+    ],
+    [
+     84.881,
+     76.317
+    ],
+    [
+     73.967,
+     76.32
+    ],
+    [
+     73.784,
+     76.432
+    ],
+    [
+     72.922,
+     77.773
+    ],
+    [
+     72.814,
+     78.149
+    ],
+    [
+     72.902,
+     78.279
+    ],
+    [
+     73.042,
+     78.324
+    ],
+    [
+     84.06,
+     78.324
+    ],
+    [
+     84.282,
+     78.19
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h31",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island31"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h31",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter31"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h32"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     75.592,
+     73.275
+    ],
+    [
+     75.475,
+     73.373
+    ],
+    [
+     74.698,
+     74.645
+    ],
+    [
+     74.584,
+     75.043
+    ],
+    [
+     74.728,
+     75.242
+    ],
+    [
+     85.714,
+     75.258
+    ],
+    [
+     85.853,
+     75.201
+    ],
+    [
+     86.027,
+     75.012
+    ],
+    [
+     86.803,
+     73.5
+    ],
+    [
+     86.756,
+     73.342
+    ],
+    [
+     86.57,
+     73.253
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h32",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island32"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h32",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter32"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h33"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     77.912,
+     95.58
+    ],
+    [
+     77.654,
+     95.419
+    ],
+    [
+     76.349,
+     95.494
+    ],
+    [
+     76.01,
+     95.857
+    ],
+    [
+     76.001,
+     96.575
+    ],
+    [
+     76.399,
+     97.224
+    ],
+    [
+     77.074,
+     97.605
+    ],
+    [
+     77.746,
+     97.631
+    ],
+    [
+     77.905,
+     97.697
+    ],
+    [
+     78.029,
+     97.859
+    ],
+    [
+     78.354,
+     98.825
+    ],
+    [
+     78.527,
+     98.899
+    ],
+    [
+     78.804,
+     98.881
+    ],
+    [
+     78.921,
+     98.781
+    ],
+    [
+     78.937,
+     98.59
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h33",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island33"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h33",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter33"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h34"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     87.543,
+     72.067
+    ],
+    [
+     87.662,
+     71.957
+    ],
+    [
+     88.468,
+     70.427
+    ],
+    [
+     88.476,
+     70.221
+    ],
+    [
+     88.358,
+     70.106
+    ],
+    [
+     77.36,
+     70.088
+    ],
+    [
+     77.168,
+     70.218
+    ],
+    [
+     76.337,
+     71.844
+    ],
+    [
+     76.383,
+     72.003
+    ],
+    [
+     76.569,
+     72.091
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h34",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island34"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h34",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter34"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h35"
   }
  },
  {
@@ -5996,25 +6644,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h30",
+   "sketch": "sk_logo_lid_1_h35",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island30"
+   "name": "logo_lid_1_island35"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h30",
+   "sketch": "sk_logo_lid_1_h35",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter30"
+   "name": "logo_lid_1_counter35"
   }
  },
  {
@@ -6022,7 +6670,195 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h31"
+   "name": "sk_logo_lid_1_h36"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     82.041,
+     95.536
+    ],
+    [
+     81.869,
+     95.464
+    ],
+    [
+     81.519,
+     95.464
+    ],
+    [
+     81.33,
+     95.556
+    ],
+    [
+     81.279,
+     95.704
+    ],
+    [
+     81.279,
+     96.96
+    ],
+    [
+     81.17,
+     97.153
+    ],
+    [
+     81.061,
+     97.185
+    ],
+    [
+     80.865,
+     97.083
+    ],
+    [
+     79.824,
+     95.511
+    ],
+    [
+     79.334,
+     95.464
+    ],
+    [
+     79.13,
+     95.577
+    ],
+    [
+     79.1,
+     95.75
+    ],
+    [
+     79.265,
+     96.577
+    ],
+    [
+     79.445,
+     96.885
+    ],
+    [
+     79.497,
+     97.291
+    ],
+    [
+     79.977,
+     98.729
+    ],
+    [
+     80.098,
+     98.868
+    ],
+    [
+     80.408,
+     98.899
+    ],
+    [
+     80.583,
+     98.824
+    ],
+    [
+     80.642,
+     98.684
+    ],
+    [
+     80.553,
+     98.259
+    ],
+    [
+     80.596,
+     98.161
+    ],
+    [
+     80.785,
+     98.073
+    ],
+    [
+     80.965,
+     98.178
+    ],
+    [
+     81.463,
+     98.878
+    ],
+    [
+     81.651,
+     98.895
+    ],
+    [
+     81.81,
+     98.808
+    ],
+    [
+     81.897,
+     98.229
+    ],
+    [
+     82.116,
+     98.127
+    ],
+    [
+     82.301,
+     98.283
+    ],
+    [
+     82.43,
+     98.691
+    ],
+    [
+     82.537,
+     98.839
+    ],
+    [
+     82.837,
+     98.899
+    ],
+    [
+     83.042,
+     98.782
+    ],
+    [
+     83.06,
+     98.592
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h36",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island36"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h36",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter36"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h37"
   }
  },
  {
@@ -6084,25 +6920,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h31",
+   "sketch": "sk_logo_lid_1_h37",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island31"
+   "name": "logo_lid_1_island37"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h31",
+   "sketch": "sk_logo_lid_1_h37",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter31"
+   "name": "logo_lid_1_counter37"
   }
  },
  {
@@ -6110,7 +6946,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h32"
+   "name": "sk_logo_lid_1_h38"
   }
  },
  {
@@ -6119,20 +6955,28 @@
    "closed": true,
    "points": [
     [
-     82.347,
-     60.856
+     82.603,
+     60.602
     ],
     [
-     81.599,
-     62.318
+     82.299,
+     60.923
     ],
     [
-     81.637,
-     62.486
+     81.895,
+     61.826
     ],
     [
-     81.83,
-     62.583
+     81.623,
+     62.248
+    ],
+    [
+     81.609,
+     62.435
+    ],
+    [
+     81.728,
+     62.559
     ],
     [
      93.734,
@@ -6155,16 +6999,12 @@
      60.834
     ],
     [
-     92.174,
+     92.2,
+     60.368
+    ],
+    [
+     83.209,
      60.365
-    ],
-    [
-     83.188,
-     60.367
-    ],
-    [
-     82.66,
-     60.565
     ]
    ]
   }
@@ -6176,25 +7016,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h32",
+   "sketch": "sk_logo_lid_1_h38",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island32"
+   "name": "logo_lid_1_island38"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h32",
+   "sketch": "sk_logo_lid_1_h38",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter32"
+   "name": "logo_lid_1_counter38"
   }
  },
  {
@@ -6202,7 +7042,251 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h33"
+   "name": "sk_logo_lid_1_h39"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     85.638,
+     96.224
+    ],
+    [
+     85.179,
+     95.677
+    ],
+    [
+     84.489,
+     95.368
+    ],
+    [
+     83.775,
+     95.478
+    ],
+    [
+     83.431,
+     95.897
+    ],
+    [
+     83.405,
+     96.75
+    ],
+    [
+     83.91,
+     98.069
+    ],
+    [
+     84.527,
+     98.72
+    ],
+    [
+     84.66,
+     98.79
+    ],
+    [
+     85.686,
+     98.879
+    ],
+    [
+     86.15,
+     98.363
+    ],
+    [
+     86.178,
+     97.505
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h39",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island39"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h39",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter39"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h40"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     88.806,
+     96.223
+    ],
+    [
+     88.402,
+     95.717
+    ],
+    [
+     87.981,
+     95.459
+    ],
+    [
+     87.205,
+     95.378
+    ],
+    [
+     86.881,
+     95.522
+    ],
+    [
+     86.6,
+     95.897
+    ],
+    [
+     86.565,
+     96.364
+    ],
+    [
+     86.702,
+     96.552
+    ],
+    [
+     87.01,
+     96.575
+    ],
+    [
+     87.158,
+     96.524
+    ],
+    [
+     87.315,
+     96.145
+    ],
+    [
+     87.522,
+     96.071
+    ],
+    [
+     87.956,
+     96.163
+    ],
+    [
+     88.374,
+     96.77
+    ],
+    [
+     88.674,
+     97.707
+    ],
+    [
+     88.657,
+     98.039
+    ],
+    [
+     88.503,
+     98.218
+    ],
+    [
+     88.404,
+     98.276
+    ],
+    [
+     88.134,
+     98.238
+    ],
+    [
+     87.595,
+     97.699
+    ],
+    [
+     87.26,
+     97.712
+    ],
+    [
+     87.143,
+     97.863
+    ],
+    [
+     87.239,
+     98.257
+    ],
+    [
+     87.829,
+     98.79
+    ],
+    [
+     88.855,
+     98.879
+    ],
+    [
+     89.319,
+     98.363
+    ],
+    [
+     89.351,
+     97.722
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h40",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island40"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h40",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter40"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h41"
   }
  },
  {
@@ -6292,25 +7376,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h33",
+   "sketch": "sk_logo_lid_1_h41",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island33"
+   "name": "logo_lid_1_island41"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h33",
+   "sketch": "sk_logo_lid_1_h41",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter33"
+   "name": "logo_lid_1_counter41"
   }
  },
  {
@@ -6318,7 +7402,183 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h34"
+   "name": "sk_logo_lid_1_h42"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     93.879,
+     96.225
+    ],
+    [
+     93.533,
+     95.785
+    ],
+    [
+     93.054,
+     95.495
+    ],
+    [
+     92.408,
+     95.368
+    ],
+    [
+     91.952,
+     95.522
+    ],
+    [
+     91.638,
+     95.998
+    ],
+    [
+     91.654,
+     96.328
+    ],
+    [
+     91.773,
+     96.447
+    ],
+    [
+     92.179,
+     96.447
+    ],
+    [
+     92.419,
+     96.113
+    ],
+    [
+     92.748,
+     96.047
+    ],
+    [
+     92.907,
+     96.113
+    ],
+    [
+     93.349,
+     96.589
+    ],
+    [
+     93.745,
+     97.812
+    ],
+    [
+     93.728,
+     98.039
+    ],
+    [
+     93.458,
+     98.297
+    ],
+    [
+     93.251,
+     98.257
+    ],
+    [
+     92.813,
+     97.867
+    ],
+    [
+     92.854,
+     97.641
+    ],
+    [
+     93.046,
+     97.52
+    ],
+    [
+     93.121,
+     97.37
+    ],
+    [
+     93.124,
+     97.239
+    ],
+    [
+     92.973,
+     97.08
+    ],
+    [
+     92.211,
+     97.052
+    ],
+    [
+     92.063,
+     97.123
+    ],
+    [
+     92.004,
+     97.261
+    ],
+    [
+     92.308,
+     98.256
+    ],
+    [
+     92.804,
+     98.753
+    ],
+    [
+     93.135,
+     98.885
+    ],
+    [
+     93.903,
+     98.87
+    ],
+    [
+     94.129,
+     98.724
+    ],
+    [
+     94.427,
+     98.26
+    ],
+    [
+     94.419,
+     97.812
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h42",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island42"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h42",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter42"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h43"
   }
  },
  {
@@ -6404,25 +7664,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h34",
+   "sketch": "sk_logo_lid_1_h43",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island34"
+   "name": "logo_lid_1_island43"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h34",
+   "sketch": "sk_logo_lid_1_h43",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter34"
+   "name": "logo_lid_1_counter43"
   }
  },
  {
@@ -6430,7 +7690,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h35"
+   "name": "sk_logo_lid_1_h44"
   }
  },
  {
@@ -6704,25 +7964,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h35",
+   "sketch": "sk_logo_lid_1_h44",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island35"
+   "name": "logo_lid_1_island44"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h35",
+   "sketch": "sk_logo_lid_1_h44",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter35"
+   "name": "logo_lid_1_counter44"
   }
  },
  {
@@ -6730,7 +7990,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h36"
+   "name": "sk_logo_lid_1_h45"
   }
  },
  {
@@ -6739,12 +7999,28 @@
    "closed": true,
    "points": [
     [
-     93.549,
-     76.446
+     104.024,
+     76.669
     ],
     [
-     93.43,
-     76.567
+     103.977,
+     76.511
+    ],
+    [
+     103.791,
+     76.423
+    ],
+    [
+     93.648,
+     76.423
+    ],
+    [
+     93.499,
+     76.475
+    ],
+    [
+     93.416,
+     76.623
     ],
     [
      93.449,
@@ -6765,18 +8041,6 @@
     [
      103.192,
      78.296
-    ],
-    [
-     104.024,
-     76.669
-    ],
-    [
-     103.977,
-     76.511
-    ],
-    [
-     103.791,
-     76.423
     ]
    ]
   }
@@ -6788,25 +8052,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h36",
+   "sketch": "sk_logo_lid_1_h45",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island36"
+   "name": "logo_lid_1_island45"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h36",
+   "sketch": "sk_logo_lid_1_h45",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter36"
+   "name": "logo_lid_1_counter45"
   }
  },
  {
@@ -6814,7 +8078,155 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h37"
+   "name": "sk_logo_lid_1_h46"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     96.936,
+     95.536
+    ],
+    [
+     96.765,
+     95.464
+    ],
+    [
+     96.404,
+     95.464
+    ],
+    [
+     96.221,
+     95.548
+    ],
+    [
+     96.164,
+     95.687
+    ],
+    [
+     96.102,
+     96.563
+    ],
+    [
+     96.059,
+     96.679
+    ],
+    [
+     95.838,
+     96.768
+    ],
+    [
+     95.661,
+     96.608
+    ],
+    [
+     95.324,
+     95.557
+    ],
+    [
+     95.203,
+     95.477
+    ],
+    [
+     94.962,
+     95.467
+    ],
+    [
+     94.763,
+     95.629
+    ],
+    [
+     95.718,
+     98.726
+    ],
+    [
+     95.921,
+     98.894
+    ],
+    [
+     96.241,
+     98.896
+    ],
+    [
+     96.395,
+     98.817
+    ],
+    [
+     96.556,
+     97.697
+    ],
+    [
+     96.717,
+     97.517
+    ],
+    [
+     96.842,
+     97.501
+    ],
+    [
+     97.024,
+     97.66
+    ],
+    [
+     97.396,
+     98.806
+    ],
+    [
+     97.518,
+     98.886
+    ],
+    [
+     97.759,
+     98.896
+    ],
+    [
+     97.958,
+     98.734
+    ],
+    [
+     97.956,
+     98.592
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h46",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island46"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h46",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter46"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h47"
   }
  },
  {
@@ -6896,25 +8308,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h37",
+   "sketch": "sk_logo_lid_1_h47",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island37"
+   "name": "logo_lid_1_island47"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h37",
+   "sketch": "sk_logo_lid_1_h47",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter37"
+   "name": "logo_lid_1_counter47"
   }
  },
  {
@@ -6922,7 +8334,99 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h38"
+   "name": "sk_logo_lid_1_h48"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     99.583,
+     98.126
+    ],
+    [
+     99.382,
+     97.803
+    ],
+    [
+     98.677,
+     95.606
+    ],
+    [
+     98.49,
+     95.47
+    ],
+    [
+     98.129,
+     95.506
+    ],
+    [
+     98.04,
+     95.63
+    ],
+    [
+     98.043,
+     95.773
+    ],
+    [
+     99.016,
+     98.694
+    ],
+    [
+     99.168,
+     98.87
+    ],
+    [
+     99.48,
+     98.894
+    ],
+    [
+     99.649,
+     98.79
+    ],
+    [
+     99.683,
+     98.621
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h48",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island48"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h48",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter48"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h49"
   }
  },
  {
@@ -6984,25 +8488,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h38",
+   "sketch": "sk_logo_lid_1_h49",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island38"
+   "name": "logo_lid_1_island49"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h38",
+   "sketch": "sk_logo_lid_1_h49",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter38"
+   "name": "logo_lid_1_counter49"
   }
  },
  {
@@ -7010,7 +8514,143 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h39"
+   "name": "sk_logo_lid_1_h50"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     101.629,
+     97.874
+    ],
+    [
+     101.501,
+     97.196
+    ],
+    [
+     101.151,
+     96.248
+    ],
+    [
+     101.269,
+     96.073
+    ],
+    [
+     101.552,
+     96.017
+    ],
+    [
+     101.646,
+     95.928
+    ],
+    [
+     101.671,
+     95.751
+    ],
+    [
+     101.578,
+     95.531
+    ],
+    [
+     101.411,
+     95.464
+    ],
+    [
+     99.779,
+     95.464
+    ],
+    [
+     99.634,
+     95.512
+    ],
+    [
+     99.545,
+     95.707
+    ],
+    [
+     99.691,
+     95.99
+    ],
+    [
+     99.846,
+     96.047
+    ],
+    [
+     100.224,
+     96.047
+    ],
+    [
+     100.357,
+     96.09
+    ],
+    [
+     100.438,
+     96.203
+    ],
+    [
+     101.235,
+     98.692
+    ],
+    [
+     101.324,
+     98.825
+    ],
+    [
+     101.48,
+     98.897
+    ],
+    [
+     101.793,
+     98.877
+    ],
+    [
+     101.93,
+     98.688
+    ],
+    [
+     101.904,
+     98.424
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h50",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island50"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h50",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter50"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h51"
   }
  },
  {
@@ -7072,25 +8712,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h39",
+   "sketch": "sk_logo_lid_1_h51",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island39"
+   "name": "logo_lid_1_island51"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h39",
+   "sketch": "sk_logo_lid_1_h51",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter39"
+   "name": "logo_lid_1_counter51"
   }
  },
  {
@@ -7098,7 +8738,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h40"
+   "name": "sk_logo_lid_1_h52"
   }
  },
  {
@@ -7168,25 +8808,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h40",
+   "sketch": "sk_logo_lid_1_h52",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island40"
+   "name": "logo_lid_1_island52"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h40",
+   "sketch": "sk_logo_lid_1_h52",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter40"
+   "name": "logo_lid_1_counter52"
   }
  },
  {
@@ -7194,7 +8834,223 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h41"
+   "name": "sk_logo_lid_1_h53"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     104.17,
+     98.718
+    ],
+    [
+     103.114,
+     95.606
+    ],
+    [
+     102.927,
+     95.47
+    ],
+    [
+     102.566,
+     95.506
+    ],
+    [
+     102.477,
+     95.63
+    ],
+    [
+     102.48,
+     95.773
+    ],
+    [
+     103.453,
+     98.694
+    ],
+    [
+     103.543,
+     98.825
+    ],
+    [
+     103.699,
+     98.897
+    ],
+    [
+     104.035,
+     98.879
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h53",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island53"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h53",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter53"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h54"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     106.233,
+     95.536
+    ],
+    [
+     106.062,
+     95.464
+    ],
+    [
+     104.758,
+     95.485
+    ],
+    [
+     104.505,
+     95.65
+    ],
+    [
+     104.314,
+     95.995
+    ],
+    [
+     104.33,
+     96.443
+    ],
+    [
+     104.616,
+     97.021
+    ],
+    [
+     105.18,
+     97.575
+    ],
+    [
+     105.154,
+     98.659
+    ],
+    [
+     105.296,
+     98.877
+    ],
+    [
+     105.632,
+     98.895
+    ],
+    [
+     105.792,
+     98.808
+    ],
+    [
+     105.843,
+     98.659
+    ],
+    [
+     105.843,
+     97.856
+    ],
+    [
+     105.955,
+     97.662
+    ],
+    [
+     106.068,
+     97.631
+    ],
+    [
+     106.206,
+     97.672
+    ],
+    [
+     106.289,
+     97.779
+    ],
+    [
+     106.712,
+     98.825
+    ],
+    [
+     107.055,
+     98.896
+    ],
+    [
+     107.255,
+     98.734
+    ],
+    [
+     107.253,
+     98.592
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h54",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island54"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h54",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter54"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h55"
   }
  },
  {
@@ -7300,25 +9156,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h41",
+   "sketch": "sk_logo_lid_1_h55",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island41"
+   "name": "logo_lid_1_island55"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h41",
+   "sketch": "sk_logo_lid_1_h55",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter41"
+   "name": "logo_lid_1_counter55"
   }
  },
  {
@@ -7326,7 +9182,195 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h42"
+   "name": "sk_logo_lid_1_h56"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     111.125,
+     97.622
+    ],
+    [
+     111.019,
+     97.325
+    ],
+    [
+     111.017,
+     96.65
+    ],
+    [
+     110.902,
+     96.382
+    ],
+    [
+     110.823,
+     95.678
+    ],
+    [
+     110.677,
+     95.484
+    ],
+    [
+     110.366,
+     95.487
+    ],
+    [
+     110.248,
+     95.605
+    ],
+    [
+     110.225,
+     96.213
+    ],
+    [
+     110.331,
+     96.511
+    ],
+    [
+     110.3,
+     96.625
+    ],
+    [
+     110.101,
+     96.736
+    ],
+    [
+     109.907,
+     96.616
+    ],
+    [
+     109.368,
+     95.597
+    ],
+    [
+     109.248,
+     95.488
+    ],
+    [
+     108.965,
+     95.468
+    ],
+    [
+     108.802,
+     95.562
+    ],
+    [
+     108.768,
+     96.457
+    ],
+    [
+     108.571,
+     96.578
+    ],
+    [
+     108.372,
+     96.463
+    ],
+    [
+     107.82,
+     95.517
+    ],
+    [
+     107.472,
+     95.468
+    ],
+    [
+     107.285,
+     95.603
+    ],
+    [
+     107.296,
+     95.81
+    ],
+    [
+     108.919,
+     98.769
+    ],
+    [
+     109.038,
+     98.876
+    ],
+    [
+     109.351,
+     98.894
+    ],
+    [
+     109.524,
+     98.782
+    ],
+    [
+     109.54,
+     97.852
+    ],
+    [
+     109.571,
+     97.738
+    ],
+    [
+     109.77,
+     97.627
+    ],
+    [
+     109.964,
+     97.747
+    ],
+    [
+     110.572,
+     98.845
+    ],
+    [
+     110.725,
+     98.899
+    ],
+    [
+     111.015,
+     98.87
+    ],
+    [
+     111.132,
+     98.721
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h56",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island56"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h56",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter56"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h57"
   }
  },
  {
@@ -7392,25 +9436,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h42",
+   "sketch": "sk_logo_lid_1_h57",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island42"
+   "name": "logo_lid_1_island57"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h42",
+   "sketch": "sk_logo_lid_1_h57",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter42"
+   "name": "logo_lid_1_counter57"
   }
  },
  {
@@ -7418,7 +9462,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h43"
+   "name": "sk_logo_lid_1_h58"
   }
  },
  {
@@ -7427,16 +9471,24 @@
    "closed": true,
    "points": [
     [
-     124.875,
-     74.719
+     124.842,
+     75.241
+    ],
+    [
+     124.983,
+     75.032
+    ],
+    [
+     124.89,
+     74.747
     ],
     [
      124.007,
      73.368
     ],
     [
-     123.797,
-     73.253
+     123.824,
+     73.257
     ],
     [
      110.94,
@@ -7461,18 +9513,6 @@
     [
      111.923,
      75.26
-    ],
-    [
-     124.749,
-     75.26
-    ],
-    [
-     124.889,
-     75.216
-    ],
-    [
-     124.977,
-     75.085
     ]
    ]
   }
@@ -7484,25 +9524,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h43",
+   "sketch": "sk_logo_lid_1_h58",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island43"
+   "name": "logo_lid_1_island58"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h43",
+   "sketch": "sk_logo_lid_1_h58",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter43"
+   "name": "logo_lid_1_counter58"
   }
  },
  {
@@ -7510,7 +9550,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h44"
+   "name": "sk_logo_lid_1_h59"
   }
  },
  {
@@ -7518,38 +9558,6 @@
   "params": {
    "closed": true,
    "points": [
-    [
-     125.839,
-     76.368
-    ],
-    [
-     125.691,
-     76.317
-    ],
-    [
-     112.764,
-     76.317
-    ],
-    [
-     112.585,
-     76.397
-    ],
-    [
-     112.531,
-     76.545
-    ],
-    [
-     112.644,
-     76.868
-    ],
-    [
-     113.506,
-     78.209
-    ],
-    [
-     113.717,
-     78.324
-    ],
     [
      126.691,
      78.302
@@ -7561,6 +9569,38 @@
     [
      126.794,
      77.974
+    ],
+    [
+     125.907,
+     76.442
+    ],
+    [
+     125.691,
+     76.317
+    ],
+    [
+     112.764,
+     76.317
+    ],
+    [
+     112.625,
+     76.362
+    ],
+    [
+     112.536,
+     76.492
+    ],
+    [
+     112.644,
+     76.868
+    ],
+    [
+     113.506,
+     78.209
+    ],
+    [
+     113.69,
+     78.321
     ]
    ]
   }
@@ -7572,25 +9612,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h44",
+   "sketch": "sk_logo_lid_1_h59",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island44"
+   "name": "logo_lid_1_island59"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h44",
+   "sketch": "sk_logo_lid_1_h59",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter44"
+   "name": "logo_lid_1_counter59"
   }
  },
  {
@@ -7598,7 +9638,123 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h45"
+   "name": "sk_logo_lid_1_h60"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     115.001,
+     95.536
+    ],
+    [
+     114.83,
+     95.464
+    ],
+    [
+     114.561,
+     95.484
+    ],
+    [
+     114.42,
+     95.692
+    ],
+    [
+     114.541,
+     96.048
+    ],
+    [
+     114.578,
+     96.443
+    ],
+    [
+     114.85,
+     96.995
+    ],
+    [
+     114.894,
+     97.394
+    ],
+    [
+     115.191,
+     98.092
+    ],
+    [
+     115.078,
+     98.286
+    ],
+    [
+     114.305,
+     98.346
+    ],
+    [
+     114.187,
+     98.496
+    ],
+    [
+     114.212,
+     98.717
+    ],
+    [
+     114.317,
+     98.862
+    ],
+    [
+     114.445,
+     98.899
+    ],
+    [
+     115.887,
+     98.881
+    ],
+    [
+     116.003,
+     98.782
+    ],
+    [
+     116.021,
+     98.592
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h60",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island60"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h60",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter60"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h61"
   }
  },
  {
@@ -7664,25 +9820,25 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h45",
+   "sketch": "sk_logo_lid_1_h61",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island45"
+   "name": "logo_lid_1_island61"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h45",
+   "sketch": "sk_logo_lid_1_h61",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter45"
+   "name": "logo_lid_1_counter61"
   }
  },
  {
@@ -7690,7 +9846,119 @@
   "params": {
    "plane": "XY",
    "offset": 74.1,
-   "name": "sk_logo_lid_1_h46"
+   "name": "sk_logo_lid_1_h62"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     118.277,
+     98.265
+    ],
+    [
+     118.464,
+     98.365
+    ],
+    [
+     118.861,
+     98.879
+    ],
+    [
+     119.153,
+     98.895
+    ],
+    [
+     119.341,
+     98.758
+    ],
+    [
+     119.326,
+     98.548
+    ],
+    [
+     117.608,
+     95.589
+    ],
+    [
+     117.42,
+     95.468
+    ],
+    [
+     116.92,
+     95.488
+    ],
+    [
+     116.781,
+     95.712
+    ],
+    [
+     116.878,
+     98.638
+    ],
+    [
+     116.936,
+     98.791
+    ],
+    [
+     117.149,
+     98.899
+    ],
+    [
+     117.428,
+     98.877
+    ],
+    [
+     117.547,
+     98.758
+    ],
+    [
+     117.599,
+     98.378
+    ],
+    [
+     117.682,
+     98.295
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h62",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island62"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h62",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter62"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h63"
   }
  },
  {
@@ -7900,25 +10168,849 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h46",
+   "sketch": "sk_logo_lid_1_h63",
    "distance": 0.8999999999999999,
    "operation": "join",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_1_island46"
+   "name": "logo_lid_1_island63"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_1_h46",
+   "sketch": "sk_logo_lid_1_h63",
    "distance": 0.8999999999999999,
    "operation": "cut",
    "targets": [
     "logo_lid_1"
    ],
-   "name": "logo_lid_1_counter46"
+   "name": "logo_lid_1_counter63"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h64"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     121.446,
+     95.533
+    ],
+    [
+     121.312,
+     95.469
+    ],
+    [
+     121.013,
+     95.464
+    ],
+    [
+     120.834,
+     95.544
+    ],
+    [
+     120.687,
+     96.464
+    ],
+    [
+     120.643,
+     96.575
+    ],
+    [
+     120.43,
+     96.662
+    ],
+    [
+     120.252,
+     96.516
+    ],
+    [
+     119.862,
+     95.532
+    ],
+    [
+     119.695,
+     95.464
+    ],
+    [
+     119.415,
+     95.483
+    ],
+    [
+     119.272,
+     95.687
+    ],
+    [
+     120.037,
+     97.845
+    ],
+    [
+     120.071,
+     98.239
+    ],
+    [
+     120.397,
+     98.842
+    ],
+    [
+     120.828,
+     98.899
+    ],
+    [
+     121.01,
+     98.816
+    ],
+    [
+     121.067,
+     98.679
+    ],
+    [
+     121.155,
+     97.627
+    ],
+    [
+     121.199,
+     97.511
+    ],
+    [
+     121.42,
+     97.424
+    ],
+    [
+     121.596,
+     97.584
+    ],
+    [
+     121.985,
+     98.823
+    ],
+    [
+     122.159,
+     98.899
+    ],
+    [
+     122.432,
+     98.88
+    ],
+    [
+     122.548,
+     98.779
+    ],
+    [
+     122.562,
+     98.586
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h64",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island64"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h64",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter64"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h65"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     125.046,
+     96.227
+    ],
+    [
+     124.698,
+     95.785
+    ],
+    [
+     124.089,
+     95.464
+    ],
+    [
+     123.221,
+     95.494
+    ],
+    [
+     123.008,
+     95.644
+    ],
+    [
+     122.818,
+     96.019
+    ],
+    [
+     122.808,
+     96.65
+    ],
+    [
+     123.021,
+     97.383
+    ],
+    [
+     123.425,
+     98.192
+    ],
+    [
+     123.949,
+     98.737
+    ],
+    [
+     124.3,
+     98.885
+    ],
+    [
+     125.204,
+     98.881
+    ],
+    [
+     125.316,
+     98.799
+    ],
+    [
+     125.592,
+     98.365
+    ],
+    [
+     125.583,
+     97.505
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h65",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island65"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h65",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter65"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h66"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     128.59,
+     97.975
+    ],
+    [
+     128.394,
+     97.894
+    ],
+    [
+     128.184,
+     97.898
+    ],
+    [
+     128.025,
+     97.986
+    ],
+    [
+     127.856,
+     98.291
+    ],
+    [
+     127.546,
+     98.317
+    ],
+    [
+     127.387,
+     98.251
+    ],
+    [
+     127.2,
+     98.039
+    ],
+    [
+     127.203,
+     97.702
+    ],
+    [
+     127.993,
+     96.964
+    ],
+    [
+     127.998,
+     96.206
+    ],
+    [
+     127.861,
+     95.984
+    ],
+    [
+     127.174,
+     95.471
+    ],
+    [
+     126.411,
+     95.464
+    ],
+    [
+     126.152,
+     95.569
+    ],
+    [
+     125.9,
+     96.076
+    ],
+    [
+     125.975,
+     96.319
+    ],
+    [
+     126.36,
+     96.42
+    ],
+    [
+     126.466,
+     96.371
+    ],
+    [
+     126.647,
+     96.113
+    ],
+    [
+     126.976,
+     96.047
+    ],
+    [
+     127.274,
+     96.251
+    ],
+    [
+     127.34,
+     96.41
+    ],
+    [
+     127.263,
+     96.632
+    ],
+    [
+     126.51,
+     97.336
+    ],
+    [
+     126.498,
+     98.058
+    ],
+    [
+     126.661,
+     98.379
+    ],
+    [
+     127.348,
+     98.892
+    ],
+    [
+     128.225,
+     98.891
+    ],
+    [
+     128.38,
+     98.818
+    ],
+    [
+     128.649,
+     98.506
+    ],
+    [
+     128.66,
+     98.129
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h66",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island66"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h66",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter66"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h67"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     130.743,
+     95.533
+    ],
+    [
+     130.575,
+     95.464
+    ],
+    [
+     129.493,
+     95.464
+    ],
+    [
+     129.326,
+     95.52
+    ],
+    [
+     128.942,
+     95.858
+    ],
+    [
+     128.931,
+     96.566
+    ],
+    [
+     128.992,
+     96.709
+    ],
+    [
+     129.763,
+     97.569
+    ],
+    [
+     129.769,
+     98.659
+    ],
+    [
+     129.861,
+     98.848
+    ],
+    [
+     130.218,
+     98.899
+    ],
+    [
+     130.407,
+     98.808
+    ],
+    [
+     130.458,
+     98.659
+    ],
+    [
+     130.458,
+     97.865
+    ],
+    [
+     130.482,
+     97.763
+    ],
+    [
+     130.648,
+     97.643
+    ],
+    [
+     130.842,
+     97.706
+    ],
+    [
+     130.957,
+     97.859
+    ],
+    [
+     131.281,
+     98.825
+    ],
+    [
+     131.454,
+     98.899
+    ],
+    [
+     131.729,
+     98.88
+    ],
+    [
+     131.845,
+     98.779
+    ],
+    [
+     131.859,
+     98.586
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h67",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island67"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h67",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter67"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h68"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     133.7,
+     95.536
+    ],
+    [
+     133.529,
+     95.464
+    ],
+    [
+     132.059,
+     95.464
+    ],
+    [
+     131.853,
+     95.583
+    ],
+    [
+     131.828,
+     95.76
+    ],
+    [
+     131.89,
+     95.942
+    ],
+    [
+     132.004,
+     96.031
+    ],
+    [
+     132.998,
+     96.047
+    ],
+    [
+     133.157,
+     96.113
+    ],
+    [
+     133.283,
+     96.272
+    ],
+    [
+     133.373,
+     96.541
+    ],
+    [
+     133.342,
+     96.744
+    ],
+    [
+     133.159,
+     96.838
+    ],
+    [
+     132.687,
+     96.867
+    ],
+    [
+     132.569,
+     97.017
+    ],
+    [
+     132.596,
+     97.245
+    ],
+    [
+     132.778,
+     97.424
+    ],
+    [
+     133.59,
+     97.543
+    ],
+    [
+     133.858,
+     97.943
+    ],
+    [
+     133.89,
+     98.092
+    ],
+    [
+     133.777,
+     98.286
+    ],
+    [
+     132.912,
+     98.365
+    ],
+    [
+     132.823,
+     98.56
+    ],
+    [
+     132.918,
+     98.786
+    ],
+    [
+     133.124,
+     98.899
+    ],
+    [
+     134.586,
+     98.881
+    ],
+    [
+     134.702,
+     98.782
+    ],
+    [
+     134.72,
+     98.592
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h68",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island68"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h68",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter68"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_1_h69"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     136.764,
+     95.536
+    ],
+    [
+     136.593,
+     95.464
+    ],
+    [
+     135.265,
+     95.494
+    ],
+    [
+     135.055,
+     95.628
+    ],
+    [
+     134.873,
+     95.902
+    ],
+    [
+     134.861,
+     96.443
+    ],
+    [
+     135.338,
+     97.315
+    ],
+    [
+     136.134,
+     97.716
+    ],
+    [
+     136.765,
+     97.764
+    ],
+    [
+     136.968,
+     98.045
+    ],
+    [
+     137.173,
+     98.794
+    ],
+    [
+     137.346,
+     98.896
+    ],
+    [
+     137.65,
+     98.881
+    ],
+    [
+     137.766,
+     98.782
+    ],
+    [
+     137.784,
+     98.592
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h69",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_1_island69"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_1_h69",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_1"
+   ],
+   "name": "logo_lid_1_counter69"
   }
  },
  {
@@ -8173,28 +11265,24 @@
    "closed": true,
    "points": [
     [
-     42.259,
-     98.784
-    ],
-    [
-     42.247,
-     99.606
+     42.271,
+     99.505
     ],
     [
      42.109,
      99.804
     ],
     [
-     41.69,
-     100.055
+     41.574,
+     100.087
     ],
     [
      39.673,
      100.087
     ],
     [
-     39.144,
-     99.893
+     39.069,
+     99.843
     ],
     [
      38.45,
@@ -8205,20 +11293,20 @@
      97.379
     ],
     [
-     37.752,
-     96.659
+     37.728,
+     96.759
     ],
     [
-     37.876,
-     96.463
+     37.81,
+     96.542
     ],
     [
      38.196,
      96.223
     ],
     [
-     38.768,
-     96.072
+     38.682,
+     96.089
     ],
     [
      39.857,
@@ -8233,12 +11321,16 @@
      96.208
     ],
     [
-     41.244,
-     96.645
+     41.168,
+     96.574
     ],
     [
      41.858,
      97.58
+    ],
+    [
+     42.259,
+     98.784
     ]
    ]
   }
@@ -8267,6 +11359,106 @@
    "operation": "new",
    "body_name": "logo_lid_3",
    "name": "logo_lid_3_ink"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.1,
+   "name": "sk_logo_lid_3_h0"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     40.943,
+     99.184
+    ],
+    [
+     41.096,
+     99.002
+    ],
+    [
+     41.097,
+     98.792
+    ],
+    [
+     40.536,
+     97.313
+    ],
+    [
+     40.232,
+     97.079
+    ],
+    [
+     40.065,
+     97.023
+    ],
+    [
+     39.217,
+     97.023
+    ],
+    [
+     39.02,
+     97.105
+    ],
+    [
+     38.903,
+     97.263
+    ],
+    [
+     38.903,
+     97.475
+    ],
+    [
+     39.46,
+     98.861
+    ],
+    [
+     39.709,
+     99.105
+    ],
+    [
+     40.026,
+     99.232
+    ],
+    [
+     40.782,
+     99.242
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_3_h0",
+   "distance": 0.8999999999999999,
+   "operation": "join",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_3_island0"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_3_h0",
+   "distance": 0.8999999999999999,
+   "operation": "cut",
+   "targets": [
+    "logo_lid_3"
+   ],
+   "name": "logo_lid_3_counter0"
   }
  },
  {
@@ -8827,6 +12019,334 @@
    "closed": true,
    "points": [
     [
+     65.225,
+     96.083
+    ],
+    [
+     65.526,
+     96.736
+    ],
+    [
+     65.409,
+     96.916
+    ],
+    [
+     65.033,
+     96.921
+    ],
+    [
+     64.691,
+     96.529
+    ],
+    [
+     64.659,
+     96.218
+    ],
+    [
+     64.813,
+     96.064
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_8",
+   "distance": 0.6,
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_8_cut"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_8",
+   "distance": 0.6,
+   "operation": "new",
+   "body_name": "logo_lid_8",
+   "name": "logo_lid_8_ink"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.4,
+   "name": "sk_logo_lid_9"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     77.377,
+     96.113
+    ],
+    [
+     77.633,
+     96.813
+    ],
+    [
+     77.524,
+     97.017
+    ],
+    [
+     77.235,
+     97.049
+    ],
+    [
+     77.1,
+     97.004
+    ],
+    [
+     76.856,
+     96.821
+    ],
+    [
+     76.769,
+     96.678
+    ],
+    [
+     76.71,
+     96.32
+    ],
+    [
+     76.772,
+     96.124
+    ],
+    [
+     76.943,
+     96.047
+    ],
+    [
+     77.218,
+     96.047
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_9",
+   "distance": 0.6,
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_9_cut"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_9",
+   "distance": 0.6,
+   "operation": "new",
+   "body_name": "logo_lid_9",
+   "name": "logo_lid_9_ink"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.4,
+   "name": "sk_logo_lid_10"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     85.505,
+     97.953
+    ],
+    [
+     85.333,
+     98.218
+    ],
+    [
+     85.12,
+     98.277
+    ],
+    [
+     84.842,
+     98.175
+    ],
+    [
+     84.627,
+     97.96
+    ],
+    [
+     84.097,
+     96.732
+    ],
+    [
+     84.08,
+     96.304
+    ],
+    [
+     84.179,
+     96.113
+    ],
+    [
+     84.338,
+     96.047
+    ],
+    [
+     84.594,
+     96.064
+    ],
+    [
+     85.061,
+     96.507
+    ],
+    [
+     85.489,
+     97.527
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_10",
+   "distance": 0.6,
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_10_cut"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_10",
+   "distance": 0.6,
+   "operation": "new",
+   "body_name": "logo_lid_10",
+   "name": "logo_lid_10_ink"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.4,
+   "name": "sk_logo_lid_11"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     105.815,
+     96.272
+    ],
+    [
+     105.969,
+     96.825
+    ],
+    [
+     105.825,
+     96.993
+    ],
+    [
+     105.328,
+     96.897
+    ],
+    [
+     105.083,
+     96.6
+    ],
+    [
+     105.028,
+     96.322
+    ],
+    [
+     105.09,
+     96.119
+    ],
+    [
+     105.255,
+     96.047
+    ],
+    [
+     105.531,
+     96.047
+    ],
+    [
+     105.69,
+     96.113
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_11",
+   "distance": 0.6,
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_11_cut"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_11",
+   "distance": 0.6,
+   "operation": "new",
+   "body_name": "logo_lid_11",
+   "name": "logo_lid_11_ink"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.4,
+   "name": "sk_logo_lid_12"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
      112.704,
      88.728
     ],
@@ -8880,23 +12400,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_8",
+   "sketch": "sk_logo_lid_12",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_8_cut"
+   "name": "logo_lid_12_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_8",
+   "sketch": "sk_logo_lid_12",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_8",
-   "name": "logo_lid_8_ink"
+   "body_name": "logo_lid_12",
+   "name": "logo_lid_12_ink"
   }
  },
  {
@@ -8904,7 +12424,249 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_9"
+   "name": "sk_logo_lid_13"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     124.896,
+     98.049
+    ],
+    [
+     124.811,
+     98.251
+    ],
+    [
+     124.652,
+     98.317
+    ],
+    [
+     124.402,
+     98.296
+    ],
+    [
+     123.832,
+     97.662
+    ],
+    [
+     123.521,
+     96.43
+    ],
+    [
+     123.524,
+     96.318
+    ],
+    [
+     123.689,
+     96.113
+    ],
+    [
+     123.848,
+     96.047
+    ],
+    [
+     124.072,
+     96.092
+    ],
+    [
+     124.422,
+     96.384
+    ],
+    [
+     124.81,
+     97.193
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_13",
+   "distance": 0.6,
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_13_cut"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_13",
+   "distance": 0.6,
+   "operation": "new",
+   "body_name": "logo_lid_13",
+   "name": "logo_lid_13_ink"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.4,
+   "name": "sk_logo_lid_14"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     130.255,
+     96.087
+    ],
+    [
+     130.541,
+     96.824
+    ],
+    [
+     130.393,
+     96.997
+    ],
+    [
+     129.946,
+     96.901
+    ],
+    [
+     129.63,
+     96.56
+    ],
+    [
+     129.63,
+     96.218
+    ],
+    [
+     129.87,
+     96.047
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_14",
+   "distance": 0.6,
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_14_cut"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_14",
+   "distance": 0.6,
+   "operation": "new",
+   "body_name": "logo_lid_14",
+   "name": "logo_lid_14_ink"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.4,
+   "name": "sk_logo_lid_15"
+  }
+ },
+ {
+  "command": "sketch.line",
+  "params": {
+   "closed": true,
+   "points": [
+    [
+     136.527,
+     96.745
+    ],
+    [
+     136.501,
+     96.952
+    ],
+    [
+     136.42,
+     97.023
+    ],
+    [
+     136.103,
+     97.049
+    ],
+    [
+     135.944,
+     96.983
+    ],
+    [
+     135.611,
+     96.605
+    ],
+    [
+     135.57,
+     96.317
+    ],
+    [
+     135.806,
+     96.064
+    ],
+    [
+     136.148,
+     96.064
+    ],
+    [
+     136.348,
+     96.268
+    ]
+   ]
+  }
+ },
+ {
+  "command": "sketch.finish",
+  "params": {}
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_15",
+   "distance": 0.6,
+   "operation": "cut",
+   "targets": [
+    "lid_display"
+   ],
+   "name": "logo_lid_15_cut"
+  }
+ },
+ {
+  "command": "solid.extrude",
+  "params": {
+   "sketch": "sk_logo_lid_15",
+   "distance": 0.6,
+   "operation": "new",
+   "body_name": "logo_lid_15",
+   "name": "logo_lid_15_ink"
+  }
+ },
+ {
+  "command": "sketch.create",
+  "params": {
+   "plane": "XY",
+   "offset": 74.4,
+   "name": "sk_logo_lid_16"
   }
  },
  {
@@ -8990,23 +12752,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_9",
+   "sketch": "sk_logo_lid_16",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_9_cut"
+   "name": "logo_lid_16_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_9",
+   "sketch": "sk_logo_lid_16",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_9",
-   "name": "logo_lid_9_ink"
+   "body_name": "logo_lid_16",
+   "name": "logo_lid_16_ink"
   }
  },
  {
@@ -9014,7 +12776,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_10"
+   "name": "sk_logo_lid_17"
   }
  },
  {
@@ -9076,23 +12838,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_10",
+   "sketch": "sk_logo_lid_17",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_10_cut"
+   "name": "logo_lid_17_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_10",
+   "sketch": "sk_logo_lid_17",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_10",
-   "name": "logo_lid_10_ink"
+   "body_name": "logo_lid_17",
+   "name": "logo_lid_17_ink"
   }
  },
  {
@@ -9100,7 +12862,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_11"
+   "name": "sk_logo_lid_18"
   }
  },
  {
@@ -9198,23 +12960,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_11",
+   "sketch": "sk_logo_lid_18",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_11_cut"
+   "name": "logo_lid_18_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_11",
+   "sketch": "sk_logo_lid_18",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_11",
-   "name": "logo_lid_11_ink"
+   "body_name": "logo_lid_18",
+   "name": "logo_lid_18_ink"
   }
  },
  {
@@ -9222,7 +12984,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_12"
+   "name": "sk_logo_lid_19"
   }
  },
  {
@@ -9280,23 +13042,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_12",
+   "sketch": "sk_logo_lid_19",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_12_cut"
+   "name": "logo_lid_19_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_12",
+   "sketch": "sk_logo_lid_19",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_12",
-   "name": "logo_lid_12_ink"
+   "body_name": "logo_lid_19",
+   "name": "logo_lid_19_ink"
   }
  },
  {
@@ -9304,7 +13066,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_13"
+   "name": "sk_logo_lid_20"
   }
  },
  {
@@ -9362,23 +13124,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_13",
+   "sketch": "sk_logo_lid_20",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_13_cut"
+   "name": "logo_lid_20_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_13",
+   "sketch": "sk_logo_lid_20",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_13",
-   "name": "logo_lid_13_ink"
+   "body_name": "logo_lid_20",
+   "name": "logo_lid_20_ink"
   }
  },
  {
@@ -9386,7 +13148,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_14"
+   "name": "sk_logo_lid_21"
   }
  },
  {
@@ -9500,23 +13262,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_14",
+   "sketch": "sk_logo_lid_21",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_14_cut"
+   "name": "logo_lid_21_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_14",
+   "sketch": "sk_logo_lid_21",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_14",
-   "name": "logo_lid_14_ink"
+   "body_name": "logo_lid_21",
+   "name": "logo_lid_21_ink"
   }
  },
  {
@@ -9524,7 +13286,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_15"
+   "name": "sk_logo_lid_22"
   }
  },
  {
@@ -9694,23 +13456,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_15",
+   "sketch": "sk_logo_lid_22",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_15_cut"
+   "name": "logo_lid_22_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_15",
+   "sketch": "sk_logo_lid_22",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_15",
-   "name": "logo_lid_15_ink"
+   "body_name": "logo_lid_22",
+   "name": "logo_lid_22_ink"
   }
  },
  {
@@ -9718,7 +13480,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_16"
+   "name": "sk_logo_lid_23"
   }
  },
  {
@@ -9796,23 +13558,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_16",
+   "sketch": "sk_logo_lid_23",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_16_cut"
+   "name": "logo_lid_23_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_16",
+   "sketch": "sk_logo_lid_23",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_16",
-   "name": "logo_lid_16_ink"
+   "body_name": "logo_lid_23",
+   "name": "logo_lid_23_ink"
   }
  },
  {
@@ -9820,7 +13582,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_17"
+   "name": "sk_logo_lid_24"
   }
  },
  {
@@ -9878,23 +13640,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_17",
+   "sketch": "sk_logo_lid_24",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_17_cut"
+   "name": "logo_lid_24_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_17",
+   "sketch": "sk_logo_lid_24",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_17",
-   "name": "logo_lid_17_ink"
+   "body_name": "logo_lid_24",
+   "name": "logo_lid_24_ink"
   }
  },
  {
@@ -9902,7 +13664,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_18"
+   "name": "sk_logo_lid_25"
   }
  },
  {
@@ -9992,23 +13754,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_18",
+   "sketch": "sk_logo_lid_25",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_18_cut"
+   "name": "logo_lid_25_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_18",
+   "sketch": "sk_logo_lid_25",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_18",
-   "name": "logo_lid_18_ink"
+   "body_name": "logo_lid_25",
+   "name": "logo_lid_25_ink"
   }
  },
  {
@@ -10016,7 +13778,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_19"
+   "name": "sk_logo_lid_26"
   }
  },
  {
@@ -10074,23 +13836,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_19",
+   "sketch": "sk_logo_lid_26",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_19_cut"
+   "name": "logo_lid_26_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_19",
+   "sketch": "sk_logo_lid_26",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_19",
-   "name": "logo_lid_19_ink"
+   "body_name": "logo_lid_26",
+   "name": "logo_lid_26_ink"
   }
  },
  {
@@ -10098,7 +13860,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_20"
+   "name": "sk_logo_lid_27"
   }
  },
  {
@@ -10680,23 +14442,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_20",
+   "sketch": "sk_logo_lid_27",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_20_cut"
+   "name": "logo_lid_27_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_20",
+   "sketch": "sk_logo_lid_27",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_20",
-   "name": "logo_lid_20_ink"
+   "body_name": "logo_lid_27",
+   "name": "logo_lid_27_ink"
   }
  },
  {
@@ -10704,7 +14466,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_21"
+   "name": "sk_logo_lid_28"
   }
  },
  {
@@ -10882,23 +14644,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_21",
+   "sketch": "sk_logo_lid_28",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_21_cut"
+   "name": "logo_lid_28_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_21",
+   "sketch": "sk_logo_lid_28",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_21",
-   "name": "logo_lid_21_ink"
+   "body_name": "logo_lid_28",
+   "name": "logo_lid_28_ink"
   }
  },
  {
@@ -10906,7 +14668,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_22"
+   "name": "sk_logo_lid_29"
   }
  },
  {
@@ -11304,23 +15066,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_22",
+   "sketch": "sk_logo_lid_29",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_22_cut"
+   "name": "logo_lid_29_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_22",
+   "sketch": "sk_logo_lid_29",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_22",
-   "name": "logo_lid_22_ink"
+   "body_name": "logo_lid_29",
+   "name": "logo_lid_29_ink"
   }
  },
  {
@@ -11328,7 +15090,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_23"
+   "name": "sk_logo_lid_30"
   }
  },
  {
@@ -11386,23 +15148,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_23",
+   "sketch": "sk_logo_lid_30",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_23_cut"
+   "name": "logo_lid_30_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_23",
+   "sketch": "sk_logo_lid_30",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_23",
-   "name": "logo_lid_23_ink"
+   "body_name": "logo_lid_30",
+   "name": "logo_lid_30_ink"
   }
  },
  {
@@ -11410,7 +15172,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_24"
+   "name": "sk_logo_lid_31"
   }
  },
  {
@@ -11468,23 +15230,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_24",
+   "sketch": "sk_logo_lid_31",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_24_cut"
+   "name": "logo_lid_31_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_24",
+   "sketch": "sk_logo_lid_31",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_24",
-   "name": "logo_lid_24_ink"
+   "body_name": "logo_lid_31",
+   "name": "logo_lid_31_ink"
   }
  },
  {
@@ -11492,7 +15254,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_25"
+   "name": "sk_logo_lid_32"
   }
  },
  {
@@ -11554,23 +15316,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_25",
+   "sketch": "sk_logo_lid_32",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_25_cut"
+   "name": "logo_lid_32_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_25",
+   "sketch": "sk_logo_lid_32",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_25",
-   "name": "logo_lid_25_ink"
+   "body_name": "logo_lid_32",
+   "name": "logo_lid_32_ink"
   }
  },
  {
@@ -11578,7 +15340,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_26"
+   "name": "sk_logo_lid_33"
   }
  },
  {
@@ -11712,23 +15474,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_26",
+   "sketch": "sk_logo_lid_33",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_26_cut"
+   "name": "logo_lid_33_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_26",
+   "sketch": "sk_logo_lid_33",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_26",
-   "name": "logo_lid_26_ink"
+   "body_name": "logo_lid_33",
+   "name": "logo_lid_33_ink"
   }
  },
  {
@@ -11736,7 +15498,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_27"
+   "name": "sk_logo_lid_34"
   }
  },
  {
@@ -11794,23 +15556,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_27",
+   "sketch": "sk_logo_lid_34",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_27_cut"
+   "name": "logo_lid_34_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_27",
+   "sketch": "sk_logo_lid_34",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_27",
-   "name": "logo_lid_27_ink"
+   "body_name": "logo_lid_34",
+   "name": "logo_lid_34_ink"
   }
  },
  {
@@ -11818,7 +15580,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_28"
+   "name": "sk_logo_lid_35"
   }
  },
  {
@@ -11880,23 +15642,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_28",
+   "sketch": "sk_logo_lid_35",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_28_cut"
+   "name": "logo_lid_35_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_28",
+   "sketch": "sk_logo_lid_35",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_28",
-   "name": "logo_lid_28_ink"
+   "body_name": "logo_lid_35",
+   "name": "logo_lid_35_ink"
   }
  },
  {
@@ -11904,7 +15666,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_29"
+   "name": "sk_logo_lid_36"
   }
  },
  {
@@ -11962,23 +15724,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_29",
+   "sketch": "sk_logo_lid_36",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_29_cut"
+   "name": "logo_lid_36_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_29",
+   "sketch": "sk_logo_lid_36",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_29",
-   "name": "logo_lid_29_ink"
+   "body_name": "logo_lid_36",
+   "name": "logo_lid_36_ink"
   }
  },
  {
@@ -11986,7 +15748,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_30"
+   "name": "sk_logo_lid_37"
   }
  },
  {
@@ -12044,23 +15806,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_30",
+   "sketch": "sk_logo_lid_37",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_30_cut"
+   "name": "logo_lid_37_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_30",
+   "sketch": "sk_logo_lid_37",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_30",
-   "name": "logo_lid_30_ink"
+   "body_name": "logo_lid_37",
+   "name": "logo_lid_37_ink"
   }
  },
  {
@@ -12068,7 +15830,7 @@
   "params": {
    "plane": "XY",
    "offset": 74.4,
-   "name": "sk_logo_lid_31"
+   "name": "sk_logo_lid_38"
   }
  },
  {
@@ -12130,23 +15892,23 @@
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_31",
+   "sketch": "sk_logo_lid_38",
    "distance": 0.6,
    "operation": "cut",
    "targets": [
     "lid_display"
    ],
-   "name": "logo_lid_31_cut"
+   "name": "logo_lid_38_cut"
   }
  },
  {
   "command": "solid.extrude",
   "params": {
-   "sketch": "sk_logo_lid_31",
+   "sketch": "sk_logo_lid_38",
    "distance": 0.6,
    "operation": "new",
-   "body_name": "logo_lid_31",
-   "name": "logo_lid_31_ink"
+   "body_name": "logo_lid_38",
+   "name": "logo_lid_38_ink"
   }
  },
  {
@@ -13869,13 +17631,6 @@
   "params": {
    "path": "C:/Users/jesse/AppData/Local/Temp/solidcraft-mcp-73328-1f877174\\logo_8ee28b5f8d\\lid_display_logo__orange.stl",
    "bodies": [
-    "logo_lid_9",
-    "logo_lid_10",
-    "logo_lid_11",
-    "logo_lid_12",
-    "logo_lid_13",
-    "logo_lid_14",
-    "logo_lid_15",
     "logo_lid_16",
     "logo_lid_17",
     "logo_lid_18",
@@ -13891,7 +17646,14 @@
     "logo_lid_28",
     "logo_lid_29",
     "logo_lid_30",
-    "logo_lid_31"
+    "logo_lid_31",
+    "logo_lid_32",
+    "logo_lid_33",
+    "logo_lid_34",
+    "logo_lid_35",
+    "logo_lid_36",
+    "logo_lid_37",
+    "logo_lid_38"
    ]
   }
  },
@@ -13907,7 +17669,14 @@
     "logo_lid_5",
     "logo_lid_6",
     "logo_lid_7",
-    "logo_lid_8"
+    "logo_lid_8",
+    "logo_lid_9",
+    "logo_lid_10",
+    "logo_lid_11",
+    "logo_lid_12",
+    "logo_lid_13",
+    "logo_lid_14",
+    "logo_lid_15"
    ]
   }
  },
