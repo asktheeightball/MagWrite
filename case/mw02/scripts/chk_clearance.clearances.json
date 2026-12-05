@@ -1,0 +1,178 @@
+[
+ {
+  "label": "keycaps to everything on the shut lid's face (bezel, strip, dial, keys, door, LCD)",
+  "need": 1.3,
+  "limit": 6.0,
+  "contact": [],
+  "n_bodies": 1,
+  "n_against": 74
+ },
+ {
+  "label": "keyboard to the shut lid's skirt (sideways)",
+  "need": 0.5,
+  "limit": 6.0,
+  "contact": [],
+  "n_bodies": 1,
+  "n_against": 4
+ },
+ {
+  "label": "keyboard to its latches, decks and name plate",
+  "need": 0.25,
+  "limit": 6.0,
+  "contact": [],
+  "n_bodies": 1,
+  "n_against": 5
+ },
+ {
+  "label": "LCD to bezel, lid and strip (it touches only its two carrier bars; its cable plugs into it)",
+  "need": 0.25,
+  "limit": 6.0,
+  "contact": [],
+  "n_bodies": 1,
+  "n_against": 5
+ },
+ {
+  "label": "R4 to door, window pads and insert",
+  "need": 0.15,
+  "limit": 6.0,
+  "contact": [],
+  "n_bodies": 1,
+  "n_against": 5
+ },
+ {
+  "label": "Pi to base, deck posts, panels (it stands on four standoffs and under four posts)",
+  "need": 0.15,
+  "limit": 6.0,
+  "contact": [
+   "base",
+   "PROXY_ra_microusb",
+   "PROXY_ffc_base"
+  ],
+  "n_bodies": 1,
+  "n_against": 11
+ },
+ {
+  "label": "power bank to cartridge and deck",
+  "need": 0.3,
+  "limit": 6.0,
+  "contact": [],
+  "n_bodies": 1,
+  "n_against": 7
+ },
+ {
+  "label": "shutters to their tracks, grooves and panels",
+  "need": 0.15,
+  "limit": 6.0,
+  "contact": [],
+  "n_bodies": 2,
+  "n_against": 8
+ },
+ {
+  "label": "stabilizer rails to gibs and floor slots, stowed",
+  "need": 0.15,
+  "limit": 6.0,
+  "contact": [
+   "rail_gib_li",
+   "rail_gib_ri"
+  ],
+  "n_bodies": 2,
+  "n_against": 8
+ },
+ {
+  "label": "screws and nuts to bought hardware",
+  "need": 0.15,
+  "limit": 6.0,
+  "contact": [
+   "PROXY_lcd",
+   "PROXY_ctrl_board"
+  ],
+  "n_bodies": 108,
+  "n_against": 8
+ },
+ {
+  "label": "shut lid to name plate, decks, rear rail and cable post",
+  "need": 0.5,
+  "limit": 6.0,
+  "contact": [],
+  "n_bodies": 5,
+  "n_against": 25
+ },
+ {
+  "label": "cable in the guide to guide walls and cover",
+  "need": 0.0,
+  "limit": 6.0,
+  "contact": [
+   "name_plate",
+   "deck_pi"
+  ],
+  "n_bodies": 1,
+  "n_against": 5
+ },
+ {
+  "label": "Echo Mini to door, window pads and insert",
+  "need": 0.15,
+  "limit": 6.0,
+  "contact": [],
+  "n_bodies": 1,
+  "n_against": 5
+ },
+ {
+  "label": "native plugs to openings, track plates and each other",
+  "need": 0.5,
+  "limit": 6.0,
+  "contact": [],
+  "n_bodies": 7,
+  "n_against": 11
+ },
+ {
+  "label": "stabilizer rails to gibs and floor slots, deployed",
+  "need": 0.15,
+  "limit": 6.0,
+  "contact": [
+   "rail_gib_li",
+   "rail_gib_ri"
+  ],
+  "n_bodies": 2,
+  "n_against": 8
+ },
+ {
+  "label": "flexing cable to hinge, chamber and guide, lid 0",
+  "need": 0.2,
+  "limit": 6.0,
+  "contact": [],
+  "n_bodies": 1,
+  "n_against": 6
+ },
+ {
+  "label": "flexing cable to hinge, chamber and guide, lid 30",
+  "need": 0.2,
+  "limit": 6.0,
+  "contact": [],
+  "n_bodies": 1,
+  "n_against": 6
+ },
+ {
+  "label": "flexing cable to hinge, chamber and guide, lid 60",
+  "need": 0.2,
+  "limit": 6.0,
+  "contact": [],
+  "n_bodies": 1,
+  "n_against": 6
+ },
+ {
+  "label": "flexing cable to hinge, chamber and guide, lid 90",
+  "need": 0.2,
+  "limit": 6.0,
+  "contact": [],
+  "n_bodies": 1,
+  "n_against": 6
+ },
+ {
+  "label": "flexing cable to hinge, chamber and guide, lid 115",
+  "need": 0.2,
+  "limit": 6.0,
+  "contact": [],
+  "n_bodies": 1,
+  "n_against": 6
+ }
+]

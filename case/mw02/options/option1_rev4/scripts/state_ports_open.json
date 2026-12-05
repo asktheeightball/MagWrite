@@ -1,0 +1,138 @@
+[
+ {
+  "command": "browser.visibility",
+  "params": {
+   "visible": false,
+   "items": [
+    "PROXY_echo_mini",
+    "PROXY_nano_receiver",
+    "PROXY_ra_microusb",
+    "insert_echo"
+   ]
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "shutter_rear"
+   ],
+   "translate": [
+    61,
+    0,
+    0
+   ],
+   "name": "st_move_15"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "shutter_side"
+   ],
+   "translate": [
+    0,
+    -57,
+    0
+   ],
+   "name": "st_move_16"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "lid_display",
+    "lid_audio",
+    "lid_spine",
+    "lcd_bezel",
+    "strip_plate",
+    "knob",
+    "button1",
+    "button2",
+    "button3",
+    "audio_door",
+    "door_latch",
+    "accent_brand",
+    "insert_r4",
+    "PROXY_lcd",
+    "PROXY_dsi_ribbon",
+    "PROXY_hiby_r4",
+    "hinge_ear_l",
+    "hinge_ear_r",
+    "latch_rail",
+    "lid_tie",
+    "accent_tie"
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "angle": 115.0,
+   "origin": [
+    0,
+    175.0,
+    48.0
+   ],
+   "name": "st_lid_17"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "bodies": [
+    "base",
+    "base_rail",
+    "deck_pi",
+    "deck_bank",
+    "io_rear",
+    "io_side",
+    "shutter_rear",
+    "shutter_side",
+    "bank_carrier",
+    "bank_pull",
+    "sd_hatch",
+    "accent_front",
+    "lid_display",
+    "lid_audio",
+    "lid_spine",
+    "lcd_bezel",
+    "strip_plate",
+    "knob",
+    "button1",
+    "button2",
+    "button3",
+    "audio_door",
+    "door_latch",
+    "accent_brand",
+    "insert_r4",
+    "foot_l",
+    "foot_r",
+    "rear_bar",
+    "accent_bar",
+    "rail_l",
+    "rail_r",
+    "guide_la",
+    "guide_lb",
+    "guide_ra",
+    "guide_rb",
+    "latch_rail",
+    "lid_tie",
+    "accent_tie",
+    "hinge_ear_l",
+    "hinge_ear_r",
+    "PROXY_th40",
+    "PROXY_pi2b",
+    "PROXY_microsd",
+    "PROXY_lcd",
+    "PROXY_dsi_ribbon",
+    "PROXY_hiby_r4",
+    "PROXY_power_bank",
+    "PROXY_hinge_l",
+    "PROXY_hinge_r"
+   ]
+  }
+ }
+]

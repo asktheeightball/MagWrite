@@ -1,0 +1,27 @@
+[
+ {
+  "name": "cable at lid 0",
+  "lid_angle": 0.0,
+  "transit": false
+ },
+ {
+  "name": "cable at lid 30",
+  "lid_angle": 30.0,
+  "transit": true
+ },
+ {
+  "name": "cable at lid 60",
+  "lid_angle": 60.0,
+  "transit": true
+ },
+ {
+  "name": "cable at lid 90",
+  "lid_angle": 90.0,
+  "transit": true
+ },
+ {
+  "name": "cable at lid 115",
+  "lid_angle": 115.0,
+  "transit": false
+ }
+]

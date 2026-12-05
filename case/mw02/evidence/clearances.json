@@ -1,0 +1,437 @@
+{
+ "geometry_rev": "05d2636b0e",
+ "rows": [
+  {
+   "check": "keycaps to everything on the shut lid's face (bezel, strip, dial, keys, door, LCD)",
+   "need_mm": 1.3,
+   "searched_within_mm": 6.0,
+   "min_mm": 1.4,
+   "pair": [
+    "knob",
+    "PROXY_th40"
+   ],
+   "at": [
+    167.7,
+    42.6,
+    39.4
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 24,
+   "passed": true
+  },
+  {
+   "check": "keyboard to the shut lid's skirt (sideways)",
+   "need_mm": 0.5,
+   "searched_within_mm": 6.0,
+   "min_mm": 1.0,
+   "pair": [
+    "lid_display",
+    "PROXY_th40"
+   ],
+   "at": [
+    158.3,
+    3.0,
+    23.0
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 3,
+   "passed": true
+  },
+  {
+   "check": "keyboard to its latches, decks and name plate",
+   "need_mm": 0.25,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.5,
+   "pair": [
+    "kb_latch_l",
+    "PROXY_th40"
+   ],
+   "at": [
+    22.5,
+    35.3,
+    30.6
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 4,
+   "passed": true
+  },
+  {
+   "check": "LCD to bezel, lid and strip (it touches only its two carrier bars; its cable plugs into it)",
+   "need_mm": 0.25,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.3,
+   "pair": [
+    "lcd_bezel",
+    "PROXY_lcd"
+   ],
+   "at": [
+    137.3,
+    37.9,
+    43.0
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 3,
+   "passed": true
+  },
+  {
+   "check": "R4 to door, window pads and insert",
+   "need_mm": 0.15,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.2,
+   "pair": [
+    "insert_r4",
+    "PROXY_hiby_r4"
+   ],
+   "at": [
+    265.8,
+    28.5,
+    64.5
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 5,
+   "passed": true
+  },
+  {
+   "check": "Pi to base, deck posts, panels (it stands on four standoffs and under four posts)",
+   "need_mm": 0.15,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.175,
+   "pair": [
+    "deck_pi",
+    "PROXY_pi2b"
+   ],
+   "at": [
+    38.2,
+    111.2,
+    9.4
+   ],
+   "intended_contacts": [
+    "base / PROXY_pi2b"
+   ],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 11,
+   "passed": true
+  },
+  {
+   "check": "power bank to cartridge and deck",
+   "need_mm": 0.3,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.4,
+   "pair": [
+    "bank_carrier",
+    "PROXY_power_bank"
+   ],
+   "at": [
+    268.6,
+    142.8,
+    4.8
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 5,
+   "passed": true
+  },
+  {
+   "check": "shutters to their tracks, grooves and panels",
+   "need_mm": 0.15,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.2,
+   "pair": [
+    "shutter_rear",
+    "track_rear"
+   ],
+   "at": [
+    64.0,
+    180.8,
+    23.7
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 11,
+   "passed": true
+  },
+  {
+   "check": "stabilizer rails to gibs and floor slots, stowed",
+   "need_mm": 0.15,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.2,
+   "pair": [
+    "base_plinth",
+    "rail_l"
+   ],
+   "at": [
+    11.7,
+    174.5,
+    2.0
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 11,
+   "passed": true
+  },
+  {
+   "check": "screws and nuts to bought hardware",
+   "need_mm": 0.15,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.2,
+   "pair": [
+    "PROXY_th40",
+    "HW_scr_keel5"
+   ],
+   "at": [
+    143.7,
+    92.5,
+    3.0
+   ],
+   "intended_contacts": [
+    "PROXY_ctrl_board / HW_scr_board1",
+    "PROXY_ctrl_board / HW_scr_board2",
+    "PROXY_lcd / HW_scr_lcd_l1",
+    "PROXY_lcd / HW_scr_lcd_l2",
+    "PROXY_lcd / HW_scr_lcd_r1",
+    "PROXY_lcd / HW_scr_lcd_r2"
+   ],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 50,
+   "passed": true
+  },
+  {
+   "check": "shut lid to name plate, decks, rear rail and cable post",
+   "need_mm": 0.5,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.7,
+   "pair": [
+    "base_rail",
+    "lid_spine"
+   ],
+   "at": [
+    98.5,
+    179.2,
+    41.2
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 21,
+   "passed": true
+  },
+  {
+   "check": "cable in the guide to guide walls and cover",
+   "need_mm": 0.0,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.499,
+   "pair": [
+    "base_rail",
+    "PROXY_ffc_base"
+   ],
+   "at": [
+    101.1,
+    178.8,
+    42.0
+   ],
+   "intended_contacts": [
+    "deck_pi / PROXY_ffc_base",
+    "name_plate / PROXY_ffc_base"
+   ],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 5,
+   "passed": true
+  },
+  {
+   "check": "Echo Mini to door, window pads and insert",
+   "need_mm": 0.15,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.5,
+   "pair": [
+    "insert_echo",
+    "PROXY_echo_mini"
+   ],
+   "at": [
+    277.5,
+    104.3,
+    45.8
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 5,
+   "passed": true
+  },
+  {
+   "check": "native plugs to openings, track plates and each other",
+   "need_mm": 0.5,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.5,
+   "pair": [
+    "io_side",
+    "PROXY_plug_usb1a"
+   ],
+   "at": [
+    12.0,
+    141.5,
+    17.8
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 42,
+   "passed": true
+  },
+  {
+   "check": "stabilizer rails to gibs and floor slots, deployed",
+   "need_mm": 0.15,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.2,
+   "pair": [
+    "base_plinth",
+    "rail_l"
+   ],
+   "at": [
+    26.9,
+    100.0,
+    2.0
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 11,
+   "passed": true
+  },
+  {
+   "check": "flexing cable to hinge, chamber and guide, lid 0",
+   "need_mm": 0.2,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.393,
+   "pair": [
+    "lid_display",
+    "PROXY_ffc_flex_000"
+   ],
+   "at": [
+    117.1,
+    151.0,
+    51.0
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 5,
+   "passed": true
+  },
+  {
+   "check": "flexing cable to hinge, chamber and guide, lid 30",
+   "need_mm": 0.2,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.364,
+   "pair": [
+    "lid_display",
+    "PROXY_ffc_flex_030"
+   ],
+   "at": [
+    117.1,
+    155.7,
+    62.6
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 5,
+   "passed": true
+  },
+  {
+   "check": "flexing cable to hinge, chamber and guide, lid 60",
+   "need_mm": 0.2,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.338,
+   "pair": [
+    "lid_display",
+    "PROXY_ffc_flex_060"
+   ],
+   "at": [
+    117.1,
+    165.7,
+    70.3
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 5,
+   "passed": true
+  },
+  {
+   "check": "flexing cable to hinge, chamber and guide, lid 90",
+   "need_mm": 0.2,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.471,
+   "pair": [
+    "lid_display",
+    "PROXY_ffc_flex_090"
+   ],
+   "at": [
+    117.1,
+    171.0,
+    58.0
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 5,
+   "passed": true
+  },
+  {
+   "check": "flexing cable to hinge, chamber and guide, lid 115",
+   "need_mm": 0.2,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.608,
+   "pair": [
+    "lid_display",
+    "PROXY_ffc_flex_115"
+   ],
+   "at": [
+    117.1,
+    187.9,
+    68.5
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 5,
+   "passed": true
+  }
+ ]
+}

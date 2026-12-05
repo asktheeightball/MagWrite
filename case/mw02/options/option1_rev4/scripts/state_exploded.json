@@ -1,0 +1,285 @@
+[
+ {
+  "command": "browser.visibility",
+  "params": {
+   "visible": false,
+   "items": [
+    "PROXY_echo_mini",
+    "PROXY_nano_receiver",
+    "PROXY_ra_microusb",
+    "insert_echo"
+   ]
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "lid_display",
+    "lid_audio",
+    "lid_spine",
+    "lcd_bezel",
+    "strip_plate",
+    "knob",
+    "button1",
+    "button2",
+    "button3",
+    "audio_door",
+    "door_latch",
+    "accent_brand",
+    "insert_r4",
+    "PROXY_lcd",
+    "PROXY_dsi_ribbon",
+    "PROXY_hiby_r4",
+    "hinge_ear_l",
+    "hinge_ear_r",
+    "latch_rail",
+    "lid_tie",
+    "accent_tie"
+   ],
+   "translate": [
+    0,
+    0,
+    130
+   ],
+   "name": "st_move_23"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "lcd_bezel",
+    "strip_plate",
+    "knob",
+    "button1",
+    "button2",
+    "button3",
+    "audio_door",
+    "door_latch",
+    "accent_brand",
+    "latch_rail"
+   ],
+   "translate": [
+    0,
+    0,
+    -45
+   ],
+   "name": "st_move_24"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "lid_tie",
+    "accent_tie"
+   ],
+   "translate": [
+    0,
+    0,
+    30
+   ],
+   "name": "st_move_25"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "rear_bar",
+    "accent_bar",
+    "rail_l",
+    "rail_r"
+   ],
+   "translate": [
+    0,
+    60,
+    -25
+   ],
+   "name": "st_move_26"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "guide_la",
+    "guide_lb",
+    "guide_ra",
+    "guide_rb"
+   ],
+   "translate": [
+    0,
+    0,
+    -25
+   ],
+   "name": "st_move_27"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "insert_r4",
+    "PROXY_hiby_r4"
+   ],
+   "translate": [
+    0,
+    0,
+    -22
+   ],
+   "name": "st_move_28"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "PROXY_lcd",
+    "PROXY_dsi_ribbon"
+   ],
+   "translate": [
+    0,
+    0,
+    -22
+   ],
+   "name": "st_move_29"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "deck_pi",
+    "deck_bank",
+    "base_rail"
+   ],
+   "translate": [
+    0,
+    0,
+    45
+   ],
+   "name": "st_move_30"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "PROXY_th40"
+   ],
+   "translate": [
+    0,
+    -30,
+    70
+   ],
+   "name": "st_move_31"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "bank_carrier",
+    "bank_pull",
+    "PROXY_power_bank"
+   ],
+   "translate": [
+    120,
+    0,
+    0
+   ],
+   "name": "st_move_32"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "shutter_rear",
+    "io_rear"
+   ],
+   "translate": [
+    0,
+    45,
+    0
+   ],
+   "name": "st_move_33"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "shutter_side",
+    "io_side"
+   ],
+   "translate": [
+    -45,
+    0,
+    0
+   ],
+   "name": "st_move_34"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "sd_hatch"
+   ],
+   "translate": [
+    0,
+    0,
+    -30
+   ],
+   "name": "st_move_35"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "PROXY_pi2b",
+    "PROXY_microsd"
+   ],
+   "translate": [
+    0,
+    0,
+    22
+   ],
+   "name": "st_move_36"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "accent_front"
+   ],
+   "translate": [
+    0,
+    -20,
+    0
+   ],
+   "name": "st_move_37"
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "lid_spine",
+    "PROXY_hinge_l",
+    "PROXY_hinge_r"
+   ],
+   "translate": [
+    0,
+    30,
+    0
+   ],
+   "name": "st_move_38"
+  }
+ }
+]

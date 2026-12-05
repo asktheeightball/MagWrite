@@ -1,0 +1,491 @@
+{
+ "geometry_rev": "05d2636b0e",
+ "views": [
+  {
+   "name": "01_front_three_quarter",
+   "title": "Open, front three-quarter",
+   "camera": {
+    "target": [
+     148.0,
+     140.0,
+     72.0
+    ],
+    "yaw": -0.62,
+    "pitch": 0.42,
+    "distance": 800,
+    "fov": 0.488692
+   },
+   "section": null,
+   "file": "01_front_three_quarter.png"
+  },
+  {
+   "name": "02_rear_three_quarter",
+   "title": "Open, rear three-quarter, bar out",
+   "camera": {
+    "target": [
+     148.0,
+     150.0,
+     85.0
+    ],
+    "yaw": 3.7616,
+    "pitch": 0.38,
+    "distance": 760,
+    "fov": 0.488692
+   },
+   "section": null,
+   "file": "02_rear_three_quarter.png"
+  },
+  {
+   "name": "03_front_ortho",
+   "title": "Open, true front",
+   "camera": {
+    "target": [
+     148.0,
+     0,
+     108
+    ],
+    "yaw": 0.0,
+    "pitch": 0.0,
+    "distance": 345,
+    "fov": 0.0
+   },
+   "section": null,
+   "file": "03_front_ortho.png"
+  },
+  {
+   "name": "04_side_ortho",
+   "title": "Open, true side (from the right)",
+   "camera": {
+    "target": [
+     296.0,
+     133,
+     108
+    ],
+    "yaw": -1.5708,
+    "pitch": 0.0,
+    "distance": 345,
+    "fov": 0.0
+   },
+   "section": null,
+   "file": "04_side_ortho.png"
+  },
+  {
+   "name": "05_top",
+   "title": "Open, top view",
+   "camera": {
+    "target": [
+     148.0,
+     133,
+     0
+    ],
+    "yaw": 0.0,
+    "pitch": 1.5698,
+    "distance": 400,
+    "fov": 0.0
+   },
+   "section": null,
+   "file": "05_top.png"
+  },
+  {
+   "name": "06_closed",
+   "title": "Closed clamshell",
+   "camera": {
+    "target": [
+     148.0,
+     91.5,
+     40.0
+    ],
+    "yaw": -0.62,
+    "pitch": 0.42,
+    "distance": 620,
+    "fov": 0.488692
+   },
+   "section": null,
+   "file": "06_closed.png"
+  },
+  {
+   "name": "07_closed_side_ortho",
+   "title": "Closed, side profile (from the right)",
+   "camera": {
+    "target": [
+     296.0,
+     91.5,
+     32
+    ],
+    "yaw": -1.5708,
+    "pitch": 0.0,
+    "distance": 180,
+    "fov": 0.0
+   },
+   "section": null,
+   "file": "07_closed_side_ortho.png"
+  },
+  {
+   "name": "08_door_open_r4",
+   "title": "Audio door open, HiBy R4",
+   "camera": {
+    "target": [
+     230,
+     120,
+     110
+    ],
+    "yaw": -0.35,
+    "pitch": 0.3,
+    "distance": 430,
+    "fov": 0.488692
+   },
+   "section": null,
+   "file": "08_door_open_r4.png"
+  },
+  {
+   "name": "09_door_open_echo",
+   "title": "Audio door open, Snowsky Echo Mini",
+   "camera": {
+    "target": [
+     230,
+     120,
+     110
+    ],
+    "yaw": -0.35,
+    "pitch": 0.3,
+    "distance": 430,
+    "fov": 0.488692
+   },
+   "section": null,
+   "file": "09_door_open_echo.png"
+  },
+  {
+   "name": "10_bay_empty",
+   "title": "Audio compartment empty, door open",
+   "camera": {
+    "target": [
+     230,
+     120,
+     110
+    ],
+    "yaw": -0.35,
+    "pitch": 0.3,
+    "distance": 430,
+    "fov": 0.488692
+   },
+   "section": null,
+   "file": "10_bay_empty.png"
+  },
+  {
+   "name": "11_keyboard_removed",
+   "title": "Keyboard out (latches open, bar out)",
+   "camera": {
+    "target": [
+     148.0,
+     150.0,
+     85.0
+    ],
+    "yaw": -0.45,
+    "pitch": 0.6,
+    "distance": 720,
+    "fov": 0.488692
+   },
+   "section": null,
+   "file": "11_keyboard_removed.png"
+  },
+  {
+   "name": "12_cartridge_removed",
+   "title": "Power-bank cartridge drawn",
+   "camera": {
+    "target": [
+     296.0,
+     140,
+     30
+    ],
+    "yaw": -1.05,
+    "pitch": 0.35,
+    "distance": 620,
+    "fov": 0.488692
+   },
+   "section": null,
+   "file": "12_cartridge_removed.png"
+  },
+  {
+   "name": "13_shutters_closed",
+   "title": "Both shutters shut (rear-left corner)",
+   "camera": {
+    "target": [
+     40,
+     183.0,
+     20
+    ],
+    "yaw": 2.3916,
+    "pitch": 0.25,
+    "distance": 420,
+    "fov": 0.488692
+   },
+   "section": null,
+   "file": "13_shutters_closed.png"
+  },
+  {
+   "name": "14_shutters_open",
+   "title": "Both shutters open",
+   "camera": {
+    "target": [
+     40,
+     183.0,
+     20
+    ],
+    "yaw": 2.3916,
+    "pitch": 0.25,
+    "distance": 420,
+    "fov": 0.488692
+   },
+   "section": null,
+   "file": "14_shutters_open.png"
+  },
+  {
+   "name": "15_cables_connected",
+   "title": "Native cables connected",
+   "camera": {
+    "target": [
+     40,
+     183.0,
+     20
+    ],
+    "yaw": 2.3916,
+    "pitch": 0.3,
+    "distance": 520,
+    "fov": 0.488692
+   },
+   "section": null,
+   "file": "15_cables_connected.png"
+  },
+  {
+   "name": "16_bar_stowed",
+   "title": "Stabilizer stowed (rear, low)",
+   "camera": {
+    "target": [
+     148.0,
+     183.0,
+     0
+    ],
+    "yaw": 3.6416,
+    "pitch": 0.12,
+    "distance": 620,
+    "fov": 0.488692
+   },
+   "section": null,
+   "file": "16_bar_stowed.png"
+  },
+  {
+   "name": "17_bar_deployed",
+   "title": "Stabilizer deployed",
+   "camera": {
+    "target": [
+     148.0,
+     213.0,
+     0
+    ],
+    "yaw": 3.6416,
+    "pitch": 0.12,
+    "distance": 660,
+    "fov": 0.488692
+   },
+   "section": null,
+   "file": "17_bar_deployed.png"
+  },
+  {
+   "name": "18_internal_layout",
+   "title": "Internal layout: lid, decks, name plate and keyboard hidden",
+   "camera": {
+    "target": [
+     148.0,
+     91.5,
+     0
+    ],
+    "yaw": 0.0,
+    "pitch": 1.5698,
+    "distance": 280,
+    "fov": 0.0
+   },
+   "section": null,
+   "file": "18_internal_layout.png"
+  },
+  {
+   "name": "19_hinge_detail",
+   "title": "Main hinge, left end: tower, ear, barrel, pawl (lid at 100)",
+   "camera": {
+    "target": [
+     45,
+     175.0,
+     48.0
+    ],
+    "yaw": 2.2416,
+    "pitch": 0.25,
+    "distance": 210,
+    "fov": 0.488692
+   },
+   "section": null,
+   "file": "19_hinge_detail.png"
+  },
+  {
+   "name": "20_cable_detail",
+   "title": "Display cable through the hinge (lid at 60, shells cut away)",
+   "camera": {
+    "target": [
+     110,
+     165.0,
+     44.0
+    ],
+    "yaw": -1.3208,
+    "pitch": 0.12,
+    "distance": 190,
+    "fov": 0.488692
+   },
+   "section": {
+    "origin": [
+     118.5,
+     0,
+     0
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ]
+   },
+   "file": "20_cable_detail.png"
+  },
+  {
+   "name": "21_fasteners",
+   "title": "Every screw and nut, printed parts hidden",
+   "camera": {
+    "target": [
+     148.0,
+     91.5,
+     40.0
+    ],
+    "yaw": -0.62,
+    "pitch": 0.5,
+    "distance": 620,
+    "fov": 0.488692
+   },
+   "section": null,
+   "file": "21_fasteners.png"
+  },
+  {
+   "name": "22_exploded",
+   "title": "Exploded assembly",
+   "camera": {
+    "target": [
+     148.0,
+     150,
+     110
+    ],
+    "yaw": -0.6,
+    "pitch": 0.35,
+    "distance": 1150,
+    "fov": 0.488692
+   },
+   "section": null,
+   "file": "22_exploded.png"
+  },
+  {
+   "name": "23_print_segmentation",
+   "title": "Print segmentation: printed parts only, apart",
+   "camera": {
+    "target": [
+     148.0,
+     150,
+     110
+    ],
+    "yaw": 3.7416,
+    "pitch": 0.35,
+    "distance": 1150,
+    "fov": 0.488692
+   },
+   "section": null,
+   "file": "23_print_segmentation.png"
+  },
+  {
+   "name": "25a_section_centre",
+   "title": "Section at X = 77 (through the LCD and the Pi)",
+   "camera": {
+    "target": [
+     77,
+     91.5,
+     32
+    ],
+    "yaw": -1.5708,
+    "pitch": 0.0,
+    "distance": 180,
+    "fov": 0.0
+   },
+   "section": {
+    "origin": [
+     77,
+     0,
+     0
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ]
+   },
+   "file": "25a_section_centre.png"
+  },
+  {
+   "name": "25b_section_bay",
+   "title": "Section at X = 240 (through the audio bay and the cartridge)",
+   "camera": {
+    "target": [
+     240,
+     91.5,
+     32
+    ],
+    "yaw": -1.5708,
+    "pitch": 0.0,
+    "distance": 180,
+    "fov": 0.0
+   },
+   "section": {
+    "origin": [
+     240,
+     0,
+     0
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ]
+   },
+   "file": "25b_section_bay.png"
+  },
+  {
+   "name": "25c_section_hinge_open",
+   "title": "Section at X = 109 with the lid on its stop (cable guide)",
+   "camera": {
+    "target": [
+     109,
+     133,
+     108
+    ],
+    "yaw": -1.5708,
+    "pitch": 0.0,
+    "distance": 360,
+    "fov": 0.0
+   },
+   "section": {
+    "origin": [
+     109.1,
+     0,
+     0
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ]
+   },
+   "file": "25c_section_hinge_open.png"
+  }
+ ]
+}

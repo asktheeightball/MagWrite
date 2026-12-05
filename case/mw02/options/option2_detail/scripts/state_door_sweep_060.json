@@ -1,0 +1,101 @@
+[
+ {
+  "command": "browser.visibility",
+  "params": {
+   "visible": false,
+   "items": [
+    "PROXY_echo_mini",
+    "PROXY_th40",
+    "insert_echo"
+   ]
+  }
+ },
+ {
+  "command": "solid.move",
+  "params": {
+   "bodies": [
+    "audio_door"
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": 60,
+   "origin": [
+    186.5,
+    0,
+    40.5
+   ],
+   "name": "st_door_13"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "bodies": [
+    "base",
+    "base_rail",
+    "deck_pi",
+    "deck_bank",
+    "io_rear",
+    "io_side",
+    "shutter_rear",
+    "shutter_side",
+    "bank_carrier",
+    "bank_pull",
+    "sd_hatch",
+    "accent_front",
+    "lid_display",
+    "lid_audio",
+    "lid_spine",
+    "lcd_bezel",
+    "strip_plate",
+    "knob",
+    "button1",
+    "button2",
+    "button3",
+    "audio_door",
+    "door_latch",
+    "insert_r4",
+    "foot_l",
+    "foot_r",
+    "rear_bar",
+    "accent_bar",
+    "rail_l",
+    "rail_r",
+    "guide_la",
+    "guide_lb",
+    "guide_ra",
+    "guide_rb",
+    "latch_rail",
+    "lid_tie",
+    "brand_badge",
+    "accent_hinge_l",
+    "accent_hinge_r",
+    "accent_side_l",
+    "accent_side_r",
+    "accent_io_rear",
+    "accent_io_side",
+    "hinge_ear_l",
+    "hinge_ear_r",
+    "accent_brand1",
+    "accent_brand2",
+    "accent_brand3",
+    "accent_tie1",
+    "accent_tie2",
+    "accent_tie3",
+    "PROXY_pi2b",
+    "PROXY_microsd",
+    "PROXY_lcd",
+    "PROXY_dsi_ribbon",
+    "PROXY_hiby_r4",
+    "PROXY_power_bank",
+    "PROXY_hinge_l",
+    "PROXY_hinge_r",
+    "PROXY_nano_receiver",
+    "PROXY_ra_microusb"
+   ]
+  }
+ }
+]

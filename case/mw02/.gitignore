@@ -1,0 +1,11 @@
+# staging and scratch: the kept evidence is evidence/raw, the kept manufacturing files are under manufacturing/
+__pycache__/
+/result.json
+/evidence/incoming/
+/manufacturing/slice_test/
+/manufacturing/stl_assembly_frame/
+/scripts/group.json
+# large and reproducible: the sliced projects (python slice.py) and the native CAD file (scripts/full.json through the kernel)
+/manufacturing/sliced/
+/out/mw02_final.sc
+/manufacturing/MW02_assembly.glb

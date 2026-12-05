@@ -1,0 +1,27 @@
+[
+ {
+  "name": "open 115, bar out",
+  "lid_angle": 115.0,
+  "transit": false
+ },
+ {
+  "name": "open 115, bar stowed",
+  "lid_angle": 115.0,
+  "transit": false
+ },
+ {
+  "name": "open 115, bar out, door open, R4",
+  "lid_angle": 115.0,
+  "transit": false
+ },
+ {
+  "name": "open 115, bar out, door open, Echo Mini",
+  "lid_angle": 115.0,
+  "transit": false
+ },
+ {
+  "name": "open 115, bar out, door open, bay empty",
+  "lid_angle": 115.0,
+  "transit": false
+ }
+]
