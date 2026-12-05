@@ -1,0 +1,366 @@
+{
+ "geometry_rev": "a026d34ef2",
+ "rows": [
+  {
+   "check": "keycaps to everything on the shut lid's face (bezel, strip, dial, keys, door, LCD)",
+   "need_mm": 1.3,
+   "searched_within_mm": 6.0,
+   "min_mm": 1.4,
+   "pair": [
+    "knob",
+    "PROXY_th40"
+   ],
+   "at": [
+    161.1,
+    59.1,
+    45.4
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 19,
+   "passed": true
+  },
+  {
+   "check": "keyboard to the shut lid's skirt (sideways)",
+   "need_mm": 0.5,
+   "searched_within_mm": 6.0,
+   "min_mm": 1.0,
+   "pair": [
+    "lid_display",
+    "PROXY_th40"
+   ],
+   "at": [
+    180.6,
+    -1.0,
+    16.5
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 1,
+   "truncated": false,
+   "pairs": 3,
+   "passed": true
+  },
+  {
+   "check": "keyboard to its latches, decks and name plate",
+   "need_mm": 0.25,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.5,
+   "pair": [
+    "kb_latch_r",
+    "PROXY_th40"
+   ],
+   "at": [
+    274.5,
+    47.8,
+    41.6
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 4,
+   "passed": true
+  },
+  {
+   "check": "LCD to bezel, lid and strip (it stands on four lid posts behind its pillars; its cable plugs into it)",
+   "need_mm": 0.1,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.15,
+   "pair": [
+    "lid_display",
+    "PROXY_lcd"
+   ],
+   "at": [
+    21.5,
+    111.2,
+    62.4
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 3,
+   "passed": true
+  },
+  {
+   "check": "R4 to door, window pads and insert",
+   "need_mm": 0.15,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.2,
+   "pair": [
+    "insert_r4",
+    "PROXY_hiby_r4"
+   ],
+   "at": [
+    206.3,
+    15.4,
+    68.8
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 4,
+   "passed": true
+  },
+  {
+   "check": "Pi to base, deck posts, panels (it stands on four standoffs and under four posts)",
+   "need_mm": 0.15,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.175,
+   "pair": [
+    "deck_pi",
+    "PROXY_pi2b"
+   ],
+   "at": [
+    38.2,
+    111.2,
+    9.4
+   ],
+   "intended_contacts": [
+    "base / PROXY_pi2b"
+   ],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 15,
+   "passed": true
+  },
+  {
+   "check": "power bank to cartridge and deck",
+   "need_mm": 0.3,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.4,
+   "pair": [
+    "bank_carrier",
+    "PROXY_power_bank"
+   ],
+   "at": [
+    133.0,
+    167.1,
+    4.8
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 4,
+   "passed": true
+  },
+  {
+   "check": "screws and nuts to bought hardware",
+   "need_mm": 0.15,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.2,
+   "pair": [
+    "PROXY_th40",
+    "HW_scr_keel3"
+   ],
+   "at": [
+    143.7,
+    92.5,
+    3.0
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 25,
+   "passed": true
+  },
+  {
+   "check": "shut lid to name plate, decks, rear rail and cable post",
+   "need_mm": 0.5,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.7,
+   "pair": [
+    "base_rail",
+    "lid_spine"
+   ],
+   "at": [
+    98.5,
+    177.2,
+    46.3
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 19,
+   "passed": true
+  },
+  {
+   "check": "cable in the guide to guide walls and cover",
+   "need_mm": 0.0,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.705,
+   "pair": [
+    "ffc_cover",
+    "PROXY_ffc_base"
+   ],
+   "at": [
+    117.8,
+    175.2,
+    41.2
+   ],
+   "intended_contacts": [
+    "deck_pi / PROXY_ffc_base"
+   ],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 5,
+   "passed": true
+  },
+  {
+   "check": "Echo Mini to door, window pads and insert",
+   "need_mm": 0.15,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.5,
+   "pair": [
+    "insert_echo",
+    "PROXY_echo_mini"
+   ],
+   "at": [
+    279.0,
+    104.2,
+    66.2
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 4,
+   "passed": true
+  },
+  {
+   "check": "native plugs to openings, windows and each other",
+   "need_mm": 0.5,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.5,
+   "pair": [
+    "io_side",
+    "PROXY_plug_usb1a"
+   ],
+   "at": [
+    12.0,
+    141.5,
+    17.8
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 35,
+   "passed": true
+  },
+  {
+   "check": "flexing cable to hinge, chamber and guide, lid 0",
+   "need_mm": 0.2,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.393,
+   "pair": [
+    "lid_display",
+    "PROXY_ffc_flex_000"
+   ],
+   "at": [
+    117.1,
+    151.0,
+    57.0
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 4,
+   "passed": true
+  },
+  {
+   "check": "flexing cable to hinge, chamber and guide, lid 30",
+   "need_mm": 0.2,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.364,
+   "pair": [
+    "lid_display",
+    "PROXY_ffc_flex_030"
+   ],
+   "at": [
+    117.1,
+    155.7,
+    68.6
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 4,
+   "passed": true
+  },
+  {
+   "check": "flexing cable to hinge, chamber and guide, lid 60",
+   "need_mm": 0.2,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.338,
+   "pair": [
+    "lid_display",
+    "PROXY_ffc_flex_060"
+   ],
+   "at": [
+    101.1,
+    165.7,
+    76.3
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 4,
+   "passed": true
+  },
+  {
+   "check": "flexing cable to hinge, chamber and guide, lid 90",
+   "need_mm": 0.2,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.471,
+   "pair": [
+    "lid_display",
+    "PROXY_ffc_flex_090"
+   ],
+   "at": [
+    107.6,
+    171.0,
+    64.0
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 4,
+   "passed": true
+  },
+  {
+   "check": "flexing cable to hinge, chamber and guide, lid 115",
+   "need_mm": 0.2,
+   "searched_within_mm": 6.0,
+   "min_mm": 0.608,
+   "pair": [
+    "lid_display",
+    "PROXY_ffc_flex_115"
+   ],
+   "at": [
+    117.1,
+    187.9,
+    74.5
+   ],
+   "intended_contacts": [],
+   "overlaps": [],
+   "unchecked": 0,
+   "truncated": false,
+   "pairs": 4,
+   "passed": true
+  }
+ ]
+}

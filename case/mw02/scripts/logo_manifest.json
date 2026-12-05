@@ -1,0 +1,29 @@
+{
+ "geometry_rev": "8ee28b5f8d",
+ "dir": "C:/Users/jesse/AppData/Local/Temp/solidcraft-mcp-73328-1f877174\\logo_8ee28b5f8d",
+ "files": [
+  "lid_display_logo",
+  "lid_display_logo__orange",
+  "lid_display_logo__dark",
+  "name_plate_logo",
+  "name_plate_logo__dark"
+ ],
+ "lid_size_mm": [
+  120.0,
+  53.2
+ ],
+ "name_plate_size_mm": [
+  86.0,
+  6.6
+ ],
+ "pieces": {
+  "lid": {
+   "orange": 24,
+   "dark": 10
+  },
+  "name_plate": {
+   "orange": 0,
+   "dark": 8
+  }
+ }
+}

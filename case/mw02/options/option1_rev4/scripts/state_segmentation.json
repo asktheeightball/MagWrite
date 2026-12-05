@@ -1,0 +1,41 @@
+[
+ {
+  "command": "browser.visibility",
+  "params": {
+   "visible": false,
+   "items": [
+    "PROXY_dsi_ribbon",
+    "PROXY_echo_mini",
+    "PROXY_hiby_r4",
+    "PROXY_hinge_l",
+    "PROXY_hinge_r",
+    "PROXY_lcd",
+    "PROXY_microsd",
+    "PROXY_nano_receiver",
+    "PROXY_pi2b",
+    "PROXY_power_bank",
+    "PROXY_ra_microusb",
+    "PROXY_th40",
+    "insert_echo"
+   ]
+  }
+ },
+ {
+  "command": "solid.split_body",
+  "params": {
+   "body": "base",
+   "plane": {
+    "origin": [
+     148.0,
+     0,
+     0
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ }
+]

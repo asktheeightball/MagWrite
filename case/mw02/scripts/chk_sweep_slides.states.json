@@ -1,0 +1,34 @@
+[
+ {
+  "name": "cartridge 25 mm out",
+  "transit": true
+ },
+ {
+  "name": "cartridge 50 mm out",
+  "transit": true
+ },
+ {
+  "name": "cartridge 75 mm out",
+  "transit": true
+ },
+ {
+  "name": "cartridge 100 mm out",
+  "transit": true
+ },
+ {
+  "name": "cartridge 125 mm out",
+  "transit": true
+ },
+ {
+  "name": "cartridge 150 mm out",
+  "transit": true
+ },
+ {
+  "name": "cartridge 175 mm out",
+  "transit": true
+ },
+ {
+  "name": "cartridge 200 mm out",
+  "transit": true
+ }
+]

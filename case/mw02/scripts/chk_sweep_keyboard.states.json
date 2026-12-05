@@ -1,0 +1,42 @@
+[
+ {
+  "name": "lid open, latches 15 deg",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "lid open, latches 30 deg",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "lid open, latches 45 deg",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "lid open, latches 60 deg",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "lid open, keyboard lifted 8 mm",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "lid open, keyboard lifted 16 mm",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "lid open, keyboard lifted 24 mm",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "lid open, keyboard lifted 32 mm",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "lid open, keyboard lifted 40 mm",
+  "lid_angle": 115.0
+ },
+ {
+  "name": "lid open, keyboard lifted 48 mm",
+  "lid_angle": 115.0
+ }
+]

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90.6mm" height="134.6mm" viewBox="0 0 90.6 134.6">
+  <!-- MW-02 audio door pane: 80.6 x 124.6 mm, cut from 3.2 mm (1/8 inch) acrylic. Cut on the line: the laser's
+       kerf makes the pane about 0.1 to 0.2 mm smaller, which only adds to the 0.2 mm fit allowance. -->
+  <rect x="5.0" y="5.0" width="80.6" height="124.6" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+</svg>

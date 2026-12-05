@@ -1,0 +1,96 @@
+{
+ "geometry_rev": "a026d34ef2",
+ "dir": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-73564-34c74c30\\coupons_a026d34ef2",
+ "coupons": {
+  "T1": {
+   "title": "Hinge and display cable: pivot, detent pawl, stop, ear fixing, cable guide and cover (left end, with a jig cheek as the second pivot)",
+   "hardware": "2 x M5 x 25 button + nyloc nuts (the product's own); 2 x M3 x 20 csk (ear); 3 x M3 x 20 button (barrel, spine); 1 x M3 x 16 csk (rail); 3 x M3 x 10 csk (pawl, cover); the display cable",
+   "parts": [
+    {
+     "id": "cpT1_base",
+     "bodies": [
+      "base",
+      "base_plinth",
+      "base_stripe",
+      "base_stripe (1)",
+      "base_stripe (2)",
+      "base_stripe (3)",
+      "base_stripe (6)"
+     ],
+     "up": "+Z"
+    },
+    {
+     "id": "cpT1_rail",
+     "bodies": [
+      "base_rail"
+     ],
+     "up": "+Z"
+    },
+    {
+     "id": "cpT1_lid",
+     "bodies": [
+      "lid_display"
+     ],
+     "up": "-Z"
+    },
+    {
+     "id": "cpT1_spine",
+     "bodies": [
+      "lid_spine"
+     ],
+     "up": "+Y"
+    },
+    {
+     "id": "cpT1_barrel_real",
+     "bodies": [
+      "hinge_barrel_l"
+     ],
+     "up": "+X"
+    },
+    {
+     "id": "cpT1_ear_real",
+     "bodies": [
+      "hinge_ear_l"
+     ],
+     "up": "+X"
+    },
+    {
+     "id": "cpT1_pawl_real",
+     "bodies": [
+      "hinge_pawl_l"
+     ],
+     "up": "+Z"
+    },
+    {
+     "id": "cpT1_cover_real",
+     "bodies": [
+      "ffc_cover"
+     ],
+     "up": "+Z"
+    }
+   ],
+   "steps": 46
+  },
+  "T2": {
+   "title": "Screw joints: M3 pilot holes 2.5 to 2.9 (upright and lying), hex nut pockets 5.7 / 5.9 / 6.1",
+   "hardware": "a few M3 x 10 screws and three M3 hex nuts",
+   "parts": [
+    {
+     "id": "cpT2_thread_block",
+     "bodies": [
+      "cpT2_thread_block"
+     ],
+     "up": "+Z"
+    },
+    {
+     "id": "cpT2_nut_block",
+     "bodies": [
+      "cpT2_nut_block"
+     ],
+     "up": "+Z"
+    }
+   ],
+   "steps": 29
+  }
+ }
+}

@@ -1,0 +1,12 @@
+[
+ {
+  "name": "open 115, cables in",
+  "lid_angle": 115.0,
+  "transit": false
+ },
+ {
+  "name": "open 60",
+  "lid_angle": 60.0,
+  "transit": true
+ }
+]

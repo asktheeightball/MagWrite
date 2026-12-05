@@ -1,0 +1,35 @@
+{
+ "geometry_rev": "c3d1cdafdc",
+ "grams": {
+  "cpT1_barrel_real": 8.83,
+  "cpT1_base": 46.65,
+  "cpT1_cover_real": 1.99,
+  "cpT1_ear_real": 2.47,
+  "cpT1_lid": 59.33,
+  "cpT1_pawl_real": 1.15,
+  "cpT1_rail": 16.53,
+  "cpT1_spine": 8.66,
+  "cpT2_nut_block": 6.5,
+  "cpT2_thread_block": 19.53,
+  "cpT3_bar": 2.35,
+  "cpT3_floor": 21.05,
+  "cpT3_guide_real": 10.3,
+  "cpT3_rail_real": 10.1
+ },
+ "part_grams": {
+  "cpT1_barrel_real": 8.38,
+  "cpT1_base": 44.38,
+  "cpT1_cover_real": 1.63,
+  "cpT1_ear_real": 2.14,
+  "cpT1_lid": 58.17,
+  "cpT1_pawl_real": 0.82,
+  "cpT1_rail": 16.06,
+  "cpT1_spine": 8.3,
+  "cpT2_nut_block": 6.17,
+  "cpT2_thread_block": 19.2,
+  "cpT3_bar": 1.77,
+  "cpT3_floor": 18.4,
+  "cpT3_guide_real": 9.97,
+  "cpT3_rail_real": 9.73
+ }
+}

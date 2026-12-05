@@ -1,0 +1,74 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 81.0,
+   "width": 125.0,
+   "height": 5.2,
+   "corner": [
+    200.0,
+    14.0,
+    47.3
+   ],
+   "name": "acrylic_pane_pocket",
+   "operation": "cut",
+   "targets": [
+    "audio_door"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 77.0,
+   "width": 121.0,
+   "height": 2.8,
+   "corner": [
+    202.0,
+    16.0,
+    45.5
+   ],
+   "name": "acrylic_opening",
+   "operation": "cut",
+   "targets": [
+    "audio_door"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-73564-34c74c30\\door_a026d34ef2\\audio_door_acrylic.stl",
+   "bodies": [
+    "audio_door"
+   ]
+  }
+ },
+ {
+  "command": "export",
+  "params": {
+   "path": "C:\\Users\\jesse\\AppData\\Local\\Temp\\solidcraft-mcp-73564-34c74c30\\door_a026d34ef2\\audio_door_acrylic.step",
+   "bodies": [
+    "audio_door"
+   ]
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "length": 1.0,
+   "width": 1.0,
+   "height": 1.0,
+   "corner": [
+    0,
+    0,
+    0
+   ],
+   "operation": "cut",
+   "targets": [
+    "THIS_BODY_DOES_NOT_EXIST"
+   ],
+   "name": "deliberate_failure_to_roll_the_acrylic_door_back"
+  }
+ }
+]
